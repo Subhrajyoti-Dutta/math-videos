@@ -1,0 +1,10 @@
+background: "#0B1220"
+text: "#F1F5F9"
+function: "#5795D0"
+highlight: "#EBCB73"
+relationship: "#5EBFA0"
+error: "#E16B75"
+font: "DejaVu Sans"
+title_font_size: 48
+body_font_size: 30
+safe_margin: 0.55

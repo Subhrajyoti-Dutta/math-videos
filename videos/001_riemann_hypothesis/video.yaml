@@ -1,0 +1,10 @@
+id: "001"
+title: The Riemann Hypothesis
+working_title: The Hidden Pattern Behind Prime Numbers
+status: planning
+target_duration_seconds: 720
+scenes:
+  - id: s00
+    file: scenes/s00_smoke_test.py
+    class: SmokeTest
+    purpose: infrastructure smoke test, not final content

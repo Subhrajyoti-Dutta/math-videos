@@ -1,0 +1,13 @@
+sources:
+  - id: CLAY
+    url: https://www.claymath.org/millennium/riemann-hypothesis/
+    purpose: official problem and prize information
+  - id: NIST-ZETA
+    url: https://dlmf.nist.gov/25.2
+    purpose: definition and analytic continuation
+  - id: NIST-ZEROS
+    url: https://dlmf.nist.gov/25.10
+    purpose: zeros and critical strip
+  - id: NIST-APPLICATIONS
+    url: https://dlmf.nist.gov/25.16
+    purpose: number-theoretic applications

@@ -1,0 +1,29 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+# Generated media and caches
+media/
+.cache/
+videos/*/audio/*
+!videos/*/audio/README.md
+videos/*/previews/*
+!videos/*/previews/README.md
+videos/*/renders/*
+!videos/*/renders/README.md
+videos/*/data/generated/
+videos/*/publishing/thumbnail.png
+*.mp4
+*.mov
+*.wav
+*.mp3

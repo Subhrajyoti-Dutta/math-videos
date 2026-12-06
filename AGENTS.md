@@ -1,0 +1,21 @@
+# Production instructions for agents
+
+## Objective
+Create clear, intuitive, original mathematics videos efficiently. Use Manim Community, Python and reusable components. Do not copy another creator's exact branding.
+
+## Mandatory rules
+- Read the project's video.yaml, research, sources, script and storyboard before editing.
+- Verify every mathematical assertion and numerical visualization against reliable sources or reproducible calculations. Record claim-level source references. Distinguish theorem, conjecture, numerical evidence and illustration.
+- Keep mathematical calculations independent of animation code. Use shared components and central theme; generalize only proven reusable patterns.
+- Each scene has a stable ID, one independently renderable scene class and a corresponding storyboard entry. Keep narration, visual beats and timing explicit.
+- Do not invent audio timestamps. Use actual alignment after narration is generated; provisional durations must be marked estimates.
+- Use readable labels, safe margins, clear axes and purposeful motion. Avoid overlap, clipping, overcrowding and unnecessary camera movement.
+- Preview changed scenes at low resolution, inspect representative frames and transitions, then record visual QA. Do not claim inspection or rendering that did not occur.
+- Test computations, compare boundary cases and validate manifests. Never silently change mathematical meaning for aesthetic reasons.
+- Regenerate only affected outputs once caching is implemented; preserve unrelated files and scene IDs.
+- Never commit secrets, raw/generated narration, media renders, temporary files or unlicensed assets. Use .env.example for variable names only.
+- Update docs and tests when changing shared APIs. Keep every video independently reproducible.
+- Report actual tests, renders, limitations and decisions. Do not mark unfinished stages complete.
+
+## Project lifecycle
+research -> script -> storyboard -> narration -> alignment -> animation -> QA -> assembly -> publishing. Approval of infrastructure does not imply approval of final video content.

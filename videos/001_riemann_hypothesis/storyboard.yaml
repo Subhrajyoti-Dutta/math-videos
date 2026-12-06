@@ -1,0 +1,47 @@
+timing_status: provisional
+scenes:
+  - id: s01
+    title: Hook
+    estimated_seconds: 40
+    visual: Reveal primes from a grid
+    status: planned
+  - id: s02
+    title: Prime numbers
+    estimated_seconds: 70
+    visual: Sieve and prime gaps
+    status: planned
+  - id: s03
+    title: Prime distribution
+    estimated_seconds: 80
+    visual: Plot prime counts and asymptotic approximation
+    status: planned
+  - id: s04
+    title: Euler product
+    estimated_seconds: 90
+    visual: Transform series into product with convergence condition
+    status: planned
+  - id: s05
+    title: Complex plane
+    estimated_seconds: 100
+    visual: Complex coordinates and analytic continuation
+    status: planned
+  - id: s06
+    title: Zeta zeros
+    estimated_seconds: 80
+    visual: Show trivial and nontrivial zeros
+    status: planned
+  - id: s07
+    title: Hypothesis
+    estimated_seconds: 80
+    visual: Reveal critical line and distinguish conjecture from evidence
+    status: planned
+  - id: s08
+    title: Hidden waves
+    estimated_seconds: 120
+    visual: Compute truncated explicit-formula contributions
+    status: planned
+  - id: s09
+    title: Conclusion
+    estimated_seconds: 60
+    visual: Explain significance and limits
+    status: planned
