@@ -1,0 +1,44 @@
+name: Runtime checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libcairo2-dev libpango1.0-dev pkg-config fonts-dejavu-core texlive-latex-extra dvisvgm
+      - name: Install Python dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Tests and project validation
+        run: |
+          python -m pytest -q
+          python -m pipeline.validate
+      - name: Render smoke-test preview
+        run: python -m pipeline.render 001 --scene s00 --preview
+      - name: Validate video and extract representative frames
+        run: |
+          video=$(find videos/001_riemann_hypothesis/previews/s00 -name SmokeTest.mp4 -not -path '*/partial_movie_files/*' -print -quit)
+          test -n "$video"
+          ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json "$video"
+          mkdir -p preview-qa
+          cp "$video" preview-qa/SmokeTest.mp4
+          ffmpeg -v error -y -i "$video" -vf fps=2 preview-qa/frame-%03d.png
+          test -f preview-qa/frame-001.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: manim-smoke-preview
+          path: preview-qa/
+          if-no-files-found: error
+          retention-days: 7
