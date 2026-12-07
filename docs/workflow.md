@@ -164,3 +164,15 @@ The owner approves the baseline sentence gaps but wants pauses to follow the mat
 ## Editorial pass 3 and migration gate
 
 Video 001 script.md is revised, with exact spoken thought-group coverage in pacing_plan.json. Run `python -m pipeline.validate_all 001 --stage pacing`. It validates text, segment order, legacy scene IDs, retained cue phrases, visual-hold structure and summary counts. Existing Ava audio and storyboard remain legacy. The manifest's narration_migration: pending blocks the old narration CLI and production rendering; diagnostic scenes remain available. Full paced narration generation, measured retiming and dated-claim recheck are still required. Do not silently drop old scene-end holds or count minimum gaps as net new silence. Shared outro is separate.
+
+## Andrew narration and local retiming candidate
+
+Read videos/001_riemann_hypothesis/recording_source_review.md. Run:
+
+```sh
+python -m pipeline.generate_paced_narration 001 --acknowledge-source-review
+python -m pipeline.validate_all 001 --stage andrew
+python -m pipeline.retime_paced_storyboard 001
+```
+
+The exact approved ShortName is resolved from the local audition, or use --voice with the exact heard voice. Generated audio and timestamp data live in audio/andrew/review-*/; latest.json is updated only after validation. The old Ava WAV and tracked storyboard are preserved. Reuse matching cached speech, add only required sample-count silence, independently reconstruct the PCM hash and check shifted word boundaries. Retiming creates a local alignment candidate, preserves scene IDs, anchors, cues and outgoing transition budgets, redistributes other old scene-end holds into the new pacing, and retains the concluding hold. It checks storyboard coverage and schedules at 30/60fps. Final duration is rounded up to a whole second for compatibility with the legacy integer-duration validator; no forced 44-minute target. This is a review candidate, not production activation. Listen to the audio, inspect the timing report, and review actual motion before promoting. Outro and music still separate. The Clay Dec 4 page was not directly accessible; acknowledge that limitation before synthesis and recheck before publication.
