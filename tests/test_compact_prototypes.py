@@ -10,7 +10,7 @@ def test_opening_prototype_manifest():
     plan=json.loads((folder/"pacing_plan.json").read_text())
     cues=json.loads((folder/"word_cues.json").read_text())
     spec=read_yaml(folder/"prototypes.yaml")
-    assert spec["sequence"]==["s01","s02","s03"]
+    assert spec["sequence"]==[f"s{i:02d}" for i in range(1,14)]
     for s in spec["sequence"]:
         assert (root/spec["scenes"][s]["file"]).is_file()
     assert plan["segments"][0]["exit_anchor"]==plan["segments"][1]["entry_anchor"]=="prime_row_1_30"

@@ -99,7 +99,7 @@ def build_version(groups, cached, targets, destination):
             "trailing_inserted_seconds":extra/SAMPLE_RATE,"groups":entries}
 
 
-def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE):
+def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE, *, reference_samples=None):
     """Stereo float PCM preview: relative RMS bed level, smooth ducking and fades.
 
     Voice is mono, music is stereo with matching duration. No speech stretching.
@@ -118,8 +118,11 @@ def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE):
         speaking[a:b]=True
     if not speaking.any():
         raise ValueError("No speech interval")
-    vrms=float(np.sqrt(np.mean(voice[speaking]**2)))
-    mrms=float(np.sqrt(np.mean(music**2)))
+    ref=len(voice) if reference_samples is None else reference_samples
+    if not isinstance(ref,int) or not 0<ref<=len(voice) or not speaking[:ref].any():
+        raise ValueError('Invalid music reference interval')
+    vrms=float(np.sqrt(np.mean(voice[:ref][speaking[:ref]]**2)))
+    mrms=float(np.sqrt(np.mean(music[:ref]**2)))
     if min(vrms,mrms)<1e-8:
         raise ValueError("Silent narration or music")
     low=10**(settings["speech_relative_db"]/20)
@@ -153,7 +156,7 @@ def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE):
     if not 0<limit<=1:
         raise ValueError("Invalid peak limit")
     scale=min(1.,limit/max(peak,1e-12))
-    return stereo*scale, {"voice_rms":vrms,"music_rms_before_gain":mrms,"peak_gain":scale,
+    return stereo*scale, {"voice_rms":vrms,"music_rms_before_gain":mrms,"peak_gain":scale,"reference_samples":ref,
                           "speech_relative_db":settings["speech_relative_db"],
                           "pause_relative_db":20*math.log10(high),
                           "pause_gain_multiplier":high/low,

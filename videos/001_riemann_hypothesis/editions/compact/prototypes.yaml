@@ -1,8 +1,12 @@
 schema: 1
 status: review_candidate
-sequence: [s01, s02, s03]
+sequence: [s01, s02, s03, s04, s05, s06, s07, s08, s09, s10, s11, s12, s13]
 music_track: cylinder_01
-music_status: approved_opening_mix
+music_status: approved_opening_mix_new_placements_candidate
+music_tracks: [cylinder_01, cylinder_02, cylinder_05]
+music_crossfade_seconds: 4.0
+approved_opening_scenes: 3
+approved_audio_reference_scenes: 2
 scenes:
   s01:
     file: scenes/compact/s01_opening.py
@@ -13,3 +17,33 @@ scenes:
   s03:
     file: scenes/compact/s03_factorisation.py
     class: Factorisation
+  s04:
+    file: scenes/compact/s04_s13_chapters.py
+    class: EuclidInfinity
+  s05:
+    file: scenes/compact/s04_s13_chapters.py
+    class: PrimeGaps
+  s06:
+    file: scenes/compact/s04_s13_chapters.py
+    class: PrimeCounting
+  s07:
+    file: scenes/compact/s04_s13_chapters.py
+    class: PrimeDensity
+  s08:
+    file: scenes/compact/s04_s13_chapters.py
+    class: PrimeResidual
+  s09:
+    file: scenes/compact/s04_s13_chapters.py
+    class: InfiniteSums
+  s10:
+    file: scenes/compact/s04_s13_chapters.py
+    class: BaselZeta
+  s11:
+    file: scenes/compact/s04_s13_chapters.py
+    class: GeometricPrimeRows
+  s12:
+    file: scenes/compact/s04_s13_chapters.py
+    class: UniqueChoices
+  s13:
+    file: scenes/compact/s04_s13_chapters.py
+    class: EulerProduct

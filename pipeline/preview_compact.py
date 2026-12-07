@@ -29,6 +29,7 @@ from pipeline.math_data import prepare
 from pipeline.generate_paced_narration import latest,validate_bundle
 from pipeline.align_compact import build
 from pipeline.audition_music import LIBRARY,CACHE,acquire,excerpt,decode_track,write_pcm
+from pipeline.compact_music_bed import build_bed
 from shared.narration.pacing import mix_music
 from shared.narration.music import load_music_settings
 from shared.narration.cache import SAMPLE_RATE,write_json
@@ -110,6 +111,7 @@ def main():
     parser.add_argument("video_id")
     parser.add_argument("--final",action="store_true",help="Render prototype in configured final profile, still a candidate")
     parser.add_argument("--workers",type=int)
+    parser.add_argument("--through",help="Render a connected prefix ending at this scene (default: all implemented)")
     add_profile_arguments(parser)
     args=parser.parse_args()
     root=project_dir(args.video_id);edition=root/"editions/compact"
@@ -131,6 +133,10 @@ def main():
     print("Preparing or validating cached numerical data...",flush=True)
     _,math_manifest,_=prepare(root)
     selected=spec["sequence"]
+    if args.through:
+        if args.through not in selected:
+            raise ValueError("Requested end scene is not implemented")
+        selected=selected[:selected.index(args.through)+1]
     expected_prefix=[s["id"] for s in board["scenes"][:len(selected)]]
     if len(selected)<2 or selected!=expected_prefix or any(s not in spec["scenes"] for s in selected):
         raise ValueError("Prototype must be a contiguous opening sequence")
@@ -142,6 +148,9 @@ def main():
     schedule={s.scene_id:s for s in schedules[profile.fps]}
     print(f"Rendering {len(selected)} connected scenes with up to {min(workers,len(selected))} workers | {profile.tag}",flush=True)
     print(f"Review folder: {out}",flush=True)
+    approved_prefix=min(spec.get("approved_opening_scenes",0),len(selected))
+    new_seconds=sum(schedule[s].frames for s in selected[approved_prefix:])/profile.fps
+    print(f"Additional material after approved opening: {new_seconds:.3f}s",flush=True)
     for sid in selected:
         print(f"  {sid}: {schedule[sid].frames} frames ({schedule[sid].frames/profile.fps:.2f}s)",flush=True)
     cancel_event=threading.Event()
@@ -171,13 +180,19 @@ def main():
     if len(voice)*profile.fps!=total*SAMPLE_RATE:
         raise ValueError("PCM and video grids disagree")
     lib=json.loads(LIBRARY.read_text())
-    track=next(t for t in lib["tracks"] if t["id"]==spec["music_track"])
+    track_ids=spec.get("music_tracks",[spec["music_track"]])
+    tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in track_ids]
     CACHE.mkdir(parents=True,exist_ok=True)
-    with output_lock(CACHE):
-        music_path,rights=acquire(track)
     print("Mixing continuous music and exact narration samples...",flush=True)
-    music=decode_track(music_path,len(voice))
-    mixed,mix=mix_music(voice,music,groups,load_music_settings())
+    with output_lock(CACHE):
+        music,placements=build_bed(tracks,len(voice),spec.get("music_crossfade_seconds",4.0))
+    # Keep the approved s01–s02 reference level rather than allowing later
+    # tracks or scenes to change the opening normalization. Fades and global
+    # peak headroom may differ from the earlier isolated audition.
+    reference_scenes=min(len(selected),spec.get("approved_audio_reference_scenes",len(selected)))
+    reference_samples=sum(schedule[s].frames for s in selected[:reference_scenes])*SAMPLE_RATE//profile.fps
+    mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=reference_samples)
+    rights=placements[0] if len(placements)==1 else placements
     write_pcm(out/"voice.wav",voice)
     write_pcm(out/"mix.wav",mixed)
     mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
@@ -204,10 +219,11 @@ def main():
         sid=result["scene"]
         for window in result["layout"]["motion_checks"]:
             motion_reviews.append(dict(scene_id=sid,**contact_sheet(result["video"],out,sid,window,profile,schedule[sid].frames)))
-    report={"motion_reviews":motion_reviews,"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
+    report={"additional_seconds":new_seconds,"motion_reviews":motion_reviews,"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
         "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
         "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
-        "credits":f"{track['title']} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpt, fades and volume adjustments.",
+        "music_placements":placements,"music_status":spec["music_status"],
+        "credits":f"{', '.join(p['title'] for p in placements)} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpts, crossfades and volume adjustments.",
         "files":{name:sha(out/name) for name in ("connected_silent.mp4","01_voice_only.mp4","02_with_music.mp4","voice.wav","mix.wav")},
         "limitations":"Structural, numerical, frame and boundary checks only. Contact sheets sample actual motion; full-speed playback is mandatory to approve smoothness. Information coverage, dated source review and full production approval outstanding."}
     write_json(out/"report.json",report)
