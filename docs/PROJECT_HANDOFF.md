@@ -81,3 +81,13 @@ Owner's revision 1 local run: narration 1342.878s; aligned runtime 1498.767s inc
 - ch02_p004_g02: Before: Four from the two row, three from the three row, and one elsewhere. After: Choose four from the two row and three from the three row. Use one elsewhere.
 - ch04_p004_g01: Before: Focus on one prime's contribution: log p divided by p to s minus one. After: One prime contributes log p divided by the quantity p to s minus one.
 - ch04_p007_g02: Before: Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit. After: Like sound, these waves combine different frequencies and amplitudes. The infinite sum has a precise limit.
+
+
+## Terminal logging (owner requirement, 2026-12-07)
+
+The owner routinely captures terminal output to a temporary text file for copying into ChatGPT. Supply consolidated commands with logging already included; never require manually appending redirection. Use `bash scripts/run_logged.sh --copy COMMAND [ARG ...]` from the repository root after activating the environment (or absolute script path from elsewhere). For chains use `bash scripts/run_logged.sh --copy bash -c 'command1 && command2'`. The helper changes to the repository root, creates ignored `.tmp/`, overwrites `.tmp/temp.txt` with combined stdout/stderr via tee while keeping live progress, and preserves command or log-write failure status. Optional `--copy` uses an existing Wayland wl-copy or X11 xclip when available; otherwise the log remains accessible, with no install or system changes. Do not start simultaneous logged runs because the log has one fixed path. Use plain commands only where interactive terminal behavior is necessary. For first pull before the helper exists, include `git pull --ff-only origin main` first, then invoke the helper. No Downloads output.
+
+
+## Delivery revision 2 local result (owner reported, 2026-12-07)
+
+Owner's run review-3seslwmn: 2,958 spoken words, 85 groups, 1341.736s narration including 145.840s inserted silence. Compact-audio and compact-timing PASS: 41 scenes, 179 grounded cues, 44 full holds, 40 handoffs; 44,388 frames at 30fps and 88,776 at 60fps before proposed 18s outro; aligned runtime 1497.600s (24:57.600). 31 candidate intervals, 16 >=400ms; waveform checked locally. Compared with revision 1: 34 candidates, 17 >=400ms, 1498.767s runtime. Both logged runs used caches; not evidence of fresh provider synthesis in this run. No direct listening approval or new report inspected yet. Preserve candidate and review playback before continuing animation; do not mechanically eliminate all pauses. Dated source review and outro calibration remain separate gates.
