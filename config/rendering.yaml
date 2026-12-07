@@ -1,6 +1,7 @@
-width: 1920
-height: 1080
+# Single source of truth for pipeline renders. Resolution is vertical pixels.
+# Exact 16:9 (even pixel dimensions); width is calculated automatically.
+resolution: 2160
 fps: 60
-preview_quality: l
-final_quality: h
+preview_resolution: 540
+preview_fps: 30
 renderer: cairo

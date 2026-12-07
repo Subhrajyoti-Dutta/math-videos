@@ -50,3 +50,19 @@ The full command checks environment (including configured font and MathTex), pro
 ## Discovery-led visual planning
 
 For narration-aligned videos, `python -m pipeline.validate_all 001 --stage storyboard` checks local generated timestamps against the tracked storyboard and choreography; the full validator includes this stage automatically. Content validation also checks revised choreography coverage without audio. Read the video's `visual_direction.md` before implementing scenes. Prototype important visual relationships and inspect rendered clips before scaling to the whole video.
+
+## Configurable rendering profiles
+
+`config/rendering.yaml` is the single source of truth for pipeline renders. `resolution: 2160` means 3840×2160 (UHD); width is derived from the exact 16:9 ratio. Change only the vertical resolution to 720, 1080, 1440, 2160, etc.; positive multiples of 18 keep both dimensions even. The final default is 60fps. Preview defaults to 960×540 at 30fps, separately configurable. No Manim quality preset overrides these settings.
+
+```sh
+python -m pipeline.render 001 --scene s00 --preview
+python -m pipeline.render 001 --scene s00 --preview --resolution 1080 --fps 60
+python -m pipeline.render 001 --scene s00
+python -m pipeline.validate_all 001 --stage render --scene s00 --render
+python -m pipeline.validate_all 001 --stage render --scene s00 --final --render
+```
+
+Per-invocation overrides do not edit the configuration. Both render and validation accept `--resolution` and `--fps`; pass matching overrides to validate an overridden profile. Output lives under `previews/<scene>/<width>x<height>_<fps>fps_<renderer>/` or `renders/<scene>/<profile>/`, with Manim's nested output structure. Older preview folders remain untouched; render the new profile once before validating it. Validators check exact ffprobe dimensions and frame rate, positive duration and decode integrity. Use the pipeline rather than direct Manim calls for the configured profile. No media or audio regeneration happens without an explicit request.
+
+Keep layout in the same logical frame (height 8, width 128/9), not physical pixels; use `shared.core.layout.normalized_point` and `place_in_box` for anchor placements. Compute animation durations in seconds; quantize only when assembling frames at the actual profile fps. Raster assets and final text readability still require visual review at the chosen resolution.

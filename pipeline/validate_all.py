@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.render_profiles import add_profile_arguments
 from shared.narration.cache import write_json
 
 
@@ -15,6 +16,8 @@ def main():
     parser.add_argument("--scene", default="s00")
     parser.add_argument("--render", action="store_true", help="Render selected scene before checking")
     parser.add_argument("--frames", action="store_true", help="Extract preview frames for manual QA")
+    parser.add_argument("--final", action="store_true", help="Validate the final render profile rather than preview")
+    add_profile_arguments(parser)
     args = parser.parse_args()
     root = project_dir(args.video_id)
     out = root / "qa" / "generated"
@@ -27,6 +30,12 @@ def main():
         "render": ["-m", "pipeline.validate_render", args.video_id, "--scene", args.scene] + (["--render"] if args.render else []) + (["--frames"] if args.frames else []),
         "narration": ["-m", "pipeline.validate_narration", args.video_id],
     }
+    if args.final:
+        commands["render"].append("--final")
+    if args.resolution is not None:
+        commands["render"] += ["--resolution", str(args.resolution)]
+    if args.fps is not None:
+        commands["render"] += ["--fps", str(args.fps)]
     if args.stage == "storyboard" or read_yaml(root / "storyboard.yaml").get("timing_status") == "narration_aligned":
         commands["storyboard"] = ["-m", "pipeline.validate_storyboard", args.video_id]
     results = []

@@ -5,21 +5,19 @@ import subprocess
 
 from pipeline.project import project_dir, read_yaml
 from pipeline.render import render
+from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 
 
-def validate_render(video_id, scene_id="s00", final=False, refresh=False, frames=False):
+def validate_render(video_id, scene_id="s00", final=False, refresh=False, frames=False, resolution=None, fps=None):
     root = project_dir(video_id)
     matches = [s for s in read_yaml(root / "video.yaml")["scenes"] if s["id"] == scene_id]
     if len(matches) != 1:
         raise ValueError(f"Unknown registered scene: {scene_id}")
+    profile = load_profile(not final, resolution, fps)
     if refresh:
-        render(video_id, scene_id, preview=not final)
-    folder = root / ("renders" if final else "previews") / scene_id
-    candidates = [p for p in folder.rglob(matches[0]["class"] + ".mp4")
-                  if "partial_movie_files" not in p.parts]
-    if len(candidates) != 1:
-        raise ValueError(f"Expected one complete video in {folder}, found {len(candidates)}. Render it first or remove obsolete output manually.")
-    video = candidates[0]
+        render(video_id, scene_id, preview=not final, resolution=resolution, fps=fps)
+    folder = profile.media_dir(root, scene_id, not final)
+    video = locate_video(folder, matches[0]["class"])
     info = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)
     ]))
@@ -27,6 +25,7 @@ def validate_render(video_id, scene_id="s00", final=False, refresh=False, frames
     duration = float(info["format"]["duration"])
     if len(streams) != 1 or duration <= 0 or min(streams[0]["width"], streams[0]["height"]) <= 0:
         raise ValueError("Invalid video stream or duration")
+    profile.validate_stream(streams[0])
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(video),
                     "-map", "0:v:0", "-f", "null", "-"], check=True)
     stream = streams[0]
@@ -52,5 +51,6 @@ if __name__ == "__main__":
     parser.add_argument("--final", action="store_true")
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--frames", action="store_true")
+    add_profile_arguments(parser)
     args = parser.parse_args()
-    validate_render(args.video_id, args.scene, args.final, args.render, args.frames)
+    validate_render(args.video_id, args.scene, args.final, args.render, args.frames, args.resolution, args.fps)

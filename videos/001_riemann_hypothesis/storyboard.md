@@ -39,7 +39,7 @@ Chapter timings are deliberately near the repository's editorial targets (7/7/8/
 | Zeros imaginary | `#B9A3F4` |
 | Hypothetical warning | `#F28C82` |
 
-**Frame:** 1920×1080 at 30 fps proposed; use Cairo and low-resolution scene previews. Keep at least 5% safe margins. Target equation labels ≥32 px at 1080p and main titles ≥56 px; reserve bottom area if subtitles are enabled. All axis ticks and labels must be readable at normal playback size. Maintain consistent math notation and semantic colors, with textual labels so color is not the only signal.
+**Frame:** Fixed 16:9 logical canvas; final default UHD 3840×2160 at 60 fps, with resolution and fps controlled exclusively by `config/rendering.yaml`. Use Cairo and independent low-resolution scene previews. Keep at least 5% safe margins. Target equation labels ≥32 px at 1080p and main titles ≥56 px; reserve bottom area if subtitles are enabled. All axis ticks and labels must be readable at normal playback size. Maintain consistent math notation and semantic colors, with textual labels so color is not the only signal.
 
 **Motion:** animate the math itself (factor selection, graph drawing, camera zooms tied to scale, term morphs, synchronized projections). One focal object at a time; no unnecessary 3D, particle backgrounds, continuous camera drift, or long decorative interludes. Use a single shared canvas coordinate system for comparable graphs. Scene transitions should preserve the last meaningful object or match cut to the next; avoid crossfades that remove labels mid-equation.
 

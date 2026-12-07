@@ -20,8 +20,8 @@ timing_policy: Global source seconds in uploaded timestamps; all source audio in
   exactly once. Additional silence only at scene ends. All final times planned, not rendered. estimated_seconds is integer-rounded
   boundary difference for legacy validator; duration_seconds is precise.
 visual_style:
-  resolution: 1920x1080
-  fps: 30
+  render_profile: config/rendering.yaml
+  aspect_ratio: '16:9'
   renderer: Manim Community Cairo; use low-res previews before final rendering
   font: DejaVu Sans (validated locally); MathTex for equations
   palette:
