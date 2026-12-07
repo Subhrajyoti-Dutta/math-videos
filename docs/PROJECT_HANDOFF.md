@@ -91,3 +91,8 @@ The owner routinely captures terminal output to a temporary text file for copyin
 ## Delivery revision 2 local result (owner reported, 2026-12-07)
 
 Owner's run review-3seslwmn: 2,958 spoken words, 85 groups, 1341.736s narration including 145.840s inserted silence. Compact-audio and compact-timing PASS: 41 scenes, 179 grounded cues, 44 full holds, 40 handoffs; 44,388 frames at 30fps and 88,776 at 60fps before proposed 18s outro; aligned runtime 1497.600s (24:57.600). 31 candidate intervals, 16 >=400ms; waveform checked locally. Compared with revision 1: 34 candidates, 17 >=400ms, 1498.767s runtime. Both logged runs used caches; not evidence of fresh provider synthesis in this run. No direct listening approval or new report inspected yet. Preserve candidate and review playback before continuing animation; do not mechanically eliminate all pauses. Dated source review and outro calibration remain separate gates.
+
+
+### Clean terminal logs
+
+Owner does not want internal Bash debug traces (`+ statuses=...`, `+ printf ...`, etc.) in normal terminal output or copied logs. The logging wrapper disables inherited/explicit xtrace at entry; retain actual stdout, stderr, progress, legitimate plus-sign text, failure codes and final log/clipboard status. Do not remove lines by filtering on a leading plus sign. Do not invoke child commands with debug tracing unless explicitly requested.

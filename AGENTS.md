@@ -51,3 +51,8 @@ Keep every project-specific output, including temporary exports, upload ZIPs, re
 ## Terminal logging (owner requirement, 2026-12-07)
 
 The owner routinely captures terminal output to a temporary text file for copying into ChatGPT. Supply consolidated commands with logging already included; never require manually appending redirection. Use `bash scripts/run_logged.sh --copy COMMAND [ARG ...]` from the repository root after activating the environment (or absolute script path from elsewhere). For chains use `bash scripts/run_logged.sh --copy bash -c 'command1 && command2'`. The helper changes to the repository root, creates ignored `.tmp/`, overwrites `.tmp/temp.txt` with combined stdout/stderr via tee while keeping live progress, and preserves command or log-write failure status. Optional `--copy` uses an existing Wayland wl-copy or X11 xclip when available; otherwise the log remains accessible, with no install or system changes. Do not start simultaneous logged runs because the log has one fixed path. Use plain commands only where interactive terminal behavior is necessary. For first pull before the helper exists, include `git pull --ff-only origin main` first, then invoke the helper. No Downloads output.
+
+
+### Clean terminal logs
+
+Owner does not want internal Bash debug traces (`+ statuses=...`, `+ printf ...`, etc.) in normal terminal output or copied logs. The logging wrapper disables inherited/explicit xtrace at entry; retain actual stdout, stderr, progress, legitimate plus-sign text, failure codes and final log/clipboard status. Do not remove lines by filtering on a leading plus sign. Do not invoke child commands with debug tracing unless explicitly requested.

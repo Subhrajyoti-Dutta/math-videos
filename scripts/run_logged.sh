@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 # Run from the repository root, log stdout and stderr, preserve failure status.
+# Disable inherited/explicit Bash xtrace without printing the disable command.
+{ set +x; } 2>/dev/null
 set -u
 copy=0
 if [[ ${1:-} == --copy ]]; then
