@@ -11,7 +11,7 @@ from pathlib import Path
 import tempfile
 
 import numpy as np
-from manim import VGroup, config
+from manim import Mobject, VGroup, config
 
 from shared.core.layout import FRAME_WIDTH, FRAME_HEIGHT, normalized_point
 from shared.core.theme import load_theme
@@ -87,10 +87,18 @@ def state_digest(anchor):
     return sha256(json.dumps(state, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()).hexdigest()
 
 
+def _visible_objects(scene):
+    frame = getattr(scene.camera, "frame", None)
+    # Wait animations insert a bare, empty Mobject as an internal placeholder.
+    # Exclude only that inert base class, never a visible VMobject or updater.
+    return [obj for obj in scene.mobjects if obj is not frame and not (
+        type(obj) is Mobject and not len(obj.points) and not obj.submobjects and not obj.updaters)]
+
+
 def assert_canonical(scene, anchor):
     # Camera frame is infrastructure, not scene content.
     frame = getattr(scene.camera, "frame", None)
-    visible = [obj for obj in scene.mobjects if obj is not frame]
+    visible = _visible_objects(scene)
     if [id(obj) for obj in visible] != [id(obj) for obj in anchor.objects.values()]:
         raise ValueError("Scene contains extra, missing or reordered anchor objects")
     if frame is not None:

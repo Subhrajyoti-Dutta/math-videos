@@ -45,3 +45,17 @@ def test_boundary_validation_rejects_mismatch():
     changed[5:10, 5:10] = 255
     with pytest.raises(ValueError, match="discontinuity"):
         verify_metrics(difference(frame, changed))
+
+
+def test_wait_placeholder_not_visible():
+    from types import SimpleNamespace
+    from manim import Mobject, Dot
+    from shared.core.anchors import _visible_objects, assert_canonical
+    dot = Dot()
+    scene = SimpleNamespace(camera=SimpleNamespace(), mobjects=[dot, Mobject()])
+    anchor = Anchor("test", {"dot": dot})
+    assert _visible_objects(scene) == [dot]
+    assert_canonical(scene, anchor)
+    scene.mobjects.append(Dot())
+    with pytest.raises(ValueError, match="extra"):
+        assert_canonical(scene, anchor)
