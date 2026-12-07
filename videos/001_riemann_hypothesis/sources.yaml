@@ -39,9 +39,9 @@ sources:
   - id: A6
     url: "https://www.gutenberg.org/files/71655/71655-h/71655-h.htm"
     purpose: "Hilbert, D. (1900). Mathematical Problems."
-    audit_status: pending
-    audit_note: "Bibliography carried over; not independently reopened in this audit."
-    narration_reference: false
+    audit_status: verified
+    audit_note: "Hilbert's translated 1900 address reopened; eighth problem includes RH."
+    narration_reference: true
   - id: A7
     url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"
     purpose: "University of St Andrews, MacTutor. Leonhard Euler."
@@ -89,13 +89,13 @@ sources:
     purpose: "Schoenfeld, L. (1976). *Sharper Bounds for the Chebyshev Functions θ(x) and ψ(x). II*. Mathematics of Computation 30, 337–360. DOI."
     audit_status: verified_secondary
     audit_note: "Bound corroborated by secondary mathematical references; full original paper not independently reviewed."
-    narration_reference: true
+    narration_reference: false
   - id: B8
     url: "https://arxiv.org/abs/math/0008177"
     purpose: "Lagarias, J. C. (2002). An elementary problem equivalent to the Riemann hypothesis (includes Robin's criterion)."
-    audit_status: pending
-    audit_note: "Bibliography carried over; not independently reopened in this audit."
-    narration_reference: false
+    audit_status: verified_abstract
+    audit_note: "Original Lagarias preprint abstract confirms elementary harmonic-number equivalence; report supplies exact formula."
+    narration_reference: true
   - id: B9
     url: "https://www.jstor.org/stable/2007890"
     purpose: "Odlyzko (1987), On the distribution of spacings between zeros of the zeta function."

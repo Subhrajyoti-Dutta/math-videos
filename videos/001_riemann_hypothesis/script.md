@@ -1,239 +1,518 @@
 # The Hidden Pattern Behind Prime Numbers
-## Narration draft — The Riemann Hypothesis
 
-Status: draft for editorial approval, not recorded.
-Research cutoff: 2026-12-07.
-Target: approximately 15–17 minutes including mathematical pauses (2085 spoken words; estimate, not measured audio). Timings are provisional.
-Scene IDs s01–s09 intentionally match the existing storyboard. The storyboard's current 720-second estimate must be revised after script approval; no audio timestamps have been invented.
+**Narration draft for approval** | Research cutoff: 2026-12-07
 
-**Recording convention:** Only the text between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Source IDs, headings, displayed equations and production notes are not narration. Equations are expressed in speech in the narration itself. Each scene is independently recordable. Sources refer to `sources.yaml`.
+Six official chapters, approximately 40 minutes including visual pauses. 5,480 spoken words. English, educated general audience, no assumed complex-analysis background. Replaces the earlier unapproved 15-minute draft; that version remains in Git history.
 
-### s01 — Hook
+Only content between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Chapter headings, claim sources and mathematical/animation notes are not ElevenLabs input. Six chapter IDs are stable; internal render-scene mapping will be set during the storyboard stage. No scene timestamps or audio durations have been generated.
 
-<!-- narration:start -->
-Imagine taking every whole number from one to a hundred, and removing everything except the prime numbers. They thin out, sometimes appearing in clusters, sometimes separated by long gaps.
+## I. The mystery of prime numbers
 
-There is nothing random about the rule that determines whether a number is prime. Yet the resulting pattern is remarkably difficult to predict.
-
-Now imagine that the secret to understanding this pattern is not hidden somewhere among the whole numbers, but on a vertical line in a completely different mathematical world: the complex plane.
-
-In 1859, Bernhard Riemann proposed a statement about that line. It became one of the most celebrated challenges in mathematics, with a million-dollar prize attached to it. And in November 2026, the story took an extraordinary new turn.
-
-But to understand why, we need to start with the primes themselves.
-<!-- narration:end -->
-
-**Claim sources:** A1, A2, A3, A4, D2; prime grid is a reproducible calculation.
-**Visual handoff:** Reveal actual primes in a grid; end by transforming the number line into the complex plane, without yet explaining zeros.
-
-### s02 — Prime numbers
+Chapter ID: `ch01` | Target 00:00–07:00 (provisional) | 891 spoken words
 
 <!-- narration:start -->
-A prime is a whole number greater than one that has no positive divisors other than one and itself. Two, three, five and seven are prime. Six is not, because it is two times three.
+Start with something completely familiar. The whole numbers.
 
-Primes matter because every whole number greater than one can be broken down into prime factors, in essentially one way. Sixty, for example, is two times two times three times five. No completely different collection of primes can multiply to sixty.
+One, two, three, four, five. A sequence so simple that you could continue it forever without having to think about what comes next.
 
-Suppose we had a complete finite list of primes. Multiply them together and add one. No listed prime divides the result, yet it must have a prime divisor. So we missed a prime.
+Now colour a number only if it is greater than one and cannot be divided evenly by any positive integer except one and itself. Two lights up. Three lights up. Four disappears. Five lights up. Six disappears. Seven lights up.
 
-This argument, associated with Euclid, tells us that primes never run out. It does not tell us how far apart they will be.
+The numbers that remain are the primes.
 
-In fact, gaps between primes can become arbitrarily large. Take a large factorial. Add two, then three, then four, and so on, up to the number used to form that factorial. Each of these new numbers has an obvious divisor. We have constructed a stretch containing no primes.
+Arrange them in a square spiral. As we expand the picture, diagonal streaks begin to emerge. Some regions are crowded, others nearly empty. The arrangement looks complicated, yet the rule producing it is remarkably simple.
 
-Can a larger pattern emerge when we look at many numbers at once?
+Nothing in this picture was selected at random. Every number either satisfies the definition or it does not. And yet understanding the distribution of these points has occupied mathematicians for centuries.
+
+In November 2026, an extraordinary announcement brought one of the most celebrated problems in that investigation back into the headlines. A mathematical argument developed with artificial intelligence and written in a formal computer language was subjected to independent logical checks.
+
+The problem had a million-dollar prize attached to it. Its statement was about a vertical line in the complex plane. Somehow, that line had a deep connection to these very dots.
+
+To understand why, we need to go back to the beginning.
+
+Consider sixty. Break it into four times fifteen, then break four into two times two, and fifteen into three times five. Start differently, with six times ten, and eventually we arrive at exactly the same collection of prime factors.
+
+Two, two, three and five.
+
+This is the fundamental theorem of arithmetic. Every whole number greater than one is a product of primes, uniquely determined apart from their order.
+
+Primes are not merely a special collection of numbers. They are the ingredients from which multiplication constructs every other integer greater than one.
+
+Could there be a final ingredient? A largest prime?
+
+Euclid's argument, in a modern form, is wonderfully economical. Imagine that the list of primes in front of you is complete. Multiply all of them together, and add one. Dividing this new number by any prime on your list leaves remainder one.
+
+But the number is greater than one, so it has a prime divisor. That divisor cannot be on your supposedly complete list.
+
+The contradiction tells us that however far we travel, there will always be another prime.
+
+How far will we have to travel?
+
+Eleven and thirteen are separated by two. Twenty-three and twenty-nine are separated by six. Can gaps between consecutive primes be arbitrarily large?
+
+Take six factorial, the product of the integers from one to six. It equals seven hundred and twenty. Now add two, three, four, five and six.
+
+Seven hundred and twenty-two is divisible by two. Seven hundred and twenty-three is divisible by three. Seven hundred and twenty-four is divisible by four. The same argument applies to the remaining numbers.
+
+Replace six factorial with a much larger factorial and the construction gives a much longer stretch of composites. So no fixed upper limit on prime gaps can exist.
+
+An infinite supply of primes, and arbitrarily long intervals without any. Both are true.
+
+Perhaps we should ask a different question. Instead of asking where the next prime is, ask how many primes we have encountered so far.
+
+Draw a graph that starts at zero and rises by one whenever we encounter a prime. At ten, the height is four. At one hundred, twenty-five. At one thousand, one hundred and sixty-eight.
+
+We call this staircase pi of x, the prime-counting function. Its input is a number on our horizontal axis, and its output is how many primes do not exceed that number.
+
+Zoom out. At a thousand, we can still see individual jumps. At a million, there are seventy-eight thousand, four hundred and ninety-eight primes. From sufficiently far away, the staircase begins to look surprisingly smooth.
+
+Around the end of the eighteenth century, investigations by Carl Friedrich Gauss suggested a law for this large-scale behaviour. The density of primes around a large number x should be roughly one divided by the natural logarithm of x.
+
+A natural logarithm grows slowly. The model predicts that primes become rarer, but not particularly quickly.
+
+A first approximation is x divided by the natural logarithm of x. In 1896, Hadamard and de la Vallée Poussin independently proved that the ratio of the actual prime count to this approximation tends to one as x tends to infinity. This is the prime number theorem.
+
+Notice the distinction. The theorem does not say the difference between the two curves tends to zero. A difference can grow and still become small relative to something growing much faster.
+
+We can make a better approximation by accumulating the estimated density along the number line. This gives the logarithmic integral. Draw it over the staircase and zoom out again. The two appear almost indistinguishable.
+
+Now subtract the smooth curve from the actual staircase.
+
+All the details that seemed to disappear are back. There are rises and falls. The residual is not a constant and not a simple periodic pattern.
+
+We have found a law governing the average distribution of primes. But explaining the deviation from that average is an entirely different challenge.
+
+Where is the information that the smooth curve has lost?
 <!-- narration:end -->
 
-**Claim sources:** B6 for number-theoretic context; elementary factorisation, Euclid-style argument and factorial construction are directly checkable derivations. The factorial construction is a direct proof of arbitrarily long composite runs.
-**Visual handoff:** Show factor trees, finite-list argument and factorial gaps, then zoom out to cumulative counting.
+**Claim sources (not spoken):** A1, A2, A5, B4, B6, A4, D2. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s03 — Prime distribution
+**Mathematical and production notes (not spoken):** Calculate all prime data independently. Use actual Ulam spiral coordinates. \(\pi(x)\) counts primes at or below \(x\), \(\operatorname{Li}_2(x)=\int_2^x dt/\ln t\); label all curves and residuals. The density interpretation is heuristic.
+
+---
+
+## II. Discovering the hidden mathematical bridge
+
+Chapter ID: `ch02` | Target 07:00–14:00 (provisional) | 885 spoken words
 
 <!-- narration:start -->
-Instead of asking where the next prime is, ask a different question. How many primes are there up to a given number?
+The answer begins with something that seems to have nothing to do with prime numbers: an infinite sum.
 
-Call this the prime-counting function, pi of x.
+Imagine walking towards a wall. On the first step, cover half the distance. On the next, half the distance that remains. Then half again. And again.
 
-Up to ten there are four primes. Up to one hundred there are twenty-five. Up to one thousand there are one hundred and sixty-eight. If we plot these counts, we obtain a staircase. Every time we encounter a prime, the staircase rises by one.
+The steps become smaller, and their accumulated length approaches the original distance to the wall. There are infinitely many terms, but the sum has a finite limit.
 
-As we zoom out, a smooth curve begins to resemble the staircase. Around the end of the eighteenth century, investigations by Gauss helped lead to the idea that primes near a large number x occur with an average density of about one divided by the natural logarithm of x.
+Not every infinite sum behaves this way. Consider one plus a half plus a third plus a quarter, and so on. The terms approach zero, but the accumulated sum grows without bound.
 
-In 1896, Hadamard and de la Vallée Poussin independently proved the prime number theorem. It says that the actual prime count divided by x over the natural logarithm of x approaches one as x grows without bound.
+We can see why by grouping the terms. One third and one quarter add to more than a half. The next four terms, from one fifth through one eighth, add to at least a half. The next eight terms do the same. We can form infinitely many such groups, each contributing at least a half.
 
-Accumulating the estimated density along the number line gives a more refined approximation: the logarithmic integral.
+Making individual terms smaller is not enough. They have to become small sufficiently quickly.
 
-But look closely. The two graphs do not perfectly match. Subtract the smooth estimate from the true count, and a complicated pattern of fluctuations appears.
+Now change the rule. Instead of dividing one by each whole number, divide one by its square. One plus a quarter plus a ninth plus a sixteenth, and so on.
 
-The prime number theorem tells us the leading trend. It does not, by itself, give the sharp control over these fluctuations that Riemann was seeking.
+This is a convergent series. In the eighteenth century, Leonhard Euler established that its sum is pi squared divided by six.
 
-Where could the missing information be hiding?
+Pi, the number we associate with circles, appears in a sum made entirely from reciprocals of squares.
+
+What happens if we vary the exponent? Replace the square by a cube. Or the fourth power. Or an arbitrary real number greater than one.
+
+We get a function, called the zeta function, which assigns to each exponent the sum of all the reciprocal powers.
+
+At two, the output is about one point six four five. At three, it is about one point two zero two. At four, a little above one point zero eight. As the exponent becomes very large, every term except the first becomes tiny, and the sum approaches one.
+
+Move in the opposite direction, towards the exponent one, and the function grows without bound. At one, we recognise the divergent harmonic series.
+
+So far, all we have done is add terms involving every positive integer. Where could the primes be hiding?
+
+Euler's insight was to look at the same infinite sum in an entirely different way.
+
+Start with one prime, two. Write down all the powers of two: one, two, four, eight, sixteen. Then raise each to the negative power s and add the resulting terms.
+
+This is a geometric series. Each term is the previous term multiplied by two to the negative s.
+
+For a geometric series whose ratio has magnitude less than one, the infinite sum is one divided by one minus the ratio. You can derive this by multiplying the series by its ratio, subtracting, and noticing that almost every term cancels.
+
+So the sum over powers of two becomes a single fraction. One over one minus two to the negative s.
+
+Do the same for three. Then five. Then seven. Each prime gets its own factor.
+
+Here is the surprising step. Multiply the factors together.
+
+It is easier to understand what is happening if we expand each factor back into its geometric series. In the factor for two, choose a power of two. In the factor for three, choose a power of three. In the factor for five, a power of five.
+
+We may choose one, the zeroth power, whenever we do not need a particular prime.
+
+Suppose we choose four from the powers of two and three from the powers of three, and choose one from all the remaining factors. Their contributions multiply to twelve to the negative s.
+
+Choose two, three and five instead, and we obtain thirty to the negative s.
+
+The product is assembling the terms of our original infinite sum. Because every positive integer has a unique prime factorisation, it assembles each one exactly once.
+
+This is Euler's product formula.
+
+On the left is a sum over all positive integers. On the right is a product over prime numbers only.
+
+They look like different expressions, but they describe the same function.
+
+There is an important condition attached to this equality. If s is real, it must be greater than one. In a moment we will allow s to be complex, and then its real part must be greater than one. In that region the convergence is strong enough to justify multiplying and rearranging the infinitely many terms.
+
+Outside that region, we cannot simply assume the same expressions behave as before.
+
+Look again at the product. Each prime contributes a particular factor. If we omitted a prime, we would change the function. Every prime, however large, is represented.
+
+There is even a way to expose that information more directly. Taking the logarithmic derivative of the product brings down a logarithmic weight for each prime. This observation will become crucial when we turn information about the function back into a count of primes.
+
+For now, remember the bridge itself. We started with a collection of integers. Their unique factorisations produced an identity. And that identity encodes the primes into a single function.
+
+Euler built the bridge.
+
+A century later, Bernhard Riemann decided to cross it in a direction that would change the entire subject.
 <!-- narration:end -->
 
-**Claim sources:** A2, B4, B6; elementary counts verified by sieve before rendering. Gauss attribution supported by A5 (CMI history) and its supplemental MAA source.
-**Visual handoff:** Use exact staircase and numerical logarithmic integral, with consistent normalization; plot residual separately.
+**Claim sources (not spoken):** A5, B1, B6. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s04 — Euler's bridge
+**Mathematical and production notes (not spoken):** Show actual convergent partial sums. \(\zeta(s)=\sum_{n\ge1}n^{-s}=\prod_p(1-p^{-s})^{-1}\) only for \(\Re(s)>1\). Highlight factor choices for 12 and 30, and the exponent-zero choice 1. The Basel result is exact; an illustration is not a proof.
+
+---
+
+## III. Entering the complex world
+
+Chapter ID: `ch03` | Target 14:00–22:00 (provisional) | 1081 spoken words
 
 <!-- narration:start -->
-The first clue comes from a discovery by Leonhard Euler. Consider a function formed by adding one divided by each positive integer raised to a power called s.
+In 1859, Bernhard Riemann published a short paper on the number of primes below a given quantity. The title sounds modest. The approach was anything but.
 
-When s equals two, we add one, a quarter, a ninth, a sixteenth, and so on. The sum converges to pi squared divided by six. This is one value of what we now call the Riemann zeta function.
+Riemann treated the variable in Euler's function as a complex number.
 
-Euler discovered another way to write this function. Instead of adding terms involving every integer, multiply a collection of factors, one for each prime.
+If you have never studied complex numbers, this is where the story might sound intimidating. But the geometric idea is surprisingly accessible.
 
-For the prime two, the factor is one divided by one minus two to the power negative s. There is a similar factor for three, for five, for seven, and for every other prime.
+Start with an ordinary number line. Positive numbers point to the right, negative numbers to the left. Multiplying by two stretches a number away from zero. Multiplying by negative one turns its direction around.
 
-Why do they agree? Expand the factor for two as a geometric series: one, two to the negative s, four to the negative s, and so on. The factor for three contains powers of three.
+Now ask whether there could be a number whose square is negative one. On the real number line, there is no such number. The square of every real number is nonnegative.
 
-When we multiply the series, choosing a term from the factor for two and a term from the factor for three can produce the term for six. Choosing the term for four and the term for three produces the term for twelve.
+Rather than declaring the equation meaningless, mathematicians introduced a number called i, with the defining property that i squared equals negative one.
 
-Every integer has a unique prime factorisation. So the full product produces every term in the original sum, exactly once.
+Represent i by an arrow pointing upwards. The result is a two-dimensional number system. One is one unit to the right, i is one unit up, negative one is one unit left, and negative i is one unit down.
 
-This identity is valid where the real part of s is greater than one, because the sums and product converge appropriately there.
+Multiplying by i rotates a complex number by ninety degrees. Doing it twice rotates by one hundred and eighty degrees, which is the same as multiplying by negative one. The algebra and geometry agree.
 
-We have encoded all the primes in a single function.
+A general complex number is written as a plus i times b. The real part, a, is its horizontal coordinate. The imaginary part, b, is its vertical coordinate.
+
+But we could describe the same point in another way: the distance from the origin, and the angle from the positive horizontal axis. These are polar coordinates.
+
+In polar form, multiplication becomes especially beautiful. To multiply two nonzero complex numbers, multiply their lengths and add their angles. The number system has turned multiplication into stretching and rotating.
+
+That is precisely the geometry hidden inside one of Euler's most famous formulas.
+
+E to the power i times theta equals cosine theta plus i sine theta.
+
+Imagine an arrow of length one. As theta increases, the arrow rotates around the unit circle. Its horizontal projection traces a cosine wave. Its vertical projection traces a sine wave.
+
+An exponential and two trigonometric functions describe the same motion.
+
+Now return to the zeta function. Instead of giving its exponent an ordinary real value, let s equal sigma plus i times t.
+
+Consider the term one over n to the power s. For a positive integer n, we can rewrite it as an exponential involving the natural logarithm of n.
+
+Separating the real and imaginary parts produces two factors. The first is n to the power negative sigma. This controls the length of our arrow. The second is e to the power negative i times t times the logarithm of n. This controls its angle.
+
+Try holding sigma fixed at two. At t equals zero, all the arrows point right. Their sum lies at the familiar Basel value on the real axis. Increase t and the arrows begin to point in different directions. Their angles depend on the logarithms of the integers.
+
+Add them head to tail. The tip traces a sequence of partial sums, gradually approaching the output of the zeta function.
+
+We are now mapping one complex plane into another. A point in the input plane specifies s. The resulting complex sum is a point in the output plane. Changing the input changes the output.
+
+When we talk about zeros of the zeta function, we will be looking for input points that are mapped to the origin of the output plane.
+
+However, at this stage there is a barrier. The original infinite sum is valid only when sigma, the real part, is greater than one.
+
+Everything to the right of that boundary belongs to the domain where our sum converges absolutely. The Euler product also holds there, and shows that zeta cannot vanish there.
+
+Riemann wanted to investigate what happens on the other side.
+
+But how can we extend a function beyond the domain of the expression that defines it?
+
+Consider a smaller example. The series one plus z plus z squared plus z cubed and so on converges to one divided by one minus z when the magnitude of z is less than one.
+
+Inside a circle of radius one, we can calculate the value either by summing the series or by using the fraction.
+
+The fraction, however, makes mathematical sense outside the circle as well. Except at z equals one.
+
+At z equals two, for example, the fraction equals negative one. The original sum would be one plus two plus four plus eight and so on, which diverges. We are not claiming this divergent sum has a usual sum of negative one. We are continuing the function beyond the original convergence region.
+
+Complex analysis supplies a rigorous framework called analytic continuation. Two analytic functions that agree on a suitable region cannot then arbitrarily disagree elsewhere in the connected domain where both are analytic.
+
+For zeta, an alternating series provides a first glimpse of this continuation. Take the original terms, and alternate plus and minus signs. Pairing successive terms improves convergence. This series converges when the real part of s is greater than zero.
+
+In the original region of absolute convergence, rearranging the terms shows that this alternating function equals zeta multiplied by one minus two raised to the power one minus s.
+
+Dividing by that factor, wherever it is nonzero, allows us to evaluate zeta in regions previously out of reach.
+
+Further continuation extends the zeta function across the entire complex plane, with a single simple pole at s equals one. A pole is not a zero. Near a simple pole, the magnitude of the function grows without bound in a characteristic way.
+
+Now another structure becomes visible: symmetry.
+
+The functional equation connects zeta at s with zeta at one minus s through additional factors. By combining zeta with suitable factors, Riemann obtained a completed function, commonly called xi. It has the especially elegant symmetry that xi of s equals xi of one minus s.
+
+Together with conjugation symmetry, this means nontrivial zeros must have reflected partners across the horizontal real axis and across the vertical line at real part one half.
+
+It is a remarkable constraint. But a mirror can reflect points on both sides without placing them on the mirror.
+
+And now, for the first time, we have the tools to ask Riemann's question.
+
+What does the landscape of zeros actually look like?
 <!-- narration:end -->
 
-**Claim sources:** B1, B6; product derivation by absolute convergence and unique factorisation.
-**Visual handoff:** Display series and Euler product, animate the factors for 6 and 12; keep the convergence domain on screen.
+**Claim sources (not spoken):** A1, A2, B1, B2, B3, B6. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s05 — Complex plane
+**Mathematical and production notes (not spoken):** Use distinct input/output planes and animate the defining series only for \(\sigma>1\). Show \(n^{-s}=n^{-\sigma}e^{-it\ln n}\). Geometric example \(\sum z^k=1/(1-z)\) for \(|z|<1\). Eta relation \(\eta(s)=(1-2^{1-s})\zeta(s)\); avoid denominator zeros. Pole at 1. Completed function \(\xi(s)=\frac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\) obeys \(\xi(s)=\xi(1-s)\).
+
+---
+
+## IV. The secret encoded in the zeros
+
+Chapter ID: `ch04` | Target 22:00–31:00 (provisional) | 1386 spoken words
 
 <!-- narration:start -->
-Riemann's next move was to let s be a complex number.
+A zero is a point where a function has value zero.
 
-Ordinary real numbers lie along a horizontal line. A complex number adds a second coordinate, called its imaginary part. We write it as sigma plus i times t, where i squared is negative one.
+For a real function, you can often find zeros where its graph crosses the horizontal axis. A complex function is different. Both coordinates of its output must vanish at the same input.
 
-Picture these numbers as arrows. Complex exponentiation changes both their size and their angle.
+When we examine the continued zeta function, one family of zeros is particularly easy to describe. Negative two, negative four, negative six, negative eight, and so on. These are called the trivial zeros, because their existence follows from the functional equation.
 
-For example, one divided by n to the power sigma plus i t has a magnitude of n to the power negative sigma. Its angle is negative t times the natural logarithm of n.
+The other zeros live in a very different region.
 
-Where the series converges, add these arrows head to tail. Some reinforce each other; some partially cancel.
+Shade the part of the input plane between real part zero and real part one. Every nontrivial zero lies strictly inside this critical strip. There are infinitely many of them.
 
-But there is a problem. The original infinite sum converges only to the right of the vertical line where the real part equals one. The region Riemann wanted to investigate lies beyond that boundary.
+Reveal the first few above the real axis.
 
-Here is a simpler example. The geometric series one plus z plus z squared and so on equals one divided by one minus z when the magnitude of z is less than one.
+The first is approximately one half plus fourteen point one three four seven i. The next is one half plus twenty-one point zero two two zero i. The third is one half plus twenty-five point zero one zero nine i.
 
-The fraction, however, makes sense outside that circle too, except at one. We can use it to extend the function beyond the region where the series itself converges.
+Their heights are different. Their horizontal positions are the same.
 
-This is analytic continuation: extending a function without pretending that its original series converges everywhere.
+Draw a line through them. Its real coordinate is one half.
 
-The zeta function can be extended to the entire complex plane except for a pole at one. Now we can investigate where it becomes exactly zero.
+This is the critical line. And the Riemann Hypothesis, in its entirety, says that every nontrivial zero of the zeta function lies on it.
+
+Not almost every zero. Not every zero that we have calculated. Every nontrivial zero.
+
+If we found one away from the line, the statement would be false. Reflection symmetry would also force partners on the other side.
+
+Why should we care whether their real parts are one half? Why not some other number?
+
+Return to the prime-counting staircase from the beginning of the video.
+
+We are going to modify that staircase in a specific way. Instead of counting every prime with a weight of one, count every prime power. At two, add the natural logarithm of two. At four, add the same amount, because four is two squared. At eight, do it again.
+
+At three and nine, add the logarithm of three. At five and twenty-five, add the logarithm of five.
+
+At six, add nothing. Six has two different prime factors, so it is not a power of a single prime.
+
+The function assigning these weights is called the von Mangoldt function. Add all the weights up to a number x and you obtain Chebyshev's psi function.
+
+Its staircase is slightly different from the one we drew earlier. The jumps have different heights, and they occur at prime powers. But the prime number theorem tells us that this staircase has an exceptionally simple large-scale trend. It grows like x.
+
+Why introduce this apparently less natural way of counting?
+
+Because it is the staircase that emerges directly when we take the logarithmic derivative of Euler's product.
+
+Recall that zeta is a product of factors, one for each prime. Taking the logarithmic derivative means dividing its derivative by the function itself. It turns the product into a sum of contributions.
+
+Put a minus sign in front, and the contribution from a prime p becomes the logarithm of p divided by p to the power s minus one.
+
+Expand that fraction as a geometric series. Its terms correspond to p, p squared, p cubed and so on. Each is weighted by the logarithm of p.
+
+Sum over every prime. We obtain a Dirichlet series whose coefficients are exactly the von Mangoldt weights.
+
+One side encodes the weighted arithmetic information. The other side is the derivative of zeta divided by zeta.
+
+Near a zero of zeta, its logarithmic derivative develops a singularity. That makes the zeros visible in an expression that also encodes the prime powers.
+
+To recover the staircase from that expression, mathematicians use a technique from complex analysis. In essence, an integral extracts the coefficients of the Dirichlet series. When the path of integration moves across the complex plane, singularities contribute special terms called residues.
+
+We will not prove all the analytic details here. The essential point is that each singularity encountered contributes a piece of the arithmetic answer.
+
+The pole of zeta gives the leading term, x. The nontrivial zeros give an infinite family of corrections. The trivial zeros and another contribution supply two smaller terms.
+
+This is the explicit formula, a modern version of the relationship Riemann discovered.
+
+Start with x. Subtract the sum, over every nontrivial zero rho, of x raised to rho divided by rho. Subtract the logarithm of two pi. And subtract one half of the logarithm of one minus one over x squared.
+
+The zero sum must be taken in a prescribed symmetric limit. At a jump, the complete formula gives the midpoint between the values immediately before and after the jump.
+
+The astonishing feature is that the prime-power staircase is encoded in the locations of the zeros.
+
+Let's see what one of those corrections looks like.
+
+A zero rho has a real part beta and an imaginary part gamma. Raising x to rho gives x raised to beta, multiplied by e to the power i gamma times the logarithm of x.
+
+We know what that exponential does. It rotates.
+
+Combine a zero above the real axis with its conjugate below. Their imaginary contributions cancel, leaving a real oscillation. The imaginary coordinate gamma determines its frequency when we use the logarithm of x as our horizontal coordinate. The real coordinate beta determines how its amplitude grows.
+
+Picture the first few oscillations separately. One is a growing wave. Another oscillates more rapidly. A third has a different frequency and phase.
+
+Combine them.
+
+If you have seen a musical waveform broken into its component frequencies, this may feel familiar. A complex sound can emerge from a superposition of many simple waves.
+
+Here the analogy is not exact. Our waves oscillate in logarithmic coordinates, their amplitudes vary, and the sum has a carefully defined limiting procedure.
+
+Begin with the smooth leading term and the small correction terms. Add the contribution of the first conjugate pair of zeros.
+
+Something has changed, but the result hardly resembles a staircase.
+
+Add several more pairs. A finer pattern starts to appear. Add more, and in a suitable numerical range the rises and plateaus become increasingly recognisable. Near a jump there may be an overshoot. Adding more terms is not guaranteed to improve every point.
+
+The exact staircase was computed independently from the prime powers. The oscillating curve comes from the zeros. We are comparing two completely different mathematical descriptions of the same object.
+
+In the infinite limit, with the midpoint convention, the explicit formula connects them exactly.
+
+We can finally answer why one half matters.
+
+Focus on one fixed pair of zeros. If its real part is one half, the growth factor in its oscillation is the square root of x. Imagine, purely hypothetically, another zero with real part point eight. Its contribution would grow with x to the power point eight, faster than the square-root scale.
+
+At a million, the square root is a thousand. A million raised to the power point eight is about sixty-three thousand. These are growth factors before accounting for coefficients and oscillations.
+
+Bounding the full infinite sum is more subtle than comparing individual waves. Nevertheless, the precise relationship is extraordinary.
+
+The Riemann Hypothesis is equivalent to saying that, for sufficiently large x, the absolute difference between the prime count and the logarithmic integral is bounded by a constant times the square root of x times the natural logarithm of x.
+
+In mathematical notation, that error is big O of square root x times log x. Big O does not tell us the exact error, or say that the error reaches the bound. It describes an upper limit on its growth, up to a constant.
+
+There is a corresponding bound for the weighted prime-power staircase, with the square root of x multiplied by the square of its logarithm.
+
+We began with ordinary whole numbers. Euler encoded them into a function. Riemann extended that function to complex inputs. Its zeros gave us the oscillations. And their horizontal positions govern what level of control is possible over the fluctuations.
+
+This is the real meaning of the critical line.
+
+For generations, mathematicians could see the line, calculate points on it, and understand the consequences if all the zeros lay there. What they could not do was rule out every possible exception.
 <!-- narration:end -->
 
-**Claim sources:** B1, B2, B6; complex exponent and geometric-series example are elementary derivations.
-**Visual handoff:** Animate vectors only where the series converges; use a separate analytic-continuation transition. Never depict the original series as convergent in the critical strip.
+**Claim sources (not spoken):** A1, A2, B2, B3, B4, B6. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s06 — Zeta zeros
+**Mathematical and production notes (not spoken):** Mathematical climax. Define \(\Lambda(n)=\ln p\) if \(n=p^k\), zero otherwise, \(\psi(x)=\sum_{n\le x}\Lambda(n)\). For \(\Re(s)>1\), \(-\zeta'(s)/\zeta(s)=\sum\Lambda(n)n^{-s}\).
+Display \(\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\Im\rho|\le T}x^\rho/\rho-\ln(2\pi)-\tfrac12\ln(1-x^{-2})\), \(x>1\), with zeros counted with multiplicity and symmetric heights avoiding ordinates. Each conjugate pair contributes \(-2\Re(x^\rho/\rho)\), envelope \(2x^\beta/\sqrt{\beta^2+\gamma^2}\). Independently compute the exact staircase. Display the first 1, 5, 20 and more pairs if testing supports it; label finite truncations and midpoint values. Use the same axis scale for hypothetical off-line comparison. The comparison is not a proof of the bound. Show \(\pi(x)-\operatorname{Li}_2(x)=O(\sqrt{x}\ln x)\) as equivalent to RH; \(\psi(x)-x=O(\sqrt{x}\ln^2 x)\).
+
+---
+
+## V. The pursuit of a proof
+
+Chapter ID: `ch05` | Target 31:00–37:00 (provisional) | 801 spoken words
 
 <!-- narration:start -->
-A zero is an input for which both parts of the complex output vanish.
+Riemann did not live to see the conjecture he proposed become one of the central problems of mathematics.
 
-The zeta function has zeros at negative two, negative four, negative six, and every negative even integer. These are called the trivial zeros.
+The prime number theorem was eventually proved in 1896. A decisive step was showing that zeta has no zeros on the boundary where the real part is one. But the line Riemann had identified was much farther inside the strip.
 
-All the other zeros are confined to a narrow vertical region between real parts zero and one. This region is called the critical strip.
+In 1900, David Hilbert included the hypothesis in his eighth mathematical problem. Generations of researchers would take up the challenge.
 
-The zeta function's functional equation and conjugation symmetry mean that an off-line zero would have reflected partners.
+In 1914, G. H. Hardy proved that infinitely many zeros lie on the critical line. Still, infinitely many points can lie on a line while infinitely many other points lie elsewhere.
 
-But symmetry is not the same as confinement. Two points can be symmetric about a line without either of them lying on that line.
+Later, Atle Selberg showed that a positive proportion of the zeros lie on the line. Further work strengthened that result. By 1989, Brian Conrey had established a lower bound of forty percent.
 
-Now plot the first nontrivial zeros with positive imaginary parts. The first is approximately one half plus fourteen point one three i. The next is one half plus twenty-one point zero two i.
+Computers offered another way to explore the question. Researchers could rigorously investigate larger and larger finite regions.
 
-They lie exactly halfway across the strip. Riemann conjectured in 1859 that all nontrivial zeros do.
+In 2021, Dave Platt and Tim Trudgian published a result verifying RH for every nontrivial zero with positive imaginary coordinate up to three trillion. Their calculation employed rigorous numerical methods, controlling rounding errors and establishing coverage of the finite range.
+
+Three trillion is the height, not the number of zeros. The number in that range is on the order of ten trillion.
+
+But no matter how enormous a finite range becomes, infinitely many zeros remain beyond it.
+
+Even an asymptotic proportion of one would not settle the question on its own. Imagine a set of exceptional zeros so sparse that their fraction among all zeros approaches zero. Their existence would still contradict RH.
+
+This is the difference between evidence and a universal mathematical proof.
+
+In 2000, the Clay Mathematics Institute announced seven Millennium Prize Problems. It allocated one million US dollars to the resolution of each.
+
+The prize was never a reward for submitting an impressive-looking calculation or a confidently announced proof. Its rules require a complete resolution, a qualifying publication, at least two years after publication, and acceptance by the wider mathematical community before the institute considers an award.
+
+Then came 2026.
+
+In August, Levent Alpöge and Ralph Furman released a preprint reporting that more than two thirds of the zeros are simple and lie on the critical line, with the help of artificial intelligence. A simple zero is one that is not repeated. In September, Youness Lamzouri presented another proof of the improved proportion. These advances did not by themselves exclude every exceptional zero.
+
+On November twentieth, Alpöge announced something far more ambitious: a proof found with Anthropic's Claude, expressed in the formal language of the Lean theorem prover.
+
+Independent records maintained by Andrew Sutherland at MIT describe more than one hundred and seventy-five thousand source files and approximately seventeen million total lines.
+
+Why express a mathematical proof in a computer language?
+
+A formal proof specifies exactly what the definitions mean and which logical deductions are being made. The checker verifies that those deductions establish the formal statement, using the accepted rules and assumptions of the system.
+
+This is different from calculating zeros one after another. A formal proof is meant to establish the universal statement itself. Its verification checks deductions, not merely examples.
+
+Of course, that creates some essential questions. Was the theorem written down correctly? Did the development actually prove it? Were extra assumptions slipped in? Could the result be checked independently?
+
+On November twenty-first, the Lean FRO and Mathlib Initiative released a joint statement certifying the statement and proof of RH. Sutherland's independent records describe successful builds, checks of the logical assumptions and agreement between independent verification implementations. The development also establishes the corresponding hypothesis for Dirichlet L-functions.
+
+On November twenty-fifth, a shorter formal version was published. It was independently checked as well. Researchers organised collaborative efforts to explain the mathematical ideas in human-readable language.
+
+This distinction is not an excuse to dismiss the formal proof. Successful universal logical verification is substantially stronger than finite numerical evidence. But extracting its conceptual insights, explaining them to other mathematicians, and applying its methods elsewhere are important tasks in their own right.
+
+On December fourth, the Clay Mathematics Institute acknowledged the significance of the formally verified proof and reiterated the importance of mathematical understanding and its established evaluation process.
+
+As of December seventh, 2026, Clay's problem page still listed RH as active, and no Millennium Prize award had been announced in the records we consulted. That institutional status is distinct from the independent certification of the formal argument.
+
+It would be premature to say who will receive the prize or when. And it would be equally misleading to present the announcement as merely another computation supporting the conjecture.
+
+The story has changed. But the mathematical discoveries that made this problem so important extend far beyond the status of a single prize.
 <!-- narration:end -->
 
-**Claim sources:** A1, A2, B2, B3; ordinate approximations from numerical evaluation (verify with mpmath before visual production).
-**Visual handoff:** Show negative even zeros, pole and strip; use clearly labelled hypothetical reflected off-line points, then actual first zeros.
+**Claim sources (not spoken):** A1, A2, A3, A4, A6, H1, H2, C2, C4, C5, D1, D2, D3, D4, D5, D6. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s07 — Hypothesis
+**Mathematical and production notes (not spoken):** Keep every date tied to sources. C4/C5 are preprints. Height 3 trillion is not zero count. Distinguish finite evidence, formal certification and prize adjudication. Recheck official sources before recording and publication. Do not invent a conceptual account of the 2026 proof.
+
+---
+
+## VI. What it means for mathematics
+
+Chapter ID: `ch06` | Target 37:00–40:00 (provisional) | 436 spoken words
 
 <!-- narration:start -->
-The Riemann Hypothesis is the statement that every nontrivial zero of the zeta function has real part exactly one half.
+The Riemann Hypothesis is not a formula for the exact location of the next prime. Its consequence for the prime count is a restriction on fluctuations around a smooth approximation. The irregularities remain.
 
-There are infinitely many zeros, and the statement allows no exceptions.
+It does not automatically settle the twin prime conjecture or Goldbach's conjecture. Nor does it produce an efficient general method of factoring large integers, so it does not by itself break encryption systems such as RSA.
 
-In 1914, Hardy proved that infinitely many zeros do lie on this line. Later work showed that a positive proportion of all the zeros lie there. By August 2026, a new result by Alpöge and Furman reported that at least two thirds of the zeros are both simple, meaning they are not repeated, and on the line. In September, Youness Lamzouri presented another argument for the improved proportion.
+What makes the result remarkable is the range of mathematical worlds it brings together.
 
-In 2021, Dave Platt and Tim Trudgian published rigorous numerical verification up to imaginary height three trillion, not a count of zeros.
+Every odd prime leaves remainder one or three when divided by four. Dirichlet L-functions allow us to encode distinctions of that kind using special arithmetic weights in an infinite series. Their own critical-line hypothesis is included in the November formal verification. Other, broader families of L-functions remain a distinct subject.
 
-Neither finite verification nor a density of one excludes all possible exceptions.
+There are also surprisingly elementary reformulations. Jeffrey Lagarias showed that a certain inequality involving the sum of a number's divisors and its harmonic number, holding for every positive integer, is equivalent to RH.
 
-So why would the location of these zeros matter so much to anyone studying ordinary prime numbers?
+An inequality involving familiar arithmetic has the same logical content as the location of infinitely many complex zeros.
+
+In the twentieth century, researchers discovered that the statistical spacings between zeta zeros resemble the eigenvalue spacings of particular random matrices, objects that also arise in mathematical physics. Finite-field analogues of RH were established through deep results in algebraic geometry.
+
+These connections do not mean every associated question is resolved. RH fixes the horizontal coordinate of the nontrivial zeros, not their exact heights or their multiplicities. Are all the zeros simple? What are the precise statistical laws governing their spacings? What deeper geometric or spectral structures explain their behaviour?
+
+Even a proof of a major theorem can open new directions.
+
+Now return to where we began.
+
+One, two, three, four, five. Remove the composite numbers, and the familiar sequence reveals the irregular distribution of primes.
+
+Turn those primes into factors of an infinite product. That product is the same function as a sum over all positive integers. Extend the function into the complex plane, and an infinite collection of zeros comes into view.
+
+Combine the oscillations encoded by the zeros and the staircase of weighted prime powers begins to emerge.
+
+We have returned to the numbers we started with. But we are no longer looking at them in quite the same way.
+
+What seemed at first like a collection of irregular dots is connected to complex geometry, infinite sums, and patterns of oscillation.
+
+That connection is the achievement at the heart of the Riemann Hypothesis.
+
+Sometimes the deepest way to understand something familiar is to discover the mathematics that lies beyond it.
 <!-- narration:end -->
 
-**Claim sources:** A2, B3, C2, C4, C5, H1. The 2026 proportion papers are preprints; distinguish asymptotic lower bounds from finite counts.
-**Visual handoff:** Use a finite verification range and a clear continuation beyond it. Do not equate 100% asymptotic density with absence of exceptions.
+**Claim sources (not spoken):** A2, A5, B4, B6, B8, B9, D3, D4. Elementary derivations and numerical illustrations should be verified before rendering.
 
-### s08 — Hidden waves
+**Mathematical and production notes (not spoken):** Do not generalise Dirichlet GRH to every \(L\)-function. Lagarias criterion: \(H_n=\sum_{k\le n}1/k,\;\sigma_1(n)\le H_n+e^{H_n}\ln H_n\) for all \(n\ge1\). Random-matrix analogy is not a proof. Do not claim RH breaks RSA or proves twin primes or simplicity. End on the original grid, staircase, zero line and reconstruction.
 
-<!-- narration:start -->
-Instead of counting primes with a weight of one, build a slightly different staircase. At each prime and each power of a prime, add the natural logarithm of that prime. For example, two, four and eight each contribute the logarithm of two. Six contributes nothing.
+---
 
-This weighted counting function is called Chebyshev's psi function. On average, it grows like x.
+## Recording and QA (not spoken)
 
-The zeta function gives us an exact formula for this staircase. The leading term is simply x. Then we subtract a sum of contributions, one for each nontrivial zero, together with two smaller correction terms.
-
-Let a zero be rho. Its contribution involves x raised to rho, divided by rho. Remember that rho has a real part, beta, and an imaginary part, gamma.
-
-When we expand this complex power, we obtain an oscillation whose magnitude contains x to the power beta, and whose angle is gamma times the natural logarithm of x.
-
-Zeros above and below the real axis occur in conjugate pairs. Pairing their contributions gives real-valued waves.
-
-Think of a musical sound built from many frequencies. Here, the waves oscillate in logarithmic coordinates, and their amplitudes depend on x.
-
-Begin with the smooth leading term and the correction terms. Add the first pair of zeros. Then add more pairs. The resulting graph begins to reveal finer structure in the weighted prime-counting function.
-
-A finite sum is only an approximation. Near the jumps, it may overshoot, and the complete infinite formula uses a prescribed symmetric limit. At a jump, it gives the midpoint between the two sides.
-
-Now focus on the exponent beta. If beta is one half, the growth factor is the square root of x. A hypothetical zero with real part point eight would instead have a factor of x to the power point eight, which grows much faster.
-
-Bounding the complete sum requires further analysis. Under the Riemann Hypothesis, the difference between the true prime count and the logarithmic integral is bounded, for sufficiently large x, by a constant times the square root of x times the natural logarithm of x.
-
-And the connection goes both ways: sufficiently strong bounds on prime-counting errors can establish the Riemann Hypothesis itself.
-
-A statement about points on a vertical line turns out to be a statement about how far prime numbers can stray from their average distribution.
-<!-- narration:end -->
-
-**Claim sources:** B4, B6, B7, D4. The explicit formula is an established identity independent of RH; the error bound is a logical consequence of RH.
-**Displayed mathematics (not spoken verbatim):**
-
-```latex
-\psi_0(x)=x-\lim_{T\to\infty}\sum_{|\operatorname{Im}\rho|\le T}\frac{x^\rho}{\rho}
--\log(2\pi)-\frac12\log(1-x^{-2}),\qquad x>1.
-\rho=\beta+i\gamma,\qquad x^\rho=x^\beta e^{i\gamma\log x}.
-\pi(x)=\operatorname{Li}(x)+O(\sqrt{x}\log x).
-```
-
-**Visual handoff:** Implement real Chebyshev counts and a separate numerical explicit-formula evaluator. Include both correction terms and conjugate pairs. Label zero count, finite truncation, and midpoint convention. No invented curves.
-
-### s09 — Conclusion and the November 2026 development
-
-<!-- narration:start -->
-For generations, this connection inspired new mathematics. It also suggested links to seemingly unrelated areas, including the statistics of eigenvalues of random matrices.
-
-In the year 2000, the Clay Mathematics Institute named the Riemann Hypothesis as one of its seven Millennium Prize Problems. A million dollars was allocated to the resolution of each.
-
-Then, on November twentieth, 2026, Levent Alpöge announced that he and Anthropic's AI system Claude had found a proof. Instead of a conventional journal article, the proof was released in the language of Lean, a computer-based theorem prover.
-
-The distinction matters. Checking the first trillion zeros is checking a finite set of examples. Checking a formal proof means verifying a logical argument for the universal mathematical statement.
-
-On November twenty-first, the Lean and Mathlib teams certified the statement and proof. Independent verification records document successful builds, checks of the logical assumptions, and comparisons against the intended theorem. The work also covers the Generalized Riemann Hypothesis for Dirichlet L-functions. That does not automatically settle every broader analogue.
-
-The original formal development contained roughly seventeen million lines of source. Later in November, shorter formal versions were released and successfully checked. Researchers began collaborating to extract a human-understandable account of the mathematics.
-
-On December fourth, the Clay Mathematics Institute acknowledged the importance of the announcement while emphasising the need for mathematical understanding and its established evaluation process. As of December seventh, the problem was still listed as active. The published prize rules require qualifying publication, at least two years after publication, and acceptance by the wider mathematical community. No award had been announced.
-
-RH does not locate every prime, automatically make factorisation efficient, or establish that every zero is simple.
-
-A sum over whole numbers becomes a product over primes. A function of complex numbers reveals an infinite family of zeros. And those zeros describe the subtle fluctuations in the distribution of primes.
-
-Sometimes, to understand something familiar, mathematics takes us into a world that seems completely unrelated. And when we return, the familiar world looks entirely different.
-<!-- narration:end -->
-
-**Claim sources:** A2, A3, A4, D1, D2, D3, D4, D5, D6, H2; random matrix link B9 (author's paper, qualitative context only).
-**Visual handoff:** A dated timeline and proof-versus-numerical-verification diagram. Do not imply that Lean generated the proof itself, that Clay rejected it, or that a prize has been paid. End on the critical line and prime-counting residual.
-
-## Recording and publication notes (not spoken)
-
-- Pronunciation: zeta = ZAY-tuh or ZEE-tuh; rho = ROH; psi = SIGH; logarithm = LOG-uh-rith-um. Confirm personal-name pronunciations before recording.
-- Use natural pauses after equations, especially Euler's product, the RH statement and the explicit formula.
-- Source citations and on-screen notes are excluded from ElevenLabs input. Keep separate scene audio files after editorial approval.
-- The script does not purport to explain the internal 2026 proof technique. Independently recheck proof/prize status before release and record the actual recording date.
-- This is a draft. The storyboard and video manifest remain unchanged until the next production stage. Actual alignment must be derived from narration.
+- Confirm personal-name pronunciations before recording. Use natural pauses after equations; reserve deliberate silent visual holds for Euler's product, complex rotation and numerical reconstruction.
+- Generate narration per chapter or approved internal beat, never the source notes. Timings must come from actual audio.
+- Verify exact prime counts and zero ordinates computationally before rendering. Validate the explicit formula against the weighted prime-power staircase.
+- Recheck dated proof/prize claims before recording and publication. A4 direct page returned an access error during recheck; indexed official dated statement was retrieved. D2–D4 and the CMI problem page were directly reopened. No independent Lean replay is claimed.
+- Existing storyboard remains a legacy provisional 12-minute plan and must be replaced only in the storyboard stage. No new scene code or narration audio has been created.
