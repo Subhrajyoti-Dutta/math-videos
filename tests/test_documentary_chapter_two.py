@@ -29,7 +29,7 @@ def test_chapter_two_schedule_and_reuse():
                 assert plan.event("revision:card:end").frame==4*fps
         assert revised["planned"]["frames"]>=sample["planned"]["frames"]
         if name=="euler":
-            assert revised["planned"]["frames"]==sample["planned"]["frames"]
+            assert revised["planned"]["frames"]-sample["planned"]["frames"]==14*SAMPLE_RATE
 
 
 def test_reciprocal_blocks_and_real_zeta(monkeypatch):
@@ -66,3 +66,27 @@ def test_chapter_two_anchor_factories_construct_and_validate(monkeypatch):
         import mpmath as mp
         assert np.allclose(parts["point"].get_center(),
                            parts["axes"].c2p(s,float(mp.zeta(s))),atol=1e-8)
+
+
+
+def test_euler_revision_products_and_observation_windows(monkeypatch):
+    from pipeline.documentary_chapter_two import scene_file
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from euler_revision import INITIAL_CHOICES, chosen_product
+    assert [chosen_product(c) for c in INITIAL_CHOICES]==list(range(1,7))
+    assert [chosen_product(c) for c in ((2,1,0,0),(1,1,1,0),(2,1,1,0))]==[12,30,60]
+    assert len({chosen_product((i,j,0,0)) for i in range(3) for j in range(3)})==9
+    assert scene_file(2,"euler")=="euler_revision.py"
+    chapter=json.loads((root/"editions/documentary/chapters/ch02.json").read_text())
+    beats={b["id"]:b for b in chapter["beats"]}
+    scenes,cues,_,_=chapter_config(2)
+    sample=synthetic_samples(beats,scenes["euler"],chapter=2)
+    revised=revise_sample("euler",sample,chapter=2)
+    assert sum(n for _,n in revised["visual_revision"]["insertions"])==14*SAMPLE_RATE
+    assert [g["text"] for g in revised["planned"]["groups"]]==[g["text"] for g in sample["planned"]["groups"]]
+    plan,_=schedule_for("euler",beats,revised,30,specification=scenes["euler"],extra_cues=cues)
+    frame=lambda key:plan.event(key).frame
+    assert frame("d10:hold:5:end")-frame("d10:hold:5:start")>=int(8.8*30)
+    assert frame("d10:shot:3")-frame("d10:shot:2")>=4*30
+    assert frame("d10:shot:5")-frame("d10:shot:4")>=4*30

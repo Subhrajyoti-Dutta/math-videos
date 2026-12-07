@@ -1,4 +1,4 @@
-"""Visual revision 2: insert silence only at validated PCM group boundaries.
+"""Documentary visual revisions: insert silence only at validated PCM group boundaries.
 
 Keep all source speech samples and original audition/chapter bundles intact.
 Synthetic preflight uses exactly the same edit schedule, without WAV IO.
@@ -8,7 +8,7 @@ import wave
 from pathlib import Path
 from shared.narration.cache import SAMPLE_RATE,frame_count
 
-REVISION=2
+REVISION=3
 OPENING_BLANK=2.5
 CHAPTER_CARD=3.5
 OPENING_LEAD=OPENING_BLANK+CHAPTER_CARD
@@ -36,6 +36,10 @@ def revise_sample(name,sample,source=None,destination=None,*,chapter=1):
         "d06":{"the total is exactly one.":2.0,"The next four terms also add to at least a half, because each is at least one eighth.":2.0},
         "d07":{"Euler found that the sum of all the reciprocal squares is pi squared divided by six.":2.0},
         "d08":{"On this side of the line, the sum is perfectly well behaved.":2.0},
+        "euler":{"That is the mechanism behind Euler's discovery.":2.0,
+                 "We can see that happen with just a few entries.":4.0,
+                 "On the other we have a product of sums built from primes.":4.0,
+                 "Each enormous row contracts to a single factor.":4.0},
     }.get(name,{})
     additions={}
     for phrase,seconds in requested.items():

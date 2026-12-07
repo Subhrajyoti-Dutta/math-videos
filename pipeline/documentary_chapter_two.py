@@ -4,7 +4,7 @@ SCENES={
     "d06":{"sample":"d06","beats":("d06",),"class":"InfiniteSums"},
     "d07":{"sample":"02_basel_to_zeta","beats":("d07",),"class":"BaselToZeta"},
     "d08":{"sample":"d08","beats":("d08",),"class":"ConvergenceBoundary"},
-    "euler":PROTOTYPES["euler"],
+    "euler":{**PROTOTYPES["euler"],"class":"DocumentaryEulerRevised"},
 }
 REUSE={"d07":"02_basel_to_zeta","euler":"03_euler_bridge"}
 CHAPTER_CONCEPT_ENDINGS={
@@ -51,6 +51,8 @@ def chapter_config(number):
     raise ValueError("Only documentary chapters 1–3 are implemented")
 
 def scene_file(number,name):
+    if number==2 and name=="euler":
+        return "euler_revision.py"
     if name in ("opening","euler"):
         return "prototypes.py"
     return {1:"chapter_one.py",2:"chapter_two.py",3:"chapter_three.py"}[number]

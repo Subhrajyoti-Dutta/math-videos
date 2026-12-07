@@ -83,7 +83,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
                            "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
                     "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
     if chapter==2:
-        review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","expand_nine_products","cancel_matching_powers"}}
+        review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","build_thirty","integer_examples","expand_nine_products","expand_all_primes","cancel_matching_powers","contract_rows"}}
     if chapter==3:
         review_windows={"d11":{"rotate_unit","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","continue_grid"},"d15":{"reveal_zeros","critical_line"}}
     for r in results:
