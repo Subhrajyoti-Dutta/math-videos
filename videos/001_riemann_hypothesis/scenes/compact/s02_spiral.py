@@ -24,6 +24,7 @@ class PrimeSpiral(CompactPrototype):
         self.brief_play(c,1.4,*[Transform(t,p) for t,p in zip(tiles[:5],selected)],
             *[t.animate.set_opacity(.32) for t in tiles[5:]],FadeIn(rule),until=self.cue(2))
         self.brief_play(c,.6,FadeIn(detail),until=self.cue(2))
+        self.check_layout(c,"prime_definition",rule=rule,detail=detail,tiles=VGroup(*tiles))
         c.wait_until(self.cue(2))
         def pos(n,spacing):
             return SPIRAL_CENTER+np.r_[xy[n-1]*spacing,0.]
@@ -61,6 +62,7 @@ class PrimeSpiral(CompactPrototype):
         heading=place_in_box(label("The Ulam spiral",size="title"),(.5,.105),(.70,.10))
         desc=place_in_box(label("Gold = prime   •   1 to 10,201",role="muted",size="caption"),(.5,.91),(.66,.06))
         self.brief_play(c,.8,FadeIn(heading),FadeIn(desc),until="transition_start")
+        self.check_layout(c,"spiral",heading=heading,field=field,legend=desc)
         # Highlight a real diagonal in the field, not a purported prime-only ray.
         from manim import Line
         diagonal=Line(pos(1,spacing)+np.array([-2.7,-2.7,0]),pos(1,spacing)+np.array([2.7,2.7,0]),

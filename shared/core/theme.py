@@ -24,6 +24,10 @@ def validate_theme(theme):
             raise ValueError(f"Invalid theme size: {key}")
     if not isinstance(theme.get("font"), str) or not theme["font"].strip():
         raise ValueError("Invalid theme font")
+    if not isinstance(theme.get("font_fallback"),str) or not theme["font_fallback"].strip():
+        raise ValueError("Invalid fallback font")
+    if theme.get("math_template")!="standard_ams":
+        raise ValueError("Unsupported math template")
     if type(theme.get("safe_margin_fraction")) not in (int, float) or not 0 < theme["safe_margin_fraction"] < .5:
         raise ValueError("Invalid theme safe margin")
 
@@ -56,3 +60,33 @@ def load_theme(override=None):
     """Theme is read once per path per process; subprocess gets its own project path."""
     value = override if override is not None else os.environ.get("MATH_VIDEO_THEME")
     return _load(str(Path(value).resolve()) if value else None)
+
+
+def choose_font(theme,available):
+    """Select a whole-render family, not a per-object substitute."""
+    for name in (theme["font"],theme["font_fallback"]):
+        if name in available:
+            return name
+    raise RuntimeError(f"No supported text font: install {theme['font']!r} or {theme['font_fallback']!r}")
+
+
+@lru_cache(maxsize=1)
+def available_fonts():
+    import manimpango
+    return frozenset(manimpango.list_fonts())
+
+
+def resolve_font(theme=None):
+    theme=load_theme() if theme is None else theme
+    chosen=choose_font(theme,available_fonts())
+    pinned=os.environ.get("MATH_VIDEO_TEXT_FONT")
+    if pinned and pinned!=chosen:
+        raise ValueError(f"Worker font mismatch: {chosen!r} != {pinned!r}")
+    return chosen
+
+
+def typography_identity(theme=None):
+    theme=load_theme() if theme is None else theme
+    actual=resolve_font(theme)
+    return {"preferred_font":theme["font"],"selected_font":actual,
+            "fallback_used":actual!=theme["font"],"math_template":theme["math_template"]}

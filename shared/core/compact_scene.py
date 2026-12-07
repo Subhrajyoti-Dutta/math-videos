@@ -7,6 +7,9 @@ from shared.core.base_scene import MovingMathScene
 from shared.core.scheduled_scene import SceneClock
 from shared.core.timing import compile_scene
 from pipeline.math_data import load_bundle
+from shared.core.layout_audit import check_regions
+from shared.core.theme import typography_identity
+from shared.narration.cache import write_json
 
 
 class CompactPrototype(MovingMathScene):
@@ -22,8 +25,19 @@ class CompactPrototype(MovingMathScene):
         transition=next((t for t in plan["transitions"]["transitions"] if t["from_scene"]==sid),None)
         self.arrays,_,_=load_bundle(root)
         clock=SceneClock(self,compile_scene(self.entry,transition,int(config.frame_rate)))
+        self.layout_checks=[]
         self.animate_timed(clock)
         clock.finish()
+        if not self.layout_checks:
+            raise ValueError('No registered layout review checkpoints')
+        write_json(Path(os.environ['MATH_VIDEO_RENDER_DIR'])/'layout_report.json',
+                   {'typography':typography_identity(self.theme),'checks':self.layout_checks})
+
+    def check_layout(self,clock,name,**objects):
+        if not name.replace('_','').isalnum() or any(c['name']==name for c in self.layout_checks):
+            raise ValueError('Invalid or duplicate layout checkpoint')
+        regions=check_regions(objects,margin=self.theme['safe_margin_fraction'])
+        self.layout_checks.append({'name':name,'frame':clock.cursor,'regions':regions})
 
     def cue(self,index):
         return f"{self.entry['beats'][0]['segment_id']}:cue:{index}"

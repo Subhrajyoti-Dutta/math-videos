@@ -2,14 +2,14 @@
 
 Use fixed scene-unit typography and normalized layouts, not output pixels.
 """
-from manim import Text, MathTex, VGroup, RoundedRectangle, Rectangle, Axes
-from shared.core.theme import load_theme
+from manim import Text, MathTex, VGroup, RoundedRectangle, Rectangle, Axes, TexTemplate
+from shared.core.theme import load_theme,resolve_font
 from shared.core.layout import place_in_box
 
 
 def label(text, *, role="text", size="body", **kwargs):
     theme = load_theme()
-    return Text(str(text), font=theme["font"], color=theme[role],
+    return Text(str(text), font=resolve_font(theme), color=theme[role],
                 font_size=theme[size + "_font_size"], **kwargs)
 
 
@@ -17,6 +17,7 @@ def math_label(*parts, roles=None, **kwargs):
     theme = load_theme()
     kwargs.setdefault("color", theme["text"])
     kwargs.setdefault("font_size", theme["equation_font_size"])
+    kwargs.setdefault("tex_template",TexTemplate())
     result = MathTex(*parts, **kwargs)
     for token, role in (roles or {}).items():
         result.set_color_by_tex(token, theme[role], substring=False)
@@ -40,11 +41,19 @@ def tile(value, *, role="text", width=.72, height=.72):
 
 def plot_axes(*, x_range, y_range, x_length=7, y_length=4, numbers=False):
     theme = load_theme()
-    return Axes(x_range=x_range, y_range=y_range, x_length=x_length, y_length=y_length,
-                tips=False, axis_config={"color": theme["axes"],
-                                         "stroke_width": theme["stroke_width"],
-                                         "include_numbers": numbers,
-                                         "font_size": theme["caption_font_size"]})
+    axes=Axes(x_range=x_range, y_range=y_range, x_length=x_length, y_length=y_length,
+              tips=False, axis_config={"color": theme["axes"],
+                                       "stroke_width": theme["stroke_width"],
+                                       "include_numbers": False})
+    if numbers:
+        # Ordinary axis numbers are text labels, not default TeX DecimalNumber.
+        import numpy as np
+        for line,rng in ((axes.x_axis,x_range),(axes.y_axis,y_range)):
+            lo,hi,step=rng
+            values=np.arange(lo,hi+step*1e-8,step)
+            line.add_labels({float(n):label(f"{n:g}",size="caption",role="muted")
+                             for n in values if abs(n)>1e-10},buff=.13)
+    return axes
 
 
 def panel(content, center, max_size):
@@ -57,3 +66,10 @@ def swatch(role, description):
                        fill_color=theme[role], fill_opacity=1)
     return VGroup(square, label(description, size="caption")).arrange(
         direction=(1, 0, 0), buff=.15)
+
+
+def header_block(*items,center=(.5,.15),max_size=(.88,.18),gap=.15):
+    """Fit a coordinated stack as one unit; avoids independent overlay drift."""
+    from manim import DOWN
+    group=VGroup(*items).arrange(DOWN,buff=gap)
+    return panel(group,center,max_size)

@@ -20,6 +20,7 @@ from pipeline.render_profiles import load_profile,add_profile_arguments,locate_v
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
 from pipeline.render_progress import run_logged
+from shared.core.theme import load_theme,typography_identity
 from pipeline.normalize_render import normalize_video,probe,inspect
 from pipeline.timing_plan import verify_report
 from pipeline.validate_transition import compare_states,edge_frames,difference,verify_metrics
@@ -40,8 +41,9 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
     file=(root/source["file"]).resolve()
     if not file.is_relative_to(root.resolve()) or not file.is_file():
         raise ValueError("Invalid prototype scene file")
+    font=typography_identity(load_theme(root/read_yaml(root/'video.yaml')['theme_file']))
     env=os.environ.copy()
-    env.update(PYTHONPATH=str(file.parent)+os.pathsep+str(ROOT)+os.pathsep+env.get("PYTHONPATH",""),
+    env.update(MATH_VIDEO_TEXT_FONT=font['selected_font'],PYTHONPATH=str(file.parent)+os.pathsep+str(ROOT)+os.pathsep+env.get("PYTHONPATH",""),
                MATH_VIDEO_THEME=str(root/read_yaml(root/"video.yaml")["theme_file"]),
                MATH_VIDEO_RENDER_DIR=str(folder),MATH_VIDEO_PROJECT_DIR=str(root),
                MATH_VIDEO_SCENE_ID=scene_id,MATH_VIDEO_COMPACT_PLAN=str(plan_path),
@@ -59,11 +61,14 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
             verify_report(schedule,json.loads((folder/"timing_report.json").read_text()))
             info=probe(clip)
             inspect(info,profile,exact=True)
+            layout=json.loads((folder/"layout_report.json").read_text())
+            if layout["typography"]!=font or not layout["checks"]:
+                raise ValueError("Missing or inconsistent typography/layout audit")
             if len(info["packets"])!=schedule.frames:
                 raise ValueError("Encoded frame count mismatch")
         except Exception as exc:
             raise RuntimeError(f"{exc}; see {log}") from exc
-    return {"video":str(clip),"frames":schedule.frames,"log":str(log)}
+    return {"video":str(clip),"frames":schedule.frames,"log":str(log),"layout":layout}
 
 
 def boundary(a,b,af,bf,profile,out):
@@ -113,6 +118,8 @@ def main():
     rendering=read_yaml(ROOT/"config/rendering.yaml")
     workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
     threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
+    font=typography_identity(load_theme(root/read_yaml(root/"video.yaml")["theme_file"]))
+    print(f"Typography: {font['selected_font']} | preferred: {font['preferred_font']} | fallback: {font['fallback_used']}",flush=True)
     print("Checking compact narration and measured alignment...",flush=True)
     bundle=latest(root,edition="compact")
     data=validate_bundle(root,bundle,edition="compact")
@@ -174,7 +181,17 @@ def main():
         frame=min(total-1,int(total*fraction))
         subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",str(silent),
             "-frames:v","1",str(out/f"frame_{i+1:02d}.png")],check=True)
-    report={"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
+    # Capture actual settled layouts (not only arbitrary time fractions).
+    for result in results:
+        sid=result["scene"]
+        for check in result["layout"]["checks"]:
+            frame=min(schedule[sid].frames-1,check["frame"])
+            path=out/f"{sid}_layout_{check['name']}.png"
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",result["video"],
+                "-frames:v","1",str(path)],check=True)
+            if not path.is_file():
+                raise ValueError(f"Missing layout checkpoint {path}")
+    report={"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
         "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
         "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
         "credits":f"{track['title']} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpt, fades and volume adjustments.",

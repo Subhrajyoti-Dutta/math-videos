@@ -22,11 +22,9 @@ def validate_environment():
             raise RuntimeError(f"Missing executable: {name}")
         print(f"{name}: {path}")
     subprocess.run([sys.executable, "-m", "manim", "--version"], check=True)
-    import manimpango
-    font = read_yaml(ROOT / "config/theme.yaml")["font"]
-    if font not in manimpango.list_fonts():
-        raise RuntimeError(f"Configured font {font!r} is missing; install it or update config/theme.yaml")
-    print(f"Configured font: {font}")
+    from shared.core.theme import typography_identity
+    identity=typography_identity()
+    print(f"Typography: {identity['selected_font']} (preferred {identity['preferred_font']}; fallback={identity['fallback_used']}); {identity['math_template']}")
     from manim import MathTex, tempconfig
     with tempfile.TemporaryDirectory() as tmp:
         with tempconfig({"media_dir": tmp, "tex_dir": str(Path(tmp) / "Tex")}):

@@ -4,7 +4,10 @@ function: "#5795D0"
 highlight: "#EBCB73"
 relationship: "#5EBFA0"
 error: "#E16B75"
-font: "DejaVu Sans"
+font: "Consolas"
+# Explicit open-source fallback for Linux/CI; never mix fonts within a render.
+font_fallback: "DejaVu Sans Mono"
+math_template: "standard_ams"
 title_font_size: 48
 body_font_size: 30
 safe_margin: 0.55

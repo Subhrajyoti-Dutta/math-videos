@@ -4,7 +4,7 @@ from manim import Circle, Dot, Line, VGroup, VMobject, Text, Create, FadeIn, Fad
 from shared.core.base_scene import MathScene
 from shared.core.anchors import Anchor,install_anchor,record_anchor
 from shared.core.layout import normalized_point,place_in_box
-from shared.core.theme import load_theme
+from shared.core.theme import load_theme,resolve_font
 from shared.branding.outro_design import settings,phasors,curve_points,FOLDER
 
 
@@ -29,7 +29,7 @@ def header_mark(cfg,theme):
     trace=VMobject(stroke_color=theme["analytic_trend_real"],stroke_width=3)
     trace.set_points_as_corners(curve_points(cfg))
     place_in_box(trace,(.105,.125),(.085,.12))
-    title=Text(cfg["tagline"],font=theme["font"],font_size=44,color=theme["text"])
+    title=Text(cfg["tagline"],font=resolve_font(theme),font_size=theme["title_font_size"],color=theme["text"])
     place_in_box(title,(.29,.125),(.28,.10))
     # Check actual vector and text bounds, not only intended positions.
     from shared.core.layout import FRAME_WIDTH,FRAME_HEIGHT

@@ -1,6 +1,6 @@
 """Opening mystery: calculated zero waves become a weighted prime-power staircase."""
 import numpy as np
-from manim import Axes,VMobject,Text,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,Integer,linear
+from manim import Axes,VMobject,Text,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,linear
 from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.components.visuals import label,plot_axes
@@ -43,7 +43,7 @@ class OpeningMystery(CompactPrototype):
         c.wait_until(self.cue(2))
         self.brief_play(c,1.35,FadeIn(small),Create(base_curve),FadeIn(base_tag),until=self.phase(1,1,"start"))
         c.wait_until(self.phase(1,1,"start"))
-        main=plot_axes(x_range=[0,60,10],y_range=[0,65,20],x_length=11.2,y_length=4.75,numbers=True).move_to([.1,-.15,0])
+        main=plot_axes(x_range=[0,60,10],y_range=[0,65,20],x_length=11.2,y_length=4.0,numbers=True).move_to([.1,-.4,0])
         baseline_large=self.graph(main,x,base,th["analytic_trend_real"])
         c.play_until(self.phase(1,1,"end"),Transform(small,main),Transform(base_curve,baseline_large),FadeOut(base_tag),
             *[FadeOut(o) for row in wave_panels for o in row])
@@ -52,28 +52,30 @@ class OpeningMystery(CompactPrototype):
         c.wait_until(self.phase(1,2,"start"))
         tracker=ValueTracker(0)
         sum_curve=self.graph(main,x,cumulative[0],th["analytic_trend_real"],3.2)
-        counter=Integer(0,color=th["analytic_trend_real"],font_size=33).move_to([2.35,3.1,0])
-        count_label=label("Conjugate zero pairs:",size="caption").move_to([.5,3.1,0])
-        count_label.next_to(counter,[-1,0,0],buff=.25)
+        # Prebuild same-family counter labels. No default MathTex digit glyphs.
+        counters=[place_in_box(label(f"Conjugate zero pairs: {k}",role="analytic_trend_real",size="caption"),
+                               (.285,.125),(.44,.07)) for k in range(21)]
+        counter=counters[0].copy()
         exact_vertices=self.arrays["psi_vertices"]
         step=self.graph(main,exact_vertices[:,0],exact_vertices[:,1],th["prime_arithmetic"],2.3)
-        exact_tag=place_in_box(label("Exact staircase (midpoint at jumps)",role="prime_arithmetic",size="caption"),(.34,.91),(.52,.06))
+        exact_tag=place_in_box(label("Exact staircase (midpoint at jumps)",role="prime_arithmetic",size="caption"),(.31,.91),(.50,.06))
         finite_tag=place_in_box(label("Finite approximation",role="analytic_trend_real",size="caption"),(.76,.91),(.32,.06))
         self.remove(base_curve)
-        self.add(sum_curve,counter,count_label)
+        self.add(sum_curve,counter)
         last=[-1]
         def update(m):
             k=min(20,int(tracker.get_value()+1e-8))
             if k!=last[0]:
                 m.become(self.graph(main,x,cumulative[k],th["analytic_trend_real"],3.2))
-                counter.set_value(k)
+                counter.become(counters[k])
                 last[0]=k
         sum_curve.add_updater(update)
         c.play_until(self.phase(1,2,"end"),tracker.animate.set_value(20),Create(step),FadeIn(exact_tag),FadeIn(finite_tag),rate_func=linear)
         sum_curve.clear_updaters()
         sum_curve.become(self.graph(main,x,cumulative[20],th["analytic_trend_real"],3.2))
-        counter.set_value(20)
+        counter.become(counters[20])
         self.remove(tracker)
+        self.check_layout(c,"reconstruction",counter=counter,plot=small,exact_legend=exact_tag,finite_legend=finite_tag)
         c.wait_until(self.phase(1,3,"start"))
         c.wait_until(self.phase(1,3,"end"))
         c.wait_until(self.cue(3))
@@ -89,21 +91,27 @@ class OpeningMystery(CompactPrototype):
         mid=float(self.arrays["psi0"][np.searchsorted(allx,13)])
         marker=Line(main.c2p(13,0),main.c2p(13,mid),color=th["prime_arithmetic"],stroke_width=2)
         focus=Dot(main.c2p(13,mid),radius=.085,color=th["prime_arithmetic"])
-        question=place_in_box(label("Why 13? Why 1/2?",size="body"),(.69,.17),(.40,.07))
+        question=place_in_box(label("Why 13? Why 1/2?",size="body"),(.74,.125),(.39,.075))
         self.brief_play(c,1.0,Create(marker),FadeIn(focus),FadeIn(question),until=self.phase(2,1,"start"))
+        self.check_layout(c,"question",counter=counter,question=question,plot=small,exact_legend=exact_tag,finite_legend=finite_tag)
         c.wait_until(self.phase(2,1,"start"))
         c.play_until(self.phase(2,1,"end"),focus.animate.scale(1.35))
         c.wait_until(self.phase(2,2,"start"))
         c.wait_until(self.phase(2,2,"end"))
         c.wait_until(self.cue(6))
-        history=place_in_box(label("1859  •  More than 150 years",size="caption"),(.50,.085),(.68,.06))
+        # Retire previous prompts before occupying their space. The graph
+        # persists, so this is a continuous change of explanatory focus.
+        self.brief_play(c,.3,FadeOut(counter),FadeOut(question),until=self.cue(7))
+        history=place_in_box(label("1859  •  More than 150 years",size="caption"),(.50,.085),(.82,.06))
         self.brief_play(c,.6,FadeIn(history),until=self.cue(7))
+        self.check_layout(c,"history",history=history,plot=small,exact_legend=exact_tag,finite_legend=finite_tag)
         c.wait_until(self.cue(7))
-        heading=self.title("The Riemann Hypothesis",(.50,.165),(.82,.09))
+        heading=self.title("The Riemann Hypothesis",(.50,.165),(.86,.08))
         # Dated claim review remains a publication gate; don't add unverified
         # claims beyond the inherited compact script.
-        status=place_in_box(label("Million-dollar problem  •  November 2026 announcement",role="muted",size="caption"),(.5,.255),(.86,.06))
-        self.brief_play(c,1.0,FadeOut(question),FadeIn(heading),FadeIn(status),until="transition_start")
+        status=place_in_box(label("Million-dollar problem  •  November 2026 announcement",role="muted",size="caption"),(.5,.235),(.88,.055))
+        self.brief_play(c,1.0,FadeIn(heading),FadeIn(status),until="transition_start")
+        self.check_layout(c,"title",history=history,title=heading,status=status,plot=small,exact_legend=exact_tag,finite_legend=finite_tag)
         c.wait_until("transition_start")
         target=prime_row()
         # Lift the actual integer positions from the plotted x-axis. 1 is outside
