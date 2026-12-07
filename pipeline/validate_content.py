@@ -42,6 +42,11 @@ def validate_content(root):
         if storyboard.get("timing_status") != "provisional":
             raise ValueError("Nonprovisional storyboard duration does not match target")
         print(f"WARNING: provisional storyboard is {estimated}s; target {manifest.get('target_duration_seconds')}s. Reconcile at storyboard stage.")
+    if manifest.get("editorial_pacing_plan"):
+        from pipeline.validate_pacing_plan import validate_plan
+        validate_plan(root)
+    if manifest.get("narration_migration") == "pending":
+        print("WARNING: storyboard timing belongs to legacy Ava narration; revised script requires regeneration and realignment.")
     print("Source mapping verified structurally, not a fresh factual or citation-content audit.")
 
 

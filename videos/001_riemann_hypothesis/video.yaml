@@ -2,6 +2,9 @@ id: "001"
 title: The Riemann Hypothesis
 working_title: The Hidden Pattern Behind Prime Numbers
 status: planning
+narration_migration: pending
+editorial_pacing_plan: pacing_plan.json
+# Existing storyboard/audio alignment is Ava legacy until regenerated and retimed.
 theme_file: theme.yaml
 math_data: data/computation.yaml
 target_duration_seconds: 2640
@@ -35,7 +38,7 @@ scenes:
     file: scenes/qa05_timed_euler.py
     class: TimedEulerDiagnostic
     kind: diagnostic
-    purpose: narration-cue timing calibration, not production
+    purpose: legacy Ava narration-cue timing calibration, not production
     timed: true
     timing_excerpt:
       scene: s12

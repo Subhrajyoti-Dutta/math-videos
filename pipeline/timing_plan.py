@@ -107,6 +107,8 @@ def main():
     if args.check_source:
         validate(root/"storyboard.yaml",root/"audio/timestamps.json",root/"sources.yaml")
     schedules=plans(root,profile.fps)
+    if read_yaml(root/"video.yaml").get("narration_migration")=="pending":
+        print("WARNING: these frame schedules are legacy Ava calibration only, not the revised Andrew timeline.")
     board_ids=[s["id"] for s in read_yaml(root/"storyboard.yaml")["scenes"]]
     full=[schedules[s] for s in board_ids]
     out=root/"qa/generated"

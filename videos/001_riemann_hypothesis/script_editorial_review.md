@@ -34,3 +34,7 @@ Proposed execution: retain the question, show the exponent grid, give the viewer
 ## Next gate
 
 Prepare the revised narration draft and a separate paragraph/phrase-indexed editorial pause plan across all six chapters. Maintain the approved Andrew voice rate, tag silent demonstrations with action/observation budgets, preserve source-linked mathematical claims, and avoid arbitrary filler. Review the spoken changes and planned holds before synthesizing the full narration. Regenerate timestamps and storyboard after the new audio is measured. Do not assume the old 44-minute timeline survives; review runtime including the outro.
+
+## Editorial pass 3 implemented
+
+The revised spoken script and pacing_plan.json are committed. 15 paragraphs have revised wording, all 206 IDs are retained, and 274 thought groups are annotated with minimum gaps, including 70 specific visual holds. The 469.3s sum includes natural gaps and is not net inserted silence or a runtime prediction. The longest hold is a planned 12s reconstruction comparison. Dated claims were preserved rather than independently reverified. Existing Ava alignment remains a legacy reference; new audio generation and production rendering are gated until migration. Shared outro remains pending.

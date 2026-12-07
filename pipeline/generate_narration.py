@@ -134,8 +134,11 @@ def main():
     try:
         if shutil.which("ffmpeg") is None:
             raise RuntimeError("FFmpeg is missing; install it with your OS package manager")
+        root = project_dir(args.video_id)
+        if read_yaml(root / "video.yaml").get("narration_migration") == "pending":
+            raise RuntimeError("Revised script awaits Andrew pacing migration. Use pipeline.preview_pacing for auditions; legacy generator must not overwrite original narration.")
         settings = load_settings()
-        asyncio.run(generate(project_dir(args.video_id), settings, version("edge-tts"),
+        asyncio.run(generate(root, settings, version("edge-tts"),
                              chapter=args.chapter, preview=args.preview, force=args.force))
     except Exception as exc:
         print(f"Narration failed: {exc}", file=sys.stderr)

@@ -1,6 +1,6 @@
 # The Hidden Pattern Behind Prime Numbers
 
-**Approved narrative structure:** six audience-facing chapters; target 44 minutes (acceptable 30–45 minutes). Internal animation beats do not constitute separate chapters. Timings are editorial estimates only.
+**Approved narrative structure:** six audience-facing chapters; target 44 minutes (acceptable 30–45 minutes). Internal animation beats do not constitute separate chapters. Timings are legacy editorial estimates; Andrew narration, dynamic holds and reusable outro require a fresh measured runtime.
 
 ## I. The mystery of prime numbers
 
@@ -52,6 +52,6 @@
 
 ## Production constraints
 
-Use original visual identity and genuine numerical data. Chapter IV is the primary mathematical climax. Chapter V is date-sensitive. Do not generate audio or scene code until narration and storyboard are approved. Preserve the existing smoke-test scene and shared components. The old storyboard is provisional and must be reconciled with these six chapters; internal render-scene IDs will be assigned in that stage.
+Use original visual identity and genuine numerical data. Chapter IV is the primary mathematical climax. Chapter V is date-sensitive. Do not generate audio or scene code until narration and storyboard are approved. Preserve the existing smoke-test scene and shared components. The existing 41-scene Ava-aligned storyboard preserves the six chapters and semantic scene IDs. Reconcile timing with the new measured narration before production.
 
 Research: [research.md](research.md). Source register: [sources.yaml](sources.yaml). Narration: [script.md](script.md).

@@ -1,19 +1,19 @@
 # The Hidden Pattern Behind Prime Numbers
 
-**Revised narration draft (editorial pass 2), for approval** | Research cutoff: 2026-12-07
+**Revised narration (editorial pass 3), for pacing review** | Research cutoff: 2026-12-07
 
-Six official chapters, target 44 minutes including visual pauses. 5,779 spoken words. Timings are provisional and not measured audio. English, educated general audience, no assumed complex-analysis background. Replaces the earlier unapproved 15-minute draft; that version remains in Git history.
+Six official chapters, 5,854 spoken words. The previous Ava-aligned 44-minute timeline is a legacy reference, not the new runtime. Andrew pacing and final timing must be measured after synthesis. English, educated general audience, no assumed complex-analysis background. Replaces the earlier unapproved 15-minute draft; that version remains in Git history.
 
-Only content between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Chapter headings, claim sources and mathematical/animation notes are not Edge TTS input. Six chapter IDs are stable; internal render-scene mapping will be set during the storyboard stage. No scene timestamps or audio durations have been generated.
+Only content between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Chapter headings, claim sources and mathematical/animation notes are not Edge TTS input. Six chapter IDs and all 206 paragraph identities are stable. See pacing_plan.json for separate thought groups and planned visual holds. Existing storyboard timestamps belong to previous Ava narration and must not be used for the revised script.
 
 ## I. The mystery of prime numbers
 
-Chapter ID: `ch01` | Target 00:00–07:00 (provisional) | 901 spoken words
+Chapter ID: `ch01` | Target 00:00–07:00 (provisional) | 928 spoken words
 
 <!-- narration:start -->
 Look at these waves. Individually, they don't look particularly remarkable. But watch what happens when we combine them.
 
-A staircase begins to emerge. Its jumps mark prime numbers and their powers. Each wave comes from a zero of a function defined on the complex plane.
+A staircase begins to emerge. This is only an approximation. The jumps in the exact staircase mark prime numbers and their powers. Each wave comes from a pair of conjugate zeros of a function defined on the complex plane.
 
 What could a wave possibly have to do with the number thirteen? And why does the number one half matter so much?
 
@@ -31,7 +31,7 @@ Nothing was selected at random. The rule is exact. The pattern is intricate.
 
 Can we explain it?
 
-Consider sixty. Break it into four times fifteen, then break four into two times two, and fifteen into three times five. Start differently, with six times ten, and eventually we arrive at exactly the same collection of prime factors.
+Consider sixty. Break it into four times fifteen, then break four into two times two, and fifteen into three times five. What if we start differently, with six times ten? Follow both branches until every factor is prime. We arrive at exactly the same collection of prime factors.
 
 Two, two, three and five.
 
@@ -41,7 +41,7 @@ Primes are not merely a special collection of numbers. They are the ingredients 
 
 Could there be a final ingredient? A largest prime?
 
-Euclid's argument, in a modern form, is wonderfully economical. Imagine that the list of primes in front of you is complete. Multiply all of them together, and add one. Dividing this new number by any prime on your list leaves remainder one.
+Euclid's argument, in a modern form, is wonderfully economical. Imagine that the list of primes in front of you is complete. Multiply all of them together, and add one. What happens when we divide this new number by a prime on our list? Every division leaves remainder one.
 
 But the number is greater than one, so it has a prime divisor. That divisor cannot be on your supposedly complete list.
 
@@ -73,7 +73,7 @@ A first approximation is x divided by the natural logarithm of x. In 1896, Hadam
 
 Notice the distinction. The theorem does not say the difference between the two curves tends to zero. A difference can grow and still become small relative to something growing much faster.
 
-Instead of using a single density for every number below x, accumulate the changing density along the number line. This gives the logarithmic integral. On the graph, tiny slices of area accumulate into an estimate of the number of primes. Zoom out. The two curves almost merge.
+Instead of using a single density for every number below x, accumulate the changing density along the number line. On the graph, tiny slices of area accumulate into an estimate of the number of primes. This gives the logarithmic integral. Zoom out. The two curves almost merge.
 
 Now subtract the smooth curve from the actual staircase.
 
@@ -92,7 +92,7 @@ Where is the information that the smooth curve has lost?
 
 ## II. Discovering the hidden mathematical bridge
 
-Chapter ID: `ch02` | Target 07:00–14:00 (provisional) | 852 spoken words
+Chapter ID: `ch02` | Target 07:00–14:00 (provisional) | 855 spoken words
 
 <!-- narration:start -->
 The answer begins with something that seems to have nothing to do with prime numbers: an infinite sum.
@@ -127,7 +127,7 @@ Start with one prime, two. Write down all the powers of two: one, two, four, eig
 
 This is a geometric series. Each term is the previous term multiplied by two to the negative s.
 
-For a geometric series whose ratio has magnitude less than one, the infinite sum is one divided by one minus the ratio. You can derive this by multiplying the series by its ratio, subtracting, and noticing that almost every term cancels.
+Multiply the geometric series by its ratio. Now subtract that new series from the original one. Notice what happens to almost every term. They cancel. When the ratio has magnitude less than one, the infinite sum is one divided by one minus the ratio.
 
 So the sum over powers of two becomes a single fraction. One over one minus two to the negative s.
 
@@ -168,7 +168,7 @@ A century later, Bernhard Riemann decided to cross it in a direction that would 
 
 ## III. Entering the complex world
 
-Chapter ID: `ch03` | Target 14:00–22:00 (provisional) | 1134 spoken words
+Chapter ID: `ch03` | Target 14:00–22:00 (provisional) | 1151 spoken words
 
 <!-- narration:start -->
 In November 1859, Bernhard Riemann published a paper on the number of primes below a given quantity. Its surviving manuscript is just six pages long. The title is modest; the mathematical bridge it builds is anything but. Rather than examining Euler's function only on a real number line, Riemann investigated its complex inputs. To follow him, we need a little geometry.
@@ -193,7 +193,7 @@ That is precisely the geometry hidden inside one of Euler's most famous formulas
 
 E to the power i times theta equals cosine theta plus i sine theta.
 
-Imagine an arrow of length one. As theta increases, the arrow rotates around the unit circle. Its horizontal projection traces a cosine wave. Its vertical projection traces a sine wave.
+Imagine an arrow of length one. As theta increases, the arrow rotates around the unit circle. Watch the two projections. Its horizontal projection traces a cosine wave. Its vertical projection traces a sine wave.
 
 An exponential and two trigonometric functions describe the same motion.
 
@@ -203,7 +203,7 @@ Consider the term one over n to the power s. For a positive integer n, we can re
 
 Separating the real and imaginary parts produces two factors. The first is n to the power negative sigma. This controls the length of our arrow. The second is e to the power negative i times t times the logarithm of n. This controls its angle.
 
-Hold sigma at two and focus on the term for n equals two. Its length is a quarter. If t equals zero, it points right. Increase t to pi divided by twice the natural logarithm of two, and its angle becomes minus ninety degrees. The same arrow now points down, with the same length. The other terms turn by different amounts, because their logarithms are different. At t equals zero, the entire sum returns to the familiar Basel value.
+Hold sigma at two and focus on the term for n equals two. Its length is a quarter. If t equals zero, it points right. Increase t to pi divided by twice the natural logarithm of two, and its angle becomes minus ninety degrees. The same arrow now points down, with the same length. What about the other terms? They turn by different amounts, because their logarithms are different. At t equals zero, the entire sum returns to the familiar Basel value.
 
 Add them head to tail. The tip traces a sequence of partial sums, gradually approaching the output of the zeta function.
 
@@ -225,7 +225,7 @@ Inside a circle of radius one, we can calculate the value either by summing the 
 
 The fraction, however, makes mathematical sense outside the circle as well. Except at z equals one.
 
-At z equals two, for example, the fraction equals negative one. The original sum would be one plus two plus four plus eight and so on, which diverges. We are not claiming this divergent sum has a usual sum of negative one. We are continuing the function beyond the original convergence region.
+At z equals two, for example, the fraction equals negative one. But look at the original sum. One plus two plus four plus eight and so on. It diverges. We are not claiming this divergent sum has a usual sum of negative one. We are continuing the function beyond the original convergence region.
 
 Which of these expressions gives a value at two? Only the fraction. The extra values are not arbitrary: the identity theorem says two analytic functions agreeing on an open region must agree throughout their common connected domain. This is what makes analytic continuation a rigorous extension rather than a guess.
 
@@ -243,7 +243,7 @@ The functional equation connects zeta at s with zeta at one minus s through addi
 
 Together with conjugation symmetry, this means nontrivial zeros must have reflected partners across the horizontal real axis and across the vertical line at real part one half.
 
-It is a remarkable constraint. But a mirror can reflect points on both sides without placing them on the mirror.
+It is a remarkable constraint. Imagine a point away from the mirror and reflect it. A mirror can reflect points on both sides without placing them on the mirror.
 
 And now, for the first time, we have the tools to ask Riemann's question.
 
@@ -258,7 +258,7 @@ What does the landscape of zeros actually look like?
 
 ## IV. The secret encoded in the zeros
 
-Chapter ID: `ch04` | Target 22:00–34:00 (provisional) | 1534 spoken words
+Chapter ID: `ch04` | Target 22:00–34:00 (provisional) | 1562 spoken words
 
 <!-- narration:start -->
 A zero is a point where a function has value zero.
@@ -315,13 +315,13 @@ One side encodes the weighted arithmetic information. The other side is the nega
 
 Near a zero of zeta, its logarithmic derivative develops a singularity. That makes the zeros visible in an expression that also encodes the prime powers.
 
-How can we turn that infinite series into a cumulative count? Imagine passing a filter over the series: it includes the weights whose integer index does not exceed x, and excludes the others. Complex integration implements such a filter, with half weight at the boundary. The resulting integral involves the negative logarithmic derivative multiplied by x to the power s, divided by s. Initially the integration path is to the right of one. Shift it leftwards. Whenever a singularity is crossed, a residue contributes to the result. A rigorous proof requires estimates to justify these operations and limits, but the geometry reveals where the terms originate.
+How can we turn that infinite series into a cumulative count? Imagine passing a filter over the series: it includes weights with integer index less than x, and excludes those greater than x. Complex integration implements such a filter, with half weight at the boundary. The resulting integral involves the negative logarithmic derivative multiplied by x to the power s, divided by s. Initially the integration path is to the right of one. Shift it leftwards. Whenever a singularity is crossed, a residue contributes to the result. A rigorous proof requires estimates to justify these operations and limits, but the geometry reveals where the terms originate.
 
 The pole of zeta gives the leading term, x. The nontrivial zeros give an infinite family of corrections. The trivial zeros and another contribution supply two smaller terms.
 
 This is the explicit formula, a modern version of the relationship Riemann discovered.
 
-Start with x. Subtract the sum, over every nontrivial zero rho, of x raised to rho divided by rho. Subtract the logarithm of two pi. And subtract one half of the logarithm of one minus one over x squared.
+Start with x. Subtract the sum, over every nontrivial zero rho, of x raised to rho divided by rho. Subtract the logarithm of two pi. And subtract one half of the logarithm of one minus one over x squared. Look at what the two sides of this equation are telling us.
 
 The zero sum must be taken in a prescribed symmetric limit. At a jump, the complete formula gives the midpoint between the values immediately before and after the jump.
 
@@ -333,7 +333,7 @@ A zero rho has a real part beta and an imaginary part gamma. Raising x to rho gi
 
 We know what that exponential does. It rotates.
 
-Combine a zero above the real axis with its conjugate below. Their imaginary contributions cancel, leaving a real oscillation. The imaginary coordinate gamma determines its frequency when we use the logarithm of x as our horizontal coordinate. The real coordinate beta determines how its amplitude grows.
+Combine a zero above the real axis with its conjugate below. Watch what happens to their vertical components. The imaginary contributions cancel, leaving a real oscillation. The imaginary coordinate gamma determines its frequency when we use the logarithm of x as our horizontal coordinate. The real coordinate beta determines how its amplitude grows.
 
 Picture the first few oscillations separately. One is a growing wave. Another oscillates more rapidly. A third has a different frequency and phase.
 
@@ -343,7 +343,7 @@ If you have seen a musical waveform broken into its component frequencies, this 
 
 Here the analogy is not exact. Our waves oscillate in logarithmic coordinates, their amplitudes vary, and the sum has a carefully defined limiting procedure.
 
-Now for the experiment promised at the beginning. On one side is our independently computed prime-power staircase. On the other side, start with the smooth leading term and the small correction terms. Add the first conjugate pair of zeros. The curve oscillates, but many details are missing. Try five pairs, then twenty. Watch for the places where the rises and plateaus become recognisable. With more pairs, the reconstruction can reveal finer features. Near a jump, it may overshoot. There is no guarantee of monotonic improvement at every point.
+Now for the experiment promised at the beginning. On one side is our independently computed prime-power staircase. On the other side, start with the smooth leading term and the small correction terms. Add the first conjugate pair of zeros. The curve oscillates, but many details are missing. Try five pairs. Now twenty. Watch for the places where the rises and plateaus become recognisable. With more pairs, the reconstruction can reveal finer features. Near a jump, it may overshoot. There is no guarantee of monotonic improvement at every point.
 
 The exact staircase was computed independently from the prime powers. The oscillating curve comes from the zeros. We are comparing two completely different mathematical descriptions of the same object.
 
@@ -351,7 +351,7 @@ In the infinite limit, with the midpoint convention, the explicit formula connec
 
 We can finally answer why one half matters.
 
-Focus on one fixed pair of zeros. If its real part is one half, the growth factor in its oscillation is the square root of x. Imagine, purely hypothetically, another zero with real part point eight. Its contribution would grow with x to the power point eight, faster than the square-root scale.
+Focus on one fixed pair of zeros. If its real part is one half, the growth factor in its oscillation is the square root of x. Imagine, purely hypothetically, another zero with real part point eight. Its contribution would grow with x to the power point eight, faster than the square-root scale. Let's compare those growth factors on the same axes.
 
 At a million, the square root is a thousand. A million raised to the power point eight is about sixty-three thousand. These are growth factors before accounting for coefficients and oscillations.
 
@@ -460,7 +460,7 @@ What makes the result remarkable is the range of mathematical worlds it brings t
 
 Every odd prime leaves remainder one or three when divided by four. Dirichlet L-functions allow us to encode distinctions of that kind using special arithmetic weights in an infinite series. Their own critical-line hypothesis is included in the November formal verification. Other, broader families of L-functions remain a distinct subject.
 
-There is one more surprise. Take twelve. Its positive divisors are one, two, three, four, six and twelve. Add them: twenty-eight. Now add the reciprocals of the integers from one to twelve. This is the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias found a criterion comparing the divisor sum with the harmonic number plus its exponential multiplied by its natural logarithm. For twelve the right-hand side is about 28 point 3. Twenty-eight is smaller. If the inequality holds for every positive integer, it is equivalent to RH. An inequality involving familiar arithmetic has the same logical content as the location of infinitely many complex zeros.
+There is one more surprise. Take twelve. Its positive divisors are one, two, three, four, six and twelve. Add them: twenty-eight. Now add the reciprocals of the integers from one to twelve. This is the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias found a criterion comparing the divisor sum with the harmonic number plus its exponential multiplied by its natural logarithm. For twelve the right-hand side is about twenty-eight point three. Twenty-eight is smaller. If the inequality holds for every positive integer, it is equivalent to RH. An inequality involving familiar arithmetic has the same logical content as the location of infinitely many complex zeros.
 
 In the twentieth century, researchers discovered that the statistical spacings between zeta zeros resemble the eigenvalue spacings of particular random matrices, objects that also arise in mathematical physics. Finite-field analogues of RH were established through deep results in algebraic geometry.
 
@@ -494,8 +494,8 @@ The primes never stopped being the numbers we met at the beginning. What changed
 ## Recording and QA (not spoken)
 
 - Visual identity: use the existing dark theme, gold prime highlights and critical line, blue function/complex geometry, and contrasting accents for wave layers. Reuse motifs across chapters, not other creators' exact branding. Source photos and manuscript assets require rights checks.
-- Confirm personal-name pronunciations before recording. Use natural pauses after equations; reserve deliberate silent visual holds for Euler's product, complex rotation and numerical reconstruction.
+- Confirm personal-name pronunciations before recording. Keep Andrew's approved voice speed. Follow pacing_plan.json for thought groups and purposeful mathematical demonstration budgets. Review audiovisual playback before locking durations.
 - Generate narration per chapter or approved internal beat, never the source notes. Timings must come from actual audio.
 - Verify exact prime counts and zero ordinates computationally before rendering. Validate the explicit formula against the weighted prime-power staircase.
 - Recheck dated proof/prize claims before recording and publication. A4 direct page returned an access error during recheck; indexed official dated statement was retrieved. D2, D3 and the CMI problem page were directly reopened in the latest revision; the shorter-proof records were checked in the preceding audit. No independent Lean replay is claimed.
-- Existing storyboard remains a legacy provisional 12-minute plan and must be replaced only in the storyboard stage. No new scene code or narration audio has been created.
+- The 41-scene storyboard and 40 handoffs currently describe the legacy Ava alignment. Preserve those assets until the new Andrew audio is generated and validated; retime rather than reuse stale cues. Production animations remain gated. The fixed shared outro is separate.

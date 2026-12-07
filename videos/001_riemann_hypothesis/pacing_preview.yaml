@@ -30,10 +30,10 @@ groups:
           seconds: 2.6
         - action: Let the viewer compare finite reconstruction and exact staircase.
           seconds: 1.2
-  - text: "A staircase begins to emerge. Its jumps mark prime numbers and their powers."
+  - text: "A staircase begins to emerge. This is only an approximation. The jumps in the exact staircase mark prime numbers and their powers."
     gap_after: explanation
     visual_intent: Hold the independent weighted staircase comparison.
-  - text: "Each wave comes from a zero of a function defined on the complex plane."
+  - text: "Each wave comes from a pair of conjugate zeros of a function defined on the complex plane."
     gap_after: concept
     visual_intent: Link one wave to one numerical zero pair.
   - text: "What could a wave possibly have to do with the number thirteen?"

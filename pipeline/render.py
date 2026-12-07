@@ -39,6 +39,8 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
     if len(matches) != 1:
         raise ValueError(f"Scene {scene_id} is not registered as renderable")
     scene = matches[0]
+    if manifest.get("narration_migration") == "pending" and scene.get("kind") != "diagnostic":
+        raise ValueError("Production rendering blocked until revised narration and storyboard are realigned")
     source = (root / scene["file"]).resolve()
     if not source.is_relative_to(root.resolve()) or not source.is_file():
         raise ValueError("Invalid scene source")
