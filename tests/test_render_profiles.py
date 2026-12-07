@@ -79,6 +79,7 @@ def test_render_command_uses_configured_resolution(monkeypatch, tmp_path):
         out = profile.media_dir(root, "s00", False)
         (out / "SmokeTest.mp4").touch()
     monkeypatch.setattr(module.subprocess, "run", fake_run)
+    monkeypatch.setattr(module, "normalize_video", lambda *args: False)
     assert module.render("001", "s00").is_file()
     assert captured[captured.index("-r")+1] == "3840,2160"
     assert captured[captured.index("--fps")+1] == "60"

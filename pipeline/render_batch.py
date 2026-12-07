@@ -10,6 +10,7 @@ import time
 
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render import render, positive_int
+from pipeline.normalize_render import validate_timing
 from pipeline.render_profiles import add_profile_arguments, load_profile
 from shared.narration.cache import write_json
 
@@ -44,6 +45,7 @@ def probe_profile(video, profile):
     if len(data["streams"]) != 1 or float(data["format"]["duration"]) <= 0:
         raise ValueError("Invalid rendered video")
     profile.validate_stream(data["streams"][0])
+    validate_timing(video, profile)
 
 
 def execute_jobs(scene_ids, workers, job):

@@ -7,6 +7,7 @@ import sys
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 from shared.core.theme import project_theme_path, load_theme
+from pipeline.normalize_render import normalize_video
 
 
 @contextmanager
@@ -65,6 +66,7 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
             with log_path.open("w", encoding="utf-8") as log:
                 subprocess.run(cmd, cwd=ROOT, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
         video = locate_video(out, scene["class"])
+        normalize_video(video, profile)
     print(f"Rendered: {video}")
     return video
 

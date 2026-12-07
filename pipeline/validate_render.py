@@ -5,6 +5,7 @@ import subprocess
 
 from pipeline.project import project_dir, read_yaml
 from pipeline.render import render
+from pipeline.normalize_render import validate_timing
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 
 
@@ -26,6 +27,7 @@ def validate_render(video_id, scene_id="s00", final=False, refresh=False, frames
     if len(streams) != 1 or duration <= 0 or min(streams[0]["width"], streams[0]["height"]) <= 0:
         raise ValueError("Invalid video stream or duration")
     profile.validate_stream(streams[0])
+    validate_timing(video, profile)
     subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(video),
                     "-map", "0:v:0", "-f", "null", "-"], check=True)
     stream = streams[0]

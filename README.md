@@ -100,3 +100,13 @@ python -m pipeline.render_batch 001 --all
 ```
 
 `--all` selects registered production scenes only, never diagnostics or unimplemented storyboard IDs. Explicit `--scenes` also accepts diagnostics. `--workers`, `--resolution` and `--fps` override settings for a single batch; the config remains unchanged. Eight 4K60 renderers may require substantial RAM/CPU and disk space; benchmark on the target machine and reduce workers if necessary. Single-scene commands remain supported. Parallel execution currently targets Fedora/Linux (POSIX file locks). Before making more scenes, inspect both visual calibration clips at preview and target resolution.
+
+## Exact frame-rate normalization
+
+Manim's concatenated MP4s may have tiny timestamp rounding errors despite rendering at the configured fps. The pipeline checks the packet presentation/decode grid and duration, and automatically remuxes only safe subframe discrepancies to exact CFR without re-encoding. It checks every encoded packet hash and frame order before replacing a file atomically. Larger drift, missing/duplicate frames, incorrect resolution, audio streams or changed payloads fail instead of being silently repaired. The existing validators still require exact fps. To repair already-rendered clips without re-rendering:
+
+```sh
+python -m pipeline.normalize_render 001 --scenes qa01 qa02 --preview
+```
+
+This works on the current selected profile. Use matching resolution/fps overrides if needed. No original narration or Manim partial caches are changed.
