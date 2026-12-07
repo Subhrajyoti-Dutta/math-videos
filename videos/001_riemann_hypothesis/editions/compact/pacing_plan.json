@@ -100,7 +100,7 @@
       ],
       "groups": [
         {
-          "text": "Two, three and five are prime: greater than one, divisible only by one and themselves. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens.",
+          "text": "Two and three are prime and so is five. Each is greater than one and divisible only by one and itself. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens.",
           "gap_after": "reveal",
           "visual_intent": "Grow successive integer rings with computed primes; Observe emerging diagonals",
           "visual_hold": {
@@ -146,7 +146,7 @@
       ],
       "groups": [
         {
-          "text": "Take sixty. Split it into four times fifteen, or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients?",
+          "text": "Take sixty. Split it into four times fifteen or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients?",
           "gap_after": "question",
           "during_speech": "Build roots and branches, leaving leaf alignment pending.",
           "visual_intent": "Complete the two factor trees; Slide equal leaves into alignment; Observe",
@@ -169,7 +169,7 @@
           }
         },
         {
-          "text": "Two, two, three and five, in either case. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.",
+          "text": "Both give two twos along with three and five. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.",
           "gap_after": "explanation",
           "during_speech": "Keep matching leaves visible.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -216,7 +216,7 @@
           "during_speech": "Construct N without revealing remainder."
         },
         {
-          "text": "One, every time. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.",
+          "text": "Always one. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.",
           "gap_after": "explanation",
           "visual_intent": "Show divisor q outside list.",
           "during_speech": "Reveal remainder one and existence of unlisted divisor."
@@ -244,7 +244,7 @@
       ],
       "groups": [
         {
-          "text": "Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common.",
+          "text": "Eleven and thirteen are two apart. Twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common.",
           "gap_after": "question",
           "visual_intent": "Align 722 through 726 with offsets 2 through 6; Allow viewer to notice divisibility pattern",
           "visual_hold": {
@@ -263,7 +263,7 @@
           "during_speech": "Place factorial offsets without marking their divisors."
         },
         {
-          "text": "Seven hundred and twenty-two is divisible by two; seven hundred and twenty-three by three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.",
+          "text": "Two divides seven hundred and twenty-two. Three divides seven hundred and twenty-three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.",
           "gap_after": "explanation",
           "visual_intent": "Connect each offset to its divisor.",
           "during_speech": "Connect each offset to its divisor."
@@ -305,7 +305,7 @@
           "during_speech": "Start with integer row and cursor."
         },
         {
-          "text": "This is pi of x, the number of primes at or below x. At ten, four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out to a million: seventy-eight thousand, four hundred and ninety-eight. From far away this staircase looks remarkably smooth.",
+          "text": "This is pi of x, the number of primes at or below x. At ten we count four. At a hundred we count twenty-five. At a thousand we count one hundred and sixty-eight. Zoom out to a million for seventy-eight thousand four hundred and ninety-eight. From far away this staircase looks remarkably smooth.",
           "gap_after": "reveal",
           "visual_intent": "Hold the large-scale staircase for observation",
           "visual_hold": {
@@ -406,7 +406,7 @@
           }
         },
         {
-          "text": "There it is again: the fluctuation, neither constant nor simply periodic. Where was this information stored?",
+          "text": "The fluctuation is back. It is neither constant nor simply periodic. Where was this information stored?",
           "gap_after": "question",
           "during_speech": "Hold the motivating residual question.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -435,7 +435,7 @@
       ],
       "groups": [
         {
-          "text": "Imagine walking halfway to a wall, then halfway again, and again. Does taking infinitely many steps mean travelling infinitely far?",
+          "text": "Imagine walking halfway to a wall and repeatedly halving the remaining distance. Does taking infinitely many steps mean travelling infinitely far?",
           "gap_after": "question",
           "during_speech": "Show first step; do not announce total.",
           "visual_intent": "Accumulate successive halving steps; Observe the bounded distance",
@@ -509,7 +509,7 @@
           "during_speech": "Show exact Basel identity."
         },
         {
-          "text": "At two it is about one point six four five. At three, one point two zero two. At four it is a little above one point zero eight. As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?",
+          "text": "At two it is about one point six four five. At three it is one point two zero two. At four it is a little above one point zero eight. As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?",
           "gap_after": "question",
           "visual_intent": "Trace the real curve.",
           "during_speech": "Trace the real curve."
@@ -557,7 +557,7 @@
           }
         },
         {
-          "text": "Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three, five, seven and every prime.",
+          "text": "Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three and five, then seven and every other prime.",
           "gap_after": "explanation",
           "during_speech": "Construct fractions with domain visible.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -585,7 +585,7 @@
       ],
       "groups": [
         {
-          "text": "Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s?",
+          "text": "Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s?",
           "gap_after": "question",
           "during_speech": "Show unselected rows and target.",
           "visual_intent": "Keep rows still; allow prediction without hints that reveal answer",
@@ -615,7 +615,7 @@
           }
         },
         {
-          "text": "Two, three and five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.",
+          "text": "Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.",
           "gap_after": "reveal",
           "during_speech": "Highlight 2,3,5; recall matched factor leaves from sixty, then transform choices into integer terms.",
           "visual_intent": "Arrange exponent choices into integer terms; Observe one-to-one relationship",
@@ -748,7 +748,7 @@
           }
         },
         {
-          "text": "A half turn. So multiplication by i is a ninety-degree rotation. Describe nonzero complex numbers by length and angle instead: polar coordinates. Multiplication multiplies lengths and adds angles.",
+          "text": "A half turn. So multiplication by i is a ninety-degree rotation. Describe nonzero complex numbers by length and angle. These are polar coordinates. Multiplication multiplies lengths and adds angles.",
           "gap_after": "explanation",
           "during_speech": "Transform Cartesian to polar labels.",
           "visual_intent": "Demonstrate multiplication by a complex factor",
@@ -836,7 +836,7 @@
       ],
       "groups": [
         {
-          "text": "Now let zeta's exponent be sigma plus i t. Each reciprocal power splits into a length, n to negative sigma, and a rotation, e to negative i t log n. Sigma controls size; t controls turning.",
+          "text": "Now let zeta's exponent be sigma plus i t. Each reciprocal power has length n to negative sigma. Its rotation factor is e to negative i t log n. Sigma controls size and t controls turning.",
           "gap_after": "concept",
           "during_speech": "Reveal magnitude and phase, preserving phasor geometry.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -953,7 +953,7 @@
           }
         },
         {
-          "text": "The series diverges; the fraction gives negative one. We have extended the function, not summed a divergent series. The identity theorem makes continuation unique: analytic functions agreeing on an open region agree throughout their common connected domain.",
+          "text": "The series diverges; the fraction gives negative one. We have extended the function, not summed a divergent series. The identity theorem makes continuation unique. Analytic functions agreeing on an open region agree throughout their common connected domain.",
           "gap_after": "explanation",
           "during_speech": "Keep divergent series and continued value distinct; mark z=1 excluded.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -1115,7 +1115,7 @@
           }
         },
         {
-          "text": "Their heights differ: about fourteen point one three, twenty-one point zero two, and twenty-five point zero one. Their real parts agree. One half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one.",
+          "text": "Their heights differ. About fourteen point one three for the first, twenty-one point zero two for the second and twenty-five point zero one for the third. Their real parts agree. One half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one.",
           "gap_after": "explanation",
           "during_speech": "Draw critical line after observed alignment; keep universal statement distinct from sample.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -1151,7 +1151,7 @@
       ],
       "groups": [
         {
-          "text": "Return to our prime staircase and change its rule. At two, four and eight, add the same amount, the natural logarithm of two. At three and nine, log three. At five and twenty-five, log five. What about six?",
+          "text": "Return to our prime staircase and change its rule. At two add the natural logarithm of two. Add it again at four and eight. Add log three at three and nine. Add log five at five and twenty-five. What about six?",
           "gap_after": "question",
           "during_speech": "Build weighted jumps as named, leave six pending.",
           "visual_intent": "Highlight six and its distinct prime factors; Allow prediction",
@@ -1245,7 +1245,7 @@
       ],
       "groups": [
         {
-          "text": "We want to count the weights up to x, not sum them all. Imagine a filter: indices smaller than x pass, larger ones do not; equality gets half weight. Complex integration implements that filter.",
+          "text": "We want to count the weights up to x, not sum them all. Imagine a filter. Indices smaller than x pass. Larger ones do not. Equality gets half weight. Complex integration implements that filter.",
           "gap_after": "explanation",
           "during_speech": "Show weighted indices and selection cursor.",
           "visual_intent": "Sweep filter and stop at equality; Read half weight",
@@ -1579,7 +1579,7 @@
       ],
       "groups": [
         {
-          "text": "Put a number on this. At a million the exact count is seventy-eight thousand, four hundred and ninety-eight; the conventional logarithmic integral is about seventy-eight thousand, six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x.",
+          "text": "Put a number on this. At a million the exact count is seventy-eight thousand four hundred and ninety-eight. The conventional logarithmic integral is about seventy-eight thousand six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x.",
           "gap_after": "explanation",
           "visual_intent": "Show exact values and common-scale bound.",
           "visual_hold": {
@@ -1979,38 +1979,38 @@
     }
   ],
   "summary": {
-    "words": 2929,
+    "words": 2961,
     "groups": 85,
     "scenes": 41,
     "legacy_paragraphs": 206,
     "visual_holds": 44,
     "minimum_gap_seconds": 189.6,
     "legacy_transition_seconds": 130.326,
-    "estimated_speech_seconds": 1139.422,
-    "conservative_runtime_estimate_seconds": 1484.895,
+    "estimated_speech_seconds": 1151.87,
+    "conservative_runtime_estimate_seconds": 1497.343,
     "chapter_summary": [
       {
         "id": "ch01",
         "scenes": 8,
-        "words": 592,
+        "words": 603,
         "gap_seconds": 40
       },
       {
         "id": "ch02",
         "scenes": 5,
-        "words": 371,
+        "words": 379,
         "gap_seconds": 27.3
       },
       {
         "id": "ch03",
         "scenes": 8,
-        "words": 518,
+        "words": 519,
         "gap_seconds": 33.8
       },
       {
         "id": "ch04",
         "scenes": 10,
-        "words": 827,
+        "words": 839,
         "gap_seconds": 63.6
       },
       {
@@ -2028,5 +2028,7 @@
     ]
   },
   "editorial_revision": 6,
-  "editorial_policy": "Original discovery-led teaching. Concrete examples and meaningful questions motivate formalism. Distinguish animation during speech from post-group visual phases. Minimum gaps include natural synthesized gaps. All mandatory visual information remains binding; measured timing pending. Final spoken-language pass: preserve conceptual dependencies, explain the meaning of readable equations rather than mechanically reciting symbols, and protect all substantive mathematical conditions and observation time."
+  "editorial_policy": "Original discovery-led teaching. Concrete examples and meaningful questions motivate formalism. Distinguish animation during speech from post-group visual phases. Minimum gaps include natural synthesized gaps. All mandatory visual information remains binding; measured timing pending. Final spoken-language pass: preserve conceptual dependencies, explain the meaning of readable equations rather than mechanically reciting symbols, and protect all substantive mathematical conditions and observation time.",
+  "delivery_revision": 1,
+  "delivery_review": "Targeted intra-group prosody wording review based on archived Andrew metadata; acoustic approval pending."
 }

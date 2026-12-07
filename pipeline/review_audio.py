@@ -26,6 +26,7 @@ from shared.narration.pacing import mix_music
 from shared.narration.music import load_music_settings
 
 ORIGINAL="Two, three and five are prime: greater than one, divisible only by one and themselves."
+REVISED="Two and three are prime and so is five. Each is greater than one and divisible only by one and itself."
 VARIANTS={
     "02_andrew_rephrased_list":"The numbers two, three, and five are prime numbers. They are greater than one and divisible only by one and themselves.",
     "03_andrew_conversational":"The numbers two and three are prime, and so is five. Each is greater than one and divisible only by one and itself.",
@@ -37,9 +38,10 @@ def sha(path):
 
 
 def alternatives(original):
-    if not original.startswith(ORIGINAL):
+    prefix=next((p for p in (ORIGINAL,REVISED) if original.startswith(p)),None)
+    if prefix is None:
         raise ValueError("The reviewed narration sentence has changed; update auditions explicitly")
-    return {name:replacement+original[len(ORIGINAL):] for name,replacement in VARIANTS.items()}
+    return {name:replacement+original[len(prefix):] for name,replacement in VARIANTS.items()}
 
 
 def original_group(bundle,group,destination):

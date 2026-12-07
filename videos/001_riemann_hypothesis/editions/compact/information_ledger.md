@@ -20,7 +20,7 @@ Legacy IDs: ch01_p006, ch01_p007, ch01_p008, ch01_p009, ch01_p010.
 
 **Required on screen:** 1 is neither prime nor composite; 4=2×2. Ulam spiral, crowded and empty regions, true integer coordinates.
 
-**Narrated:** Two, three and five are prime: greater than one, divisible only by one and themselves. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens. This is the Ulam spiral. Diagonal streaks, crowded regions, empty regions. Nothing was chosen at random. A simple rule creates an intricate pattern.
+**Narrated:** Two and three are prime and so is five. Each is greater than one and divisible only by one and itself. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens. This is the Ulam spiral. Diagonal streaks, crowded regions, empty regions. Nothing was chosen at random. A simple rule creates an intricate pattern.
 
 ## s03 — The atoms of multiplication
 
@@ -30,7 +30,7 @@ Legacy IDs: ch01_p011, ch01_p012, ch01_p013, ch01_p014.
 
 **Required on screen:** Show 4×15→(2×2)(3×5), 6×10→(2×3)(2×5); 60=2²×3×5.
 
-**Narrated:** Take sixty. Split it into four times fifteen, or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients? Two, two, three and five, in either case. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.
+**Narrated:** Take sixty. Split it into four times fifteen or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients? Both give two twos along with three and five. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.
 
 ## s04 — Euclid and the infinite supply
 
@@ -40,7 +40,7 @@ Legacy IDs: ch01_p015, ch01_p016, ch01_p017, ch01_p018, ch01_p019.
 
 **Required on screen:** N=∏p+1; N mod p=1 for every listed p; N need not be prime.
 
-**Narrated:** Could there be a largest prime? Euclid asks us to imagine a complete list. Multiply its primes together and add one. What remainder would division by any listed prime give? One, every time. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.
+**Narrated:** Could there be a largest prime? Euclid asks us to imagine a complete list. Multiply its primes together and add one. What remainder would division by any listed prime give? Always one. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.
 
 ## s05 — How large can a prime gap be?
 
@@ -50,7 +50,7 @@ Legacy IDs: ch01_p020, ch01_p021, ch01_p022, ch01_p023, ch01_p024.
 
 **Required on screen:** Show 6!=1×2×3×4×5×6=720; 722÷2, 723÷3, 724÷4, 725÷5, 726÷6; general n!+k, 2≤k≤n. Endpoints not assumed prime.
 
-**Narrated:** Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common. Seven hundred and twenty-two is divisible by two; seven hundred and twenty-three by three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.
+**Narrated:** Eleven and thirteen are two apart. Twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common. Two divides seven hundred and twenty-two. Three divides seven hundred and twenty-three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.
 
 ## s06 — The prime-counting staircase
 
@@ -60,7 +60,7 @@ Legacy IDs: ch01_p025, ch01_p026, ch01_p027, ch01_p028.
 
 **Required on screen:** π(x)=#{p≤x}; π(10)=4, π(100)=25, π(1000)=168, π(10⁶)=78,498. Right-continuous graph.
 
-**Narrated:** Maybe looking for the next prime is the wrong question. Instead, move along the integers and keep a running total. Every time we meet a prime, go up one step. This is pi of x, the number of primes at or below x. At ten, four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out to a million: seventy-eight thousand, four hundred and ninety-eight. From far away this staircase looks remarkably smooth.
+**Narrated:** Maybe looking for the next prime is the wrong question. Instead, move along the integers and keep a running total. Every time we meet a prime, go up one step. This is pi of x, the number of primes at or below x. At ten we count four. At a hundred we count twenty-five. At a thousand we count one hundred and sixty-eight. Zoom out to a million for seventy-eight thousand four hundred and ninety-eight. From far away this staircase looks remarkably smooth.
 
 ## s07 — Gauss, the trend and logarithmic integral
 
@@ -80,7 +80,7 @@ Legacy IDs: ch01_p033, ch01_p034, ch01_p035, ch01_p036.
 
 **Required on screen:** Use same x values and Li₂ convention; labeled signed residual, zero baseline.
 
-**Narrated:** We have not explained the irregularity. We have only hidden it by zooming out. Subtract the smooth estimate from the exact staircase and magnify what remains. There it is again: the fluctuation, neither constant nor simply periodic. Where was this information stored?
+**Narrated:** We have not explained the irregularity. We have only hidden it by zooming out. Subtract the smooth estimate from the exact staircase and magnify what remains. The fluctuation is back. It is neither constant nor simply periodic. Where was this information stored?
 
 ## s09 — When infinitely many terms converge
 
@@ -90,7 +90,7 @@ Legacy IDs: ch02_p001, ch02_p002, ch02_p003, ch02_p004, ch02_p005, ch02_p006.
 
 **Required on screen:** 1/2+1/4+…=1. Harmonic blocks (1/3+1/4)>1/2, terms 1/5…1/8≥1/2, etc. Infinite blocks imply divergence.
 
-**Narrated:** Imagine walking halfway to a wall, then halfway again, and again. Does taking infinitely many steps mean travelling infinitely far? The total approaches the original distance. But try one plus a half plus a third and so on. The terms shrink. Is that enough? Group one third with one quarter, then the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
+**Narrated:** Imagine walking halfway to a wall and repeatedly halving the remaining distance. Does taking infinitely many steps mean travelling infinitely far? The total approaches the original distance. But try one plus a half plus a third and so on. The terms shrink. Is that enough? Group one third with one quarter, then the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
 
 ## s10 — Euler's Basel problem and zeta
 
@@ -100,7 +100,7 @@ Legacy IDs: ch02_p007, ch02_p008, ch02_p009, ch02_p010, ch02_p011, ch02_p012, ch
 
 **Required on screen:** ζ(s)=∑n⁻ˢ for real s>1; first terms 1+1/4+1/9+1/16; ζ(2)≈1.645, ζ(3)≈1.202, ζ(4)≈1.0823. Basel illustration not a proof.
 
-**Narrated:** Square the denominators. Euler solved the Basel problem: the sum equals pi squared over six. Circles, hiding in reciprocal squares! Vary the exponent and we obtain the zeta function. At two it is about one point six four five. At three, one point two zero two. At four it is a little above one point zero eight. As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?
+**Narrated:** Square the denominators. Euler solved the Basel problem: the sum equals pi squared over six. Circles, hiding in reciprocal squares! Vary the exponent and we obtain the zeta function. At two it is about one point six four five. At three it is one point two zero two. At four it is a little above one point zero eight. As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?
 
 ## s11 — One geometric series per prime
 
@@ -110,7 +110,7 @@ Legacy IDs: ch02_p014, ch02_p015, ch02_p016, ch02_p017, ch02_p018, ch02_p019.
 
 **Required on screen:** 1,2,4,8,16,…; ∑r^k=1/(1−r) for |r|<1; r=p⁻ˢ. Show cancellation and domain.
 
-**Narrated:** Look just at powers of two, including one. Raise each to negative s. Each term is the previous one multiplied by two to negative s. Can we replace this entire row with a single expression? Multiply the row by its ratio and subtract. Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three, five, seven and every prime.
+**Narrated:** Look just at powers of two, including one. Raise each to negative s. Each term is the previous one multiplied by two to negative s. Can we replace this entire row with a single expression? Multiply the row by its ratio and subtract. Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three and five, then seven and every other prime.
 
 ## s12 — Build every integer exactly once
 
@@ -120,7 +120,7 @@ Legacy IDs: ch02_p020, ch02_p021, ch02_p022, ch02_p023, ch02_p024.
 
 **Required on screen:** Exponent tuples for 12 (2,1,0) and 30 (1,1,1); product of n⁻ˢ terms gives (product n)⁻ˢ; finite-row demonstration, infinite identity only after convergence.
 
-**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
+**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
 
 ## s13 — Euler's bridge
 
@@ -150,7 +150,7 @@ Legacy IDs: ch03_p005, ch03_p006, ch03_p007, ch03_p008, ch03_p009.
 
 **Required on screen:** 1,i,−1,−i cardinal positions, equal-unit axes; polar coordinates for nonzero numbers, r₁r₂ and θ₁+θ₂.
 
-**Narrated:** Put i one unit up. A complex number a plus i b has horizontal coordinate a and vertical coordinate b. Multiplying one by i turns it upwards. What happens if we do it again? A half turn. So multiplication by i is a ninety-degree rotation. Describe nonzero complex numbers by length and angle instead: polar coordinates. Multiplication multiplies lengths and adds angles. Algebra has become geometry. In particular, a rotating arrow can draw a wave.
+**Narrated:** Put i one unit up. A complex number a plus i b has horizontal coordinate a and vertical coordinate b. Multiplying one by i turns it upwards. What happens if we do it again? A half turn. So multiplication by i is a ninety-degree rotation. Describe nonzero complex numbers by length and angle. These are polar coordinates. Multiplication multiplies lengths and adds angles. Algebra has become geometry. In particular, a rotating arrow can draw a wave.
 
 ## s16 — Euler's rotating arrow
 
@@ -170,7 +170,7 @@ Legacy IDs: ch03_p014, ch03_p015, ch03_p016, ch03_p017.
 
 **Required on screen:** n⁻ˢ=exp(−s ln n)=n⁻σexp(−it ln n). At t=0 all arrows point right; sum at σ=2 is Basel value.
 
-**Narrated:** Now let zeta's exponent be sigma plus i t. Each reciprocal power splits into a length, n to negative sigma, and a rotation, e to negative i t log n. Sigma controls size; t controls turning. At sigma two, the n equals two arrow has length a quarter. Change t from zero to pi over twice log two. What changes? What stays fixed? Clockwise ninety degrees, with the same length. Other terms turn at different rates because their logarithms differ. Return t to zero, and all arrows point right; their sum at sigma two is the familiar Basel value.
+**Narrated:** Now let zeta's exponent be sigma plus i t. Each reciprocal power has length n to negative sigma. Its rotation factor is e to negative i t log n. Sigma controls size and t controls turning. At sigma two, the n equals two arrow has length a quarter. Change t from zero to pi over twice log two. What changes? What stays fixed? Clockwise ninety degrees, with the same length. Other terms turn at different rates because their logarithms differ. Return t to zero, and all arrows point right; their sum at sigma two is the familiar Basel value.
 
 ## s18 — From a complex sum to a map
 
@@ -190,7 +190,7 @@ Legacy IDs: ch03_p024, ch03_p025, ch03_p026, ch03_p027, ch03_p028, ch03_p029.
 
 **Required on screen:** |z|<1 equality; rational expression defined for z≠1; z=2 partial sums 1,3,7,15,…; identity theorem requires agreement on open set.
 
-**Narrated:** How can we go beyond a region where the original series works? One plus z plus z squared and so on equals one over one minus z inside the unit disk. At z equals two, what do the two expressions do? The series diverges; the fraction gives negative one. We have extended the function, not summed a divergent series. The identity theorem makes continuation unique: analytic functions agreeing on an open region agree throughout their common connected domain.
+**Narrated:** How can we go beyond a region where the original series works? One plus z plus z squared and so on equals one over one minus z inside the unit disk. At z equals two, what do the two expressions do? The series diverges; the fraction gives negative one. We have extended the function, not summed a divergent series. The identity theorem makes continuation unique. Analytic functions agreeing on an open region agree throughout their common connected domain.
 
 ## s20 — The alternating route beyond one
 
@@ -230,7 +230,7 @@ Legacy IDs: ch04_p005, ch04_p006, ch04_p007, ch04_p008, ch04_p009, ch04_p010, ch
 
 **Required on screen:** ρ≈1/2+14.1347i, 1/2+21.0220i, 1/2+25.0109i; strict critical strip, universal quantifier.
 
-**Narrated:** Every nontrivial zero lies strictly between real part zero and one. There are infinitely many. Let's plot the first three above the real axis. Look at their horizontal positions. Their heights differ: about fourteen point one three, twenty-one point zero two, and twenty-five point zero one. Their real parts agree. One half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one. A single exception, with reflected partners, would disprove it. Why would this vertical line tell us how closely a staircase follows a smooth curve?
+**Narrated:** Every nontrivial zero lies strictly between real part zero and one. There are infinitely many. Let's plot the first three above the real axis. Look at their horizontal positions. Their heights differ. About fourteen point one three for the first, twenty-one point zero two for the second and twenty-five point zero one for the third. Their real parts agree. One half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one. A single exception, with reflected partners, would disprove it. Why would this vertical line tell us how closely a staircase follows a smooth curve?
 
 ## s24 — The weighted prime-power staircase
 
@@ -240,7 +240,7 @@ Legacy IDs: ch04_p014, ch04_p015, ch04_p016, ch04_p017, ch04_p018, ch04_p019, ch
 
 **Required on screen:** Λ(p^k)=ln p, otherwise 0; k≥1. 3,9→ln3; 5,25→ln5. ψ(x)=∑n≤xΛ(n)∼x by PNT. Distinguish units from π.
 
-**Narrated:** Return to our prime staircase and change its rule. At two, four and eight, add the same amount, the natural logarithm of two. At three and nine, log three. At five and twenty-five, log five. What about six? Nothing. It is not a power of a single prime. These are von Mangoldt weights; their cumulative sum is Chebyshev's psi function. Its large-scale trend is simply x. Why this strange weighting?
+**Narrated:** Return to our prime staircase and change its rule. At two add the natural logarithm of two. Add it again at four and eight. Add log three at three and nine. Add log five at five and twenty-five. What about six? Nothing. It is not a power of a single prime. These are von Mangoldt weights; their cumulative sum is Chebyshev's psi function. Its large-scale trend is simply x. Why this strange weighting?
 
 ## s25 — The logarithmic derivative
 
@@ -260,7 +260,7 @@ Legacy IDs: ch04_p028, ch04_p029, ch04_p030.
 
 **Required on screen:** Perron integrand (−ζ′/ζ)x^s/s; c>1; x/n>1 passes, <1 excludes, =1 half. Orientation, finite contour, signs and limit caveat.
 
-**Narrated:** We want to count the weights up to x, not sum them all. Imagine a filter: indices smaller than x pass, larger ones do not; equality gets half weight. Complex integration implements that filter. Multiply our negative logarithmic derivative by x to s over s. Start the integration path to the right of one, then move it left. Watch the singularities it crosses. Each crossed singularity contributes a residue. The pole gives x; nontrivial zeros give corrections; trivial zeros and another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
+**Narrated:** We want to count the weights up to x, not sum them all. Imagine a filter. Indices smaller than x pass. Larger ones do not. Equality gets half weight. Complex integration implements that filter. Multiply our negative logarithmic derivative by x to s over s. Start the integration path to the right of one, then move it left. Watch the singularities it crosses. Each crossed singularity contributes a residue. The pole gives x; nontrivial zeros give corrections; trivial zeros and another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
 
 ## s27 — The explicit formula, term by term
 
@@ -310,7 +310,7 @@ Legacy IDs: ch04_p051, ch04_p052, ch04_p053, ch04_p054, ch04_p055.
 
 **Required on screen:** Exact li(10⁶)≈78627.549159; |error|≈129.549159; bound √x ln x/(8π)≈549.701699 for x≥2657 under RH. Distinguish li from Li₂ by li(2). ψ(x)−x=O(√x ln²x).
 
-**Narrated:** Put a number on this. At a million the exact count is seventy-eight thousand, four hundred and ninety-eight; the conventional logarithmic integral is about seventy-eight thousand, six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x. The weighted staircase likewise has error big O of square root x times log squared x. The geometry of zeros controls arithmetic fluctuations.
+**Narrated:** Put a number on this. At a million the exact count is seventy-eight thousand four hundred and ninety-eight. The conventional logarithmic integral is about seventy-eight thousand six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x. The weighted staircase likewise has error big O of square root x times log squared x. The geometry of zeros controls arithmetic fluctuations.
 
 ## s32 — From 1859 to partial progress
 

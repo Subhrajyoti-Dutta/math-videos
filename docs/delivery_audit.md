@@ -1,0 +1,5 @@
+# Full narration delivery audit
+
+Run `python -m pipeline.audit_delivery 001 --clips` from the repository root before and after regeneration. By default uses the current compact bundle locator. Use `--bundle PATH` to audit an archived bundle regardless of source revision, or `--metadata-only` without audio. Verifies the waveform PCM checksum, records word-gap candidates and actual quiet RMS windows, and optionally exports flagged full thought groups. Reports are written under each bundle's ignored delivery_audit/ folder. Compare reports and listen; punctuation-aware thresholds are heuristics, not an automatic acceptance gate. Never trim silence based only on approximate provider offsets.
+
+For the targeted delivery revision, use the existing cached compact synthesis and validate_all compact-audio / compact-timing stages; do not force regeneration or use the legacy narration. Review the resulting runtime and visual holds before rendering. Keep the approved -8% rate, -5Hz pitch and actual Andrew ShortName.

@@ -230,3 +230,8 @@ The exact user reference is the 2016 zeta scene at https://github.com/3b1b/video
 ## Motion quality gate
 
 Owner requires continuous purposeful object morphs; use a clean smooth crossfade when direct transformation is unavailable or misleading. Do not add a visible new mobject in the middle of a shot without animation, duplicate original geometry under a moving object, or let fixed stroke widths dominate tiny scaled shapes. Register each significant transition using `CompactPrototype.review_motion(clock,name,start_frame)` immediately after its scheduled window. `preview_compact` now extracts exact decoded frames before, during and after each window into named `sXX_motion_*.png` contact sheets, with full-resolution samples in their folders. These are review aids; full-speed audiovisual playback remains mandatory. Preserve measured timing and canonical anchor identity. No claim of smoothness from matching endpoint pixels alone.
+
+
+## Narration delivery revision 1 (2026-12-07)
+
+Owner requested a full-track review of awkward intra-sentence gaps before regenerating. Archived compact Andrew metadata covered all 85 groups, 2,920 provider words and 2,835 within-group intervals; 29 exceeded 400 ms, including normal sentence pauses. Targeted wording edits focus on lists, abbreviated counts and formula phrasing, without altering the voice, speech rate, planned holds, scene IDs or semantic cue phrases. Provider timings are estimates; actual acoustic naturalness has not been verified. New audio and timing must be generated and rechecked locally; keep previous bundles. No paid provider switch or automatic speech editing. See editions/compact/delivery_review.md in video 001. Dated proof and prize claims remain inherited and require separate verification.
