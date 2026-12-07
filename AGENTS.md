@@ -15,6 +15,7 @@ Create clear, intuitive, original mathematics videos efficiently. Use Manim Comm
 - Regenerate only affected outputs once caching is implemented; preserve unrelated files and scene IDs.
 - Never commit secrets, raw/generated narration, media renders, temporary files or unlicensed assets. Use .env.example for variable names only.
 - Update docs and tests when changing shared APIs. Keep every video independently reproducible.
+- Persist every repeatable validation as a runnable Python module or regression test; do not require users to paste ad hoc Python heredocs. Use pipeline.validate_all for local stage reports. Keep generated reports local.
 - Report actual tests, renders, limitations and decisions. Do not mark unfinished stages complete.
 
 ## Project lifecycle

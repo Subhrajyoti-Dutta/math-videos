@@ -34,3 +34,15 @@ FFmpeg decodes MP3 segments to 24 kHz mono PCM WAV for sample-counted assembly, 
 Generated output remains in the ignored `audio/` directory, including timestamps. The tracked root `timestamps.json` remains a pending planning placeholder until storyboard alignment. Full generation rebuilds the global timeline; chapter-only generation leaves it unchanged, and the script/settings hashes identify stale outputs. A failed generation must be rerun before using the combined timeline. Internet access, FFmpeg and a functioning Edge speech service are required. No Azure or ElevenLabs key is used. Edge TTS is an unofficial client; verify Microsoft service terms for intended publishing use.
 
 Offline regression tests exercise parsing, caching and sample-counted assembly with a fake provider. They do not prove live service availability. Listen to the real preview locally before committing to full generation.
+
+## Saved validation commands
+
+Run from the root with the existing virtual environment active:
+
+```sh
+python -m pipeline.validate_all 001
+python -m pipeline.validate_all 001 --stage narration
+python -m pipeline.validate_all 001 --stage render --scene s00 --frames
+```
+
+The full command checks environment (including configured font and MathTex), project manifests, script/source IDs, regression tests, an existing preview, and generated narration. Use `--stage environment`, `project`, `content`, `tests`, `render`, or `narration` for individual checks. Add `--render` only to explicitly generate a fresh preview; `--frames` extracts files for manual review. All stages report failures with nonzero exit codes. A full run before media generation is expected to fail on missing media. Local reports are saved to `videos/<project>/qa/generated/validation_report.json` (ignored by Git). Each validator is also directly runnable as `python -m pipeline.validate_environment`, `python -m pipeline.validate_content 001`, `python -m pipeline.validate_render 001 --scene s00`, or `python -m pipeline.validate_narration 001`. Narration checks require the original local segment cache and compare PCM data, timestamps, current script/settings hashes and durations. No TTS request is sent. Structural checks do not replace listening, visual review or source-content verification. A legacy provisional storyboard mismatch is a warning until storyboard production.

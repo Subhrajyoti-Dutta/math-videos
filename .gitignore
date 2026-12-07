@@ -27,3 +27,6 @@ videos/*/publishing/thumbnail.png
 *.mov
 *.wav
 *.mp3
+
+# Local validation reports and extracted QA frames
+videos/*/qa/generated/

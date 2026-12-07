@@ -51,3 +51,15 @@ Chapter audio: `audio/ch01/narration.wav`; full narration: `audio/narration_full
 Actual global word-boundary metadata: `audio/timestamps.json` (local and ignored).
 Voice defaults: [config/narration.yaml](config/narration.yaml).
 See [docs/workflow.md](docs/workflow.md) for caching, timing caveats and service requirements.
+
+## Saved validation commands
+
+Run from the root with the existing virtual environment active:
+
+```sh
+python -m pipeline.validate_all 001
+python -m pipeline.validate_all 001 --stage narration
+python -m pipeline.validate_all 001 --stage render --scene s00 --frames
+```
+
+The full command checks environment (including configured font and MathTex), project manifests, script/source IDs, regression tests, an existing preview, and generated narration. Use `--stage environment`, `project`, `content`, `tests`, `render`, or `narration` for individual checks. Add `--render` only to explicitly generate a fresh preview; `--frames` extracts files for manual review. All stages report failures with nonzero exit codes. A full run before media generation is expected to fail on missing media. Local reports are saved to `videos/<project>/qa/generated/validation_report.json` (ignored by Git). Each validator is also directly runnable as `python -m pipeline.validate_environment`, `python -m pipeline.validate_content 001`, `python -m pipeline.validate_render 001 --scene s00`, or `python -m pipeline.validate_narration 001`. Narration checks require the original local segment cache and compare PCM data, timestamps, current script/settings hashes and durations. No TTS request is sent. Structural checks do not replace listening, visual review or source-content verification. A legacy provisional storyboard mismatch is a warning until storyboard production.

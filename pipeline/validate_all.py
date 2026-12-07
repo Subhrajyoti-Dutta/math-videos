@@ -1,0 +1,48 @@
+"""Run saved checks, with a durable local QA report. No audio or video regeneration by default."""
+import argparse
+from datetime import datetime, timezone
+import subprocess
+import sys
+
+from pipeline.project import ROOT, project_dir
+from shared.narration.cache import write_json
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video_id")
+    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration"), default="all")
+    parser.add_argument("--scene", default="s00")
+    parser.add_argument("--render", action="store_true", help="Render selected scene before checking")
+    parser.add_argument("--frames", action="store_true", help="Extract preview frames for manual QA")
+    args = parser.parse_args()
+    root = project_dir(args.video_id)
+    out = root / "qa" / "generated"
+    out.mkdir(parents=True, exist_ok=True)
+    commands = {
+        "environment": ["-m", "pipeline.validate_environment"],
+        "project": ["-m", "pipeline.validate", args.video_id],
+        "content": ["-m", "pipeline.validate_content", args.video_id],
+        "tests": ["-m", "pytest", "-q"],
+        "render": ["-m", "pipeline.validate_render", args.video_id, "--scene", args.scene] + (["--render"] if args.render else []) + (["--frames"] if args.frames else []),
+        "narration": ["-m", "pipeline.validate_narration", args.video_id],
+    }
+    results = []
+    for stage, cmd in commands.items():
+        if args.stage not in ("all", stage):
+            continue
+        print(f"\n=== {stage.upper()} ===", flush=True)
+        result = subprocess.run([sys.executable, *cmd], cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        print(result.stdout, end="")
+        results.append({"stage": stage, "exit_code": result.returncode, "output": result.stdout})
+    report = {"video_id": args.video_id, "checked_at": datetime.now(timezone.utc).isoformat(),
+              "checks": results, "passed": all(r["exit_code"] == 0 for r in results)}
+    path = out / "validation_report.json"
+    write_json(path, report)
+    print("\n" + "\n".join(f"{r['stage']}: {'PASS' if r['exit_code'] == 0 else 'FAIL'}" for r in results))
+    print(f"Local report: {path}")
+    return 0 if report["passed"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
