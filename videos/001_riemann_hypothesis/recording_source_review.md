@@ -12,3 +12,7 @@ Reviewed for the revised narration before Andrew synthesis. The existing source 
 - D5: https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ directly retrieved; human-readable explanation explicitly incomplete.
 
 Do not infer prize adjudication from machine checks. Recheck all dated claims immediately before publication. No fresh independent verification of every historical claim or original proof is claimed.
+
+## Compact revision 6 recheck (2026-12-07)
+
+Directly revisited A2 (Clay Active label), D2 (Nov 21 Lean/Mathlib joint statement), D3 (MIT original verification and counts), D4 (MIT shorter proof and Dirichlet scope). These sources support the corresponding attributed statements. A4 and direct arXiv pages C4/C5 could not be retrieved on this recheck; previous audit notes remain the basis for those passages, not a fresh primary verification. No independent proof replay was performed. Before publication resolve these direct-source limitations or revise the affected statements. The recording acknowledgement permits an internal review candidate, not publication approval.

@@ -12,7 +12,7 @@ from shared.narration.cache import write_json
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration", "storyboard", "math", "timing", "pacing", "andrew"), default="all")
+    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration", "storyboard", "math", "timing", "pacing", "andrew", "compact", "compact-audio"), default="all")
     parser.add_argument("--scene", default="s00")
     parser.add_argument("--render", action="store_true", help="Render selected scene before checking")
     parser.add_argument("--frames", action="store_true", help="Extract preview frames for manual QA")
@@ -53,6 +53,10 @@ def main():
         commands["pacing"] = ["-m", "pipeline.validate_pacing_plan", args.video_id]
     if args.stage == "andrew":
         commands["andrew"] = ["-m", "pipeline.generate_paced_narration", args.video_id, "--validate"]
+    if (root/"editions/compact/pacing_plan.json").is_file():
+        commands["compact"] = ["-m", "pipeline.validate_compact_edition", args.video_id]
+    if args.stage == "compact-audio":
+        commands["compact-audio"] = ["-m", "pipeline.generate_paced_narration", args.video_id, "--edition", "compact", "--validate"]
     results = []
     for stage, cmd in commands.items():
         if args.stage not in ("all", stage):

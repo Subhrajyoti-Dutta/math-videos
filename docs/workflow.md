@@ -184,3 +184,7 @@ The owner has selected a 20–25 minute target. Use editions/compact/ as the nex
 ## Discovery-led compact editorial pass 5
 
 Read the compact edition teaching_review.md as well as script.md, pacing_plan.json and information_ledger.md. A group's during_speech direction is distinct from its post-group visual hold. Preserve genuine prediction time, original recurring motifs, rigorous conditions and named anchor handoffs. Scene-specific music directions are proposals only. The validator checks structure, not audience comprehension. Measure new speech, author actual word cues and review real audiovisual prototypes before locking runtime.
+
+## Compact Andrew audio generation
+
+Run `python -m pipeline.generate_paced_narration 001 --edition compact --acknowledge-source-review`, followed by `python -m pipeline.validate_all 001 --stage compact-audio`. No dependencies added. Explicit edition identity, separate cache and locator under audio/andrew_compact/ prevent mixing the full and compact scripts. Matching prior cache entries are copied for reuse. The review report uses actual sample counts and words, preserves the legacy transition and ending reserves as provisional budgets, and includes the proposed outro in the runtime comparison. It is not the final storyboard or cue authoring. Read recording_source_review.md, and review the measured report before moving to the compact storyboard stage.

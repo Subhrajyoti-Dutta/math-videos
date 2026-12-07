@@ -21,14 +21,29 @@ from shared.narration.edge_provider import synthesize
 from shared.narration.pacing import pause_plan, gap_frames
 
 
-def inputs(root, voice, provider_version):
+def edition_paths(root, edition):
+    if edition == "full":
+        return root, root/"audio/andrew"
+    if edition == "compact":
+        return root/"editions/compact", root/"audio/andrew_compact"
+    raise ValueError(f"Unknown narration edition: {edition}")
+
+
+def inputs(root, voice, provider_version, *, edition="full"):
     config=read_yaml(ROOT/"config/pacing.yaml")
-    plan=json.loads((root/"pacing_plan.json").read_text())
-    validate_plan(root,plan)
+    folder,_=edition_paths(root,edition)
+    plan=json.loads((folder/"pacing_plan.json").read_text())
+    if edition == "compact":
+        from pipeline.validate_compact_edition import validate_compact
+        validate_compact(root)
+    else:
+        validate_plan(root,plan)
     settings=dict(load_settings(),voice=voice,pitch=config["pitch"],rate=config["rate"],volume=config["volume"])
-    identity={"script_hash":fingerprint((root/"script.md").read_text()),
+    identity={"script_hash":fingerprint((folder/"script.md").read_text()),
               "plan_hash":fingerprint(plan),"settings_hash":fingerprint({"settings":settings,"provider_version":provider_version}),
               "config_hash":fingerprint(config),"voice":voice,"provider_version":provider_version}
+    if edition == "compact":
+        identity["edition"]="compact"
     return plan,config,settings,identity
 
 
@@ -80,7 +95,7 @@ def write_assembled(folder, rows, cached, identity, cache_dir):
     for i,c in enumerate(chapters):
         end=chapters[i+1]["start"] if i+1<len(chapters) else cursor/SAMPLE_RATE
         c["duration"]=end-c["start"]
-    result={"schema":2,"status":"generated","scope":"full","identity":identity,
+    result={"schema":2,"status":"generated","scope":identity.get("edition","full"),"identity":identity,
             "script_hash":identity["script_hash"],"settings_hash":identity["settings_hash"],
             "duration_seconds":cursor/SAMPLE_RATE,"frames":cursor,"speech_pcm_frames":speech_frames,
             "inserted_silence_frames":cursor-speech_frames,"trailing_frames":extra,
@@ -98,14 +113,16 @@ def pcm_digest(path):
     return h.hexdigest()
 
 
-def validate_bundle(root,folder,cache_dir=None):
+def validate_bundle(root,folder,cache_dir=None,*,edition="full"):
     data=json.loads((folder/"timestamps.json").read_text())
     ident=data["identity"]
-    plan,config,settings,expected=inputs(root,ident["voice"],ident["provider_version"])
+    plan,config,settings,expected=inputs(root,ident["voice"],ident["provider_version"],edition=edition)
+    if data["scope"]!=edition:
+        raise ValueError("Narration edition mismatch")
     if ident!=expected or ident["voice"] not in config["allowed_voices"]:
         raise ValueError("Stale paced narration identity")
     rows=group_rows(plan,config)
-    cache_dir=cache_dir or root/"audio/andrew/.cache"
+    cache_dir=cache_dir or edition_paths(root,edition)[1]/".cache"
     if len(rows)!=len(data["groups"]) or data["schema"]!=2:
         raise ValueError("Thought group coverage mismatch")
     digest=sha256();cursor=0;speech=0;previous=None;segmap={}
@@ -145,10 +162,10 @@ def validate_bundle(root,folder,cache_dir=None):
     return data
 
 
-async def generate(root,voice,provider_version,*,force=False,provider=synthesize):
-    plan,config,settings,identity=inputs(root,voice,provider_version)
+async def generate(root,voice,provider_version,*,force=False,provider=synthesize,edition="full"):
+    plan,config,settings,identity=inputs(root,voice,provider_version,edition=edition)
     rows=group_rows(plan,config)
-    parent=root/"audio/andrew";parent.mkdir(parents=True,exist_ok=True)
+    parent=edition_paths(root,edition)[1];parent.mkdir(parents=True,exist_ok=True)
     cache_dir=parent/".cache"
     with output_lock(parent):
         folder=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
@@ -159,22 +176,26 @@ async def generate(root,voice,provider_version,*,force=False,provider=synthesize
             key=fingerprint({"schema":1,"provider_version":provider_version,"text":g["text"],
                              "voice":voice,"pitch":settings["pitch"],"rate":settings["rate"],"volume":settings["volume"],
                              "boundary":"WordBoundary","sample_rate":SAMPLE_RATE})
-            preview=root/"audio/pacing_preview/.cache"/key
-            if preview.is_dir() and not (cache_dir/key).exists() and not force:
-                shutil.copytree(preview,cache_dir/key)
+            sources=[root/"audio/pacing_preview/.cache"/key]
+            if edition=="compact":
+                sources.insert(0,root/"audio/andrew/.cache"/key)
+            for source in sources:
+                if source.is_dir() and not (cache_dir/key).exists() and not force:
+                    shutil.copytree(source,cache_dir/key)
+                    break
             key,path,_,saved,hit=await cached_segment(g["text"],settings,cache_dir,provider_version,provider,force)
             cached.append((key,path,saved))
             print(f"{j}/{len(rows)} {s['segment_id']}_g{i:02d}: {'cached' if hit else 'generated'}",flush=True)
         write_assembled(folder,rows,cached,identity,cache_dir)
-        validate_bundle(root,folder,cache_dir)
+        validate_bundle(root,folder,cache_dir,edition=edition)
         # Promote a locator only after independent validation.
         write_json(parent/"latest.json",{"folder":folder.name,"identity":identity})
     print(f"New audio: {folder/'narration_full.wav'}")
     return folder
 
 
-def latest(root):
-    parent=root/"audio/andrew"
+def latest(root,*,edition="full"):
+    parent=edition_paths(root,edition)[1]
     name=json.loads((parent/"latest.json").read_text())["folder"]
     path=parent/name
     if path.parent!=parent or not name.startswith("review-") or not path.is_dir():
@@ -186,17 +207,25 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
     parser.add_argument("--voice",help="Exact approved Andrew ShortName if audition report unavailable")
+    parser.add_argument("--edition",choices=("full","compact"),default="full")
     parser.add_argument("--force",action="store_true")
     parser.add_argument("--validate",action="store_true")
     parser.add_argument("--acknowledge-source-review",action="store_true",
                         help="Acknowledge dated-claim review and remaining direct-source access limitations")
     args=parser.parse_args();root=project_dir(args.video_id)
     if args.validate:
-        validate_bundle(root,latest(root));return
+        data=validate_bundle(root,latest(root,edition=args.edition),edition=args.edition)
+        if args.edition=="compact":
+            from pipeline.compact_audio_review import review
+            review(root,latest(root,edition=args.edition),data)
+        return
     if not args.acknowledge_source_review:
         parser.error("Read the dated source review first; pass --acknowledge-source-review to generate")
     voice=resolve_voice(root,read_yaml(ROOT/"config/pacing.yaml"),args.voice)
-    asyncio.run(generate(root,voice,version("edge-tts"),force=args.force))
+    folder=asyncio.run(generate(root,voice,version("edge-tts"),force=args.force,edition=args.edition))
+    if args.edition=="compact":
+        from pipeline.compact_audio_review import review
+        review(root,folder,validate_bundle(root,folder,edition="compact"))
 
 
 if __name__=="__main__":

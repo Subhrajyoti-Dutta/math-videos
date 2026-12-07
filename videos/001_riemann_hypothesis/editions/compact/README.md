@@ -8,3 +8,12 @@ The owner requested 20–25 minutes including the shared outro, without losing s
 - Read teaching_review.md and information_ledger.md. Required on-screen information is binding; preserve all mathematical conditions and source-linked historical details. Structural mapping is not a guarantee of complete information equivalence.
 - Dated claims are inherited, not newly verified. Review recording_source_review.md and recheck before recording/release; A4 direct access previously unresolved.
 - Validate with python -m pipeline.validate_compact_edition 001. Next: compact-specific synthesis and measured retiming; do not reuse old narration or cue times. Preserve all earlier audio and source files.
+
+## Generate the compact audio review candidate
+
+```sh
+python -m pipeline.generate_paced_narration 001 --edition compact --acknowledge-source-review
+python -m pipeline.validate_all 001 --stage compact-audio
+```
+
+Uses the approved local Andrew audition and unchanged pitch/rate. Audio goes into audio/andrew_compact/review-*/; matching full-edition/preview cache entries are copied, not modified. The full audio remains intact. Review compact_review.json: actual PCM duration, editorial gaps, contiguous source slices, estimated total including preserved transition reserve and proposed outro, and any visual hold shortfalls. This is not a production storyboard. New measured word cues, shot windows, actual visual readability, music and outro approval remain subsequent stages. Acknowledgement refers to recording_source_review.md and its unresolved sources; internal review only.
