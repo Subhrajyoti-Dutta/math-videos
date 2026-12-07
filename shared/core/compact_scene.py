@@ -26,18 +26,26 @@ class CompactPrototype(MovingMathScene):
         self.arrays,_,_=load_bundle(root)
         clock=SceneClock(self,compile_scene(self.entry,transition,int(config.frame_rate)))
         self.layout_checks=[]
+        self.motion_checks=[]
         self.animate_timed(clock)
         clock.finish()
-        if not self.layout_checks:
-            raise ValueError('No registered layout review checkpoints')
+        if not self.layout_checks or not self.motion_checks:
+            raise ValueError('Missing layout or motion review checkpoints')
         write_json(Path(os.environ['MATH_VIDEO_RENDER_DIR'])/'layout_report.json',
-                   {'typography':typography_identity(self.theme),'checks':self.layout_checks})
+                   {'typography':typography_identity(self.theme),'checks':self.layout_checks,'motion_checks':self.motion_checks})
 
     def check_layout(self,clock,name,**objects):
         if not name.replace('_','').isalnum() or any(c['name']==name for c in self.layout_checks):
             raise ValueError('Invalid or duplicate layout checkpoint')
         regions=check_regions(objects,margin=self.theme['safe_margin_fraction'])
         self.layout_checks.append({'name':name,'frame':clock.cursor,'regions':regions})
+
+    def review_motion(self,clock,name,start):
+        if not name.replace('_','').isalnum() or any(m["name"]==name for m in self.motion_checks):
+            raise ValueError("Invalid or duplicate motion review name")
+        if type(start) is not int or not 0<=start<clock.cursor<=clock.schedule.frames:
+            raise ValueError("Invalid review motion window")
+        self.motion_checks.append({"name":name,"start_frame":start,"end_frame":clock.cursor})
 
     def cue(self,index):
         return f"{self.entry['beats'][0]['segment_id']}:cue:{index}"

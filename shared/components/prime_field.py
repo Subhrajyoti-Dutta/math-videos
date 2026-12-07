@@ -59,3 +59,29 @@ def ulam_display(xy,mask,center):
     check_regions({"heading":heading,"field":field,"legend":legend},
                   margin=theme["safe_margin_fraction"],gap=.018)
     return field,heading,legend,spacing
+
+
+
+def split_prime_field(xy,mask,center,spacing,color,selected):
+    """Keep selected real cells independently movable, with no duplicate dots."""
+    xy=np.asarray(xy)
+    mask=np.asarray(mask,dtype=bool)
+    ids=tuple(selected)
+    if len(set(ids))!=len(ids) or any(type(n) is not int or not 1<=n<=len(xy) or not mask[n-1] for n in ids):
+        raise ValueError("Selected cells must be distinct actual primes")
+    remaining=mask.copy()
+    cells={}
+    for n in ids:
+        only=np.zeros(len(xy),dtype=bool)
+        only[n-1]=True
+        cells[n]=prime_field(xy,only,center,spacing,color)
+        remaining[n-1]=False
+    return prime_field(xy,remaining,center,spacing,color),cells
+
+
+def neutral_cell(xy,n,center,spacing,color):
+    """A deliberately neutral marker for a non-prime location, not a prime dot."""
+    xy=np.asarray(xy)
+    if type(n) is not int or not 1<=n<=len(xy):
+        raise ValueError("Integer marker outside field")
+    return prime_field(xy[n-1:n],np.array([True]),center,spacing,color)

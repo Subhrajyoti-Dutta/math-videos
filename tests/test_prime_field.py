@@ -36,3 +36,26 @@ def test_full_101_square_with_actual_heading_and_legend(monkeypatch):
     assert len(points)==int(mask.sum())
     np.testing.assert_allclose((points.max(axis=1)+points.min(axis=1))/2,
         np.column_stack((xy[mask]*spacing,np.zeros(mask.sum())))+center,atol=1e-10)
+
+
+
+def test_extracted_cells_are_not_duplicated():
+    from shared.components.prime_field import split_prime_field,neutral_cell,square_paths
+    from shared.mathematics.number_theory import ulam_coordinates,primes_up_to
+    import pytest
+    xy=np.asarray(ulam_coordinates(101**2))
+    mask=np.isin(np.arange(1,len(xy)+1),primes_up_to(len(xy)))
+    center=np.array([0.,-.25,0.])
+    spacing=.05
+    rest,cells=split_prime_field(xy,mask,center,spacing,"#F4C66A",(2,3,5))
+    remaining=mask.copy()
+    remaining[[1,2,4]]=False
+    np.testing.assert_allclose(rest.get_points(),square_paths(xy[remaining],center,spacing))
+    for n,cell in cells.items():
+        np.testing.assert_allclose(cell.get_points(),square_paths(xy[n-1:n],center,spacing))
+        assert cell.get_stroke_width()==0
+    assert not mask[59]
+    neutral=neutral_cell(xy,60,center,spacing,"#9CA9B8")
+    np.testing.assert_allclose(neutral.get_points(),square_paths(xy[59:60],center,spacing))
+    with pytest.raises(ValueError,match="actual primes"):
+        split_prime_field(xy,mask,center,spacing,"#F4C66A",(60,))

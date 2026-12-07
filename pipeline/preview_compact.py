@@ -20,6 +20,7 @@ from pipeline.render_profiles import load_profile,add_profile_arguments,locate_v
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
 from pipeline.render_progress import run_logged
+from pipeline.motion_review import contact_sheet
 from shared.core.theme import load_theme,typography_identity
 from pipeline.normalize_render import normalize_video,probe,inspect
 from pipeline.timing_plan import verify_report
@@ -63,7 +64,7 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
             info=probe(clip)
             inspect(info,profile,exact=True)
             layout=json.loads((folder/"layout_report.json").read_text())
-            if layout["typography"]!=font or not layout["checks"]:
+            if layout["typography"]!=font or not layout["checks"] or not layout["motion_checks"]:
                 raise ValueError("Missing or inconsistent typography/layout audit")
             if len(info["packets"])!=schedule.frames:
                 raise ValueError("Encoded frame count mismatch")
@@ -192,12 +193,18 @@ def main():
                 "-frames:v","1",str(path)],check=True)
             if not path.is_file():
                 raise ValueError(f"Missing layout checkpoint {path}")
-    report={"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
+    print("Extracting motion review contact sheets...",flush=True)
+    motion_reviews=[]
+    for result in results:
+        sid=result["scene"]
+        for window in result["layout"]["motion_checks"]:
+            motion_reviews.append(dict(scene_id=sid,**contact_sheet(result["video"],out,sid,window,profile,schedule[sid].frames)))
+    report={"motion_reviews":motion_reviews,"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
         "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
         "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
         "credits":f"{track['title']} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpt, fades and volume adjustments.",
         "files":{name:sha(out/name) for name in ("connected_silent.mp4","01_voice_only.mp4","02_with_music.mp4","voice.wav","mix.wav")},
-        "limitations":"Structural, numerical, frame and boundary checks only. Human visual/audio playback, information coverage, dated source review and full production approval outstanding."}
+        "limitations":"Structural, numerical, frame and boundary checks only. Contact sheets sample actual motion; full-speed playback is mandatory to approve smoothness. Information coverage, dated source review and full production approval outstanding."}
     write_json(out/"report.json",report)
     write_json(parent/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
     print(f"Connected prototype PASS: {total} frames, {len(voice)} samples, {total/profile.fps:.3f}s")

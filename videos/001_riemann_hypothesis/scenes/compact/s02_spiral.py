@@ -5,7 +5,7 @@ from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import place_in_box
 from shared.components.visuals import label
-from shared.components.prime_field import ulam_display
+from shared.components.prime_field import ulam_display,split_prime_field,neutral_cell
 from anchors import prime_row,factor_seed,integer_tile,SPIRAL_CENTER
 
 
@@ -16,7 +16,9 @@ class PrimeSpiral(CompactPrototype):
         record_anchor(self,row,"entry")
         xy=self.arrays["spiral_xy"];mask=self.arrays["spiral_prime"]
         # Preflight the actual finished composition before spending time rendering.
-        field,heading,desc,spacing=ulam_display(xy,mask,SPIRAL_CENTER)
+        _,heading,desc,spacing=ulam_display(xy,mask,SPIRAL_CENTER)
+        rest,cells=split_prime_field(xy,mask,SPIRAL_CENTER,spacing,th["prime_arithmetic"],(2,3,5))
+        field=VGroup(rest,*cells.values())
         tiles=list(row.objects.values())
         c.wait_until(self.cue(1))
         # First 5 are retained as the same objects, not recreated in a new shot.
@@ -31,8 +33,10 @@ class PrimeSpiral(CompactPrototype):
         def pos(n,spacing):
             return SPIRAL_CENTER+np.r_[xy[n-1]*spacing,0.]
         # Original 30 numerical labels travel to their actual spiral positions.
+        row_start=c.cursor
         self.brief_play(c,2.0,FadeOut(rule),FadeOut(detail),
             *[Transform(t,integer_tile(n,.51).move_to(pos(n,.59))) for n,t in enumerate(tiles,1)],until=self.phase(1,1,"start"))
+        self.review_motion(c,"integer_row_to_spiral",row_start)
         c.wait_until(self.phase(1,1,"start"))
         extra=[integer_tile(n,.51).move_to(pos(n,.59)) for n in range(31,82)]
         # First reveal the 9x9 integer construction. Then zoom to the computed
@@ -41,19 +45,22 @@ class PrimeSpiral(CompactPrototype):
         middle=c.cursor+(end-c.cursor)//2
         c.play_until(middle,LaggedStart(*[FadeIn(t) for t in extra],lag_ratio=.025))
         tiles.extend(extra)
-        # The previous combined raster FadeIn + 81 independent tiny-text
-        # transforms stalled at this exact phase locally. Preserve the true
-        # positions with one group zoom, then reveal a merged vector field.
-        # No ImageMobject resampling or per-tile target construction.
+        # Crossfade during the group zoom, not after the tiny glyphs have
+        # collapsed into a bright cluster. Scale outline stroke widths as well
+        # as geometry; otherwise Cairo's pixel strokes remain disproportionately
+        # thick at the final tiny cell sizes.
+        zoom_start=c.cursor
         group=VGroup(*tiles)
         self.remove(*tiles)
         self.add(group)
-        finish=c.schedule.event(self.phase(1,1,"end")).frame
-        zoom_end=c.cursor+max(1,(finish-c.cursor)*2//3)
-        if zoom_end>=finish:
-            raise ValueError("Insufficient spiral zoom budget")
-        c.play_until(zoom_end,group.animate.scale(spacing/.59,about_point=SPIRAL_CENTER))
-        c.play_until(self.phase(1,1,"end"),FadeOut(group),FadeIn(field))
+        ratio=spacing/.59
+        tiny=group.copy().scale(ratio,about_point=SPIRAL_CENTER)
+        for t in tiny:
+            t[0].set_stroke(width=th["stroke_width"]*ratio)
+        tiny.set_opacity(0)
+        c.play_until(self.phase(1,1,"end"),Transform(group,tiny),FadeIn(field))
+        self.remove(group)
+        self.review_motion(c,"spiral_zoom_crossfade",zoom_start)
         c.wait_until(self.phase(1,2,"start"))
         c.wait_until(self.phase(1,2,"end"))
         c.wait_until(self.cue(3))
@@ -68,10 +75,29 @@ class PrimeSpiral(CompactPrototype):
         self.brief_play(c,1.2,FadeIn(diagonal),until="transition_start")
         self.brief_play(c,1.0,FadeOut(diagonal),until="transition_start")
         c.wait_until("transition_start")
+        start=c.cursor
+        finish=c.schedule.event("transition_motion_end").frame
+        reveal=start+round((finish-start)*.20)
+        spread=start+round((finish-start)*.70)
         target=factor_seed()
-        extracted={n:integer_tile(n,max(.045,spacing*.86)).move_to(pos(n,spacing)) for n in (60,2,3,5)}
-        self.add(*extracted.values())
-        c.play_until("transition_motion_end",FadeOut(field),FadeOut(heading),FadeOut(desc),
-            *[ReplacementTransform(extracted[n],target.objects[f"integer_{n}"]) for n in (60,2,3,5)])
+        # These three cells were visible from the first wide field frame.
+        # Ungroup without introducing any duplicate stroke or glyph.
+        self.remove(field)
+        self.add(rest,*cells.values())
+        if mask[59]:
+            raise ValueError("60 must be composite")
+        markers={60:neutral_cell(xy,60,SPIRAL_CENTER,spacing,th["muted"]),**cells}
+        # 60 has no gold cell: fade in a neutral square at its real location.
+        # Do not create a tiny full-size text tile with thick outlines.
+        c.play_until(reveal,FadeIn(markers[60]),FadeOut(heading),FadeOut(desc))
+        # As the rest recedes, move the actual cells apart and enlarge them.
+        c.play_until(spread,FadeOut(rest),
+            *[m.animate.move_to(target.objects[f"integer_{n}"].get_center()).scale_to_fit_width(.68)
+              for n,m in markers.items()])
+        # Introduce readable numbers only after the cells are separated.
+        # Crossfade each plain square into its final labelled tile.
+        c.play_until("transition_motion_end",*[FadeOut(m) for m in markers.values()],
+            *[FadeIn(m) for m in target.objects.values()])
         settled=install_anchor(self,target)
         record_anchor(self,settled,"exit")
+        self.review_motion(c,"spiral_to_factor_seed",start)

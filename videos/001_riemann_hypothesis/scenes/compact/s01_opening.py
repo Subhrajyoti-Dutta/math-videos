@@ -1,6 +1,6 @@
 """Opening mystery: calculated zero waves become a weighted prime-power staircase."""
 import numpy as np
-from manim import Axes,VMobject,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,linear
+from manim import Axes,VMobject,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,LaggedStart,linear
 from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.components.visuals import label,plot_axes
@@ -54,24 +54,25 @@ class OpeningMystery(CompactPrototype):
         self.brief_play(c,1.35,FadeIn(small),Create(base_curve),FadeIn(base_tag),until=self.phase(1,1,"start"))
         c.wait_until(self.phase(1,1,"start"))
         baseline_large=self.graph(main,x,base,th["analytic_trend_real"])
-        c.play_until(self.phase(1,1,"end"),Transform(small,main),Transform(base_curve,baseline_large),FadeOut(base_tag),
+        c.play_until(self.phase(1,1,"end"),ReplacementTransform(small,main),Transform(base_curve,baseline_large),FadeOut(base_tag),
             *[FadeOut(o) for row in wave_panels for o in row])
+        small=main  # Keep the actual labelled axes, including its original tick glyphs.
         # Each integer step of the tracker displays the exact finite sum of that
         # many pairs; no interpolation is presented as an additional zero.
         c.wait_until(self.phase(1,2,"start"))
         tracker=ValueTracker(0)
-        sum_curve=self.graph(main,x,cumulative[0],th["analytic_trend_real"],3.2)
+        sum_curve=base_curve
         # Prebuild Computer Modern labels once, never compile TeX inside updaters.
         counter=counters[0].copy()
         exact_vertices=self.arrays["psi_vertices"]
         step=self.graph(main,exact_vertices[:,0],exact_vertices[:,1],th["prime_arithmetic"],2.3)
-        self.remove(base_curve)
-        self.add(sum_curve,counter)
+        # Retain the already visible baseline and introduce the counter gradually.
+        c.play_until(c.cursor+max(1,round(.30*c.schedule.fps)),FadeIn(counter))
         last=[-1]
         def update(m):
             k=min(20,int(tracker.get_value()+1e-8))
             if k!=last[0]:
-                m.become(self.graph(main,x,cumulative[k],th["analytic_trend_real"],3.2))
+                m.become(self.graph(main,x,cumulative[k],th["analytic_trend_real"],2.8))
                 counter.become(counters[k])
                 last[0]=k
         sum_curve.add_updater(update)
@@ -114,16 +115,29 @@ class OpeningMystery(CompactPrototype):
         self.brief_play(c,1.0,FadeIn(heading),FadeIn(status),until="transition_start")
         self.check_layout(c,"title",history=history,title=heading,status=status,plot=small,exact_legend=exact_tag,finite_legend=finite_tag)
         c.wait_until("transition_start")
+        start=c.cursor
+        finish=c.schedule.event("transition_motion_end").frame
+        middle=start+round((finish-start)*.46)
         target=prime_row()
-        # Lift the actual integer positions from the plotted x-axis. 1 is outside
-        # the explicit formula's x>1 domain; it is only an axis label here.
-        glyphs=[]
-        for n in range(1,31):
-            number=target.objects[f"integer_{n}"][1].copy().scale(.63).move_to(main.c2p(n,0)+np.array([0,-.17,0]))
-            glyphs.append(number)
-        self.add(*glyphs)
-        old=[m for m in self.mobjects if m is not self.camera.frame and m not in glyphs]
-        c.play_until("transition_motion_end",*[FadeOut(m) for m in old],
-            *[ReplacementTransform(g,target.objects[f"integer_{n}"]) for n,g in enumerate(glyphs,1)])
+        # The existing 10,20,30 tick labels are already visible. Detach them
+        # from their parent without changing their geometry or opacity. No new
+        # visible glyph is inserted at the transition's first frame.
+        retained=dict(zip((10,20,30),list(main.x_axis.labels)[:3]))
+        if any(m.tex_string!=str(n) for n,m in retained.items()):
+            raise ValueError("Unexpected original x-axis tick glyphs")
+        main.x_axis.labels.remove(*retained.values())
+        self.add(*retained.values())
+        old=[m for m in self.mobjects if m is not self.camera.frame and m not in retained.values()]
+        # Move only the labels we actually have, while the graph recedes.
+        c.play_until(middle,*[FadeOut(m) for m in old],
+            *[Transform(m,target.objects[f"integer_{n}"][1].copy()) for n,m in retained.items()])
+        # Reveal the other integers at their spaced destination positions.
+        # Their outlines never appear over the old axis labels.
+        additions=[target.objects[f"integer_{n}"] for n in range(1,31) if n not in retained]
+        outlines=[target.objects[f"integer_{n}"][0].copy().set_z_index(-1) for n in retained]
+        c.play_until("transition_motion_end",
+            LaggedStart(*[FadeIn(m,shift=np.array([0.,.10,0.])) for m in additions],lag_ratio=.035),
+            *[FadeIn(m) for m in outlines])
         settled=install_anchor(self,target)
         record_anchor(self,settled,"exit")
+        self.review_motion(c,"graph_to_integer_row",start)
