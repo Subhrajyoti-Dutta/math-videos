@@ -30,7 +30,7 @@
       ],
       "groups": [
         {
-          "text": "Look at these waves. What happens when we combine them?",
+          "text": "Look at these waves. Individually, they don't look particularly remarkable. But watch what happens when we combine them.",
           "gap_after": "reveal",
           "visual_intent": "Combine actual conjugate-pair corrections with baseline; compare labeled finite reconstruction and exact staircase.",
           "visual_hold": {
@@ -44,7 +44,7 @@
           }
         },
         {
-          "text": "A staircase emerges, approximately. The exact jumps mark prime numbers and their powers; each wave comes from conjugate zeros of a complex function. Why thirteen? Why one half? This is the Riemann Hypothesis, with its million-dollar prize and a remarkable formal-proof announcement in November 2026. Let's rewind.",
+          "text": "A staircase begins to emerge. This is only an approximation; the jumps of the exact staircase mark prime numbers and their powers. Each wave comes from a pair of conjugate zeros of a function defined on the complex plane. What could a wave have to do with thirteen? And why does one half matter so much? For more than a century and a half, these questions have fascinated mathematicians. This is the Riemann Hypothesis, with its million-dollar prize and a remarkable formal-proof announcement in November 2026. Let's rewind.",
           "gap_after": "question",
           "visual_intent": "Pin 13 and half, then return to integers.",
           "visual_hold": {
@@ -76,7 +76,7 @@
       ],
       "groups": [
         {
-          "text": "A prime is an integer greater than one divisible only by one and itself. Two lights up, three lights up, four disappears, five lights up. Arrange the integers in a spiral and highlight primes.",
+          "text": "A prime is an integer greater than one divisible only by one and itself. One is not prime. Two lights up, three lights up, four disappears because it is two times two, and five lights up. Arrange the integers in a square spiral and highlight only the primes. This is the Ulam spiral.",
           "gap_after": "reveal",
           "visual_intent": "Grow the Ulam spiral.",
           "visual_hold": {
@@ -163,7 +163,7 @@
           }
         },
         {
-          "text": "Division by any listed prime leaves remainder one. Yet the new integer has a prime divisor, so one must be missing from the list. There are infinitely many primes.",
+          "text": "Division by any listed prime leaves remainder one. That does not mean the new number must itself be prime. But it is greater than one, so it has a prime divisor, and that divisor must be missing from the list. There are infinitely many primes.",
           "gap_after": "explanation",
           "visual_intent": "Show divisor q outside list."
         }
@@ -200,7 +200,7 @@
           }
         },
         {
-          "text": "Each result is divisible by the number we added. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.",
+          "text": "Seven hundred and twenty-two is divisible by two. Seven hundred and twenty-three is divisible by three. The same works for each remaining number: the factorial already contains the divisor. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.",
           "gap_after": "explanation",
           "visual_intent": "Connect each offset to its divisor."
         }
@@ -236,7 +236,7 @@
           }
         },
         {
-          "text": "Zoom out. At a million there are seventy-eight thousand, four hundred and ninety-eight primes. From far away this staircase looks remarkably smooth.",
+          "text": "At ten the count is four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out. At a million there are seventy-eight thousand, four hundred and ninety-eight primes. From far away this staircase looks remarkably smooth.",
           "gap_after": "reveal",
           "visual_intent": "Zoom through exact counts.",
           "visual_hold": {
@@ -272,7 +272,7 @@
           "visual_intent": "Show density windows and ratio."
         },
         {
-          "text": "Accumulating the changing density gives the logarithmic integral. Watch the curves come together.",
+          "text": "Rather than using one density for all numbers below x, accumulate the changing density along the number line. This gives the logarithmic integral. Each little slice of area contributes to our estimate. Watch the curves come together.",
           "gap_after": "reveal",
           "visual_intent": "Accumulate area, overlay estimate and actual staircase.",
           "visual_hold": {
@@ -341,7 +341,7 @@
       ],
       "groups": [
         {
-          "text": "The answer begins with infinite sums. Walk halfway to a wall, then halfway again, and again. Infinitely many steps can have a finite total.",
+          "text": "The answer begins with something seemingly unrelated to primes: infinite sums. Imagine walking halfway to a wall, then covering half the remaining distance, and half again. The accumulated length approaches the original distance. Infinitely many steps can have a finite total.",
           "gap_after": "reveal",
           "visual_intent": "Show halving distances.",
           "visual_hold": {
@@ -355,7 +355,7 @@
           }
         },
         {
-          "text": "But the harmonic series, one plus a half plus a third and so on, diverges. Group two terms, then four, then eight. Each block contributes at least a half. Shrinking terms alone are not enough.",
+          "text": "But the harmonic series, one plus a half plus a third and so on, diverges. One third and one quarter add to more than a half. Group the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.",
           "gap_after": "explanation",
           "visual_intent": "Align dyadic blocks and half-unit lower bounds.",
           "visual_hold": {
@@ -394,7 +394,7 @@
           "visual_intent": "Show exact Basel identity."
         },
         {
-          "text": "As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?",
+          "text": "At two it is about one point six four five. At three, one point two zero two. At four it is a little above one point zero eight. As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?",
           "gap_after": "question",
           "visual_intent": "Trace the real curve."
         }
@@ -432,7 +432,7 @@
           }
         },
         {
-          "text": "Everything but the first term cancels, leaving one over one minus two to negative s. Repeat for three, five, seven and every prime.",
+          "text": "Everything but the first term cancels. For a ratio of magnitude less than one, the infinite series is one divided by one minus the ratio. Here we get one over one minus two to negative s. Repeat for three, five, seven and every prime.",
           "gap_after": "explanation",
           "visual_intent": "Construct prime-specific factors."
         }
@@ -518,7 +518,7 @@
       ],
       "groups": [
         {
-          "text": "Euler's product formula! A sum over all positive integers equals a product over primes. This is valid when the real part of s exceeds one, where absolute convergence justifies rearrangement. Differentiating this bridge will later return us to prime counting.",
+          "text": "Euler's product formula! On the left, a sum over all positive integers. On the right, a product over primes. They look entirely different, but unique factorisation makes them the same function. The equality is valid when the real part of s exceeds one, where absolute convergence justifies rearrangement. Outside that region, we cannot simply reuse either expression. Differentiating this bridge will later return us to prime counting.",
           "gap_after": "explanation",
           "visual_intent": "Morph rows into full identity and domain.",
           "visual_hold": {
@@ -586,7 +586,7 @@
           }
         },
         {
-          "text": "Describe a point instead by length and angle. Multiplication multiplies lengths and adds angles.",
+          "text": "Describe a point instead by its distance from the origin and its angle from the positive horizontal axis: polar coordinates. Multiplying two nonzero complex numbers multiplies their lengths and adds their angles. Algebra has become stretching and rotating.",
           "gap_after": "explanation",
           "visual_intent": "Show polar multiplication.",
           "visual_hold": {
@@ -672,7 +672,7 @@
           }
         },
         {
-          "text": "It turns clockwise ninety degrees. Other terms turn at different rates because their logarithms differ.",
+          "text": "It turns clockwise ninety degrees, with the same length. Other terms turn at different rates because their logarithms differ. Return t to zero, and all the arrows line up along the real axis. Their sum at sigma two is the familiar Basel value.",
           "gap_after": "explanation",
           "visual_intent": "Compare actual arrows."
         }
@@ -748,7 +748,7 @@
           }
         },
         {
-          "text": "The series diverges. We have extended the function, not summed a divergent series. The identity theorem makes such analytic continuation unique on a common connected domain.",
+          "text": "The series gives one plus two plus four plus eight and so on. It diverges. We have extended the function, not assigned an ordinary sum to a divergent series. The identity theorem makes such analytic continuation unique: analytic functions agreeing on an open region agree throughout their common connected domain.",
           "gap_after": "explanation",
           "visual_intent": "Keep expression and domain distinct."
         }
@@ -880,7 +880,7 @@
           }
         },
         {
-          "text": "Different heights, same real part: one half. The Riemann Hypothesis says every nontrivial zero lies on this critical line. A single exception, with reflected partners, would disprove it. Why should one half govern primes?",
+          "text": "Their heights differ: approximately fourteen point one three, twenty-one point zero two, and twenty-five point zero one. Their horizontal positions are identical: one half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one. A single exception, with reflected partners, would disprove it. Why should one half govern primes?",
           "gap_after": "question",
           "visual_intent": "Draw critical line and distinguish finite evidence."
         }
@@ -905,7 +905,7 @@
       ],
       "groups": [
         {
-          "text": "Return to our staircase, but weight prime powers by the logarithm of their prime. Two, four and eight get equal jumps, log two. Six gets nothing because it has two different prime factors.",
+          "text": "Return to our staircase, but weight each prime power by the natural logarithm of its prime. Two, four and eight get equal jumps, log two. Three and nine get log three; five and twenty-five get log five. Six gets nothing because it has two different prime factors.",
           "gap_after": "reveal",
           "visual_intent": "Build weighted jumps and contrast six.",
           "visual_hold": {
@@ -944,7 +944,7 @@
       ],
       "groups": [
         {
-          "text": "Differentiate the logarithm of Euler's product. Products become sums. With a minus sign, a prime's contribution is log p over p to s minus one. Expand geometrically.",
+          "text": "Differentiate the logarithm of Euler's product. The logarithmic derivative is the derivative divided by the function itself. Products become sums. With a minus sign, a prime's contribution is log p over p to s minus one. Expand geometrically: each power of p receives the same log p coefficient.",
           "gap_after": "reveal",
           "visual_intent": "Transform product, differentiate, expand coefficient row.",
           "visual_hold": {
@@ -979,7 +979,7 @@
       ],
       "groups": [
         {
-          "text": "To turn that series into a cumulative count, imagine a filter that includes indices below x, excludes those above it, and gives half weight at equality. Complex integration implements the filter. Start to the right of one and move the contour left.",
+          "text": "To turn that infinite series into a cumulative count, imagine a filter that includes indices below x, excludes those above it, and gives half weight at equality. Complex integration implements the filter. Multiply the negative logarithmic derivative by x to s over s. Start to the right of one and move the contour left.",
           "gap_after": "reveal",
           "visual_intent": "Move finite contour and collect residue tokens.",
           "visual_hold": {
@@ -1015,7 +1015,7 @@
       ],
       "groups": [
         {
-          "text": "Here is the explicit formula. Begin with x. Subtract the zero contributions, x to rho divided by rho. Include the two smaller corrections.",
+          "text": "Here is the explicit formula. Begin with x. Subtract the sum over nontrivial zeros of x to rho divided by rho. Subtract log two pi, and half the logarithm of one minus one over x squared.",
           "gap_after": "reveal",
           "visual_intent": "Build equation term by term and connect colors.",
           "visual_hold": {
@@ -1029,7 +1029,7 @@
           }
         },
         {
-          "text": "Sum symmetrically in zero height, counting multiplicity. At each jump the exact result is the midpoint. The locations of the zeros encode the weighted staircase.",
+          "text": "The zero sum is taken in a prescribed symmetric limit in zero height, counting multiplicity. At each jump the exact result is the midpoint between the values immediately before and after the jump. The locations of the zeros encode the weighted staircase.",
           "gap_after": "explanation",
           "visual_intent": "Show midpoint on independent staircase.",
           "visual_hold": {
@@ -1063,7 +1063,7 @@
       ],
       "groups": [
         {
-          "text": "Write rho as beta plus i gamma. The power x to rho separates into x to beta and a rotating exponential. Combine conjugate zeros.",
+          "text": "Write rho as beta plus i gamma. The power x to rho separates into x to beta and e to i gamma log x. We know what that exponential does. It rotates. Combine a zero above the real axis with its conjugate below.",
           "gap_after": "reveal",
           "visual_intent": "Cancel imaginary components geometrically.",
           "visual_hold": {
@@ -1099,7 +1099,7 @@
       ],
       "groups": [
         {
-          "text": "Now the experiment. Here is the staircase calculated directly from prime powers. Here is the leading trend with both small corrections. Add one conjugate pair.",
+          "text": "Now the experiment promised at the beginning. On one side is the staircase calculated directly from prime powers. On the other side, start with the leading trend and both small corrections. Add one conjugate pair.",
           "gap_after": "reveal",
           "visual_intent": "Add first computed pair and compare.",
           "visual_hold": {
@@ -1113,7 +1113,7 @@
           }
         },
         {
-          "text": "Five pairs.",
+          "text": "One oscillation, but many details are missing. Try five pairs.",
           "gap_after": "reveal",
           "visual_intent": "Add pairs 2–5 and let details emerge.",
           "visual_hold": {
@@ -1127,7 +1127,7 @@
           }
         },
         {
-          "text": "Twenty.",
+          "text": "Now twenty.",
           "gap_after": "reveal",
           "visual_intent": "Add pairs to twenty, magnify a jump and compare plateau and overshoot.",
           "visual_hold": {
@@ -1135,13 +1135,13 @@
             "phases": [
               {
                 "action": "Add pairs to twenty, magnify a jump and compare plateau and overshoot.",
-                "seconds": 10
+                "seconds": 12
               }
             ]
           }
         },
         {
-          "text": "More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. These are independent descriptions; in the symmetric infinite limit, with the midpoint convention, they agree exactly.",
+          "text": "Watch the rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot near a jump and no guaranteed pointwise improvement. These are independent mathematical descriptions of the same object; in the symmetric infinite limit, with the midpoint convention, they agree exactly.",
           "gap_after": "explanation",
           "visual_intent": "Show fifty pairs and label finite approximation.",
           "visual_hold": {
@@ -1187,7 +1187,7 @@
           }
         },
         {
-          "text": "At a million, a thousand versus about sixty-three thousand. Controlling the entire zero sum is subtler. But RH is equivalent to the prime-count error being big O of square root x times log x: an upper growth bound, not an exact error.",
+          "text": "At a million, a thousand versus about sixty-three thousand. These are growth factors before accounting for coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. This is big O notation: an upper growth bound, not an exact error or a prediction that the bound is reached.",
           "gap_after": "explanation",
           "visual_intent": "Link comparison to qualified theorem."
         }
@@ -1210,7 +1210,7 @@
       ],
       "groups": [
         {
-          "text": "At a million the exact count is 78,498; the conventional logarithmic integral is about 78,628. The discrepancy is about 130. Schoenfeld's RH-dependent bound is about 550. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x.",
+          "text": "Put a number on this. At a million the exact count is seventy-eight thousand, four hundred and ninety-eight; the conventional logarithmic integral is about seventy-eight thousand, six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x.",
           "gap_after": "explanation",
           "visual_intent": "Show exact values and common-scale bound.",
           "visual_hold": {
@@ -1247,7 +1247,7 @@
       ],
       "groups": [
         {
-          "text": "For generations this universal statement resisted proof. The 1896 prime number theorem ruled out zeros at real part one. Hilbert listed RH in his eighth problem in 1900. Hardy proved infinitely many zeros lie on the critical line in 1914; Selberg proved a positive proportion, and Conrey reached forty percent in 1989.",
+          "text": "Riemann did not live to see his conjecture become a central problem. The 1896 prime number theorem ruled out zeros at real part one, but Riemann's line lies farther inside the strip. Hilbert listed RH in his eighth problem in 1900. Hardy proved infinitely many zeros lie on the critical line in 1914; that still permits infinitely many elsewhere. Selberg proved a positive proportion, and Conrey established a lower bound of forty percent in 1989.",
           "gap_after": "ordinary",
           "visual_intent": "Advance compact source-linked timeline."
         }
@@ -1307,7 +1307,7 @@
       ],
       "groups": [
         {
-          "text": "In 2000, Clay announced seven million-dollar problems. An award requires a qualifying publication, at least two years, and broad mathematical acceptance. In 2026, August and September preprints reported more than two thirds of zeros simple and on the line. Still not every zero.",
+          "text": "In 2000, Clay announced seven Millennium Prize Problems, one million dollars each. An award requires a complete resolution, a qualifying publication, at least two years after publication, and broad mathematical acceptance. In August 2026, Alpöge and Furman reported with AI assistance that more than two thirds of zeros were simple and on the line. Simple means not repeated. In September, Lamzouri presented another proof of that proportion. These preprints still did not exclude every exception.",
           "gap_after": "ordinary",
           "visual_intent": "Show prize rules and dated progress cards."
         }
@@ -1352,7 +1352,7 @@
       ],
       "groups": [
         {
-          "text": "Was the statement correct, and were the assumptions and deductions independently checked? On November twenty-first, the Lean FRO and Mathlib Initiative certified the formal statement and proof. MIT recorded builds and independent kernel checks. A shorter version followed on November twenty-fifth, also checked.",
+          "text": "Was the statement correct? Were the assumptions and deductions independently checked? On November twenty-first, the Lean FRO and Mathlib Initiative certified the formal statement and proof. MIT recorded successful builds, assumption checks and independent verification implementations. The development also establishes the corresponding hypothesis for Dirichlet L-functions. A shorter version followed on November twenty-fifth, also checked.",
           "gap_after": "ordinary",
           "visual_intent": "Show dated certification and verification cards."
         },
@@ -1434,7 +1434,7 @@
           }
         },
         {
-          "text": "Twenty-eight. Now sum the reciprocals from one to twelve, giving the harmonic number. Lagarias compares the divisor sum with H plus e to H times log H. Here, twenty-eight is below 28.32. If this inequality holds for every positive integer, it is equivalent to RH.",
+          "text": "Twenty-eight. Now sum the reciprocals from one to twelve, giving the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias compares the divisor sum with H plus e to H times log H. Here the right side is about twenty-eight point three two. Twenty-eight is smaller. One example is not a proof, but if the inequality holds for every positive integer, it is equivalent to RH. Familiar arithmetic and the location of complex zeros have the same logical content.",
           "gap_after": "explanation",
           "visual_intent": "Build harmonic value and show readable universal inequality.",
           "visual_hold": {
@@ -1524,50 +1524,50 @@
     }
   ],
   "summary": {
-    "words": 2099,
+    "words": 2753,
     "groups": 76,
     "scenes": 41,
     "legacy_paragraphs": 206,
     "visual_holds": 43,
-    "minimum_gap_seconds": 173.4,
+    "minimum_gap_seconds": 175.4,
     "legacy_transition_seconds": 130.326,
-    "estimated_speech_seconds": 816.54,
-    "conservative_runtime_estimate_seconds": 1145.813,
+    "estimated_speech_seconds": 1070.956,
+    "conservative_runtime_estimate_seconds": 1402.229,
     "chapter_summary": [
       {
         "id": "ch01",
         "scenes": 8,
-        "words": 406,
+        "words": 551,
         "gap_seconds": 38.8
       },
       {
         "id": "ch02",
         "scenes": 5,
-        "words": 257,
+        "words": 371,
         "gap_seconds": 24.1
       },
       {
         "id": "ch03",
         "scenes": 8,
-        "words": 388,
+        "words": 464,
         "gap_seconds": 31.6
       },
       {
         "id": "ch04",
         "scenes": 10,
-        "words": 566,
-        "gap_seconds": 55.5
+        "words": 782,
+        "gap_seconds": 57.5
       },
       {
         "id": "ch05",
         "scenes": 6,
-        "words": 287,
+        "words": 354,
         "gap_seconds": 9
       },
       {
         "id": "ch06",
         "scenes": 4,
-        "words": 195,
+        "words": 231,
         "gap_seconds": 14.4
       }
     ]
