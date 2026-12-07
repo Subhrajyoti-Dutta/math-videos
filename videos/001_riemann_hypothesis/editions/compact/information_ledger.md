@@ -1,18 +1,22 @@
 # Required information and visual coverage — compact edition
 
-All 206 legacy paragraphs are mapped to the 41 scene IDs. Each scene below requires the spoken content in script.md AND its explicit visual information, inherited mathematical guardrails and source notes from the full storyboard and script. No claim of literal word-for-word retention. Additional detail in the long edition remains available for later videos and optional companion notes. This ledger is a production contract: do not skip it to shorten the runtime.
+All 206 legacy paragraphs are mapped to the 41 scene IDs. Each scene requires the spoken content, explicit visual information, inherited mathematical guardrails and source notes from the full storyboard and script. No claim of literal word-for-word retention. This ledger is a production contract: do not skip it to shorten the runtime. See pacing_plan.json for separate during-speech and silent phases.
 
 ## s01 — Cold open: the hidden staircase
 
 Legacy IDs: ch01_p001, ch01_p002, ch01_p003, ch01_p004, ch01_p005.
 
+**Teaching goal:** Visual mystery before definitions
+
 **Required on screen:** Show separate real pair contributions, then baseline plus 20 pairs; exact ψ₀ separately labeled. More than 150 years since 1859; prize is not yet awarded in the recorded cutoff.
 
-**Narrated:** Look at these waves. Individually, they don't look particularly remarkable. But watch what happens when we combine them. A staircase begins to emerge. This is only an approximation; the jumps of the exact staircase mark prime numbers and their powers. Each wave comes from a pair of conjugate zeros of a function defined on the complex plane. What could a wave have to do with thirteen? And why does one half matter so much? For more than a century and a half, these questions have fascinated mathematicians. This is the Riemann Hypothesis, with its million-dollar prize and a remarkable formal-proof announcement in November 2026. Let's rewind.
+**Narrated:** Here are three waves. They seem to have little to do with whole numbers. But watch what happens when we begin adding waves like these together. Something resembling a staircase appears. The jumps in the exact staircase mark primes and their powers. Each wave comes from conjugate zeros of a complex function. Why should a wave know anything about thirteen? And what is so special about one half? For more than a century and a half, this connection has fascinated mathematicians. It is the heart of the Riemann Hypothesis, a million-dollar problem with a remarkable formal-proof announcement in November 2026. To understand why, let's go back to the integers.
 
 ## s02 — The pattern of primes
 
 Legacy IDs: ch01_p006, ch01_p007, ch01_p008, ch01_p009, ch01_p010.
+
+**Teaching goal:** Exact rule, intricate pattern
 
 **Required on screen:** 1 is neither prime nor composite; 4=2×2. Ulam spiral, crowded and empty regions, true integer coordinates.
 
@@ -22,13 +26,17 @@ Legacy IDs: ch01_p006, ch01_p007, ch01_p008, ch01_p009, ch01_p010.
 
 Legacy IDs: ch01_p011, ch01_p012, ch01_p013, ch01_p014.
 
+**Teaching goal:** Discover unique factorisation
+
 **Required on screen:** Show 4×15→(2×2)(3×5), 6×10→(2×3)(2×5); 60=2²×3×5.
 
-**Narrated:** Factor sixty in two ways. Start with four times fifteen, or six times ten. Follow both trees until every factor is prime. Two, two, three and five. Every integer greater than one has a unique prime factorisation, apart from order. This is the fundamental theorem of arithmetic: primes are the building blocks of multiplication.
+**Narrated:** Take sixty. Split it into four times fifteen, or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients? Two, two, three and five, in either case. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.
 
 ## s04 — Euclid and the infinite supply
 
 Legacy IDs: ch01_p015, ch01_p016, ch01_p017, ch01_p018, ch01_p019.
+
+**Teaching goal:** Construction forces contradiction
 
 **Required on screen:** N=∏p+1; N mod p=1 for every listed p; N need not be prime.
 
@@ -38,6 +46,8 @@ Legacy IDs: ch01_p015, ch01_p016, ch01_p017, ch01_p018, ch01_p019.
 
 Legacy IDs: ch01_p020, ch01_p021, ch01_p022, ch01_p023, ch01_p024.
 
+**Teaching goal:** Infinity permits arbitrary gaps
+
 **Required on screen:** Show 6!=1×2×3×4×5×6=720; 722÷2, 723÷3, 724÷4, 725÷5, 726÷6; general n!+k, 2≤k≤n. Endpoints not assumed prime.
 
 **Narrated:** Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. How large can a prime gap get? Six factorial is seven hundred and twenty. Add two through six. Seven hundred and twenty-two is divisible by two. Seven hundred and twenty-three is divisible by three. The same works for each remaining number: the factorial already contains the divisor. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.
@@ -45,6 +55,8 @@ Legacy IDs: ch01_p020, ch01_p021, ch01_p022, ch01_p023, ch01_p024.
 ## s06 — The prime-counting staircase
 
 Legacy IDs: ch01_p025, ch01_p026, ch01_p027, ch01_p028.
+
+**Teaching goal:** Change question from location to count
 
 **Required on screen:** π(x)=#{p≤x}; π(10)=4, π(100)=25, π(1000)=168, π(10⁶)=78,498. Right-continuous graph.
 
@@ -54,6 +66,8 @@ Legacy IDs: ch01_p025, ch01_p026, ch01_p027, ch01_p028.
 
 Legacy IDs: ch01_p029, ch01_p030, ch01_p031, ch01_p032.
 
+**Teaching goal:** Average behavior does not erase absolute error
+
 **Required on screen:** Density heuristic 1/ln x; Li₂(x)=∫₂ˣdt/ln t; π(x)∼x/ln x. Later distinguish conventional li(x)=Ei(ln x), offset li(2).
 
 **Narrated:** Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error shrinks; absolute error need not. Rather than using one density for all numbers below x, accumulate the changing density along the number line. This gives the logarithmic integral. Each little slice of area contributes to our estimate. Watch the curves come together.
@@ -62,21 +76,27 @@ Legacy IDs: ch01_p029, ch01_p030, ch01_p031, ch01_p032.
 
 Legacy IDs: ch01_p033, ch01_p034, ch01_p035, ch01_p036.
 
+**Teaching goal:** Expose missing information
+
 **Required on screen:** Use same x values and Li₂ convention; labeled signed residual, zero baseline.
 
-**Narrated:** Now subtract the smooth estimate from the exact staircase. The irregularities return: rises and falls, neither constant nor simply periodic. Where is the information the smooth curve lost?
+**Narrated:** We have not explained the irregularity. We have only hidden it by zooming out. Subtract the smooth estimate from the exact staircase and magnify what remains. There it is again: the fluctuation, neither constant nor simply periodic. Where was this information stored?
 
 ## s09 — When infinitely many terms converge
 
 Legacy IDs: ch02_p001, ch02_p002, ch02_p003, ch02_p004, ch02_p005, ch02_p006.
 
+**Teaching goal:** Shrinking terms need not imply convergence
+
 **Required on screen:** 1/2+1/4+…=1. Harmonic blocks (1/3+1/4)>1/2, terms 1/5…1/8≥1/2, etc. Infinite blocks imply divergence.
 
-**Narrated:** The answer begins with something seemingly unrelated to primes: infinite sums. Imagine walking halfway to a wall, then covering half the remaining distance, and half again. The accumulated length approaches the original distance. Infinitely many steps can have a finite total. But the harmonic series, one plus a half plus a third and so on, diverges. One third and one quarter add to more than a half. Group the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
+**Narrated:** Imagine walking halfway to a wall, then halfway again, and again. Does taking infinitely many steps mean travelling infinitely far? The total approaches the original distance. But try one plus a half plus a third and so on. The terms shrink. Is that enough? Group one third with one quarter, then the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
 
 ## s10 — Euler's Basel problem and zeta
 
 Legacy IDs: ch02_p007, ch02_p008, ch02_p009, ch02_p010, ch02_p011, ch02_p012, ch02_p013.
+
+**Teaching goal:** From Basel sum to function
 
 **Required on screen:** ζ(s)=∑n⁻ˢ for real s>1; first terms 1+1/4+1/9+1/16; ζ(2)≈1.645, ζ(3)≈1.202, ζ(4)≈1.0823. Basel illustration not a proof.
 
@@ -86,29 +106,37 @@ Legacy IDs: ch02_p007, ch02_p008, ch02_p009, ch02_p010, ch02_p011, ch02_p012, ch
 
 Legacy IDs: ch02_p014, ch02_p015, ch02_p016, ch02_p017, ch02_p018, ch02_p019.
 
+**Teaching goal:** Discover geometric cancellation
+
 **Required on screen:** 1,2,4,8,16,…; ∑r^k=1/(1−r) for |r|<1; r=p⁻ˢ. Show cancellation and domain.
 
-**Narrated:** Start with powers of two, including one. Raise them all to negative s. This is a geometric series with ratio two to negative s. Multiply by that ratio and subtract. Everything but the first term cancels. For a ratio of magnitude less than one, the infinite series is one divided by one minus the ratio. Here we get one over one minus two to negative s. Repeat for three, five, seven and every prime.
+**Narrated:** Look just at powers of two, including one. Raise each to negative s. Each term is the previous one multiplied by two to negative s. Can we replace this entire row with a single expression? Multiply the row by its ratio and subtract. Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three, five, seven and every prime.
 
 ## s12 — Build every integer exactly once
 
 Legacy IDs: ch02_p020, ch02_p021, ch02_p022, ch02_p023, ch02_p024.
 
+**Teaching goal:** Two real prediction windows
+
 **Required on screen:** Exponent tuples for 12 (2,1,0) and 30 (1,1,1); product of n⁻ˢ terms gives (product n)⁻ˢ; finite-row demonstration, infinite identity only after convergence.
 
-**Narrated:** Multiply those series. Choose one power from each prime row, including the zeroth power when we don't need that prime. Which choices create twelve to negative s? Four from the two row, three from the three row, one elsewhere. Now try thirty. Two, three and five. Unique factorisation guarantees one choice for every integer, exactly once.
+**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Try to make the same number a different way. You cannot: unique factorisation gives exactly one choice for each integer.
 
 ## s13 — Euler's bridge
 
 Legacy IDs: ch02_p025, ch02_p026, ch02_p027, ch02_p028, ch02_p029, ch02_p030, ch02_p031, ch02_p032.
 
+**Teaching goal:** Unique factorisation explains product
+
 **Required on screen:** ζ(s)=∑n≥1 n⁻ˢ=∏p(1−p⁻ˢ)⁻¹, Re(s)>1; for real s, s>1. Not valid outside original convergence region.
 
-**Narrated:** Euler's product formula! On the left, a sum over all positive integers. On the right, a product over primes. They look entirely different, but unique factorisation makes them the same function. The equality is valid when the real part of s exceeds one, where absolute convergence justifies rearrangement. Outside that region, we cannot simply reuse either expression. Differentiating this bridge will later return us to prime counting.
+**Narrated:** That is the surprise. This sum over every positive integer equals this product over primes. Euler's product formula. The condition matters: real part of s greater than one. Absolute convergence justifies rearrangement there. Outside it we cannot simply reuse either expression. We have encoded the primes in a function. How could a function of complex numbers return that information?
 
 ## s14 — Riemann and the impossible square
 
 Legacy IDs: ch03_p001, ch03_p002, ch03_p003, ch03_p004.
+
+**Teaching goal:** Complex input is a geometric need
 
 **Required on screen:** Paper title and year; real scaling by 2, reflection by −1. Original source A1; use licensed manuscript or typeset title.
 
@@ -118,45 +146,57 @@ Legacy IDs: ch03_p001, ch03_p002, ch03_p003, ch03_p004.
 
 Legacy IDs: ch03_p005, ch03_p006, ch03_p007, ch03_p008, ch03_p009.
 
+**Teaching goal:** Rotation before polar notation
+
 **Required on screen:** 1,i,−1,−i cardinal positions, equal-unit axes; polar coordinates for nonzero numbers, r₁r₂ and θ₁+θ₂.
 
-**Narrated:** Put i one unit up. A complex number a plus i b has horizontal coordinate a and vertical coordinate b. Multiplying by i rotates it ninety degrees; twice gives negative one. Describe a point instead by its distance from the origin and its angle from the positive horizontal axis: polar coordinates. Multiplying two nonzero complex numbers multiplies their lengths and adds their angles. Algebra has become stretching and rotating.
+**Narrated:** Put i one unit up. A complex number a plus i b has horizontal coordinate a and vertical coordinate b. Multiplying one by i turns it upwards. What happens if we do it again? A half turn. So multiplication by i is a ninety-degree rotation. Describe nonzero complex numbers by length and angle instead: polar coordinates. Multiplication multiplies lengths and adds angles. Algebra has become geometry. In particular, a rotating arrow can draw a wave.
 
 ## s16 — Euler's rotating arrow
 
 Legacy IDs: ch03_p010, ch03_p011, ch03_p012, ch03_p013.
 
+**Teaching goal:** Waves before Euler formula
+
 **Required on screen:** e^{iθ}=cosθ+i sinθ; unit circle θ, horizontal/vertical traces.
 
-**Narrated:** Euler's formula says e to i theta equals cosine theta plus i sine theta. Watch a unit arrow rotate. Its horizontal projection traces cosine, its vertical projection sine. An exponential describes both waves.
+**Narrated:** Watch the tip of a unit arrow as its angle increases. Keep track of its horizontal and vertical coordinates. The horizontal projection is cosine, the vertical projection sine. Euler's formula, e to i theta equals cosine theta plus i sine theta, describes exactly this motion. An exponential can carry a wave.
 
 ## s17 — Complex powers: length and angle
 
 Legacy IDs: ch03_p014, ch03_p015, ch03_p016, ch03_p017.
 
+**Teaching goal:** Separate length and rotation
+
 **Required on screen:** n⁻ˢ=exp(−s ln n)=n⁻σexp(−it ln n). At t=0 all arrows point right; sum at σ=2 is Basel value.
 
-**Narrated:** Let s equal sigma plus i t. Each reciprocal power separates into a length, n to negative sigma, and a rotation, e to negative i t log n. At sigma two, the n equals two arrow has length a quarter. Change t from zero to pi over twice log two. It turns clockwise ninety degrees, with the same length. Other terms turn at different rates because their logarithms differ. Return t to zero, and all the arrows line up along the real axis. Their sum at sigma two is the familiar Basel value.
+**Narrated:** Now let zeta's exponent be sigma plus i t. Each reciprocal power splits into a length, n to negative sigma, and a rotation, e to negative i t log n. Sigma controls size; t controls turning. At sigma two, the n equals two arrow has length a quarter. Change t from zero to pi over twice log two. What changes? What stays fixed? Clockwise ninety degrees, with the same length. Other terms turn at different rates because their logarithms differ. Return t to zero, and all arrows point right; their sum at sigma two is the familiar Basel value.
 
 ## s18 — From a complex sum to a map
 
 Legacy IDs: ch03_p018, ch03_p019, ch03_p020, ch03_p021, ch03_p022, ch03_p023.
 
+**Teaching goal:** Infinite sum becomes map
+
 **Required on screen:** Finite N labeled; partial sum convergence only Re(s)>1. Euler product proves nonvanishing there; independently evaluated output.
 
-**Narrated:** Add these arrows head to tail. A point in the input plane now maps to a point in the output plane. A zero maps to the origin. But the series and Euler product only work to the right of real part one, where zeta never vanishes. Riemann looked beyond.
+**Narrated:** Instead of looking at the arrows separately, add them head to tail. Follow the moving tip. The tip approaches the value of zeta. Each point in the input plane maps to a point in the output plane. A zero is an input mapped to the origin. But the series and Euler product only work to the right of real part one, where zeta never vanishes. Riemann looked beyond.
 
 ## s19 — Analytic continuation without cheating
 
 Legacy IDs: ch03_p024, ch03_p025, ch03_p026, ch03_p027, ch03_p028, ch03_p029.
 
+**Teaching goal:** Function survives failed series
+
 **Required on screen:** |z|<1 equality; rational expression defined for z≠1; z=2 partial sums 1,3,7,15,…; identity theorem requires agreement on open set.
 
-**Narrated:** How can a function outlive its series? One plus z plus z squared and so on equals one over one minus z inside the unit disk. At z equals two, the fraction gives negative one. The series gives one plus two plus four plus eight and so on. It diverges. We have extended the function, not assigned an ordinary sum to a divergent series. The identity theorem makes such analytic continuation unique: analytic functions agreeing on an open region agree throughout their common connected domain.
+**Narrated:** How can we go beyond a region where the original series works? One plus z plus z squared and so on equals one over one minus z inside the unit disk. At z equals two, what do the two expressions do? The series diverges; the fraction gives negative one. We have extended the function, not summed a divergent series. The identity theorem makes continuation unique: analytic functions agreeing on an open region agree throughout their common connected domain.
 
 ## s20 — The alternating route beyond one
 
 Legacy IDs: ch03_p030, ch03_p031, ch03_p032, ch03_p033.
+
+**Teaching goal:** Extend convergence by changing representation
 
 **Required on screen:** η(s)=∑(−1)^{n−1}n⁻ˢ; Re(s)>0, identity initially Re(s)>1. Removable factor zeros are not new zeta poles; magnitude diverges near s=1.
 
@@ -166,13 +206,17 @@ Legacy IDs: ch03_p030, ch03_p031, ch03_p032, ch03_p033.
 
 Legacy IDs: ch03_p034, ch03_p035, ch03_p036, ch03_p037, ch03_p038, ch03_p039.
 
+**Teaching goal:** Symmetry does not force alignment
+
 **Required on screen:** Extra factors in functional equation; ξ(s)=ξ(1−s), conjugation symmetry; hypothetical quartet clearly distinct from real zeros.
 
-**Narrated:** The functional equation links s and one minus s. The completed function xi satisfies xi of s equals xi of one minus s. With conjugation, zeros reflect across the real axis and the line one half. Symmetry alone does not force a point onto the mirror.
+**Narrated:** The functional equation links s and one minus s. The completed function xi satisfies xi of s equals xi of one minus s. With conjugation, nontrivial zeros reflect across the real axis and the line one half. Does that force them onto the line? No. A mirror reflects points without forcing them onto itself. Something stronger is needed.
 
 ## s22 — What is a complex zero?
 
 Legacy IDs: ch04_p001, ch04_p002, ch04_p003, ch04_p004.
+
+**Teaching goal:** Zero is an input
 
 **Required on screen:** Example f(x)=x−2; trivial zeros −2,−4,−6,−8,…; pole distinct.
 
@@ -182,69 +226,87 @@ Legacy IDs: ch04_p001, ch04_p002, ch04_p003, ch04_p004.
 
 Legacy IDs: ch04_p005, ch04_p006, ch04_p007, ch04_p008, ch04_p009, ch04_p010, ch04_p011, ch04_p012, ch04_p013.
 
+**Teaching goal:** Observe line before universal statement
+
 **Required on screen:** ρ≈1/2+14.1347i, 1/2+21.0220i, 1/2+25.0109i; strict critical strip, universal quantifier.
 
-**Narrated:** Every nontrivial zero lies strictly between real part zero and one. There are infinitely many. Look at the first three. Their heights differ: approximately fourteen point one three, twenty-one point zero two, and twenty-five point zero one. Their horizontal positions are identical: one half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one. A single exception, with reflected partners, would disprove it. Why should one half govern primes?
+**Narrated:** Every nontrivial zero lies strictly between real part zero and one. There are infinitely many. Let's plot the first three above the real axis. Look at their horizontal positions. Their heights differ: about fourteen point one three, twenty-one point zero two, and twenty-five point zero one. Their real parts agree. One half. This is the critical line. The Riemann Hypothesis says every nontrivial zero lies on it. Not almost every zero, nor every zero we have calculated. Every one. A single exception, with reflected partners, would disprove it. Why would this vertical line tell us how closely a staircase follows a smooth curve?
 
 ## s24 — The weighted prime-power staircase
 
 Legacy IDs: ch04_p014, ch04_p015, ch04_p016, ch04_p017, ch04_p018, ch04_p019, ch04_p020.
 
+**Teaching goal:** Purpose of weighted staircase
+
 **Required on screen:** Λ(p^k)=ln p, otherwise 0; k≥1. 3,9→ln3; 5,25→ln5. ψ(x)=∑n≤xΛ(n)∼x by PNT. Distinguish units from π.
 
-**Narrated:** Return to our staircase, but weight each prime power by the natural logarithm of its prime. Two, four and eight get equal jumps, log two. Three and nine get log three; five and twenty-five get log five. Six gets nothing because it has two different prime factors. These are von Mangoldt weights. Their cumulative sum is Chebyshev's psi function, whose large-scale trend is simply x. Why this strange weighting?
+**Narrated:** Return to our prime staircase and change its rule. At two, four and eight, add the same amount, the natural logarithm of two. At three and nine, log three. At five and twenty-five, log five. What about six? Nothing. It is not a power of a single prime. These are von Mangoldt weights; their cumulative sum is Chebyshev's psi function. Its large-scale trend is simply x. Why this strange weighting?
 
 ## s25 — The logarithmic derivative
 
 Legacy IDs: ch04_p021, ch04_p022, ch04_p023, ch04_p024, ch04_p025, ch04_p026, ch04_p027.
 
+**Teaching goal:** Prime weights emerge from Euler product
+
 **Required on screen:** −ζ′(s)/ζ(s)=∑p ln p/(p^s−1)=∑n Λ(n)n⁻ˢ, Re(s)>1. Log derivative ζ′/ζ; each p^k weighted ln p; local multiplicity shown.
 
-**Narrated:** Differentiate the logarithm of Euler's product. The logarithmic derivative is the derivative divided by the function itself. Products become sums. With a minus sign, a prime's contribution is log p over p to s minus one. Expand geometrically: each power of p receives the same log p coefficient. The coefficients are exactly our prime-power weights. On the other side, negative zeta prime over zeta has singularities at its zeros. Arithmetic and zeros meet in one expression.
+**Narrated:** Go back to Euler's product. Take its logarithmic derivative, the derivative divided by the function, with a minus sign. Products become sums. A single prime contributes log p divided by p to s minus one. Expand it geometrically. Those are exactly the weights we just invented. Summing over primes gives the von Mangoldt coefficients. On the other side, negative zeta prime over zeta has singularities at its zeros. The same expression contains arithmetic and information about zeros.
 
 ## s26 — The filter and moving contour
 
 Legacy IDs: ch04_p028, ch04_p029, ch04_p030.
 
+**Teaching goal:** Filter turns series into count
+
 **Required on screen:** Perron integrand (−ζ′/ζ)x^s/s; c>1; x/n>1 passes, <1 excludes, =1 half. Orientation, finite contour, signs and limit caveat.
 
-**Narrated:** To turn that infinite series into a cumulative count, imagine a filter that includes indices below x, excludes those above it, and gives half weight at equality. Complex integration implements the filter. Multiply the negative logarithmic derivative by x to s over s. Start to the right of one and move the contour left. Each crossed singularity contributes a residue. The pole gives x, nontrivial zeros give corrections, and trivial zeros plus another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
+**Narrated:** We want to count the weights up to x, not sum them all. Imagine a filter: indices smaller than x pass, larger ones do not; equality gets half weight. Complex integration implements that filter. Multiply our negative logarithmic derivative by x to s over s. Start the integration path to the right of one, then move it left. Watch the singularities it crosses. Each crossed singularity contributes a residue. The pole gives x; nontrivial zeros give corrections; trivial zeros and another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
 
 ## s27 — The explicit formula, term by term
 
 Legacy IDs: ch04_p031, ch04_p032, ch04_p033, ch04_p034.
 
+**Teaching goal:** Formula as contributions
+
 **Required on screen:** Full readable formula ψ₀(x)=x−lim[T→∞]∑_{|Imρ|≤T}x^ρ/ρ−ln(2π)−½ln(1−x⁻²), x>1; heights avoid ordinates. Each term color-coded; neither correction omitted.
 
-**Narrated:** Here is the explicit formula. Begin with x. Subtract the sum over nontrivial zeros of x to rho divided by rho. Subtract log two pi, and half the logarithm of one minus one over x squared. The zero sum is taken in a prescribed symmetric limit in zero height, counting multiplicity. At each jump the exact result is the midpoint between the values immediately before and after the jump. The locations of the zeros encode the weighted staircase.
+**Narrated:** Here is what comes out. Start with x. Subtract the sum over nontrivial zeros of x to rho divided by rho. Subtract log two pi, and half the logarithm of one minus one over x squared. Take the zero sum in a prescribed symmetric limit in height, counting multiplicity. At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
 
 ## s28 — A zero becomes a wave
 
 Legacy IDs: ch04_p035, ch04_p036, ch04_p037, ch04_p038, ch04_p039, ch04_p040, ch04_p041.
 
+**Teaching goal:** Rotating exponentials yield real waves
+
 **Required on screen:** x^ρ=x^βe^{iγln x}; correction −2 Re(x^ρ/ρ)=−2x^β/|ρ| cos(γln x−argρ); envelope 2x^β/|ρ|. First three actual wave curves; log-coordinate label.
 
-**Narrated:** Write rho as beta plus i gamma. The power x to rho separates into x to beta and e to i gamma log x. We know what that exponential does. It rotates. Combine a zero above the real axis with its conjugate below. Their imaginary parts cancel. Gamma controls frequency in log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and their sum requires a precise limit.
+**Narrated:** Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit.
 
 ## s29 — The mathematical climax: reconstructing primes
 
 Legacy IDs: ch04_p042, ch04_p043, ch04_p044, ch04_p045.
 
+**Teaching goal:** Watch independent reconstruction develop
+
 **Required on screen:** Same x=2…60 axes; exact ψ/ψ₀ independently computed; baseline x−ln(2π)−½ln(1−x⁻²); N=1,5,20,50 pairs. No finite exact claim.
 
-**Narrated:** Now the experiment promised at the beginning. On one side is the staircase calculated directly from prime powers. On the other side, start with the leading trend and both small corrections. Add one conjugate pair. One oscillation, but many details are missing. Try five pairs. Now twenty. Watch the rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot near a jump and no guaranteed pointwise improvement. These are independent mathematical descriptions of the same object; in the symmetric infinite limit, with the midpoint convention, they agree exactly.
+**Narrated:** Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That is the connection we saw at the beginning. But why does one half matter?
 
 ## s30 — Why the real part controls growth
 
 Legacy IDs: ch04_p046, ch04_p047, ch04_p048, ch04_p049, ch04_p050.
 
+**Teaching goal:** Real parts govern growth, comparison is not proof
+
 **Required on screen:** x^0.5=1000, x^0.8≈63095.7 at 10⁶ before coefficients; hypothetical off-line β=.8 not observed. |π(x)−li(x)|≤C√x ln x for sufficiently large x iff RH.
 
-**Narrated:** Now one half matters. A fixed critical-line pair grows with square root x. Imagine a hypothetical zero at real part point eight. Its growth factor is x to point eight. At a million, a thousand versus about sixty-three thousand. These are growth factors before accounting for coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. This is big O notation: an upper growth bound, not an exact error or a prediction that the bound is reached.
+**Narrated:** Compare two growth factors. A fixed critical-line pair carries square root x. Imagine, purely hypothetically, a zero with real part point eight. Its factor is x to point eight. What happens as x grows? At a million, a thousand versus about sixty-three thousand. These are growth factors before coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. Big O describes an upper growth bound, not an exact error.
 
 ## s31 — A numerical bound and the complete bridge
 
 Legacy IDs: ch04_p051, ch04_p052, ch04_p053, ch04_p054, ch04_p055.
+
+**Teaching goal:** A bound controls original residual
 
 **Required on screen:** Exact li(10⁶)≈78627.549159; |error|≈129.549159; bound √x ln x/(8π)≈549.701699 for x≥2657 under RH. Distinguish li from Li₂ by li(2). ψ(x)−x=O(√x ln²x).
 
@@ -254,6 +316,8 @@ Legacy IDs: ch04_p051, ch04_p052, ch04_p053, ch04_p054, ch04_p055.
 
 Legacy IDs: ch05_p001, ch05_p002, ch05_p003, ch05_p004, ch05_p005.
 
+**Teaching goal:** Generations of partial progress
+
 **Required on screen:** 1859 paper; Riemann died 1866; 1896 independent PNT proofs; Hardy infinite ≠ all; Selberg positive proportion; Conrey at least 40%.
 
 **Narrated:** Riemann did not live to see his conjecture become a central problem. The 1896 prime number theorem ruled out zeros at real part one, but Riemann's line lies farther inside the strip. Hilbert listed RH in his eighth problem in 1900. Hardy proved infinitely many zeros lie on the critical line in 1914; that still permits infinitely many elsewhere. Selberg proved a positive proportion, and Conrey established a lower bound of forty percent in 1989.
@@ -262,13 +326,17 @@ Legacy IDs: ch05_p001, ch05_p002, ch05_p003, ch05_p004, ch05_p005.
 
 Legacy IDs: ch05_p006, ch05_p007, ch05_p008, ch05_p009, ch05_p010, ch05_p011.
 
+**Teaching goal:** Finite evidence is not universal proof
+
 **Required on screen:** Rigorous numerical coverage and rounding control; hypothetical exceptions separately labeled. No invented measured zeros above verified region.
 
-**Narrated:** Platt and Trudgian rigorously verified RH through imaginary height three trillion, published in 2021. That's a height, not a count: roughly ten trillion zeros. Yet infinitely many lie beyond. Even a proportion tending to one could hide sparse exceptions. Evidence is not universal proof.
+**Narrated:** Platt and Trudgian rigorously verified RH through imaginary height three trillion, published in 2021. That is a height, not a count: roughly ten trillion zeros. Now imagine expanding the verified window again and again. Can that establish every zero lies on the line? Infinitely many remain beyond any finite height. Even a proportion tending to one could hide sparse exceptions. Evidence is not universal proof.
 
 ## s34 — A million dollars and the 2026 buildup
 
 Legacy IDs: ch05_p012, ch05_p013, ch05_p014, ch05_p015.
+
+**Teaching goal:** Prize and preprints are distinct from proof
 
 **Required on screen:** Complete resolution required; $1M per problem; August Alpöge and Furman, AI assistance; September Lamzouri alternative proof; simple means multiplicity one. Preprints, no prize payout.
 
@@ -278,6 +346,8 @@ Legacy IDs: ch05_p012, ch05_p013, ch05_p014, ch05_p015.
 
 Legacy IDs: ch05_p016, ch05_p017, ch05_p018, ch05_p019, ch05_p020.
 
+**Teaching goal:** Formal proof differs from numerical checking
+
 **Required on screen:** Dated counts from independent records; formal proof verifies universal statement; generic graph is not actual dependency graph.
 
 **Narrated:** On November twentieth, 2026, Levent Alpöge announced a proof with Anthropic's Claude, expressed in Lean. MIT's Andrew Sutherland recorded over 175,000 files and roughly 17 million lines. A formal proof checks deductions from precise definitions and accepted assumptions, not a list of computed zeros.
@@ -285,6 +355,8 @@ Legacy IDs: ch05_p016, ch05_p017, ch05_p018, ch05_p019, ch05_p020.
 ## s36 — What independent checking means
 
 Legacy IDs: ch05_p021, ch05_p022, ch05_p023, ch05_p024.
+
+**Teaching goal:** Independent checks and explanation
 
 **Required on screen:** Correct statement, proof build, assumptions, independent implementations; Dirichlet GRH also established in recorded proof; human-readable exposition incomplete. No invented proof explanation.
 
@@ -294,6 +366,8 @@ Legacy IDs: ch05_p021, ch05_p022, ch05_p023, ch05_p024.
 
 Legacy IDs: ch05_p025, ch05_p026, ch05_p027, ch05_p028.
 
+**Teaching goal:** Institutional status differs from proof
+
 **Required on screen:** A4 direct access unresolved in existing recording review; reverify before recording/release; A2 active as of cutoff; do not infer award date or recipient.
 
 **Narrated:** The December fourth Clay update acknowledged the development and emphasised understanding and evaluation. As of December seventh, 2026, its page still listed RH as active and no award had been verified. Formal certification and prize adjudication are different. The mathematics matters far beyond a prize.
@@ -301,6 +375,8 @@ Legacy IDs: ch05_p025, ch05_p026, ch05_p027, ch05_p028.
 ## s38 — What RH does and does not give us
 
 Legacy IDs: ch06_p001, ch06_p002, ch06_p003, ch06_p004.
+
+**Teaching goal:** Encoding generalizes with limitations
 
 **Required on screen:** RH alone gives no efficient general factorisation algorithm; mod-4 character weights; Dirichlet scope explicit.
 
@@ -310,13 +386,17 @@ Legacy IDs: ch06_p001, ch06_p002, ch06_p003, ch06_p004.
 
 Legacy IDs: ch06_p005.
 
+**Teaching goal:** Elementary equivalent criterion
+
 **Required on screen:** Divisors 1,2,3,4,6,12; σ(12)=28; H₁₂≈3.103211; RHS≈28.321837; σ(n)≤H_n+e^{H_n}ln H_n ∀n≥1; n=1 equality; one example not proof.
 
-**Narrated:** One last surprise. Add the positive divisors of twelve. Twenty-eight. Now sum the reciprocals from one to twelve, giving the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias compares the divisor sum with H plus e to H times log H. Here the right side is about twenty-eight point three two. Twenty-eight is smaller. One example is not a proof, but if the inequality holds for every positive integer, it is equivalent to RH. Familiar arithmetic and the location of complex zeros have the same logical content.
+**Narrated:** One last puzzle. Add the positive divisors of twelve. Can you find them all? Twenty-eight. Now sum the reciprocals from one to twelve, giving the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias compares the divisor sum with H plus e to H times log H. Which side is larger here? The right side is about twenty-eight point three two. One example is not a proof, but if this inequality holds for every positive integer, it is equivalent to RH. Familiar arithmetic and the location of complex zeros have the same logical content.
 
 ## s40 — Beyond the critical line
 
 Legacy IDs: ch06_p006, ch06_p007, ch06_p008.
+
+**Teaching goal:** Deeper questions remain
 
 **Required on screen:** Twentieth-century connections; normalized gaps vs seeded random-matrix sample, analogy not exact law or proof; finite-field results distinct.
 
@@ -326,6 +406,8 @@ Legacy IDs: ch06_p006, ch06_p007, ch06_p008.
 
 Legacy IDs: ch06_p009, ch06_p010, ch06_p011, ch06_p012, ch06_p013, ch06_p014, ch06_p015, ch06_p016.
 
+**Teaching goal:** Return to opening with new understanding
+
 **Required on screen:** Opening motifs recur with same math and conventions. Finite reconstruction label; topic-specific transition to separate fixed outro, estimated 18s inclusive of end-screen layout review.
 
-**Narrated:** Return to our integers. Primes become factors in Euler's product. The function enters the complex plane, and its zeros become waves. Combine them. The staircase returns. From integers to waves, from arithmetic to complex geometry, the primes never changed. What changed was how we saw them.
+**Narrated:** Remember the irregular dots we started with? Primes become factors in Euler's product. The function enters the complex plane, and its zeros become waves. Combine them one last time. The staircase begins to emerge. The primes never changed. What changed was how we saw them. Arithmetic and complex geometry were describing the same hidden structure.

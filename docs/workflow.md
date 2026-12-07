@@ -180,3 +180,7 @@ The exact approved ShortName is resolved from the local audition, or use --voice
 ## Compact first-video edition
 
 The owner has selected a 20–25 minute target. Use editions/compact/ as the next editorial candidate, not the long-edition audio. Run `python -m pipeline.validate_compact_edition 001`. Read the required on-screen information ledger and retain the original sources and math QA. Compact audio generation and retiming need separate support; no full-edition command should be used to generate compact output accidentally. The validated long Andrew bundle remains available. Final duration, readability and outro placement require review.
+
+## Discovery-led compact editorial pass 5
+
+Read the compact edition teaching_review.md as well as script.md, pacing_plan.json and information_ledger.md. A group's during_speech direction is distinct from its post-group visual hold. Preserve genuine prediction time, original recurring motifs, rigorous conditions and named anchor handoffs. Scene-specific music directions are proposals only. The validator checks structure, not audience comprehension. Measure new speech, author actual word cues and review real audiovisual prototypes before locking runtime.

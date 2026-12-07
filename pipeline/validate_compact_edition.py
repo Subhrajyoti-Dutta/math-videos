@@ -25,7 +25,18 @@ def validate_compact(root):
         raise ValueError("Compact scene order mismatch")
     if [i for s in segments for i in s["legacy_paragraph_ids"]]!=old_ids:
         raise ValueError("Legacy paragraph coverage mismatch")
-    for s,old_scene in zip(segments,legacy["scenes"]):
+    transitions=json.loads((root/"transitions.json").read_text())["transitions"]
+    if plan.get("editorial_revision")!=5:
+        raise ValueError("Expected discovery-led editorial pass 5")
+    for i,(s,old_scene) in enumerate(zip(segments,legacy["scenes"])):
+        entry="opening_dark_canvas" if i==0 else transitions[i-1]["anchor"]
+        exit_anchor="end_credits" if i==len(segments)-1 else transitions[i]["anchor"]
+        if s["entry_anchor"]!=entry or s["exit_anchor"]!=exit_anchor:
+            raise ValueError("Editorial anchor mismatch")
+        if not s["teaching_goal"].strip() or not s["music_direction"].strip():
+            raise ValueError("Missing teaching goal or music direction")
+        if not all(q.get("during_speech","").strip() for q in s["groups"]):
+            raise ValueError("Missing during-speech direction")
         if s["legacy_paragraph_ids"]!=[b["segment_id"] for b in old_scene["beats"]]:
             raise ValueError("Legacy scene mapping mismatch")
         if s["chapter_id"]!=old_scene["chapter_id"] or not s["segment_id"].startswith(s["chapter_id"]+"_"):
@@ -40,7 +51,6 @@ def validate_compact(root):
     gap=math.fsum(t["target_seconds"] for t in pauses)
     ref=plan["legacy_reference"]
     speech=words*(ref["measured_narration_seconds"]-ref["inserted_silence_seconds"])/ref["words"]
-    transitions=json.loads((root/"transitions.json").read_text())["transitions"]
     motion=math.fsum(t["boundary"]-t["start"] for t in transitions)
     estimate=speech+gap+motion+7.547+plan["proposed_outro_seconds"]
     checks={"words":words,"groups":len(groups),"scenes":len(segments),"legacy_paragraphs":len(old_ids),
@@ -54,7 +64,8 @@ def validate_compact(root):
     print(f"Planning budget including outro: {estimate/60:.2f} min (not measured audio).")
     if not 1200<=estimate<=1500:
         print("WARNING: planning estimate outside 20–25 minute target; review after actual synthesis.")
-    print("Structural coverage only; information equivalence, readability and animation timing require review.")
+    print("Discovery-led directions, continuous anchor identities and text coverage checked structurally.")
+    print("Information equivalence, readability, prediction timing and audiovisual quality require playback review.")
     return checks
 
 

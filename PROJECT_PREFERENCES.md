@@ -19,8 +19,10 @@ This file is the durable, model-independent production brief. Read it alongside 
 
 The approved preference is natural speech with flexible, content-dependent silence, including substantial silent demonstrations when appropriate. Maintain Andrew's approved pitch and rate. Write for the ear and for the moving mathematical objects, not as a continuous lecture or a fixed-duration voiceover.
 
-Apply these editorial guidelines when developing scripts (the specific wording, animation and timing remain subject to review):
+Apply these editorial guidelines when developing scripts (the specific wording, animation and timing remain subject to review). The owner reiterated that even a compressed script must retain the discovery-led qualities of Grant's teaching, not become a dense lecture or a sequence of facts:
 
+- Make the mathematical narrative a chain of motivating questions and answers. Establish a concrete object or example, show why the next tool is useful, let the relationship become visible, and only then introduce formal notation or a name where appropriate. Avoid contrived questions, early answers, formula recitation and disconnected mini-lectures. Keep essential reasoning spoken rather than hiding it in tiny labels. Use original language and visual identity.
+- Specify what happens during speech separately from what happens in deliberate silence, including genuinely unspoiled prediction time and adequate observation after a reveal. Review actual audiovisual playback before locking a compressed runtime. Preserve compelling motifs and continuous mathematical transitions.
 - Use coherent spoken thought groups. Keep natural connected phrasing where it aids comprehension; do not mechanically split every sentence or slow down the voice.
 - Give genuine prediction questions room before revealing their answers. Let a visual transformation, derivation or experiment sometimes carry the explanation without speech, then narrate its interpretation. Avoid speaking an answer before the audience can observe the relevant visual.
 - Separate a dense derivation into understandable steps. Use equations, diagrams and animated examples to communicate relationships that are awkward to recite; retain important spoken definitions, reasoning, caveats and context so the video remains educational, not merely decorative.
