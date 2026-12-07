@@ -32,3 +32,26 @@ def test_actual_text_bounds_and_axis_labels():
     assert len(axes.x_axis.labels)==6 and len(axes.y_axis.labels)==3
     assert all(isinstance(t,Text) and t.font==resolve_font() for axis in (axes.x_axis,axes.y_axis) for t in axis.labels)
     check_regions({"counter":a,"question":b,"plot":axes})
+
+
+
+def test_opening_complete_header_preflight(monkeypatch):
+    from pipeline.project import project_dir
+    from shared.components.reconstruction_layout import reconstruction_layout
+    from shared.core.layout_audit import bounds
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(project_dir("001")/"theme.yaml"))
+    layout=reconstruction_layout(history_text="1859  •  More than 150 years",
+        title_text="The Riemann Hypothesis",
+        status_text="Million-dollar problem  •  November 2026 announcement",
+        question_text="Why 13? Why 1/2?")
+    names=("history","title","status","plot","exact_legend","finite_legend")
+    boxes=check_regions({k:layout[k] for k in names},gap=.012)
+    assert boxes["plot"][1]-boxes["status"][3]>=.012-1e-8
+    assert boxes["plot"][1]>=.28-1e-8
+    assert boxes["status"][3]<=.235+1e-8
+    assert boxes["plot"][3]<=.84+1e-8
+    assert len(layout["counters"])==21
+    # Actual bounds from the owner's failed render: negative 0.00284375 gap.
+    with pytest.raises(ValueError,match="status and plot"):
+        validate_regions({"status":[.11223068281249993,.22890625,.8877693171875001,.27109375],
+                          "plot":[.08016145348437487,.26825,.9339010465156251,.83175]})
