@@ -2,22 +2,25 @@
 
 Use fixed scene-unit typography and normalized layouts, not output pixels.
 """
-from manim import Text, MathTex, VGroup, RoundedRectangle, Rectangle, Axes, TexTemplate
-from shared.core.theme import load_theme,resolve_font
+from manim import MathTex, VGroup, RoundedRectangle, Rectangle, Axes
+from shared.components.typography import serif_text,computer_modern_template
+from shared.core.theme import load_theme
 from shared.core.layout import place_in_box
 
 
 def label(text, *, role="text", size="body", **kwargs):
     theme = load_theme()
-    return Text(str(text), font=resolve_font(theme), color=theme[role],
-                font_size=theme[size + "_font_size"], **kwargs)
+    return serif_text(str(text),color=theme[role],
+                      font_size=theme[size + "_font_size"],**kwargs)
 
 
 def math_label(*parts, roles=None, **kwargs):
     theme = load_theme()
     kwargs.setdefault("color", theme["text"])
     kwargs.setdefault("font_size", theme["equation_font_size"])
-    kwargs.setdefault("tex_template",TexTemplate())
+    if "tex_template" in kwargs:
+        raise ValueError("Equations must use the shared Computer Modern template")
+    kwargs["tex_template"]=computer_modern_template()
     result = MathTex(*parts, **kwargs)
     for token, role in (roles or {}).items():
         result.set_color_by_tex(token, theme[role], substring=False)
@@ -46,7 +49,7 @@ def plot_axes(*, x_range, y_range, x_length=7, y_length=4, numbers=False):
                                        "stroke_width": theme["stroke_width"],
                                        "include_numbers": False})
     if numbers:
-        # Ordinary axis numbers are text labels, not default TeX DecimalNumber.
+        # Axis numbers use the same Computer Modern text template as headings.
         import numpy as np
         for line,rng in ((axes.x_axis,x_range),(axes.y_axis,y_range)):
             lo,hi,step=rng

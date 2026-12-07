@@ -1,6 +1,6 @@
 """Opening mystery: calculated zero waves become a weighted prime-power staircase."""
 import numpy as np
-from manim import Axes,VMobject,Text,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,linear
+from manim import Axes,VMobject,VGroup,Line,Dot,FadeIn,FadeOut,Create,Transform,ReplacementTransform,ValueTracker,linear
 from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.components.visuals import label,plot_axes
@@ -61,7 +61,7 @@ class OpeningMystery(CompactPrototype):
         c.wait_until(self.phase(1,2,"start"))
         tracker=ValueTracker(0)
         sum_curve=self.graph(main,x,cumulative[0],th["analytic_trend_real"],3.2)
-        # Prebuild same-family counter labels. No default MathTex digit glyphs.
+        # Prebuild Computer Modern labels once, never compile TeX inside updaters.
         counter=counters[0].copy()
         exact_vertices=self.arrays["psi_vertices"]
         step=self.graph(main,exact_vertices[:,0],exact_vertices[:,1],th["prime_arithmetic"],2.3)

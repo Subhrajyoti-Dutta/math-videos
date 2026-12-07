@@ -25,13 +25,17 @@ def validate_environment():
     from shared.core.theme import typography_identity
     identity=typography_identity()
     print(f"Typography: {identity['selected_font']} (preferred {identity['preferred_font']}; fallback={identity['fallback_used']}); {identity['math_template']}")
-    from manim import MathTex, tempconfig
+    from manim import tempconfig
+    from shared.components.visuals import label,math_label
     with tempfile.TemporaryDirectory() as tmp:
         with tempconfig({"media_dir": tmp, "tex_dir": str(Path(tmp) / "Tex")}):
-            formula = MathTex(r"\zeta(s)=\sum_{n=1}^{\infty}n^{-s}")
+            formula = math_label(r"\zeta(s)=\sum_{n=1}^{\infty}n^{-s}")
+            heading = label("Riemann zeta function",size="title")
+            if heading.width<=0:
+                raise RuntimeError("Computer Modern text produced no visible objects")
             if not formula.submobjects:
                 raise RuntimeError("MathTex produced no visible objects")
-    print("LaTeX/MathTex smoke check: PASS")
+    print("Computer Modern text and MathTex smoke check: PASS")
     files = []
     for folder in ("shared", "pipeline", "tests", "videos"):
         for path in (ROOT / folder).rglob("*.py"):

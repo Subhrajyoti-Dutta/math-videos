@@ -1,14 +1,22 @@
 import pytest
-from shared.core.theme import load_theme,choose_font
+from shared.core.theme import load_theme,typography_identity,validate_theme
 from shared.core.layout_audit import validate_regions,check_regions
 
 
 def test_font_policy():
     theme=load_theme()
-    assert choose_font(theme,{"Consolas","DejaVu Sans Mono"})=="Consolas"
-    assert choose_font(theme,{"DejaVu Sans Mono"})=="DejaVu Sans Mono"
-    with pytest.raises(RuntimeError):
-        choose_font(theme,{"Other Font"})
+    identity=typography_identity(theme)
+    assert identity["selected_font"]=="Computer Modern"
+    assert identity["text_backend"]=="latex"
+    assert not identity["fallback_used"]
+    with pytest.raises(ValueError,match="Computer Modern"):
+        validate_theme(dict(theme,font="Consolas"))
+
+
+def test_plain_text_escaping():
+    from shared.components.typography import escape_text
+    assert escape_text("4 = 2 × 2 • 50%")==r"4 = 2 \(\times\) 2 \(\bullet\) 50\%"
+    assert escape_text("$1,000 & x_y")==r"\$1,000 \& x\_y"
 
 
 def test_overlapping_headers_rejected():
@@ -20,17 +28,17 @@ def test_overlapping_headers_rejected():
 
 
 def test_actual_text_bounds_and_axis_labels():
-    from manim import Text
+    from manim import Tex
     from shared.components.visuals import label,plot_axes
-    from shared.core.theme import resolve_font
+    from shared.components.typography import PREAMBLE
     from shared.core.layout import place_in_box
     a=place_in_box(label("Conjugate zero pairs: 20",size="caption"),(.285,.125),(.44,.07))
     b=place_in_box(label("Why 13? Why 1/2?",size="body"),(.74,.125),(.39,.075))
-    assert a.font==b.font==resolve_font()
+    assert all(isinstance(obj,Tex) and obj.tex_template.preamble==PREAMBLE for obj in (a,b))
     check_regions({"counter":a,"question":b})
     axes=plot_axes(x_range=[0,60,10],y_range=[0,65,20],x_length=11.2,y_length=4,numbers=True).move_to([.1,-.4,0])
     assert len(axes.x_axis.labels)==6 and len(axes.y_axis.labels)==3
-    assert all(isinstance(t,Text) and t.font==resolve_font() for axis in (axes.x_axis,axes.y_axis) for t in axis.labels)
+    assert all(isinstance(t,Tex) and t.tex_template.preamble==PREAMBLE for axis in (axes.x_axis,axes.y_axis) for t in axis.labels)
     check_regions({"counter":a,"question":b,"plot":axes})
 
 
@@ -55,3 +63,12 @@ def test_opening_complete_header_preflight(monkeypatch):
     with pytest.raises(ValueError,match="status and plot"):
         validate_regions({"status":[.11223068281249993,.22890625,.8877693171875001,.27109375],
                           "plot":[.08016145348437487,.26825,.9339010465156251,.83175]})
+
+
+def test_matching_text_and_math_template():
+    from shared.components.visuals import label,math_label
+    from shared.components.typography import PREAMBLE
+    title=label("Riemann zeta function",size="title")
+    expression=math_label(r"\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s}")
+    assert title.tex_template.preamble==expression.tex_template.preamble==PREAMBLE
+    assert title.width>0 and expression.height>0

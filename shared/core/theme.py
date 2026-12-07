@@ -24,10 +24,9 @@ def validate_theme(theme):
             raise ValueError(f"Invalid theme size: {key}")
     if not isinstance(theme.get("font"), str) or not theme["font"].strip():
         raise ValueError("Invalid theme font")
-    if not isinstance(theme.get("font_fallback"),str) or not theme["font_fallback"].strip():
-        raise ValueError("Invalid fallback font")
-    if theme.get("math_template")!="standard_ams":
-        raise ValueError("Unsupported math template")
+    if (theme["font"]!="Computer Modern" or theme.get("font_fallback") is not None
+            or theme.get("text_backend")!="latex" or theme.get("math_template")!="computer_modern_ams"):
+        raise ValueError("Typography requires the Computer Modern LaTeX template; no font substitution")
     if type(theme.get("safe_margin_fraction")) not in (int, float) or not 0 < theme["safe_margin_fraction"] < .5:
         raise ValueError("Invalid theme safe margin")
 
@@ -62,23 +61,10 @@ def load_theme(override=None):
     return _load(str(Path(value).resolve()) if value else None)
 
 
-def choose_font(theme,available):
-    """Select a whole-render family, not a per-object substitute."""
-    for name in (theme["font"],theme["font_fallback"]):
-        if name in available:
-            return name
-    raise RuntimeError(f"No supported text font: install {theme['font']!r} or {theme['font_fallback']!r}")
-
-
-@lru_cache(maxsize=1)
-def available_fonts():
-    import manimpango
-    return frozenset(manimpango.list_fonts())
-
-
 def resolve_font(theme=None):
+    """Report the explicit LaTeX font family, independent of Pango fonts."""
     theme=load_theme() if theme is None else theme
-    chosen=choose_font(theme,available_fonts())
+    chosen=theme["font"]
     pinned=os.environ.get("MATH_VIDEO_TEXT_FONT")
     if pinned and pinned!=chosen:
         raise ValueError(f"Worker font mismatch: {chosen!r} != {pinned!r}")
@@ -89,4 +75,5 @@ def typography_identity(theme=None):
     theme=load_theme() if theme is None else theme
     actual=resolve_font(theme)
     return {"preferred_font":theme["font"],"selected_font":actual,
-            "fallback_used":actual!=theme["font"],"math_template":theme["math_template"]}
+            "fallback_used":False,"text_backend":theme["text_backend"],
+            "math_template":theme["math_template"]}

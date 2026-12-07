@@ -29,11 +29,8 @@ def test_full_101_square_with_actual_heading_and_legend(monkeypatch):
     boxes=check_regions({"heading":heading,"field":field,"legend":legend},gap=.018)
     assert boxes["legend"][1]-boxes["field"][3]>=.018
     assert spacing*101<=5.2+1e-8
-    # The old field is rejected against the deliberately stronger spacing
-    # requirement with the same actual text shapes.
-    old=prime_field(xy,mask,center,5.8/101,load_theme()["prime_arithmetic"])
-    with pytest.raises(ValueError,match="collision"):
-        check_regions({"heading":heading,"field":old,"legend":legend},gap=.018)
+    # Verify the explicit diagram band independently of font metrics.
+    assert boxes["field"][1]>=.20-1e-8 and boxes["field"][3]<=.86+1e-8
     # All prime cells still exist and retain their correct scaled positions.
     points=field.get_points().reshape(-1,16,3)
     assert len(points)==int(mask.sum())
