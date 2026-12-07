@@ -192,3 +192,7 @@ Run `python -m pipeline.generate_paced_narration 001 --edition compact --acknowl
 ## Preferred music auditions
 
 Run `python -m pipeline.audition_music 001` after compact-timing validation. Downloads the five owner-ranked Cylinders tracks to `.cache/music/cylinders`, checks media format and length and archive SHA-1 where known; records local SHA-256 and license. Builds matched voice-only and ducked music excerpts of s01 and s29 from the measured compact timeline. `--download-only` skips audio auditions. Listen to `audio/music_auditions/latest.m3u`. Music excerpts are provisional; do not infer emotion or approve final placements from filenames. Preserve license attribution and disclose edits in final credits. No additional dependencies. No audio committed.
+
+## Universal outro preview
+
+Use `python -m pipeline.preview_outro 001`, then `python -m pipeline.validate_all 001 --stage outro`. The shared candidate uses original mathematical geometry, fixed brand theme, separately cached approved voice and proposed Cylinder One. Output lives in `.cache/outro/review-*/`. The existing compact timing remains unchanged. Read `docs/outro_review.md`: use the actual YouTube Studio template/snap grid and preview before approving placement, keep the first-upload CTA accurate, and render the topic-specific bridge to the fixed anchor when the finale is implemented. No fake buttons or thumbnails. Pin the approved master after real playback review.

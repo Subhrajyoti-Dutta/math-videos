@@ -1,0 +1,24 @@
+schema: 1
+revision: 1
+status: preview_candidate
+duration_seconds: 18
+trace_end_seconds: 4
+layout_end_seconds: 5
+narration_start_seconds: 5.2
+minimum_tail_seconds: 2
+overlay_earliest_seconds: 5
+music_track: cylinder_01
+music_source_start_seconds: 0
+music_status: proposed
+tagline: Stay curious.
+# Normalized top-left canvas coordinates. These are our reserved areas,
+# not verified YouTube element positions or dimensions.
+header_box: [0.05, 0.05, 0.95, 0.20]
+overlay_clear_box: [0.05, 0.24, 0.95, 0.94]
+studio_layout_status: unverified
+bridge_anchor: outro_entry_v1
+curve:
+  radius: 1.65
+  secondary_ratio: 0.45
+  secondary_frequency: -2
+  sample_count: 721

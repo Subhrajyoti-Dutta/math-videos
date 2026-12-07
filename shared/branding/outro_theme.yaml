@@ -1,0 +1,19 @@
+# Video 001 original storyboard palette; shared defaults remain reusable.
+background: "#101722"
+text: "#F3F4F6"
+muted: "#9CA9B8"
+axes: "#536579"
+prime_arithmetic: "#F4C66A"
+analytic_trend_real: "#6DD3E7"
+zeros_imaginary: "#B9A3F4"
+hypothetical_warning: "#F28C82"
+function: "#6DD3E7"
+highlight: "#F4C66A"
+relationship: "#6DD3E7"
+error: "#F28C82"
+panel: "#182331"
+title_font_size: 48
+body_font_size: 34
+label_font_size: 30
+caption_font_size: 25
+equation_font_size: 40

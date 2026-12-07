@@ -1,0 +1,169 @@
+"""Build the reusable outro review candidate, independent of the main video's PCM.
+
+The local preview is not a YouTube Studio overlay approval. No main timeline,
+script, narration or video is changed.
+"""
+import argparse
+import asyncio
+from hashlib import sha256
+from importlib.metadata import version
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import wave
+import numpy as np
+
+from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
+from pipeline.render import output_lock
+from pipeline.normalize_render import normalize_video,probe,inspect
+from pipeline.generate_paced_narration import latest,inputs
+from pipeline.audition_music import LIBRARY,CACHE,acquire,decode_track,write_pcm
+from shared.branding.outro_design import FOLDER,settings
+from shared.narration.cache import SAMPLE_RATE,cached_segment,frame_count,validate_words,write_json
+from shared.narration.edge_provider import synthesize
+from shared.narration.pacing import mix_music
+
+PARENT=ROOT/".cache/outro"
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def padded_voice(path,words,cfg):
+    frames=frame_count(path)
+    validate_words(words,frames)
+    lead=round(cfg["narration_start_seconds"]*SAMPLE_RATE)
+    total=round(cfg["duration_seconds"]*SAMPLE_RATE)
+    tail=total-lead-frames
+    if tail<round(cfg["minimum_tail_seconds"]*SAMPLE_RATE):
+        raise ValueError("Outro narration exceeds budget; revise text or timing, never stretch speech")
+    with wave.open(str(path),"rb") as f:
+        pcm=f.readframes(frames)
+    voice=np.frombuffer(b"\0\0"*lead+pcm+b"\0\0"*tail,dtype="<i2").astype(np.float64)/32768.
+    group={"words":[dict(w,start=w["start"]+lead/SAMPLE_RATE) for w in words]}
+    return voice,group,lead,tail
+
+
+def render_visual(folder,profile,cfg):
+    env=os.environ.copy()
+    env["PYTHONPATH"]=str(ROOT)+os.pathsep+env.get("PYTHONPATH","")
+    env["MATH_VIDEO_THEME"]=str(FOLDER/"outro_theme.yaml")
+    env["MATH_VIDEO_RENDER_DIR"]=str(folder)
+    source=FOLDER/"outro_scene.py"
+    subprocess.run([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),
+        *profile.manim_args(),"--disable_caching","--media_dir",str(folder),str(source),"UniversalOutro"],
+        cwd=ROOT,env=env,check=True)
+    clip=locate_video(folder,"UniversalOutro")
+    normalize_video(clip,profile)
+    data=probe(clip)
+    inspect(data,profile,exact=True)
+    if len(data["packets"])!=cfg["duration_seconds"]*profile.fps:
+        raise ValueError("Outro frame count mismatch")
+    return clip
+
+
+def mux(clip,audio,destination):
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(clip),"-i",str(audio),
+        "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k",
+        "-movflags","+faststart",str(destination)],check=True)
+
+
+async def generate(root,profile):
+    cfg=settings()
+    # Read the actual approved compact bundle identity, not a possibly
+    # overwritten audition selection; verify against current narration settings.
+    compact=latest(root,edition="compact")
+    ident=json.loads((compact/"timestamps.json").read_text())["identity"]
+    _,_,voice_settings,expected=inputs(root,ident["voice"],ident["provider_version"],edition="compact")
+    if ident!=expected:
+        raise ValueError("Stale compact voice identity")
+    text=(FOLDER/"outro_script.txt").read_text().strip()
+    if not text:
+        raise ValueError("Empty outro script")
+    PARENT.mkdir(parents=True,exist_ok=True)
+    library=json.loads(LIBRARY.read_text())
+    track=next(t for t in library["tracks"] if t["id"]==cfg["music_track"])
+    CACHE.mkdir(parents=True,exist_ok=True)
+    with output_lock(CACHE):
+        music_path,rights=acquire(track)
+    with output_lock(PARENT):
+        key,path,_,saved,hit=await cached_segment(text,voice_settings,PARENT/".cache",version("edge-tts"),synthesize)
+        voice,group,lead,tail=padded_voice(path,saved["words"],cfg)
+        out=Path(tempfile.mkdtemp(prefix="review-",dir=PARENT))
+        clip=render_visual(out,profile,cfg)
+        write_pcm(out/"voice_only.wav",voice)
+        music=decode_track(music_path,len(voice))
+        mixed,metrics=mix_music(voice,music,[group],read_yaml(ROOT/"config/pacing.yaml")["music"])
+        write_pcm(out/"music_mix.wav",mixed)
+        mux(clip,out/"voice_only.wav",out/"01_voice_only.mp4")
+        mux(clip,out/"music_mix.wav",out/"02_with_music.mp4")
+        credits=f"Music: {track['title']} by {library['artist']}, {library['copyright']}. Source: {library['artist_source']}. {library['license']} ({library['license_url']}). Edited excerpt, fades and volume adjustments.\n"
+        (out/"credits.txt").write_text(credits)
+        report={"status":"preview_candidate","revision":cfg["revision"],"config":cfg,
+            "source_files":{name:sha(FOLDER/name) for name in ("outro.yaml","outro_script.txt","outro_theme.yaml","outro_scene.py","outro_design.py")},
+            "profile":{"width":profile.width,"height":profile.height,"fps":profile.fps,"renderer":profile.renderer},
+            "frames":cfg["duration_seconds"]*profile.fps,"sample_rate":SAMPLE_RATE,"audio_frames":len(voice),
+            "voice":ident["voice"],"pitch":voice_settings["pitch"],"rate":voice_settings["rate"],
+            "tts_cache_key":key,"tts_cache_hit":hit,"speech_pcm_frames":saved["frames"],
+            "lead_samples":lead,"tail_samples":tail,"words":group["words"],
+            "music":rights,"mix":metrics,"silent_video":str(clip.relative_to(out)),
+            "entry_anchor":json.loads((out/"entry_anchor.json").read_text()),
+            "exit_anchor":json.loads((out/"exit_anchor.json").read_text()),
+            "files":{name:sha(out/name) for name in ("voice_only.wav","music_mix.wav","01_voice_only.mp4","02_with_music.mp4","credits.txt")},
+            "limitations":"Preview only. Studio overlay placement unverified. First video may require subscribe-only end screen until other videos exist; fixed narration/CTA requires review. Topic-specific bridge still requires rendered paired clips. Music excerpt not approved."}
+        write_json(out/"report.json",report)
+        write_json(PARENT/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
+    print(f"Outro preview: {out/'02_with_music.mp4'}")
+    print(f"Voice-only comparison: {out/'01_voice_only.mp4'}")
+    print(f"Report: {out/'report.json'}")
+    print("18s candidate; actual Studio layout, narration, music and topic bridge not yet approved.")
+    return out
+
+
+def validate_latest():
+    pointer=json.loads((PARENT/"latest.json").read_text())
+    out=PARENT/pointer["folder"]
+    if out.parent!=PARENT or not out.name.startswith("review-") or sha(out/"report.json")!=pointer["report_sha256"]:
+        raise ValueError("Invalid outro preview locator")
+    report=json.loads((out/"report.json").read_text())
+    for name,digest in report["source_files"].items():
+        if sha(FOLDER/name)!=digest:
+            raise ValueError("Stale outro source")
+    for name,digest in report["files"].items():
+        if sha(out/name)!=digest:
+            raise ValueError("Outro preview file mismatch")
+    profile=load_profile(True,report["profile"]["height"],report["profile"]["fps"],settings={
+        "renderer":report["profile"]["renderer"]})
+    data=probe(out/report["silent_video"])
+    inspect(data,profile,exact=True)
+    if len(data["packets"])!=report["frames"] or report["frames"]!=report["config"]["duration_seconds"]*profile.fps:
+        raise ValueError("Incorrect frame count")
+    for name,channels in (("voice_only.wav",1),("music_mix.wav",2)):
+        with wave.open(str(out/name),"rb") as f:
+            if (f.getframerate(),f.getsampwidth(),f.getnchannels(),f.getnframes())!=(SAMPLE_RATE,2,channels,report["audio_frames"]):
+                raise ValueError("Incorrect outro PCM length")
+    print(f"Outro candidate PASS: {report['frames']} frames at {profile.fps}fps, {report['audio_frames']} PCM frames")
+    print(f"Review: {out/'02_with_music.mp4'}")
+    print(report["limitations"])
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video_id")
+    parser.add_argument("--final",action="store_true",help="Render using configured final profile; still a candidate")
+    parser.add_argument("--validate",action="store_true")
+    add_profile_arguments(parser)
+    args=parser.parse_args()
+    if args.validate:
+        validate_latest()
+    else:
+        asyncio.run(generate(project_dir(args.video_id),load_profile(not args.final,args.resolution,args.fps)))
+
+
+if __name__=="__main__":
+    main()
