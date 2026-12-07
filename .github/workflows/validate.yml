@@ -33,6 +33,8 @@ jobs:
           python -m pipeline.validate_all 001 --stage math
       - name: Render offline documentary Chapter 1 preflight (no TTS)
         run: python -m pipeline.preflight_documentary_chapter 001 --workers 2 --resolution 270
+      - name: Render offline documentary Chapter 2 preflight (no TTS)
+        run: python -m pipeline.preflight_documentary_chapter 001 --chapter 2 --workers 2 --resolution 270
       - name: Render smoke-test preview
         run: python -m pipeline.render 001 --scene s00 --preview
       - name: Render visual calibration pair in parallel
@@ -83,6 +85,12 @@ jobs:
           path: |
             videos/001_riemann_hypothesis/qa/generated/batch-*/
             videos/001_riemann_hypothesis/qa/generated/transition-*/
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/report.json
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/render_results.json
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/*/render.log
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/*/layout_*.png
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/*/*_motion_*.png
+            videos/001_riemann_hypothesis/qa/generated/documentary-ch02-preflight-*/boundary_*/*.png
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/report.json
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/render_results.json
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/*/render.log

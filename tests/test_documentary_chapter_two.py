@@ -1,0 +1,47 @@
+"""Offline canonical coverage and numerical checks for the second chapter."""
+import json
+import numpy as np
+from pipeline.project import project_dir
+from pipeline.documentary_chapter_two import chapter_config
+from pipeline.preflight_documentary_chapter import synthetic_samples
+from pipeline.documentary_revision import revise_sample
+from pipeline.documentary_timing import schedule_for
+from shared.narration.cache import SAMPLE_RATE
+
+
+def test_chapter_two_schedule_and_reuse():
+    root=project_dir("001")
+    chapter=json.loads((root/"editions/documentary/chapters/ch02.json").read_text())
+    beats={b["id"]:b for b in chapter["beats"]}
+    scenes,cues,_,reuse=chapter_config(2)
+    assert [b for spec in scenes.values() for b in spec["beats"]]==list(beats)
+    assert reuse=={"d07":"02_basel_to_zeta","euler":"03_euler_bridge"}
+    assert all(a["exit"]==b["entry"] for a,b in zip(chapter["beats"],chapter["beats"][1:]))
+    for name,spec in scenes.items():
+        sample=synthetic_samples(beats,spec,chapter=2)
+        revised=revise_sample(name,sample,chapter=2)
+        for fps in (30,60):
+            plan,holds=schedule_for(name,beats,revised,fps,specification=spec,extra_cues=cues)
+            assert plan.frames*SAMPLE_RATE//fps>=revised["planned"]["frames"]
+            assert len(holds)==sum(bool(shot["hold_after_seconds"]) for b in spec["beats"] for shot in beats[b]["shots"])
+            if name=="d06":
+                assert plan.event("revision:blank:end").frame==round(.5*fps)
+                assert plan.event("revision:card:end").frame==4*fps
+        assert revised["planned"]["frames"]>=sample["planned"]["frames"]
+        if name=="euler":
+            assert revised["planned"]["frames"]==sample["planned"]["frames"]
+
+
+def test_reciprocal_blocks_and_real_zeta(monkeypatch):
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_two_layout import real_data
+    x,y=real_data()
+    assert x.min()>1 and np.all(np.diff(x)>0)
+    assert np.all(np.diff(y)<0)
+    assert np.isclose(y[np.flatnonzero(x==2)[0]],np.pi**2/6)
+    assert np.isclose(y[np.flatnonzero(x==3)[0]],1.202056903159594)
+    assert np.isclose(y[np.flatnonzero(x==4)[0]],np.pi**4/90)
+    for lo,hi in ((3,4),(5,8),(9,16)):
+        assert sum(1/n for n in range(lo,hi+1))>=.5
+        assert (hi-lo+1)/hi==.5

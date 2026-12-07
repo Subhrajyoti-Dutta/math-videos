@@ -13,6 +13,7 @@ import subprocess
 
 from pipeline.project import project_dir
 from pipeline.documentary_chapter import SCENES,CHAPTER_CUES,CHAPTER_CONCEPT_ENDINGS
+from pipeline.documentary_chapter_two import chapter_config,scene_file
 from pipeline.audition_documentary import groups_for
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
@@ -25,9 +26,10 @@ from shared.narration.cache import SAMPLE_RATE,write_json
 from pipeline.validate_documentary import validate
 
 
-def synthetic_samples(beats,spec):
-    bid=spec["beats"][0]
-    groups,targets=groups_for([beats[bid]],**({"concept_endings":CHAPTER_CONCEPT_ENDINGS} if bid!="d01" else {}))
+def synthetic_samples(beats,spec,*,chapter=1):
+    _,_,concepts,reuse=chapter_config(chapter)
+    groups,targets=groups_for([beats[bid] for bid in spec["beats"]],
+        **({} if spec["sample"] in reuse.values() else {"concept_endings":concepts}))
     actual=[];cursor=0
     for g,target in zip(groups,targets):
         words=[{"word":w,"start":cursor+.14+j*.36,"duration":.26}
@@ -40,7 +42,8 @@ def synthetic_samples(beats,spec):
     return {"beats":list(spec["beats"]),"planned":{"groups":actual,"frames":frames}}
 
 
-def run(root,workers=2,resolution=270):
+def run(root,workers=2,resolution=270,*,chapter=1):
+    SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
     validate(root)
     beats={b["id"]:b for p in sorted((root/"editions/documentary/chapters").glob("ch*.json"))
            for b in json.loads(p.read_text())["beats"]}
@@ -48,17 +51,17 @@ def run(root,workers=2,resolution=270):
     profile=load_profile(True,resolution,30)
     parent=root/"qa/generated"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="documentary-preflight-",dir=parent))
+    out=Path(tempfile.mkdtemp(prefix="documentary-preflight-" if chapter==1 else "documentary-ch02-preflight-",dir=parent))
     plan_path=out/"synthetic_plan.json"
     plans={};holds={}
     for name,spec in SCENES.items():
-        plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec)),30,
+        plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec,chapter=chapter),chapter=chapter),30,
                                              specification=spec,extra_cues=CHAPTER_CUES)
-    write_json(plan_path,{"edition":"documentary","chapter":"ch01","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
+    write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
-        filename="prototypes.py" if name=="opening" else "chapter_one.py"
+        filename=scene_file(chapter,name)
         source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
         return render_one(root,source,name,profile,out/name,plan_path,plans[name],1,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
@@ -79,6 +82,8 @@ def run(root,workers=2,resolution=270):
                     "d04":{"count_each_prime_once","scale_to_hundred","scale_to_thousand","scale_to_million",
                            "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
                     "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
+    if chapter==2:
+        review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","expand_nine_products","cancel_matching_powers"}}
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:
@@ -92,20 +97,21 @@ def run(root,workers=2,resolution=270):
         raise ValueError("Missing selected motion review windows")
     write_json(out/"report.json",{"status":"synthetic_preflight_pass","boundaries":boundaries,"motion_reviews":motion,
                "results":results,"limitations":"Synthetic timing only, no narration or score, no actual playback approval."})
-    print(f"Offline Chapter 1 preflight PASS: five actual visual renders, four decoded boundaries; {out}")
+    print(f"Offline Chapter {chapter} preflight PASS: {len(SCENES)} actual visual renders, {len(boundaries)} decoded boundaries; {out}")
     return out
 
 
-def inspect_existing(root,folder,resolution=270):
+def inspect_existing(root,folder,resolution=270,*,chapter=1):
+    SCENES,_,_,_=chapter_config(chapter)
     """Diagnose every boundary in an existing offline run; never rerender."""
     parent=(root/"qa/generated").resolve()
     folder=Path(folder).resolve()
-    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-"):
+    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-" if chapter==1 else "documentary-ch02-preflight-"):
         raise ValueError("Select an existing Chapter 1 offline preflight directory")
     profile=load_profile(True,resolution,30)
     stored=json.loads((folder/"render_results.json").read_text())
     if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
-        raise ValueError("All five independent renders must have passed")
+        raise ValueError("All independent chapter renders must have passed")
     out=Path(tempfile.mkdtemp(prefix="boundary-diagnostics-",dir=folder))
     records={}
     for a,b in zip(SCENES,list(SCENES)[1:]):
@@ -139,14 +145,15 @@ def inspect_existing(root,folder,resolution=270):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
+    parser.add_argument("--chapter",type=int,choices=(1,2),default=1)
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--resolution",type=int,default=270)
     parser.add_argument("--inspect-existing",type=Path,help="Check all four boundaries in an existing preflight run without rendering")
     args=parser.parse_args()
     root=project_dir(args.video_id)
     if args.inspect_existing is not None:
-        raise SystemExit(0 if inspect_existing(root,args.inspect_existing,args.resolution) else 1)
-    run(root,args.workers,args.resolution)
+        raise SystemExit(0 if inspect_existing(root,args.inspect_existing,args.resolution,chapter=args.chapter) else 1)
+    run(root,args.workers,args.resolution,chapter=args.chapter)
 
 
 if __name__=="__main__":

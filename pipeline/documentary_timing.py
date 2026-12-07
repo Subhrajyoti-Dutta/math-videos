@@ -104,7 +104,7 @@ def schedule_for(name, beats, sample, fps, *, specification=None, extra_cues=Non
         # and spoken cue events remain required.
         events[-2:]=[Event(e.id,e.frame,e.global_seconds,e.description,False) for e in events[-2:]]
     if revision.get("lead_seconds"):
-        add("revision:blank:end",2.5,"End of quiet opening")
+        add("revision:blank:end",revision.get("blank_seconds",2.5),"End of quiet opening")
         add("revision:card:end",revision["lead_seconds"],"End of chapter title")
     if len({e.id for e in events})!=len(events):
         raise ValueError("Duplicate cue ID")

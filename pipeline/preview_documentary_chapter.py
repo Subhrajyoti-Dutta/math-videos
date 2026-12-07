@@ -9,7 +9,7 @@ import subprocess
 import numpy as np
 
 from pipeline.project import ROOT,project_dir,read_yaml
-from pipeline.documentary_chapter import SCENES,CHAPTER_CUES
+from pipeline.documentary_chapter_two import chapter_config,scene_file
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.generate_documentary_chapter import generate,latest,validate_bundle
@@ -31,6 +31,7 @@ from shared.narration.music import load_music_settings
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
+    parser.add_argument("--chapter",type=int,choices=(1,2),default=1)
     parser.add_argument("--workers",type=int)
     parser.add_argument("--audio-only",action="store_true",help="Prepare and validate Chapter 1 narration only")
     parser.add_argument("--reuse-audio",action="store_true",help="Use existing validated Chapter 1 audio without synthesis")
@@ -38,10 +39,12 @@ def main():
     add_profile_arguments(parser)
     args=parser.parse_args()
     root=project_dir(args.video_id)
-    bundle=latest(root) if args.reuse_audio else asyncio.run(generate(root))
-    audio,beats=validate_bundle(root,bundle)
+    chapter=args.chapter
+    SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
+    bundle=latest(root,chapter=chapter) if args.reuse_audio else asyncio.run(generate(root,chapter=chapter))
+    audio,beats=validate_bundle(root,bundle,chapter=chapter)
     if args.audio_only:
-        print(f"Chapter 1 voice playlist: {bundle/'review.m3u'}")
+        print(f"Chapter {chapter} voice playlist: {bundle/'review.m3u'}")
         return
     profile=load_profile(True,args.resolution,args.fps)
     if profile.renderer!="cairo" or profile.fps not in (30,60):
@@ -50,22 +53,22 @@ def main():
     workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
     threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
     _,math_manifest,_=prepare(root)
-    parent=root/"previews/documentary_ch01"
+    parent=root/"previews"/f"documentary_ch{chapter:02d}"
     parent.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
     plans={};holds={};revised={}
     for name,spec in SCENES.items():
         source=audio["samples"][name]
-        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name}_revised.wav")
+        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name}_revised.wav",chapter=chapter)
         plans[name],holds[name]=schedule_for(name,beats,revised[name],profile.fps,
                                             specification=spec,extra_cues=CHAPTER_CUES)
         print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
     plan_path=out/"documentary_plan.json"
-    write_json(plan_path,{"edition":"documentary","chapter":"ch01","visual_revision":REVISION,"identity":audio["audition_identity"],
+    write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","visual_revision":REVISION,"identity":audio["audition_identity"],
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
-        filename="prototypes.py" if name=="opening" else "chapter_one.py"
+        filename=scene_file(chapter,name)
         source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
         return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
@@ -100,7 +103,7 @@ def main():
     review=out/"01_voice_only.mp4"
     if not args.voice_only:
         lib=json.loads(LIBRARY.read_text())
-        order=("cylinder_01","cylinder_02","cylinder_05","cylinder_09","cylinder_03")
+        order=("cylinder_01","cylinder_02","cylinder_05","cylinder_09","cylinder_03") if chapter==1 else ("cylinder_05","cylinder_09","cylinder_03","cylinder_01","cylinder_02")
         tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in order]
         CACHE.mkdir(parents=True,exist_ok=True)
         with output_lock(CACHE):
@@ -122,8 +125,8 @@ def main():
                             "-i",r["video"],"-frames:v","1",str(folder/f"layout_{check['name']}.png")],check=True)
         motion.extend(dict(scene=name,**contact_sheet(r["video"],folder,name,w,profile,plans[name].frames))
                       for w in r["layout"]["motion_checks"])
-    added=(total-plans["opening"].frames)/profile.fps
-    report={"edition":"documentary","chapter":"ch01","status":"rendered_candidate",
+    added=(total-(plans["opening"].frames if chapter==1 else 0))/profile.fps
+    report={"edition":"documentary","chapter":f"ch{chapter:02d}","status":"rendered_candidate",
             "audition_identity":audio["audition_identity"],"source_audio_folder":bundle.name,
             "source_audio_report_sha256":file_hash(bundle/"report.json"),"math_key":math_manifest["key"],
             "profile":profile.tag,"frames":total,"audio_samples":len(voice),
@@ -131,10 +134,10 @@ def main():
             "visual_revision":REVISION,"audio_edits":{k:r["visual_revision"] for k,r in revised.items()},
             "boundaries":boundaries,"holds":holds,"scenes":results,"motion_reviews":motion,
             "music":music_info,"review_video":review.name,"review_sha256":file_hash(review),
-            "limitations":"Chapter 1 only. Source speech PCM unchanged; extra chapter-card and observation silence inserted; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
+            "limitations":f"Chapter {chapter} only. Source speech PCM unchanged; extra chapter-card and observation silence inserted; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
     write_json(out/"report.json",report)
     write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
-    print(f"Chapter 1 PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")
+    print(f"Chapter {chapter} PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")
     print(f"Watch: {review}")
     print(f"Report: {out/'report.json'}")
     print(report["limitations"])

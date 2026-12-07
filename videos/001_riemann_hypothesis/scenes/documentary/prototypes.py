@@ -206,12 +206,25 @@ class DocumentaryEuler(DocumentaryPrototype):
     def animate_timed(self,c):
         th=self.theme;gold=th["prime_arithmetic"]
         bid="d09"
+        # Chapter 2 shares the preceding prime-highlighted sum as an entry
+        # anchor. Keep the isolated approved pilot behavior unchanged.
+        import json,os
+        from pathlib import Path
+        connected=json.loads(Path(os.environ["MATH_VIDEO_DOCUMENTARY_PLAN"]).read_text()).get("chapter")=="ch02"
+        entry=[]
+        if connected:
+            from chapter_two_layout import zeta_terms_and_primes
+            anchor=install_anchor(self,zeta_terms_and_primes())
+            record_anchor(self,anchor,"entry")
+            entry=list(anchor.objects.values())
         self.shot(c,bid,1)
+        if connected:
+            c.wait_until(max(c.cursor,3))
         title=text_at("Build sixty",.5,.105,.86,.085,size="title")
         fact=eq_at(r"60=2\times2\times3\times5",.5,.33,.79,.15)
         factors=VGroup(*[tile(n,role="prime_arithmetic",width=1.05,height=1.05).move_to(normalized_point(.29+i*.14,.55))
                           for i,n in enumerate((2,2,3,5))])
-        self.move(c,1.8,FadeIn(title),FadeIn(fact),LaggedStart(*[FadeIn(m) for m in factors],lag_ratio=.2),
+        self.move(c,1.8,*[FadeOut(m) for m in entry],FadeIn(title),FadeIn(fact),LaggedStart(*[FadeIn(m) for m in factors],lag_ratio=.2),
                   until="d09:extra:choices",window="recall_sixty")
         self.check_layout(c,"sixty",title=title,equation=fact,factors=factors)
         self.extra(c,bid,"choices")
@@ -375,3 +388,9 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.move(c,1.15,FadeIn(left),FadeIn(right),until="d10:extra:domain",window="meaning_of_bridge")
         self.extra(c,"d10","domain")
         self.check_layout(c,"bridge_domain",title=final_title,left=left,integer_sum=lhs,prime_product=rhs,right=right,domain=domain)
+        if connected:
+            from chapter_two_layout import euler_boundary
+            # Retain exactly the settled visible composition as the reusable
+            # starting state for Chapter 3 (no cut or rearrangement).
+            anchor=install_anchor(self,euler_boundary())
+            record_anchor(self,anchor,"exit")

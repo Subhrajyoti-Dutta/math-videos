@@ -26,20 +26,24 @@ EXTENSIONS={
 }
 
 
-def revise_sample(name,sample,source=None,destination=None):
+def revise_sample(name,sample,source=None,destination=None,*,chapter=1):
     """Return adjusted group metadata and optional edited PCM, sample exact."""
     original=sample["planned"]
     result=deepcopy(sample)
     planned=result["planned"]
     groups=planned["groups"]
-    requested=EXTENSIONS.get(name,{})
+    requested=EXTENSIONS.get(name,{}) if chapter==1 else {
+        "d06":{"the total is exactly one.":2.0,"The next four terms also add to at least a half, because each is at least one eighth.":2.0},
+        "d07":{"Euler found that the sum of all the reciprocal squares is pi squared divided by six.":2.0},
+        "d08":{"On this side of the line, the sum is perfectly well behaved.":2.0},
+    }.get(name,{})
     additions={}
     for phrase,seconds in requested.items():
         matches=[i for i,g in enumerate(groups) if g["text"].endswith(phrase)]
         if len(matches)!=1 or matches[0]+1>=len(groups):
             raise ValueError(f"Missing safe revision pause boundary {name}: {phrase}")
         additions[matches[0]]=round(seconds*SAMPLE_RATE)
-    lead=round(OPENING_LEAD*SAMPLE_RATE) if name=="opening" else 0
+    lead=round((OPENING_LEAD if name=="opening" else CHAPTER_CARD+0.5 if chapter==2 and name=="d06" else 0)*SAMPLE_RATE)
     edits=[(0,lead)] if lead else []
     shifted=lead
     windows={}
@@ -58,7 +62,7 @@ def revise_sample(name,sample,source=None,destination=None):
     planned["frames"]+=shifted
     planned["duration_seconds"]=planned["frames"]/SAMPLE_RATE
     planned["inserted_silence_seconds"]=planned.get("inserted_silence_seconds",0)+shifted/SAMPLE_RATE
-    result["visual_revision"]={"revision":REVISION,"lead_seconds":lead/SAMPLE_RATE,
+    result["visual_revision"]={"revision":REVISION,"lead_seconds":lead/SAMPLE_RATE,"blank_seconds":OPENING_BLANK if name=="opening" else .5,
                               "extended_after":requested,"insertions":edits,"windows":windows}
     if (source is None)!=(destination is None):
         raise ValueError("Both source and destination WAV are required")

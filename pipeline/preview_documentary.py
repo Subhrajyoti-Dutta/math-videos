@@ -51,7 +51,7 @@ def approved_audition(root):
         or ident["voice"] not in config["allowed_voices"] or any(ident[k]!=config[k] for k in ("rate","pitch","volume"))):
         raise ValueError("Stale audition; generate and approve the current pacing revision first")
     samples={r["id"]:r for r in report["samples"]}
-    for spec in PROTOTYPES.values():
+    for spec in (*PROTOTYPES.values(),{"sample":"02_basel_to_zeta","beats":("d07",)}):
         sample=samples[spec["sample"]]
         expected,targets=groups_for([beats[i] for i in spec["beats"]])
         actual=sample["planned"]["groups"]
