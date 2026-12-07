@@ -88,8 +88,8 @@ sources:
     url: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
     purpose: "Schoenfeld, L. (1976). *Sharper Bounds for the Chebyshev Functions θ(x) and ψ(x). II*. Mathematics of Computation 30, 337–360. DOI."
     audit_status: verified_secondary
-    audit_note: "Bound corroborated by secondary mathematical references; full original paper not independently reviewed."
-    narration_reference: false
+    audit_note: "Schoenfeld bound corroborated by NIST DLMF 27.12.7 (B13); original article not fully reviewed."
+    narration_reference: true
   - id: B8
     url: "https://arxiv.org/abs/math/0008177"
     purpose: "Lagarias, J. C. (2002). An elementary problem equivalent to the Riemann hypothesis (includes Robin's criterion)."
@@ -237,6 +237,18 @@ sources:
     purpose: "CMI prize fund and allocation in 2000."
     audit_status: verified_search_extract
     audit_note: "CMI official overview confirms $1 million per problem."
+    narration_reference: true
+  - id: H3
+    url: "https://mathshistory.st-andrews.ac.uk/Extras/Ulam_spiral/"
+    purpose: "MacTutor history of the Ulam prime spiral."
+    audit_status: verified_secondary
+    audit_note: "Indexed institutional account confirms the name and construction; no unverified anecdote used in narration."
+    narration_reference: true
+  - id: B13
+    url: "https://dlmf.nist.gov/27.12"
+    purpose: "NIST DLMF §27.12, especially equation 27.12.7, explicit RH-dependent prime-counting bound."
+    audit_status: verified
+    audit_note: "Official reference reopened; exact formula and threshold x >= 2657 confirmed."
     narration_reference: true
   - id: CLAY
     url: "https://www.claymath.org/millennium/riemann-hypothesis/"
