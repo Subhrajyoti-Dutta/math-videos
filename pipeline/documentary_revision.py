@@ -8,7 +8,10 @@ import wave
 from pathlib import Path
 from shared.narration.cache import SAMPLE_RATE,frame_count
 
-REVISION=3
+REVISION=4
+MAX_OBSERVATION_SECONDS=2.5
+MAX_PAUSE_SECONDS=3.0
+LATER_CHAPTER_LEAD=2.0
 OPENING_BLANK=2.5
 CHAPTER_CARD=3.5
 OPENING_LEAD=OPENING_BLANK+CHAPTER_CARD
@@ -28,26 +31,20 @@ EXTENSIONS={
 
 def revise_sample(name,sample,source=None,destination=None,*,chapter=1):
     """Return adjusted group metadata and optional edited PCM, sample exact."""
+    if chapter>=2:
+        return cap_sample(name,sample,source,destination,chapter=chapter)
     original=sample["planned"]
     result=deepcopy(sample)
     planned=result["planned"]
     groups=planned["groups"]
-    requested=EXTENSIONS.get(name,{}) if chapter==1 else {
-        "d06":{"the total is exactly one.":2.0,"The next four terms also add to at least a half, because each is at least one eighth.":2.0},
-        "d07":{"Euler found that the sum of all the reciprocal squares is pi squared divided by six.":2.0},
-        "d08":{"On this side of the line, the sum is perfectly well behaved.":2.0},
-        "euler":{"That is the mechanism behind Euler's discovery.":2.0,
-                 "We can see that happen with just a few entries.":4.0,
-                 "On the other we have a product of sums built from primes.":4.0,
-                 "Each enormous row contracts to a single factor.":4.0},
-    }.get(name,{})
+    requested=EXTENSIONS.get(name,{})
     additions={}
     for phrase,seconds in requested.items():
         matches=[i for i,g in enumerate(groups) if g["text"].endswith(phrase)]
         if len(matches)!=1 or matches[0]+1>=len(groups):
             raise ValueError(f"Missing safe revision pause boundary {name}: {phrase}")
         additions[matches[0]]=round(seconds*SAMPLE_RATE)
-    lead=round((OPENING_LEAD if name=="opening" else CHAPTER_CARD+0.5 if (chapter,name) in ((2,"d06"),(3,"d11")) else 0)*SAMPLE_RATE)
+    lead=round((OPENING_LEAD if name=="opening" else 0)*SAMPLE_RATE)
     edits=[(0,lead)] if lead else []
     shifted=lead
     windows={}
@@ -90,4 +87,101 @@ def revise_sample(name,sample,source=None,destination=None,*,chapter=1):
             out.writeframes(b"".join(pieces))
         if frame_count(destination)!=planned["frames"]:
             raise ValueError("Revision PCM mismatch")
+    return result
+
+
+
+def cap_sample(name,sample,source=None,destination=None,*,chapter):
+    """Shorten only known inserted zero padding, never provider audio.
+
+    Word metadata estimates the audible gap; PCM checks prove that the
+    removed samples are inserted silence. Preserve source files and voice.
+    """
+    import math
+    old=sample["planned"]
+    result=deepcopy(sample)
+    planned=result["planned"]
+    groups=planned["groups"]
+    originals=old["groups"]
+    if not groups:
+        raise ValueError("Missing thought groups")
+    if (source is None)!=(destination is None):
+        raise ValueError("Both source and destination WAV are required")
+    lead=round(LATER_CHAPTER_LEAD*SAMPLE_RATE) if name==f"d{(chapter-1)*5+1:02d}" else 0
+    # In chapter 2 d06, chapter 3 d11; other units have no title lead.
+    edits=[]
+    if lead:
+        edits.append((0,0,lead))
+    shift=lead
+    removed=0
+    def end_word(g):
+        return min(g["start"]+g["duration"],max(w["start"]+w["duration"] for w in g["words"]))
+    for i,(before,after) in enumerate(zip(originals,groups)):
+        if i:
+            prev=originals[i-1]
+            at=round(before["start"]*SAMPLE_RATE)
+            padding=round(before.get("inserted_before_seconds",
+                          max(0,before["start"]-prev["start"]-prev["duration"]))*SAMPLE_RATE)
+            if padding<0 or at-padding<round((prev["start"]+prev["duration"])*SAMPLE_RATE)-1:
+                raise ValueError("Invalid inter-group padding")
+            gap=before["words"][0]["start"]-end_word(prev)
+            n=min(padding,max(0,math.ceil((gap-MAX_OBSERVATION_SECONDS)*SAMPLE_RATE)))
+            if n:
+                edits.append((at-n,n,0))
+                shift-=n
+                removed+=n
+            after["inserted_before_seconds"]=(padding-n)/SAMPLE_RATE
+        after["start"]+=shift/SAMPLE_RATE
+        for w in after["words"]:
+            w["start"]+=shift/SAMPLE_RATE
+    tail_start=round((originals[-1]["start"]+originals[-1]["duration"])*SAMPLE_RATE)
+    tail=max(0,old["frames"]-tail_start)
+    tail_padding=round(old.get("trailing_inserted_seconds",tail/SAMPLE_RATE)*SAMPLE_RATE)
+    if abs(tail-tail_padding)>1:
+        raise ValueError("Invalid trailing padding")
+    # Keep a short inter-scene handoff, not another full observation hold.
+    tail_gap=old["frames"]/SAMPLE_RATE-end_word(originals[-1])
+    n=min(tail,max(0,math.ceil((tail_gap-.8)*SAMPLE_RATE)))
+    if n:
+        edits.append((old["frames"]-n,n,0))
+        shift-=n
+        removed+=n
+    planned["frames"]=old["frames"]+shift
+    planned["duration_seconds"]=planned["frames"]/SAMPLE_RATE
+    planned["trailing_inserted_seconds"]=(tail-n)/SAMPLE_RATE
+    planned["inserted_silence_seconds"]=max(0,old.get("inserted_silence_seconds",sum(
+        g.get("inserted_before_seconds",0) for g in originals)+tail/SAMPLE_RATE)+lead/SAMPLE_RATE-removed/SAMPLE_RATE)
+    gaps=[b["words"][0]["start"]-end_word(a) for a,b in zip(groups,groups[1:])]
+    # Provider silence is not trimmed. A long provider-native break needs
+    # listening review rather than silently deleting nonzero speech samples.
+    if any(g>MAX_PAUSE_SECONDS+1/SAMPLE_RATE for g in gaps) or groups[0]["words"][0]["start"]>MAX_PAUSE_SECONDS or planned["frames"]/SAMPLE_RATE-end_word(groups[-1])>MAX_PAUSE_SECONDS:
+        raise ValueError("Provider-native boundary exceeds three seconds; inspect original narration")
+    result["visual_revision"]={"revision":REVISION,"lead_seconds":lead/SAMPLE_RATE,
+        "blank_seconds":.5,"max_hold_seconds":MAX_OBSERVATION_SECONDS,
+        "removed_inserted_seconds":removed/SAMPLE_RATE,"pcm_edits":edits,
+        "max_estimated_inter_group_gap_seconds":max(gaps,default=0),
+        "extended_after":{},"windows":{}}
+    if source is not None:
+        source,destination=Path(source),Path(destination)
+        if source.resolve()==destination.resolve():
+            raise ValueError("Revision may not overwrite original audio")
+        with wave.open(str(source),"rb") as src:
+            params=src.getparams()
+            pcm=src.readframes(src.getnframes())
+        if (params.nchannels,params.sampwidth,params.framerate,params.nframes)!=(1,2,SAMPLE_RATE,old["frames"]):
+            raise ValueError("Invalid source PCM")
+        pieces=[];cursor=0
+        for at,drop,add in edits:
+            if not cursor<=at<=at+drop<=old["frames"]:
+                raise ValueError("Invalid silence edit")
+            if any(pcm[2*at:2*(at+drop)]):
+                raise ValueError("Refusing to remove nonzero PCM")
+            pieces.extend([pcm[2*cursor:2*at],b"\0\0"*add])
+            cursor=at+drop
+        pieces.append(pcm[2*cursor:])
+        with wave.open(str(destination),"wb") as out:
+            out.setparams(params)
+            out.writeframes(b"".join(pieces))
+        if frame_count(destination)!=planned["frames"]:
+            raise ValueError("Capped PCM length mismatch")
     return result

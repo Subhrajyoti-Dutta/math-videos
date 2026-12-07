@@ -36,7 +36,7 @@ CHAPTER_CUES={
         "extension":"But we will eventually discover",
         "primes":"We still owe ourselves an explanation",
     },
-    "d09":EXTRA["d09"],"d10":EXTRA["d10"],
+    "d09":EXTRA["d09"],"d10":{**EXTRA["d10"],"three_fraction":"The three row has the corresponding fraction for three"},
 }
 
 def chapter_config(number):

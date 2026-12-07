@@ -21,14 +21,14 @@ def test_chapter_three_timing_and_canonical_coverage():
         assert scene_file(3,name)=="chapter_three.py"
         sample=synthetic_samples(beats,spec,chapter=3)
         revised=revise_sample(name,sample,chapter=3)
-        assert revised["planned"]["frames"]-sample["planned"]["frames"]==(4*SAMPLE_RATE if name=="d11" else 0)
+        assert revised["visual_revision"]["max_estimated_inter_group_gap_seconds"]<=3.0+1/SAMPLE_RATE
         for fps in (30,60):
             plan,holds=schedule_for(name,beats,revised,fps,specification=spec,extra_cues=cues)
             assert plan.frames*SAMPLE_RATE//fps>=revised["planned"]["frames"]
             assert len(holds)==sum(bool(shot["hold_after_seconds"]) for b in spec["beats"] for shot in beats[b]["shots"])
             if name=="d11":
                 assert plan.event("revision:blank:end").frame==round(.5*fps)
-                assert plan.event("revision:card:end").frame==4*fps
+                assert plan.event("revision:card:end").frame==2*fps
 
 
 def test_turning_arrows_and_tail_bound():

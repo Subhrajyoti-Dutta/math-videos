@@ -8,7 +8,7 @@ from manim import (VGroup,Line,SurroundingRectangle,FadeIn,FadeOut,Create,
                    Transform,TransformFromCopy,LaggedStart,DOWN,UP,LEFT,RIGHT)
 from shared.core.documentary_scene import DocumentaryPrototype
 from shared.core.anchors import install_anchor,record_anchor
-from shared.core.layout import normalized_point
+from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import tile
 from prototypes import Powers,integer_matrix,text_at,eq_at
 
@@ -23,16 +23,24 @@ def chosen_product(choices):
     return math.prod(p**k for p,k in zip(PRIMES,choices))
 
 
+def compact_expression(tokens,*,y,width=.86,height=.11,buff=.16):
+    """Use actual neighboring glyph bounds for consistent operator spacing."""
+    group=VGroup(*tokens).arrange(RIGHT,buff=buff)
+    return place_in_box(group,(.5,y),(width,height))
+
+
 class DocumentaryEulerRevised(DocumentaryPrototype):
     def selection(self,c,grid,choices,*,until,window):
         """One source glyph per slot; multiplication and answer appear in order."""
         gold=self.theme["prime_arithmetic"]
         marks=grid.marks(choices,gold)
         values=[p**k for p,k in zip(grid.primes,choices)]
-        xs=(.25,.36,.47,.58)
-        slots=[eq_at(str(n),x,.79,.09,.10) for n,x in zip(values,xs)]
-        operators=VGroup(*[eq_at(r"\times",(x+y)/2,.79,.04,.055) for x,y in zip(xs,xs[1:])])
-        answer=eq_at(rf"={chosen_product(choices)}",.72,.79,.20,.10)
+        slots=[eq_at(str(n),.5,.79,.12,.10) for n in values]
+        operators=VGroup(*[eq_at(r"\times",.5,.79,.05,.08) for _ in range(3)])
+        answer=eq_at(rf"={chosen_product(choices)}",.5,.79,.20,.10)
+        sequence=VGroup(*[m for i,slot in enumerate(slots) for m in ((slot,operators[i]) if i<3 else (slot,))],answer)
+        # Actual glyph widths determine spacing, not evenly spaced centers.
+        compact_expression(list(sequence),y=.79,buff=.18)
         start=c.cursor;end=min(c.schedule.event(until).frame,start+round(3.2*c.schedule.fps))
         if end-start<12:
             raise ValueError(f"Insufficient time for four separate choices: {window}")
@@ -222,7 +230,7 @@ class DocumentaryEulerRevised(DocumentaryPrototype):
                             eq_at(r"+\cdots",.73,y,.11,.07),eq_at(")",.81,y,.04,.085)))
         multiply=VGroup(*[eq_at(r"\times",.20,.26+.105*i,.06,.065) for i in range(1,4)])
         more=eq_at(r"\vdots",.5,.685,.07,.05)
-        explanation=text_at("One term from every prime factor; unused primes contribute 1.",.5,.885,.88,.065,role="muted",size="caption")
+        explanation=text_at("One term per prime; unused primes contribute 1. Valid when the real part of s exceeds 1.",.5,.885,.88,.065,role="muted",size="caption")
         self.move(c,1.25,FadeOut(matrix_title),FadeIn(all_title),FadeOut(bracket),
                   FadeOut(mh),FadeOut(ms),*[FadeOut(m) for m in mc.values()],FadeOut(eq30),FadeOut(finite_caption),
                   FadeOut(five),FadeOut(five_label),FadeOut(newfocus),
@@ -230,14 +238,15 @@ class DocumentaryEulerRevised(DocumentaryPrototype):
                   until="d10:shot:5",window="return_to_prime_rows")
         # Terms appear in increasing integer order, with their factorization
         # explicitly displayed above the growing sum. All six are computed.
-        xs=(.19,.30,.41,.52,.63,.74)
-        terms=VGroup(*[eq_at("1" if n==1 else rf"{n}^{{-s}}",x,.80,.095,.07)
-                       for n,x in enumerate(xs,1)])
-        pluses=VGroup(*[eq_at("+",(a+b)/2,.80,.03,.045) for a,b in zip(xs,xs[1:])])
-        tail=eq_at(r"+\cdots",.85,.80,.13,.06)
+        terms=VGroup(*[eq_at("1" if n==1 else rf"{n}^{{-s}}",.5,.80,.13,.085)
+                       for n in range(1,7)])
+        pluses=VGroup(*[eq_at("+",.5,.80,.06,.085) for _ in range(5)])
+        tail=eq_at(r"+\cdots",.5,.80,.15,.085)
+        eqsign=eq_at("=", .5,.80,.06,.085)
+        expression=VGroup(eqsign,*[m for i,term in enumerate(terms) for m in ((term,pluses[i]) if i<5 else (term,))],tail)
+        compact_expression(list(expression),y=.80,width=.88,height=.095)
         # Temporarily use the space beneath the last factor for a worked product.
         selections=INITIAL_CHOICES
-        eqsign=eq_at("=", .105,.80,.045,.06)
         start=c.cursor;end=c.schedule.event("d10:shot:5").frame
         budget=min(end-start-round(.5*c.schedule.fps),round(12.0*c.schedule.fps))
         if budget<36:
@@ -303,49 +312,76 @@ class DocumentaryEulerRevised(DocumentaryPrototype):
                   FadeIn(subtract),until="d10:extra:geometric_sum",window="cancel_matching_powers")
         self.extra(c,"d10","geometric_sum")
         solved=eq_at(r"S=\frac{1}{1-r}=\frac{1}{1-2^{-s}}",.5,.69,.85,.14)
-        self.move(c,1.3,Transform(subtract,solved),until="d10:extra:contract",window="solve_geometric_series")
+        self.move(c,.9,Transform(subtract,solved),until="d10:extra:three_fraction",window="solve_geometric_series")
         self.check_layout(c,"geometric_series",title=geometric_title,ratio=ratio,rows=VGroup(row,shifted,cancels),solution=subtract)
-        self.extra(c,"d10","contract")
+        self.extra(c,"d10","three_fraction")
         original_rows=VGroup(*[eq_at(rf"(1+{p}^{{-s}}+{p*p}^{{-s}}+\cdots)",.34,.29+.135*i,.49,.10)
                                for i,p in enumerate(grid.primes)])
         simplified=VGroup(*[eq_at(rf"\frac{{1}}{{1-{p}^{{-s}}}}",.76,.29+.135*i,.24,.115)
                              for i,p in enumerate(grid.primes)])
         equals=VGroup(*[eq_at("=", .59,.29+.135*i,.05,.06) for i in range(4)])
         first_note=text_at("Apply the same geometric-series identity to each prime.",.5,.885,.88,.06,size="caption",role="muted")
-        self.move(c,1.05,FadeOut(row),FadeOut(shifted),FadeOut(cancels),FadeOut(ratio),
-                  FadeOut(subtract),FadeIn(original_rows),FadeIn(first_note),until="d10:hold:5:start")
-        c.wait_until("d10:hold:5:start")
-        start=c.cursor;end=c.schedule.event("d10:hold:5:end").frame
-        budget=end-start
-        if budget<24:
-            raise ValueError("Insufficient geometric contraction observation window")
-        for i,(src,dst) in enumerate(zip(original_rows,simplified)):
-            stop=start+round(budget*.56*(i+1)/4)
+        start=c.cursor;end=c.schedule.event("d10:extra:contract").frame
+        if end-start<8:
+            raise ValueError("Insufficient time to connect the first two geometric factors")
+        mid=start+round((end-start)*.35)
+        c.play_until(mid,FadeOut(row),FadeOut(shifted),FadeOut(cancels),FadeOut(ratio),
+                     FadeIn(original_rows),FadeIn(first_note),FadeIn(equals[0]),
+                     Transform(subtract,simplified[0]))
+        self.remove(subtract);self.add(simplified[0])
+        box=SurroundingRectangle(original_rows[1],color=gold,buff=.10,stroke_width=2.2)
+        stop=start+round((end-start)*.56)
+        c.play_until(stop,FadeIn(box),FadeIn(equals[1]))
+        c.play_until(end,TransformFromCopy(original_rows[1],simplified[1]),FadeOut(box))
+        self.extra(c,"d10","contract")
+        begin=c.cursor;end=c.schedule.event("d10:hold:5:start").frame
+        if end-begin<8:
+            raise ValueError("Insufficient remaining geometric contraction time")
+        for j,i in enumerate((2,3)):
+            stop=begin+round((end-begin)*(j+1)/2)
             mid=c.cursor+max(1,round((stop-c.cursor)*.35))
-            box=SurroundingRectangle(src,color=gold,buff=.10,stroke_width=2.2)
+            box=SurroundingRectangle(original_rows[i],color=gold,buff=.10,stroke_width=2.2)
             c.play_until(mid,FadeIn(box),FadeIn(equals[i]))
-            c.play_until(stop,TransformFromCopy(src,dst),FadeOut(box))
+            c.play_until(stop,TransformFromCopy(original_rows[i],simplified[i]),FadeOut(box))
         self.check_layout(c,"individual_geometric_factors",title=geometric_title,
                           originals=original_rows,solutions=simplified,equals=equals,note=first_note)
-        stop=start+round(budget*.70)
-        c.wait_until(stop)
-        fractions=VGroup(*[eq_at(rf"\frac{{1}}{{1-{p}^{{-s}}}}",.16+.19*i,.50,.16,.17) for i,p in enumerate(grid.primes)])
-        continuation=eq_at(r"\cdots",.90,.50,.07,.07)
-        times=VGroup(*[eq_at(r"\times",.255+.19*i,.50,.04,.07) for i in range(3)])
-        c.play_until(start+round(budget*.81),FadeOut(original_rows),FadeOut(first_note),*[FadeOut(m) for m in equals],
-                     *[Transform(m,t) for m,t in zip(simplified,fractions)],FadeIn(times),FadeIn(continuation))
-        factors=VGroup(*simplified,*times)
-        self.remove(*simplified,times);self.add(factors)
+        c.wait_until("d10:hold:5:start")
+        # Preserve the integer sum alongside the now simplified product. The
+        # two sides are recognizably the same expressions, not new slides.
+        begin=c.cursor;end=c.schedule.event("d10:hold:5:end").frame
+        if end-begin<12:
+            raise ValueError("Insufficient final factor assembly window")
+        explicit_sum=eq_at(r"1+2^{-s}+3^{-s}+4^{-s}+5^{-s}+6^{-s}+\cdots",.5,.33,.88,.10)
+        eq=eq_at("=", .105,.58,.06,.08)
+        fractions=VGroup(*[eq_at(rf"\frac{{1}}{{1-{p}^{{-s}}}}",.5,.58,.17,.14) for p in grid.primes])
+        times=VGroup(*[eq_at(r"\times",.5,.58,.06,.07) for _ in range(3)])
+        continuation=eq_at(r"\cdots",.5,.58,.08,.07)
+        arranged=VGroup(eq,*[m for i,frac in enumerate(fractions) for m in ((frac,times[i]) if i<3 else (frac,))],continuation)
+        compact_expression(list(arranged),y=.58,width=.88,height=.18,buff=.18)
+        compact_note=text_at("The same sum over integers, now written as a product over primes.",.5,.885,.88,.06,size="caption",role="muted")
+        c.play_until(begin+round((end-begin)*.60),FadeOut(original_rows),FadeOut(first_note),*[FadeOut(m) for m in equals],
+                     *[Transform(m,t) for m,t in zip(simplified,fractions)],FadeIn(times),FadeIn(continuation),FadeIn(eq),
+                     FadeIn(explicit_sum),FadeIn(compact_note))
+        factors=VGroup(eq,*simplified,*times,continuation)
+        self.remove(eq,*simplified,times,continuation);self.add(factors)
         self.review_motion(c,"contract_rows",start)
-        self.check_layout(c,"contracted_prime_product",title=geometric_title,product=VGroup(factors,continuation))
+        self.check_layout(c,"contracted_prime_product",title=geometric_title,sum=explicit_sum,product=factors,note=compact_note)
         c.wait_until("d10:hold:5:end")
         self.shot(c,"d10",6)
         final_title=text_at("Euler's product formula",.5,.105,.86,.085,size="title")
         lhs=eq_at(r"\zeta(s)=\sum_{n=1}^{\infty} n^{-s}",.5,.34,.86,.14)
         rhs=eq_at(r"=\prod_{p}\frac{1}{1-p^{-s}}",.5,.57,.86,.18)
         domain=eq_at(r"\operatorname{Re}(s)>1",.5,.82,.68,.10)
-        self.move(c,.8,FadeOut(geometric_title),FadeIn(final_title),FadeOut(factors),FadeOut(continuation),
-                  FadeIn(lhs),FadeIn(rhs),FadeIn(domain),until="d10:hold:6:start",window="reveal_euler_identity")
+        # Compact the two already-visible sides separately. Keep the sum
+        # and product in their original positions and highlight the bridge.
+        start=c.cursor;end=c.schedule.event("d10:hold:6:start").frame
+        if end-start<4:
+            raise ValueError("Insufficient time for Euler notation")
+        mid=start+round((end-start)*.48)
+        c.play_until(mid,FadeOut(geometric_title),FadeIn(final_title),Transform(explicit_sum,lhs),FadeOut(compact_note))
+        c.play_until(end,Transform(factors,rhs),FadeIn(domain))
+        self.remove(explicit_sum,factors);self.add(lhs,rhs)
+        self.review_motion(c,"reveal_euler_identity",start)
         self.check_layout(c,"euler_identity",title=final_title,integer_sum=lhs,prime_product=rhs,domain=domain)
         self.hold(c,"d10",6)
         self.shot(c,"d10",7)

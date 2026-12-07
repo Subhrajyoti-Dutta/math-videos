@@ -26,10 +26,11 @@ def test_chapter_two_schedule_and_reuse():
             assert len(holds)==sum(bool(shot["hold_after_seconds"]) for b in spec["beats"] for shot in beats[b]["shots"])
             if name=="d06":
                 assert plan.event("revision:blank:end").frame==round(.5*fps)
-                assert plan.event("revision:card:end").frame==4*fps
-        assert revised["planned"]["frames"]>=sample["planned"]["frames"]
+                assert plan.event("revision:card:end").frame==2*fps
+        assert max((h["requested_seconds"] for h in holds),default=0)<=2.5
+        assert revised["visual_revision"]["max_estimated_inter_group_gap_seconds"]<=3.0+1/SAMPLE_RATE
         if name=="euler":
-            assert revised["planned"]["frames"]-sample["planned"]["frames"]==14*SAMPLE_RATE
+            assert revised["planned"]["frames"]<sample["planned"]["frames"]
 
 
 def test_reciprocal_blocks_and_real_zeta(monkeypatch):
@@ -83,10 +84,54 @@ def test_euler_revision_products_and_observation_windows(monkeypatch):
     scenes,cues,_,_=chapter_config(2)
     sample=synthetic_samples(beats,scenes["euler"],chapter=2)
     revised=revise_sample("euler",sample,chapter=2)
-    assert sum(n for _,n in revised["visual_revision"]["insertions"])==14*SAMPLE_RATE
+    assert revised["visual_revision"]["removed_inserted_seconds"]>0
     assert [g["text"] for g in revised["planned"]["groups"]]==[g["text"] for g in sample["planned"]["groups"]]
     plan,_=schedule_for("euler",beats,revised,30,specification=scenes["euler"],extra_cues=cues)
     frame=lambda key:plan.event(key).frame
-    assert frame("d10:hold:5:end")-frame("d10:hold:5:start")>=int(8.8*30)
+    assert 2*30<=frame("d10:hold:5:end")-frame("d10:hold:5:start")<=int(2.5*30)+1
     assert frame("d10:shot:3")-frame("d10:shot:2")>=4*30
     assert frame("d10:shot:5")-frame("d10:shot:4")>=4*30
+
+
+
+def test_capped_revision_preserves_provider_pcm_and_limits_gaps(tmp_path):
+    import wave
+    from pipeline.documentary_revision import cap_sample
+    rate=SAMPLE_RATE
+    # 1-second speech segments with a 5-second inserted pause and a
+    # 4-second inserted tail; nonzero sentinels must survive unchanged.
+    chunks=[np.full(rate,i,dtype="<i2") for i in (123,456)]
+    raw=np.concatenate([chunks[0],np.zeros(5*rate,dtype="<i2"),chunks[1],np.zeros(4*rate,dtype="<i2")])
+    source=tmp_path/"original.wav";dest=tmp_path/"capped.wav"
+    with wave.open(str(source),"wb") as w:
+        w.setnchannels(1);w.setsampwidth(2);w.setframerate(rate);w.writeframes(raw.tobytes())
+    sample={"planned":{"frames":len(raw),"inserted_silence_seconds":9.,
+        "trailing_inserted_seconds":4.,"groups":[
+            {"text":"First.","start":0.,"duration":1.,"inserted_before_seconds":0.,
+             "words":[{"word":"First.","start":.1,"duration":.8}]},
+            {"text":"Second.","start":6.,"duration":1.,"inserted_before_seconds":5.,
+             "words":[{"word":"Second.","start":6.1,"duration":.8}]}]}}
+    revised=cap_sample("euler",sample,source,dest,chapter=2)
+    with wave.open(str(dest),"rb") as w:
+        decoded=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2")
+    assert np.array_equal(decoded[decoded!=0],np.concatenate(chunks))
+    assert len(decoded)==revised["planned"]["frames"]
+    assert revised["visual_revision"]["max_estimated_inter_group_gap_seconds"]<=2.5+1/rate
+    assert revised["planned"]["frames"]<len(raw)
+    assert sample["planned"]["frames"]==len(raw)
+    with wave.open(str(source),"rb") as w:
+        assert w.readframes(w.getnframes())==raw.tobytes()
+
+
+
+def test_operator_spacing_uses_neighbor_glyph_bounds(monkeypatch):
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from euler_revision import compact_expression,eq_at
+    for tex in ((r"4",r"\times",r"3",r"\times",r"5",r"\times",r"1",r"=60"),
+                (r"=",r"1",r"+",r"2^{-s}",r"+",r"6^{-s}",r"+\cdots")):
+        tokens=[eq_at(t,.5,.5,.2,.11) for t in tex]
+        compact_expression(tokens,y=.8)
+        gaps=[b.get_left()[0]-a.get_right()[0] for a,b in zip(tokens,tokens[1:])]
+        assert min(gaps)>0 and np.allclose(gaps,gaps[0],atol=1e-8)

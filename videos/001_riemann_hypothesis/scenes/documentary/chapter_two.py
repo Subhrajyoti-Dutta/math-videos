@@ -269,17 +269,18 @@ class ConvergenceBoundary(ConnectedBeat):
         tick=VGroup(*[VGroup(Line(p(i)+UP*.08,p(i)+DOWN*.08,color=th["axes"],stroke_width=2),
                            label(i,size="caption",role="muted").next_to(p(i),DOWN,buff=.14))
                       for i in range(-1,6)])
-        boundary=DashedLine(p(1)+DOWN*.35,p(1)+UP*1.25,color=gold,stroke_width=3)
+        boundary=DashedLine(p(1)+UP*.10,p(1)+UP*1.25,color=gold,stroke_width=3)
         self.fade_to(c,[new,harmonic,warning],[region_title,axis,tick,boundary],until="d08:shot:3",window="domain_axis")
         self.shot(c,"d08",3)
         valid=Line(p(1)+UP*.60,p(5)+UP*.60,color=cyan,stroke_width=7)
         from manim import Circle
         open_end=Circle(radius=.085,color=cyan,stroke_width=3,fill_color=th["background"],fill_opacity=1).move_to(p(1)+UP*.60).set_z_index(2)
         valid_text=eq_at(r"s>1",.65,.34,.32,.11)
+        converges=text_at("Series converges",.65,.71,.33,.075,role="analytic_trend_real")
         invalid=text_at("Series diverges",.255,.71,.30,.075,role="muted")
-        self.move(c,1.2,Create(valid),FadeIn(open_end),FadeIn(valid_text),FadeIn(invalid),until="d08:hold:3:start",
+        self.move(c,1.2,Create(valid),FadeIn(open_end),FadeIn(valid_text),FadeIn(invalid),FadeIn(converges),until="d08:hold:3:start",
                   window="valid_series_domain")
-        self.check_layout(c,"series_domain",title=region_title,plot=VGroup(axis,tick,boundary,valid,open_end,valid_text,invalid))
+        self.check_layout(c,"series_domain",title=region_title,plot=VGroup(axis,tick,boundary,valid,open_end,valid_text,invalid,converges))
         self.hold(c,"d08",3)
         self.extra(c,"d08","extension")
         promise=caption("A different definition will extend zeta beyond this boundary.")
@@ -287,7 +288,7 @@ class ConvergenceBoundary(ConnectedBeat):
         self.extra(c,"d08","primes")
         target=zeta_terms_and_primes()
         plain=fraction_row(symbolic=True,y=.47)
-        self.fade_to(c,[region_title,axis,tick,boundary,valid,open_end,valid_text,invalid,promise],
+        self.fade_to(c,[region_title,axis,tick,boundary,valid,open_end,valid_text,invalid,converges,promise],
                      [target.objects["title"],target.objects["formula"],plain],until="d08:shot:4",window="return_to_integer_terms")
         self.shot(c,"d08",4)
         self.move(c,.8,Transform(plain,target.objects["terms"]),FadeIn(target.objects["caption"]),window="prime_bases")
