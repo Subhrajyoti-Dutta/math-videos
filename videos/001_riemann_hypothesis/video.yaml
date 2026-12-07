@@ -3,6 +3,7 @@ title: The Riemann Hypothesis
 working_title: The Hidden Pattern Behind Prime Numbers
 status: planning
 theme_file: theme.yaml
+math_data: data/computation.yaml
 target_duration_seconds: 2640
 scenes:
   - id: s00

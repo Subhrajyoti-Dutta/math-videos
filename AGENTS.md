@@ -19,6 +19,7 @@ Create clear, intuitive, original mathematics videos efficiently. Use Manim Comm
 - Use semantic theme roles, shared typography, and normalized placements; preserve project theme overrides across every subprocess. Do not hardcode pixels or unrelated colors.
 - Use readable labels, safe margins, clear axes and purposeful motion. Avoid overlap, clipping, overcrowding and unnecessary camera movement.
 - Preview changed scenes at low resolution, inspect representative frames and transitions, then record visual QA. Do not claim inspection or rendering that did not occur.
+- Precompute numerical plot data before parallel production. Use versioned, checksummed, read-only data bundles with explicit mathematical conventions and independent checks. No expensive zeta evaluations inside per-frame updaters; never invent numerical curves to improve appearance.
 - Test computations, compare boundary cases and validate manifests. Never silently change mathematical meaning for aesthetic reasons.
 - Regenerate only affected outputs once caching is implemented; preserve unrelated files and scene IDs.
 - Never commit secrets, raw/generated narration, media renders, temporary files or unlicensed assets. Use .env.example for variable names only.

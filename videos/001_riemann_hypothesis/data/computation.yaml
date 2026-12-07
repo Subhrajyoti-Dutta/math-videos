@@ -1,0 +1,12 @@
+# Render-independent numerical inputs shared across all scenes.
+kind: riemann_v1
+prime_limit: 1000000
+prime_samples: 1200
+spiral_side: 101
+zero_count: 50
+zero_digits: 35
+reconstruction_max: 60
+reconstruction_samples: 5801
+truncations: [0, 1, 5, 20, 50]
+path_samples: 121
+path_digits: 30

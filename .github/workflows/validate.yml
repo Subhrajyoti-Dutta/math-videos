@@ -25,6 +25,10 @@ jobs:
         run: |
           python -m pytest -q
           python -m pipeline.validate
+      - name: Generate and verify full mathematical dataset
+        run: |
+          python -m pipeline.math_data 001 --generate
+          python -m pipeline.validate_all 001 --stage math
       - name: Render smoke-test preview
         run: python -m pipeline.render 001 --scene s00 --preview
       - name: Render visual calibration pair in parallel
