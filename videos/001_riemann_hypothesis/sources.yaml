@@ -31,9 +31,10 @@ sources:
     narration_reference: true
   - id: A5
     url: "https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf"
-    purpose: "Clay Mathematics Institute (2004). Historical and mathematical discussion of RH."
-    audit_status: pending
-    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    purpose: "CMI historical discussion of Euclid, Gauss, Riemann and the prime number theorem."
+    audit_status: verified
+    audit_note: "CMI annual report PDF text and page image inspected; MAA historical teaching resource supports Gauss's density observation."
+    audit_url: "https://old.maa.org/node/1732760"
     narration_reference: true
   - id: A6
     url: "https://www.gutenberg.org/files/71655/71655-h/71655-h.htm"
@@ -97,9 +98,10 @@ sources:
     narration_reference: false
   - id: B9
     url: "https://www.jstor.org/stable/2007890"
-    purpose: "Odlyzko, A. M. (1987). On the distribution of spacings between zeros of the zeta function."
-    audit_status: pending
-    audit_note: "Original paper not reopened in this audit; only qualitative random-matrix context used."
+    purpose: "Odlyzko (1987), On the distribution of spacings between zeros of the zeta function."
+    audit_status: verified_text_only
+    audit_note: "Author-hosted original paper abstract and introduction support random-matrix connection; PDF screenshot failed."
+    audit_url: "https://www-users.cse.umn.edu/~odlyzko/doc/arch/zeta.zero.spacing.pdf"
     narration_reference: true
   - id: B10
     url: "https://doi.org/10.1515/crll.1985.357.138"
