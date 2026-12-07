@@ -182,3 +182,8 @@ Owner explicitly approved the final Chapter 1 corrections and requested Chapter 
 ### Chapter 2 preflight import correction
 
 Owner's offline run `documentary-ch02-preflight-cf1o10_f` failed at D07's first real-zeta plot construction: `NameError: name 'UP' is not defined`. D06 was cancelled before validation and D08/Euler were cancelled before launch; these are not independently diagnosed render failures. Imported the missing Manim direction constant and added a regression that actually constructs all four Chapter 2 canonical handoff compositions, validates their layout and repeatable state digests, and checks the graph marker at the five selected real inputs. No narration, pacing or scene-content changes. Tests and complete preflight still need execution. Rerun Chapter 2 offline preflight before synthesis.
+
+
+### Chapter 2 approved apart from the wall marker (2026-12-07)
+
+Owner approved the Chapter 2 audiovisual review except for the bright white-looking rectangle at the end of the geometric half-step demonstration, and explicitly requested progressing to Chapter 3. Replace that filled rectangle with a subdued thin endpoint line labelled Wall, leaving the 1 m label visible. This retains the narrated wall as a destination, not an unexplained decorative shape. For future illustrations label unfamiliar semantic objects and avoid heavy bright shapes that obscure data or axis labels. No narration, other Chapter 2 choreography, or pacing changes. The corrected D06 appearance still requires rendered verification; preserve the approved source audio and use --reuse-audio for a revised Chapter 2 export. Proceed with Chapter 3 independently rather than reopening the approved narrative.

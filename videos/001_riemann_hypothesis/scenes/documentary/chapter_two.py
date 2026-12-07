@@ -46,8 +46,11 @@ class InfiniteSums(ConnectedBeat):
         a=np.array(normalized_point(.12,.52));b=np.array(normalized_point(.88,.52))
         point=lambda x:a+(b-a)*x
         ruler=Line(a,b,color=th["axes"],stroke_width=3)
-        wall=Rectangle(width=.18,height=1.55,fill_color=th["muted"],fill_opacity=.7,
-                       stroke_color=th["muted"],stroke_width=2).move_to(b+np.array([.09,.45,0]))
+        # A labelled destination, not a bright solid bar. The endpoint
+        # and its 1 m label remain unobstructed.
+        wall_line=Line(b,b+UP*.88,color=th["axes"],stroke_width=3)
+        wall_name=label("Wall",size="caption",role="muted").next_to(wall_line,UP,buff=.12)
+        wall=VGroup(wall_line,wall_name)
         distance=eq_at(r"1\ \mathrm{m}",.5,.72,.3,.085)
         person=Dot(a,radius=.10,color=cyan).set_z_index(3)
         zero=label("0",size="caption",role="muted").next_to(a,DOWN,buff=.14)
