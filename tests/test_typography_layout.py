@@ -17,6 +17,7 @@ def test_plain_text_escaping():
     from shared.components.typography import escape_text
     assert escape_text("4 = 2 × 2 • 50%")==r"4 = 2 \(\times\) 2 \(\bullet\) 50\%"
     assert escape_text("$1,000 & x_y")==r"\$1,000 \& x\_y"
+    assert escape_text("x ≈ 100,000.5")==r"x \(\approx\) 100,000.5"
 
 
 def test_overlapping_headers_rejected():
@@ -72,3 +73,9 @@ def test_matching_text_and_math_template():
     expression=math_label(r"\zeta(s)=\sum_{n=1}^\infty\frac{1}{n^s}")
     assert title.tex_template.preamble==expression.tex_template.preamble==PREAMBLE
     assert title.width>0 and expression.height>0
+
+
+def test_approximate_number_label_compiles_with_computer_modern():
+    from shared.components.visuals import label
+    obj=label("x ≈ 100,000.5",size="caption")
+    assert obj.width>0 and obj.height>0

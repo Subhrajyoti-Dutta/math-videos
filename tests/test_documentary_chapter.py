@@ -29,3 +29,17 @@ def test_chapter_one_canonical_coverage_and_sample_grid():
             assert plan.frames*SAMPLE_RATE//fps>=frames
             assert len(holds)==sum(bool(x["hold_after_seconds"]) for x in beats[bid]["shots"])
             assert all(e.frame<plan.frames and e.required for e in plan.events)
+
+
+def test_magnified_residual_inset_at_noninteger_x(monkeypatch):
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import difference_inset
+    for x,count,estimate in ((100000.5,9592.,9628.4),(100000.5,9629.,9592.4),(100000.,9592.,9628.4)):
+        inset=difference_inset(x,count,estimate)
+        check_regions({"inset":inset})
+        # Text and the deliberately joined ruler marks should not collide.
+        check_regions({"heading":inset[0],"coordinate":inset[1],
+                       "count":inset[4],"estimate":inset[6],"difference":inset[7]})

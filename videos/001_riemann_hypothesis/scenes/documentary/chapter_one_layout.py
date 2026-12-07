@@ -184,7 +184,8 @@ def difference_inset(x,count,estimate):
         raise ValueError("Expected a finite nonzero difference")
     high=max(count,estimate);low=min(count,estimate)
     span=high-low
-    y=lambda v: .66-.25*(v-low)/span
+    # Separate the x-coordinate label from the upper numerical ruler mark.
+    y=lambda v: .67-.22*(v-low)/span
     top=text_at("Magnified gap",.745,.31,.32,.06,size="body")
     where=text_at(f"x = {x:,.0f}" if x.is_integer() else f"x ≈ {x:,.1f}",.745,.365,.32,.055,size="caption",role="muted")
     # Both heights use one affine ruler, not two arbitrary label positions.
