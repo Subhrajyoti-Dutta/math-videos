@@ -16,3 +16,22 @@ def test_revised_choreography():
         mutation(changed)
         with pytest.raises(ValueError, match=error):
             validate_choreography(changed)
+
+def test_seamless_transitions():
+    import json
+    from pipeline.validate_storyboard import validate_transitions
+    root = project_dir("001")
+    board = read_yaml(root / "storyboard.yaml")
+    plan = json.loads((root / "transitions.json").read_text())
+    validate_transitions(board, plan)
+    for mutation, error in (
+        (lambda p: p["transitions"].pop(), "Transition count"),
+        (lambda p: p["transitions"][0].update(to_scene="s03"), "nonadjacent"),
+        (lambda p: p["transitions"][0].update(anchor="wrong"), "anchor mismatch"),
+        (lambda p: p["transitions"][0].update(start=0), "outside outgoing pause"),
+        (lambda p: p["transitions"][0]["object"].update(center=[0, 0]), "outside safe area"),
+    ):
+        changed = deepcopy(plan)
+        mutation(changed)
+        with pytest.raises(ValueError, match=error):
+            validate_transitions(board, changed)

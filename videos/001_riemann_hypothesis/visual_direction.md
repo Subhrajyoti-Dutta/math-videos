@@ -1,6 +1,6 @@
 # Visual direction and choreography | Video 001
 
-Status: revision 2, draft for review. Original channel identity; no imitation of another creator's exact designs, voice, characters or assets.
+Status: revision 3, draft for review. Original channel identity; no imitation of another creator's exact designs, voice, characters or assets.
 
 ## Teaching method
 
@@ -27,3 +27,7 @@ Review low-res rendered clips in motion, inspect start/end frames and all cue-cr
 ## Source and factual policy
 
 Mathematical sources remain the existing source register; the three 3Blue1Brown pages above are teaching references only. Recheck dated proof/prize statements before publishing. No script or timing changes in this revision.
+
+## Seamless transition contract (revision 3)
+
+[transitions.md](transitions.md) and [transitions.json](transitions.json) specify all 40 boundary compositions, motion windows and incoming continuations. These override prior boundary choreography where conflicting. Reserve motion inside existing pauses, construct one shared anchor factory per boundary, land before the cut and reconstruct the exact pose in the next scene. Treat semantic match cuts as analogies, never mathematical equivalences. Prototype paired scenes and inspect the splice, not just individual scenes. The shared anchor layouts are planned geometry targets, not rendered frame guarantees.

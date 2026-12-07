@@ -2,7 +2,8 @@ video_id: '001'
 title: The Hidden Pattern Behind Prime Numbers
 timing_status: narration_aligned
 approval_status: draft_for_review
-visual_revision: 2
+visual_revision: 3
+transition_plan: transitions.json
 choreography_policy: >-
   Original discovery-led pedagogy inspired by 3Blue1Brown: concrete examples, prediction,
   continuous mathematical transformations, labels after intuition, and rigorous caveats.

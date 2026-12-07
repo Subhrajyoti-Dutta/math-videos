@@ -43,6 +43,48 @@ def valid_cue(segment, cue):
     return False
 
 
+def validate_transitions(board, plan):
+    """Check planned handoffs; no rendered-frame claim."""
+    scenes = board['scenes']
+    transitions = plan['transitions']
+    require(plan['version'] == 3, 'Unexpected transition plan version.')
+    require(len(transitions) == len(scenes) - 1, 'Transition count must match scene boundaries.')
+    seen = set()
+    reserved = heroes = 0
+    for i, t in enumerate(transitions):
+        a, b = scenes[i:i+2]
+        label = t['id']
+        require(label not in seen, 'Duplicate transition ID.')
+        seen.add(label)
+        require((t['from_scene'], t['to_scene']) == (a['id'], b['id']), f'{label}: nonadjacent transition.')
+        require(t['anchor'] == a['choreography']['exit_anchor'] == b['choreography']['entry_anchor'], f'{label}: transition anchor mismatch.')
+        start, end, boundary = (ms(t[k]) for k in ('start', 'motion_end', 'boundary'))
+        require(boundary == ms(a['video_end']) == ms(b['video_start']), f'{label}: incorrect boundary.')
+        require(ms(a['pause_start']) <= start < end < boundary, f'{label}: transition outside outgoing pause.')
+        require(boundary-end >= 90, f'{label}: missing settle interval.')
+        require(t['status'] == 'planned', f'{label}: unexpected transition status.')
+        require(t['priority'] in ('hero', 'standard'), f'{label}: unknown transition priority.')
+        heroes += t['priority'] == 'hero'
+        reserved += boundary-start
+        for key in ('title', 'outgoing', 'incoming', 'guard'):
+            require(isinstance(t[key], str) and bool(t[key].strip()), f'{label}: missing {key}.')
+        o = t['object']
+        x, y = o['center']
+        w, h = o['max_size']
+        require(w > 0 and h > 0 and x-w/2 >= .05-1e-8 and x+w/2 <= .95+1e-8 and y-h/2 >= .05-1e-8 and y+h/2 <= .95+1e-8, f'{label}: anchor object outside safe area.')
+        require(bool(o['id'].strip()) and bool(o['description'].strip()), f'{label}: empty anchor object.')
+    require(reserved <= ms(board['added_visual_seconds']), 'Transition reservation exceeds pause budget.')
+    print(f'Transitions PASS: {len(transitions)} handoffs, {heroes} hero transitions, {reserved/1000:.3f}s reserved inside existing pauses.')
+    print('Layout and timing checked; actual continuity requires rendered paired clips.')
+
+
+def validate_transition_file(board, root):
+    if board.get('visual_revision', 0) >= 3:
+        require(board.get('transition_plan') == 'transitions.json', 'Missing transition plan reference.')
+        plan = json.loads((root / 'transitions.json').read_text(encoding='utf-8'))
+        validate_transitions(board, plan)
+
+
 def validate_choreography(board):
     """Check revised visual planning without requiring local audio or rendering."""
     if board.get('visual_revision', 0) < 2:
@@ -77,6 +119,7 @@ def validate_choreography(board):
 def validate(storyboard_path, timestamp_path, source_path=None):
     board = yaml.safe_load(storyboard_path.read_text(encoding='utf-8'))
     validate_choreography(board)
+    validate_transition_file(board, storyboard_path.parent)
     raw = timestamp_path.read_bytes()
     timestamps = json.loads(raw)
     require(board['script_hash'] == timestamps['script_hash'], 'Script hash mismatch: regenerate the storyboard for the current narration.')

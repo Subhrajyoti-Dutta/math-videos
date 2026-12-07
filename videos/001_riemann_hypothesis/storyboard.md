@@ -1,5 +1,5 @@
 # Detailed visual storyboard | The Hidden Pattern Behind Prime Numbers
-**Video 001 · Riemann Hypothesis · Visual revision 2 · Draft for approval · 7 December 2026**
+**Video 001 · Riemann Hypothesis · Visual revision 3 · Draft for approval · 7 December 2026**
 
 ## 1. Production summary
 
@@ -51,7 +51,9 @@ Chapter timings are deliberately near the repository's editorial targets (7/7/8/
 
 ## 4. Scene-by-scene storyboard
 
-**Revision 2 choreography takes precedence over earlier general visual notes where they conflict.** The detailed word cues and original narration remain unchanged. Choreography windows use existing paragraph timecodes, not newly inferred word times. Match outgoing/incoming anchor compositions across independently rendered scenes. See [visual_direction.md](visual_direction.md) for staging and review criteria.
+**Transition choreography:** [All 40 boundary transformations](transitions.md) are integrated into this storyboard via the machine-readable [transitions.json](transitions.json). Each outgoing scene owns its motion window and both scenes must share the exact anchor composition. No extra runtime. The transition plan takes precedence over conflicting pause/entry/exit directions.
+
+**Revision 3 [seamless transition plan](transitions.md) supersedes earlier boundary instructions; revision 2 choreography governs narrated beats.** The detailed word cues and original narration remain unchanged. Choreography windows use existing paragraph timecodes, not newly inferred word times. Match outgoing/incoming anchor compositions across independently rendered scenes. See [visual_direction.md](visual_direction.md) for staging and review criteria.
 
 Each beat includes its actual narration segment, final video interval, and specific screen action. Exact audio-source ranges and all word triggers are stored in `storyboard.yaml`. A scene's final pause is included in its stated interval.
 

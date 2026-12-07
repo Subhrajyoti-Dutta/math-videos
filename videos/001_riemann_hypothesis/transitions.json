@@ -1,0 +1,1090 @@
+{
+  "version": 3,
+  "status": "planned",
+  "owner": "outgoing_scene",
+  "coordinate_system": "normalized canvas centers, origin top-left; max_size fractions of canvas",
+  "timing_policy": "Use existing pause tail; no extra duration. Finish motion at motion_end, settle to boundary. Quantize at actual render fps using cumulative boundaries.",
+  "continuity_policy": "One deterministic shared anchor factory per boundary; exact geometry, data, camera, label, colors, z-order and background in both scenes. Incoming scene continues on existing cues, no duplicated transition.",
+  "transitions": [
+    {
+      "id": "t01",
+      "from_scene": "s01",
+      "to_scene": "s02",
+      "anchor": "prime_row_1_30",
+      "priority": "hero",
+      "title": "Reverse zoom: staircase to integers",
+      "start": 57.232,
+      "motion_end": 61.332,
+      "boundary": 61.432,
+      "object": {
+        "id": "integer_row",
+        "center": [
+          0.5,
+          0.51
+        ],
+        "max_size": [
+          0.86,
+          0.14
+        ],
+        "description": "Ordered tiles 1–30, primes gold, 1 neutral"
+      },
+      "outgoing": "Follow the staircase cursor down to its x-axis; enlarge the original tick glyphs into tiles as the curve recedes. Relabel prime powers by actual primality.",
+      "incoming": "Keep row fixed; isolate 1–5 on the first spoken cue, classify each without resetting the camera.",
+      "guard": "Prime powers are not all prime.",
+      "status": "planned"
+    },
+    {
+      "id": "t02",
+      "from_scene": "s02",
+      "to_scene": "s03",
+      "anchor": "prime_tiles_factor_60",
+      "priority": "hero",
+      "title": "Spiral to factor tree",
+      "start": 104.218,
+      "motion_end": 108.318,
+      "boundary": 108.418,
+      "object": {
+        "id": "factor_seed",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.8,
+          0.52
+        ],
+        "description": "60 tile above gold 2,3,5 tiles"
+      },
+      "outgoing": "Zoom into the actual Ulam spiral, lift 2,3,5 from their locations and bring 60 from its numbered position to center. Keep fine origin tracks during motion.",
+      "incoming": "Grow both factor trees from the same 60 tile; reuse gold prime leaf identities.",
+      "guard": "60 composite; prime set not yet factorization.",
+      "status": "planned"
+    },
+    {
+      "id": "t03",
+      "from_scene": "s03",
+      "to_scene": "s04",
+      "anchor": "factor_leaf_row",
+      "priority": "standard",
+      "title": "Factor leaves to finite list",
+      "start": 148.673,
+      "motion_end": 151.073,
+      "boundary": 151.173,
+      "object": {
+        "id": "factor_leaves",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.54,
+          0.15
+        ],
+        "description": "Four aligned tiles 2,2,3,5 with 60 label"
+      },
+      "outgoing": "Align matching leaves of the two trees, then retract their branches, retaining multiplicities.",
+      "incoming": "When changing to a distinct prime list, merge duplicate 2 explicitly and extend symbolically p1…pk.",
+      "guard": "Multiset versus set.",
+      "status": "planned"
+    },
+    {
+      "id": "t04",
+      "from_scene": "s04",
+      "to_scene": "s05",
+      "anchor": "prime_line_open_end",
+      "priority": "standard",
+      "title": "Euclid to open number line",
+      "start": 189.697,
+      "motion_end": 192.097,
+      "boundary": 192.197,
+      "object": {
+        "id": "open_line",
+        "center": [
+          0.5,
+          0.57
+        ],
+        "max_size": [
+          0.84,
+          0.12
+        ],
+        "description": "Number line with arrow and sparse labeled primes"
+      },
+      "outgoing": "Retract product brackets into ticks; leave unlisted divisor q in a symbolic callout, extend arrow beyond frame.",
+      "incoming": "Track along line to 11,13,23,29, grow gap brackets from intervals.",
+      "guard": "q not necessarily next prime.",
+      "status": "planned"
+    },
+    {
+      "id": "t05",
+      "from_scene": "s05",
+      "to_scene": "s06",
+      "anchor": "gap_cursor_line",
+      "priority": "hero",
+      "title": "Prime cursor to staircase",
+      "start": 249.047,
+      "motion_end": 253.147,
+      "boundary": 253.247,
+      "object": {
+        "id": "prime_cursor",
+        "center": [
+          0.5,
+          0.68
+        ],
+        "max_size": [
+          0.84,
+          0.18
+        ],
+        "description": "Prime-marked number line, cursor at left, graph space above"
+      },
+      "outgoing": "Collapse factorial tiles to integer positions, zoom back to actual small prime row, turn gap bracket edge into vertical cursor.",
+      "incoming": "Every gold prime crossed raises a vertical unit step at identical x; draw horizontal segments between jumps on same canvas.",
+      "guard": "Counts only primes, right-continuous π.",
+      "status": "planned"
+    },
+    {
+      "id": "t06",
+      "from_scene": "s06",
+      "to_scene": "s07",
+      "anchor": "pi_curve_1e6",
+      "priority": "standard",
+      "title": "Staircase to density",
+      "start": 308.091,
+      "motion_end": 310.491,
+      "boundary": 310.591,
+      "object": {
+        "id": "pi_plot",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.8,
+          0.58
+        ],
+        "description": "π plot to 10^6 and magnified step inset"
+      },
+      "outgoing": "Zoom continuously out while explicit ticks change scale; keep a small individual-step inset attached by guides.",
+      "incoming": "Slide a transparent window over plot, motivate density from local counts before overlaying smooth trend.",
+      "guard": "Disclose sampling, no exact continuous staircase.",
+      "status": "planned"
+    },
+    {
+      "id": "t07",
+      "from_scene": "s07",
+      "to_scene": "s08",
+      "anchor": "pi_li_overlay",
+      "priority": "hero",
+      "title": "Gap arrow to residual curve",
+      "start": 386.955,
+      "motion_end": 391.055,
+      "boundary": 391.155,
+      "object": {
+        "id": "pi_li",
+        "center": [
+          0.5,
+          0.43
+        ],
+        "max_size": [
+          0.8,
+          0.55
+        ],
+        "description": "π and li on same axes, signed gap arrow"
+      },
+      "outgoing": "Accumulate density slices into cyan curve, overlay gold staircase, draw signed separation arrow at verified x.",
+      "incoming": "On subtraction cue, translate signed arrow to residual axis and trace its endpoint as x moves; upper plot remains faint.",
+      "guard": "π−li, not ψ−x; preserve sign.",
+      "status": "planned"
+    },
+    {
+      "id": "t08",
+      "from_scene": "s08",
+      "to_scene": "s09",
+      "anchor": "residual_trace",
+      "priority": "standard",
+      "title": "Residual to unit interval",
+      "start": 420.304,
+      "motion_end": 422.704,
+      "boundary": 422.804,
+      "object": {
+        "id": "residual_axis",
+        "center": [
+          0.5,
+          0.53
+        ],
+        "max_size": [
+          0.8,
+          0.27
+        ],
+        "description": "Residual trace and labeled zero baseline"
+      },
+      "outgoing": "Dim residual trace, isolate straight horizontal baseline, retain label through pause.",
+      "incoming": "Match horizontal line to new unit interval and wall, explicitly replace labels as a simpler new topic.",
+      "guard": "Conceptual match cut, no mathematical equality.",
+      "status": "planned"
+    },
+    {
+      "id": "t09",
+      "from_scene": "s09",
+      "to_scene": "s10",
+      "anchor": "convergent_series_tiles",
+      "priority": "standard",
+      "title": "Harmonic to reciprocal squares",
+      "start": 492.332,
+      "motion_end": 494.732,
+      "boundary": 494.832,
+      "object": {
+        "id": "reciprocal_row",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.82,
+          0.16
+        ],
+        "description": "Ordered reciprocal terms"
+      },
+      "outgoing": "Return grouped harmonic tiles to ordered denominator row, set aside brackets.",
+      "incoming": "Attach superscript 2 to each denominator on cue, recompute tile lengths and running total.",
+      "guard": "Recompute lengths after value change.",
+      "status": "planned"
+    },
+    {
+      "id": "t10",
+      "from_scene": "s10",
+      "to_scene": "s11",
+      "anchor": "zeta_sum_row",
+      "priority": "hero",
+      "title": "Sum to prime-power subset",
+      "start": 580.825,
+      "motion_end": 584.925,
+      "boundary": 585.025,
+      "object": {
+        "id": "zeta_terms",
+        "center": [
+          0.5,
+          0.47
+        ],
+        "max_size": [
+          0.86,
+          0.16
+        ],
+        "description": "Symbolic ζ terms and integer indices, Re(s)>1"
+      },
+      "outgoing": "Return exponent to symbolic s while preserving index badges; magnify badges to make powers of 2 traceable.",
+      "incoming": "Extract exact powers of 2 into second row, fold into geometric factor while original sum remains above.",
+      "guard": "Subset not all ζ.",
+      "status": "planned"
+    },
+    {
+      "id": "t11",
+      "from_scene": "s11",
+      "to_scene": "s12",
+      "anchor": "prime_geometric_rows",
+      "priority": "standard",
+      "title": "Geometric factors to selector",
+      "start": 644.857,
+      "motion_end": 647.257,
+      "boundary": 647.357,
+      "object": {
+        "id": "prime_rows",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.84,
+          0.58
+        ],
+        "description": "Prime rows 2,3,5,7 and k columns"
+      },
+      "outgoing": "Unfold collapsed fractions in reverse of original token morph; align exponent columns, retain prime colors.",
+      "incoming": "Draw multiplication signs; send one chosen tile per row along paths to product slot.",
+      "guard": "Finite prime set not full Euler product.",
+      "status": "planned"
+    },
+    {
+      "id": "t12",
+      "from_scene": "s12",
+      "to_scene": "s13",
+      "anchor": "unique_tuple_product",
+      "priority": "hero",
+      "title": "Exponent choices to Euler identity",
+      "start": 720.662,
+      "motion_end": 724.762,
+      "boundary": 724.862,
+      "object": {
+        "id": "selected_product",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.42
+        ],
+        "description": "45 term and tuple (0,2,1) beside prime rows"
+      },
+      "outgoing": "Complete 45 puzzle, route tiles through multiplication slots, combine denominator glyphs; compact row headers into prime product.",
+      "incoming": "Transform ordered integer terms to sum, row factors to product; reveal equality only with all-primes/domain conditions.",
+      "guard": "Finite examples illustrate identity, not finite-product equality.",
+      "status": "planned"
+    },
+    {
+      "id": "t13",
+      "from_scene": "s13",
+      "to_scene": "s14",
+      "anchor": "zeta_domain_boundary",
+      "priority": "hero",
+      "title": "Euler domain to real axis",
+      "start": 795.461,
+      "motion_end": 799.561,
+      "boundary": 799.661,
+      "object": {
+        "id": "real_axis",
+        "center": [
+          0.5,
+          0.55
+        ],
+        "max_size": [
+          0.84,
+          0.1
+        ],
+        "description": "Real axis with 0,1 and fading Re(s)>1 tag"
+      },
+      "outgoing": "Recede domain mask, camera aligns with real axis retaining 0,1; Euler identity becomes small header.",
+      "incoming": "Extend negative ticks for real-square problem; grow imaginary axis only at i introduction.",
+      "guard": "No continuation implied by zoom.",
+      "status": "planned"
+    },
+    {
+      "id": "t14",
+      "from_scene": "s14",
+      "to_scene": "s15",
+      "anchor": "imaginary_unit_plane",
+      "priority": "standard",
+      "title": "i to complex multiplication",
+      "start": 863.615,
+      "motion_end": 866.015,
+      "boundary": 866.115,
+      "object": {
+        "id": "i_vector",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.56,
+          0.65
+        ],
+        "description": "Equal-unit complex axes and arrow at i"
+      },
+      "outgoing": "Replay quarter turns, trace arcs, return to i without changing origin or frame.",
+      "incoming": "Copy arrow in place, multiply by i by quarter turn, then vary starting point.",
+      "guard": "Equal units, correct rotation.",
+      "status": "planned"
+    },
+    {
+      "id": "t15",
+      "from_scene": "s15",
+      "to_scene": "s16",
+      "anchor": "polar_vector",
+      "priority": "standard",
+      "title": "Polar vector to Euler phasor",
+      "start": 935.885,
+      "motion_end": 938.285,
+      "boundary": 938.385,
+      "object": {
+        "id": "unit_arrow",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.54,
+          0.65
+        ],
+        "description": "Unit circle, arrow and angle θ"
+      },
+      "outgoing": "Normalize nonzero example vector by modulus while retaining angle; grow circle around endpoint path.",
+      "incoming": "Draw projection guides from same endpoint; extend traces with θ and reveal cos/sin labels.",
+      "guard": "Normalization changes magnitude.",
+      "status": "planned"
+    },
+    {
+      "id": "t16",
+      "from_scene": "s16",
+      "to_scene": "s17",
+      "anchor": "unit_phasor_projection",
+      "priority": "hero",
+      "title": "Unit phasor to complex power",
+      "start": 970.074,
+      "motion_end": 974.174,
+      "boundary": 974.274,
+      "object": {
+        "id": "phasor_projection",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.66,
+          0.62
+        ],
+        "description": "Unit arrow, synchronized traces and θ label"
+      },
+      "outgoing": "Finish half-turn and settle into readable pose, arrow remains visual memory.",
+      "incoming": "Duplicate arrow beside n^-s, scale length to n^-σ and rotate by −t log n; show trackers.",
+      "guard": "Actual modulus and phase.",
+      "status": "planned"
+    },
+    {
+      "id": "t17",
+      "from_scene": "s17",
+      "to_scene": "s18",
+      "anchor": "complex_term_arrows",
+      "priority": "hero",
+      "title": "Term arrows to complex sum",
+      "start": 1044.482,
+      "motion_end": 1048.582,
+      "boundary": 1048.682,
+      "object": {
+        "id": "term_arrows",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.8,
+          0.4
+        ],
+        "description": "Individual term vectors at σ=2 and fixed valid t"
+      },
+      "outgoing": "Move computed arrows into parallel staging row without rotation or scaling; n labels follow.",
+      "incoming": "Translate arrows head-to-tail in order; endpoint becomes finite-sum output marker, then split input and output planes.",
+      "guard": "Translation preserves vectors; finite sum not exact ζ.",
+      "status": "planned"
+    },
+    {
+      "id": "t18",
+      "from_scene": "s18",
+      "to_scene": "s19",
+      "anchor": "dual_plane_domain",
+      "priority": "standard",
+      "title": "Convergence barrier to geometric disk",
+      "start": 1102.517,
+      "motion_end": 1104.917,
+      "boundary": 1105.017,
+      "object": {
+        "id": "dual_plane",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.88,
+          0.62
+        ],
+        "description": "Input Re(s)>1, evaluated ζ output, linked markers"
+      },
+      "outgoing": "Move input safely near boundary; dim series engine, preserve axes and domain label.",
+      "incoming": "Introduce explicitly different geometric-series example using same panel layout, variable z and disk abs(z)<1 shown as separate domain.",
+      "guard": "No half-plane/disk mathematical equivalence; avoid pole.",
+      "status": "planned"
+    },
+    {
+      "id": "t19",
+      "from_scene": "s19",
+      "to_scene": "s20",
+      "anchor": "continued_function_demo",
+      "priority": "standard",
+      "title": "Geometric example to η",
+      "start": 1179.045,
+      "motion_end": 1181.445,
+      "boundary": 1181.545,
+      "object": {
+        "id": "continued_example",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.5
+        ],
+        "description": "Divergence at z=2 versus rational extension −1"
+      },
+      "outgoing": "Shrink two contrasting representations to inset, keep divergent sums distinct from rational value.",
+      "incoming": "Bring ζ row back and alternate signs on even terms; reuse comparison layout to derive η relation.",
+      "guard": "Analogy not ζ formula.",
+      "status": "planned"
+    },
+    {
+      "id": "t20",
+      "from_scene": "s20",
+      "to_scene": "s21",
+      "anchor": "continued_zeta_planes",
+      "priority": "hero",
+      "title": "Continuation to symmetry",
+      "start": 1238.001,
+      "motion_end": 1242.067,
+      "boundary": 1242.167,
+      "object": {
+        "id": "continued_planes",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.88,
+          0.62
+        ],
+        "description": "Dual planes with strip, pole and valid sampled path"
+      },
+      "outgoing": "Expand shaded evaluation domain while original-series mask stays narrower; move markers with computed values.",
+      "incoming": "Shrink output plane, retain input; grow half-line mirror and label completed ξ symmetry.",
+      "guard": "No evaluation across pole or quotient exceptions.",
+      "status": "planned"
+    },
+    {
+      "id": "t21",
+      "from_scene": "s21",
+      "to_scene": "s22",
+      "anchor": "critical_strip_empty",
+      "priority": "standard",
+      "title": "Symmetry to zero search",
+      "start": 1296.822,
+      "motion_end": 1299.222,
+      "boundary": 1299.322,
+      "object": {
+        "id": "empty_strip",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.6,
+          0.7
+        ],
+        "description": "Strip with 0,1 and faint half-line; no hypothetical dots"
+      },
+      "outgoing": "Reflect hypothetical quartet, then remove dots and guides, retain frame.",
+      "incoming": "Define zero through output origin, then distinguish input coordinate with inset.",
+      "guard": "Empty frame not absence of zeros.",
+      "status": "planned"
+    },
+    {
+      "id": "t22",
+      "from_scene": "s22",
+      "to_scene": "s23",
+      "anchor": "zero_search_strip",
+      "priority": "standard",
+      "title": "Trivial zeros to strip",
+      "start": 1338.342,
+      "motion_end": 1340.742,
+      "boundary": 1340.842,
+      "object": {
+        "id": "zero_strip",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.66,
+          0.72
+        ],
+        "description": "Input strip and output origin inset"
+      },
+      "outgoing": "Pin −2→0, pan toward strip leaving negative-even labels offscreen.",
+      "incoming": "Reveal real computed nontrivial zero markers at their coordinates with projection guides.",
+      "guard": "Never move actual zeros to false coordinates.",
+      "status": "planned"
+    },
+    {
+      "id": "t23",
+      "from_scene": "s23",
+      "to_scene": "s24",
+      "anchor": "critical_line_question",
+      "priority": "hero",
+      "title": "Critical line to prime staircase",
+      "start": 1414.818,
+      "motion_end": 1418.918,
+      "boundary": 1419.018,
+      "object": {
+        "id": "critical_pi",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.88,
+          0.62
+        ],
+        "description": "Left critical line and actual zeros, right π"
+      },
+      "outgoing": "Uniformly scale strip left; slide in same earlier gold staircase from right as a question.",
+      "incoming": "Grow weighted jumps from actual prime marks; add prime powers on cue; retain line as inset.",
+      "guard": "π and ψ distinct; no proof by morph.",
+      "status": "planned"
+    },
+    {
+      "id": "t24",
+      "from_scene": "s24",
+      "to_scene": "s25",
+      "anchor": "weighted_staircase",
+      "priority": "hero",
+      "title": "Weighted jumps to coefficients",
+      "start": 1490.982,
+      "motion_end": 1495.082,
+      "boundary": 1495.182,
+      "object": {
+        "id": "lambda_bars",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.82,
+          0.55
+        ],
+        "description": "Λ(n) bars with log p labels, ψ inset"
+      },
+      "outgoing": "Sweep cursor through 4,6,8,9, lower bars into coefficient row preserving n and value.",
+      "incoming": "Bring Euler factors above row, route log p coefficients to corresponding p^k slots.",
+      "guard": "log p, not log(p^k); Λ(6)=0.",
+      "status": "planned"
+    },
+    {
+      "id": "t25",
+      "from_scene": "s25",
+      "to_scene": "s26",
+      "anchor": "log_derivative_bridge",
+      "priority": "hero",
+      "title": "Log derivative to contour",
+      "start": 1565.682,
+      "motion_end": 1569.782,
+      "boundary": 1569.882,
+      "object": {
+        "id": "analytic_bridge",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.6
+        ],
+        "description": "−ζ′/ζ equation, Λ row and local singularity inset"
+      },
+      "outgoing": "Magnify local pole inset into main plane, leave Λ row below.",
+      "incoming": "Move x cursor to motivate filter, then reveal finite contour on cue; cross labeled singularities.",
+      "guard": "Sign and multiplicity; schematic limits.",
+      "status": "planned"
+    },
+    {
+      "id": "t26",
+      "from_scene": "s26",
+      "to_scene": "s27",
+      "anchor": "residue_term_tokens",
+      "priority": "hero",
+      "title": "Residues to explicit formula",
+      "start": 1639.319,
+      "motion_end": 1643.419,
+      "boundary": 1643.519,
+      "object": {
+        "id": "residue_tokens",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.86,
+          0.35
+        ],
+        "description": "Four ordered residue tokens and contour inset"
+      },
+      "outgoing": "Carry labels from crossed singularities into four slots, leave orientation and rigor caveat visible.",
+      "incoming": "Slide same tokens into explicit formula, attach ψ₀ and explain terms on cue.",
+      "guard": "Correct signs and symmetric limit.",
+      "status": "planned"
+    },
+    {
+      "id": "t27",
+      "from_scene": "s27",
+      "to_scene": "s28",
+      "anchor": "single_zero_token",
+      "priority": "hero",
+      "title": "Zero term to rotating vector",
+      "start": 1685.309,
+      "motion_end": 1689.409,
+      "boundary": 1689.509,
+      "object": {
+        "id": "zero_pair_token",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.65,
+          0.38
+        ],
+        "description": "Isolated conjugate pair correction with actual coordinates"
+      },
+      "outgoing": "Magnify pair term from formula, retain small formula context; split ρ into β+iγ.",
+      "incoming": "Morph x^ρ into x^β exp(iγ log x), unfold rotating arrow with division and negative sign as labeled operations.",
+      "guard": "Actual pair, denominator and phase retained.",
+      "status": "planned"
+    },
+    {
+      "id": "t28",
+      "from_scene": "s28",
+      "to_scene": "s29",
+      "anchor": "zero_wave_bank",
+      "priority": "hero",
+      "title": "Wave bank to reconstruction",
+      "start": 1764.499,
+      "motion_end": 1768.599,
+      "boundary": 1768.699,
+      "object": {
+        "id": "wave_bank",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.86,
+          0.62
+        ],
+        "description": "Three computed pair curves and separate baseline"
+      },
+      "outgoing": "Use synchronized cursor to align curves; draw vertical sum marker at actual values.",
+      "incoming": "Move panels above shared result axis, add actual pair values to baseline, increment N on word cues with independent staircase overlay.",
+      "guard": "Correct log-x vs x labels; no arbitrary curve morph.",
+      "status": "planned"
+    },
+    {
+      "id": "t29",
+      "from_scene": "s29",
+      "to_scene": "s30",
+      "anchor": "reconstruction_and_line",
+      "priority": "hero",
+      "title": "Reconstruction to real-part question",
+      "start": 1840.53,
+      "motion_end": 1844.63,
+      "boundary": 1844.73,
+      "object": {
+        "id": "reconstruction_line",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.88,
+          0.62
+        ],
+        "description": "ψ₀ vs N=50 and critical strip with selected zero"
+      },
+      "outgoing": "Complete 1,5,20,50 replay and overshoot zoom; pull selected zero label from legend to its genuine point on strip.",
+      "incoming": "Retain γ and β projection, duplicate growth factor into actual β=1/2 and clearly hypothetical β=0.8 comparison.",
+      "guard": "Finite fit distinct; actual zero stays on line.",
+      "status": "planned"
+    },
+    {
+      "id": "t30",
+      "from_scene": "s30",
+      "to_scene": "s31",
+      "anchor": "error_bound_frame",
+      "priority": "hero",
+      "title": "Growth envelopes to error bound",
+      "start": 1922.218,
+      "motion_end": 1926.318,
+      "boundary": 1926.418,
+      "object": {
+        "id": "error_band",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.82,
+          0.58
+        ],
+        "description": "π−li residual and symbolic ±C√x log x band"
+      },
+      "outgoing": "Contract growth-only plots to labeled inset; restore earlier residual axes and attach symbolic envelope.",
+      "incoming": "Move cursor to x=10^6 and compare actual absolute error with qualified explicit bound in same units.",
+      "guard": "Single-wave growth not actual error; specify threshold.",
+      "status": "planned"
+    },
+    {
+      "id": "t31",
+      "from_scene": "s31",
+      "to_scene": "s32",
+      "anchor": "bridge_and_history",
+      "priority": "standard",
+      "title": "Math bridge to history",
+      "start": 2015.306,
+      "motion_end": 2017.706,
+      "boundary": 2017.806,
+      "object": {
+        "id": "bridge_history",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.5
+        ],
+        "description": "Prime→Euler→zero→wave chain, 1859 date marker"
+      },
+      "outgoing": "Gather recurring objects into compact chain, slide 1859 marker along lower timeline with strip retained.",
+      "incoming": "Extend dated timeline under same strip; highlight PNT boundary and subsequent progress.",
+      "guard": "Historical milestones not proofs of RH.",
+      "status": "planned"
+    },
+    {
+      "id": "t32",
+      "from_scene": "s32",
+      "to_scene": "s33",
+      "anchor": "historical_evidence_line",
+      "priority": "standard",
+      "title": "Proportion to finite evidence",
+      "start": 2077.04,
+      "motion_end": 2078.725,
+      "boundary": 2078.825,
+      "object": {
+        "id": "historical_evidence",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.8,
+          0.56
+        ],
+        "description": "Strip and schematic proportion card"
+      },
+      "outgoing": "Shrink proportion diagram into inset, keep strip, add empty scale-break guide above.",
+      "incoming": "Shade certified height with explicit threshold and break, no fabricated billions of dots.",
+      "guard": "Proportion and finite height distinct.",
+      "status": "planned"
+    },
+    {
+      "id": "t33",
+      "from_scene": "s33",
+      "to_scene": "s34",
+      "anchor": "finite_vs_universal",
+      "priority": "standard",
+      "title": "Finite evidence to prize goal",
+      "start": 2141.349,
+      "motion_end": 2143.63,
+      "boundary": 2143.73,
+      "object": {
+        "id": "universal_goal",
+        "center": [
+          0.5,
+          0.47
+        ],
+        "max_size": [
+          0.82,
+          0.42
+        ],
+        "description": "Finite-height strip and universal proposition"
+      },
+      "outgoing": "Raise finite marker symbolically, keep beyond-range arrow; bracket universal quantifier.",
+      "incoming": "Move proposition into goal card alongside dated Clay rules; retain finite strip as contrast.",
+      "guard": "Finite evidence not universal proof.",
+      "status": "planned"
+    },
+    {
+      "id": "t34",
+      "from_scene": "s34",
+      "to_scene": "s35",
+      "anchor": "proof_announcement_date",
+      "priority": "standard",
+      "title": "Preprint to announcement",
+      "start": 2202.514,
+      "motion_end": 2204.795,
+      "boundary": 2204.895,
+      "object": {
+        "id": "announcement_date",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.84,
+          0.42
+        ],
+        "description": "Date track and lower-bound card, universal goal"
+      },
+      "outgoing": "Move date cursor from Aug/Sept to Nov; keep lower bound distinct from universal claim.",
+      "incoming": "Insert attributed announcement card on spoken date; expand proposition into formal-verification discussion.",
+      "guard": "Date-sensitive facts recheck before release.",
+      "status": "planned"
+    },
+    {
+      "id": "t35",
+      "from_scene": "s35",
+      "to_scene": "s36",
+      "anchor": "proof_check_pipeline",
+      "priority": "standard",
+      "title": "Proof to independent checking",
+      "start": 2259.281,
+      "motion_end": 2260.966,
+      "boundary": 2261.066,
+      "object": {
+        "id": "proof_pipeline",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.84,
+          0.42
+        ],
+        "description": "Generic illustrative statement→definitions→lemmas→kernel diagram"
+      },
+      "outgoing": "Compress toy inference into generic node, preserve assumptions, no fake terminal.",
+      "incoming": "Move focus along same nodes to verification questions, attach institutional sources at cues.",
+      "guard": "Not actual proof graph.",
+      "status": "planned"
+    },
+    {
+      "id": "t36",
+      "from_scene": "s36",
+      "to_scene": "s37",
+      "anchor": "certification_and_exposition",
+      "priority": "standard",
+      "title": "Verification to prize status",
+      "start": 2342.794,
+      "motion_end": 2345.075,
+      "boundary": 2345.175,
+      "object": {
+        "id": "verification_panels",
+        "center": [
+          0.5,
+          0.5
+        ],
+        "max_size": [
+          0.88,
+          0.52
+        ],
+        "description": "Formal check and human explanation panels with third slot"
+      },
+      "outgoing": "Set certificate and explanation side-by-side, reduce gently without losing labels.",
+      "incoming": "Insert Clay status as separately dated third panel; don't replace formal-check result.",
+      "guard": "Formal verification, understanding and administrative status distinct.",
+      "status": "planned"
+    },
+    {
+      "id": "t37",
+      "from_scene": "s37",
+      "to_scene": "s38",
+      "anchor": "two_statuses_and_bridge",
+      "priority": "hero",
+      "title": "History back to mathematics",
+      "start": 2397.461,
+      "motion_end": 2399.742,
+      "boundary": 2399.842,
+      "object": {
+        "id": "bridge_reprise",
+        "center": [
+          0.5,
+          0.49
+        ],
+        "max_size": [
+          0.84,
+          0.5
+        ],
+        "description": "Prime row and residual inset, date note"
+      },
+      "outgoing": "Shrink administrative cards to source-note footer; restore recurring prime row and residual plot.",
+      "incoming": "Expand residual band at same scale, contrast next-prime location with count bound.",
+      "guard": "No next-prime formula; recheck dated status.",
+      "status": "planned"
+    },
+    {
+      "id": "t38",
+      "from_scene": "s38",
+      "to_scene": "s39",
+      "anchor": "arithmetic_divisors_12",
+      "priority": "standard",
+      "title": "Residue classes to divisors",
+      "start": 2456.441,
+      "motion_end": 2458.841,
+      "boundary": 2458.941,
+      "object": {
+        "id": "integer_12",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.24,
+          0.18
+        ],
+        "description": "Neutral 12 tile, odd-prime residue rows dimmed"
+      },
+      "outgoing": "Retire mod-class labels, return to ordinary integers and center 12.",
+      "incoming": "Split into factor-pair rectangles (1,12),(2,6),(3,4), extract divisors and build harmonic row.",
+      "guard": "12 composite; distinct tasks.",
+      "status": "planned"
+    },
+    {
+      "id": "t39",
+      "from_scene": "s39",
+      "to_scene": "s40",
+      "anchor": "inequality_and_zero_line",
+      "priority": "standard",
+      "title": "Arithmetic criterion to zero gaps",
+      "start": 2512.121,
+      "motion_end": 2514.521,
+      "boundary": 2514.621,
+      "object": {
+        "id": "criterion_line",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.52
+        ],
+        "description": "Lagarias inequality and universal quantifier beside actual zero line"
+      },
+      "outgoing": "Connect statements with labeled equivalence arrow, retain 12 as example inset.",
+      "incoming": "Focus on line; grow brackets between adjacent ordinates while real coordinate stays fixed.",
+      "guard": "Example not proof; correct universal quantifier.",
+      "status": "planned"
+    },
+    {
+      "id": "t40",
+      "from_scene": "s40",
+      "to_scene": "s41",
+      "anchor": "unresolved_zero_gaps",
+      "priority": "hero",
+      "title": "Full-circle return to opening",
+      "start": 2561.635,
+      "motion_end": 2565.701,
+      "boundary": 2565.801,
+      "object": {
+        "id": "finale_seed",
+        "center": [
+          0.5,
+          0.48
+        ],
+        "max_size": [
+          0.86,
+          0.58
+        ],
+        "description": "Same zero line with one selected pair and computed wave inset"
+      },
+      "outgoing": "Fade spacing brackets/GUE panel, retain selected zero pair and project to familiar wave; expand inset toward opening framing.",
+      "incoming": "Recreate opening from common data; replay prime→factor→function→zero→wave motif as compressed transformations.",
+      "guard": "Spacing statistics not frequency proof; actual pair, finite N label.",
+      "status": "planned"
+    }
+  ]
+}
