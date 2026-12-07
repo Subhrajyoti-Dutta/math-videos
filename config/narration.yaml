@@ -1,5 +1,10 @@
-provider: elevenlabs
-language: en
-voice_id_env: ELEVENLABS_VOICE_ID
-api_key_env: ELEVENLABS_API_KEY
-alignment: pending
+provider: edge_tts
+language: en-US
+voice: en-US-AvaNeural
+pitch: "+10Hz"
+rate: "+0%"
+volume: "+0%"
+boundary: WordBoundary
+max_retries: 3
+paragraph_pause_seconds: 0.25
+chapter_pause_seconds: 1.0

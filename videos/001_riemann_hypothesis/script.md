@@ -4,7 +4,7 @@
 
 Six official chapters, target 44 minutes including visual pauses. 5,779 spoken words. Timings are provisional and not measured audio. English, educated general audience, no assumed complex-analysis background. Replaces the earlier unapproved 15-minute draft; that version remains in Git history.
 
-Only content between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Chapter headings, claim sources and mathematical/animation notes are not ElevenLabs input. Six chapter IDs are stable; internal render-scene mapping will be set during the storyboard stage. No scene timestamps or audio durations have been generated.
+Only content between `<!-- narration:start -->` and `<!-- narration:end -->` is spoken. Chapter headings, claim sources and mathematical/animation notes are not Edge TTS input. Six chapter IDs are stable; internal render-scene mapping will be set during the storyboard stage. No scene timestamps or audio durations have been generated.
 
 ## I. The mystery of prime numbers
 
