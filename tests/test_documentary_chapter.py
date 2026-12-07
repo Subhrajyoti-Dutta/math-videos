@@ -134,3 +134,40 @@ def test_residual_has_one_bound_and_distinct_guides(monkeypatch):
     guides=residual_guides(parts["axes"],arrays["prime_x"],delta,[1,2])
     assert len(guides)==2
     assert guides[0].get_stroke_color()!=parts["curve"].get_stroke_color()
+
+
+
+def test_enlarged_density_and_count_formula_clearance(monkeypatch):
+    """Check actual objects for all density refinements before rendering d04."""
+    import numpy as np
+    from manim import VGroup
+    from shared.core.layout_audit import check_regions
+    from shared.mathematics.number_theory import primes_up_to
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import (density_diagram,count_and_estimate,count_parts,
+                                    plot_group,plot_formula,heading,caption,residual_parts,residual_group)
+    for n in (None,0,4,8,16,32):
+        state=density_diagram(n)
+        if "slices" in state:
+            state["plot"]=VGroup(state["plot"],state.pop("slices"))
+        check_regions(state)
+        if n:
+            state["formula"]=plot_formula(r"L_2(x)=\int_2^x\frac{dt}{\ln t}")
+            check_regions(state)
+    arrays={"primes":np.asarray(primes_up_to(1_000_000)),
+            "prime_x":np.array([2.,500000.,1000000.]),
+            "prime_pi":np.array([1.,41538.,78498.]),
+            "li_from_two":np.array([0.,41610.,78626.])}
+    check_regions(count_and_estimate(arrays).objects)
+    for lo,hi in ((0,10),(0,100),(0,1000),(0,1_000_000),(499950,500050)):
+        from chapter_one_layout import count_view
+        check_regions({"title":heading("Counting primes"),
+                       "formula":plot_formula(r"\pi(x)=\#\{p\leq x\}"),
+                       "plot":plot_group(count_view(arrays,lo,hi)),
+                       "caption":caption("Exact count")})
+    check_regions({"title":heading("The leftover information"),
+                   "formula":plot_formula(r"\pi(x)-L_2(x)"),
+                   "plot":residual_group(residual_parts(arrays)),
+                   "caption":caption("Signed differences")})

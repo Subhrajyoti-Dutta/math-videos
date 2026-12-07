@@ -8,7 +8,7 @@ from shared.core.anchors import Anchor
 from shared.core.layout import normalized_point
 from shared.core.theme import load_theme
 from shared.components.visuals import label,math_label,plot_axes
-from chapter_one_layout import heading,caption,eq_at,text_at,graph
+from chapter_one_layout import heading,caption,eq_at,plot_formula,text_at,graph
 
 
 def fraction_row(exponent=1,*,symbolic=False,primes=False,y=.32):
@@ -69,14 +69,14 @@ def real_plot(exponent=4.):
 
 def zeta_real_curve():
     return Anchor("zeta_real_curve",{"title":heading("One function, many infinite sums"),
-        "formula":eq_at(r"\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\quad s>1",.5,.22,.85,.11),
+        "formula":plot_formula(r"\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\quad s>1",w=.85,h=.11),
         "plot":real_plot(4.)["plot"],
         "caption":caption("At s = 4, the sum is approximately 1.0823")})
 
 
 def zeta_terms_and_primes():
     return Anchor("zeta_terms_and_primes",{"title":heading("Where are the primes hiding?"),
-        "formula":eq_at(r"\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s}",.5,.22,.85,.11),
+        "formula":plot_formula(r"\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s}",w=.85,h=.11),
         "terms":fraction_row(symbolic=True,primes=True,y=.47),
         "caption":caption("Gold: prime bases. Composite terms remain in the sum.")})
 

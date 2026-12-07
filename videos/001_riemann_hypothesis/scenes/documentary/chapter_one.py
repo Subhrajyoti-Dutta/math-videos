@@ -9,7 +9,7 @@ from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import tile,label
 from shared.components.factor_tree import factor_layout,tree_group,TREES,ALIGNED_X
 from chapter_one_layout import density_diagram
-from chapter_one_layout import (text_at,eq_at,heading,caption,graph,integer_strip,
+from chapter_one_layout import (text_at,eq_at,plot_formula,heading,caption,graph,integer_strip,
     factor_multiset,number_line,prime_number_line,count_parts,plot_group,
     count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset,count_view,update_count_view,count_project,residual_guides)
 
@@ -366,7 +366,7 @@ class CountingPrimes(ChapterBeat):
                        seconds=1.8,extra=(FadeOut(count_label),FadeIn(next_caption)))
         parts,count_label=next_parts,next_caption
         self.extra(c,"d04","name")
-        formula=eq_at(r"\pi(x)=\#\{p\leq x\}",.5,.22,.85,.10)
+        formula=plot_formula(r"\pi(x)=\#\{p\leq x\}",w=.85,h=.10)
         self.move(c,1.0,FadeIn(formula),until="d04:extra:million")
         self.extra(c,"d04","million")
         million=count_parts(self.arrays,1_000_000)
@@ -434,7 +434,7 @@ class CountingPrimes(ChapterBeat):
         self.extra(c,"d04","trend")
         trend=count_parts(self.arrays,1_000_000,trend=True)
         trend_title=heading("An estimate from the average density")
-        trend_formula=eq_at(r"\pi(x)\approx \frac{x}{\ln x}",.5,.22,.85,.10)
+        trend_formula=plot_formula(r"\pi(x)\approx \frac{x}{\ln x}",w=.85,h=.10)
         trend_plot=plot_group(trend)
         trend_cap=caption("Gold: sampled count    |    Cyan: x / ln x")
         self.fade_to(c,list(density.values()),[trend_title,trend_formula,trend_plot,trend_cap],
@@ -465,7 +465,7 @@ class CountingPrimes(ChapterBeat):
             return target
         slices=split(slices,8,integral_cue)
         self.extra(c,"d04","integral")
-        integral_label=eq_at(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",.5,.22,.85,.10)
+        integral_label=plot_formula(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",w=.85,h=.10)
         # Part of the additional pause after the integral sentence is
         # reserved for the last refinement and a settled comparison.
         budget=theorem_cue-c.cursor
@@ -482,7 +482,7 @@ class CountingPrimes(ChapterBeat):
         self.shot(c,"d04",5)
         # The theorem concerns x/ln x, not the integral's absolute error.
         pnt_title=heading("The prime number theorem (1896)")
-        pnt_formula=eq_at(r"\frac{\pi(x)}{x/\ln x}\longrightarrow1",.5,.22,.85,.10)
+        pnt_formula=plot_formula(r"\frac{\pi(x)}{x/\ln x}\longrightarrow1",w=.85,h=.10)
         pnt_caption=caption("1896: Hadamard and de la Vallée Poussin | Gold: count, cyan: x / ln x")
         pnt_plot=plot_group(count_parts(self.arrays,1_000_000,trend=True))
         # Same sampled prime count, same graph stage; change only the
@@ -526,7 +526,7 @@ class MissingInformation(ChapterBeat):
         self.extra(c,"d05","subtract")
         parts=count_parts(self.arrays,1_000_000,overlay=True);plot=plot_group(parts)
         title=heading("Subtract the smooth estimate")
-        formula=eq_at(r"\pi(x)-L_2(x)",.5,.22,.85,.10)
+        formula=plot_formula(r"\pi(x)-L_2(x)",w=.85,h=.10)
         note=caption("Gold: sampled count    |    Cyan: integral estimate from 2")
         self.fade_to(c,[relative,example,explanation,illustrative],[title,formula,plot,note],
                      until="d05:shot:2",window="return_to_count_overlay")

@@ -25,6 +25,17 @@ PLOT_HEIGHT=4.35
 PLOT_CENTER=(.53,.555)
 
 
+# Shared formula lane: the maximum bottom is .235, leaving a useful
+# buffer above the enlarged graph and panel-name regions. This is placement,
+# not a relaxation of the audited .008 minimum gap.
+PLOT_FORMULA_Y=.18
+PLOT_FORMULA_MAX_HEIGHT=.11
+
+
+def plot_formula(tex,*,w=.85,h=.11):
+    return eq_at(tex,.5,PLOT_FORMULA_Y,w,min(h,PLOT_FORMULA_MAX_HEIGHT))
+
+
 def heading(text):
     item=text_at(text,.5,.080,.86,.047,size="body")
     item.scale(.88)
@@ -123,7 +134,7 @@ def plot_group(parts):
 def count_and_estimate(arrays):
     parts=count_parts(arrays,1_000_000,overlay=True)
     return Anchor("count_and_estimate",{"title":heading("Counting primes"),
-        "formula":eq_at(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",.5,.22,.85,.10),
+        "formula":plot_formula(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",w=.85,h=.10),
         "plot":plot_group(parts),
         "legend":caption("Gold: sampled prime count    |    Cyan: integral estimate from 2")})
 
@@ -170,7 +181,7 @@ def density_diagram(partitions=None):
                   label("1",size="caption",role="muted").next_to(ax.c2p(2,1),LEFT,buff=.12))
     trace=graph(ax,x,1/np.log(x),th["analytic_trend_real"],3)
     state={"title":heading("A changing prime density" if partitions is None else "Accumulate the changing density"),
-           "formula":eq_at(r"\frac{1}{\ln x}",.5,.22,.85,.10),
+           "formula":plot_formula(r"\frac{1}{\ln x}",w=.85,h=.10),
            "plot":VGroup(ax,labels,trace),
            "caption":caption("Average density heuristic, not a probability for a fixed integer" if partitions is None else
                              "Refining the slices approximates the area under the curve")}

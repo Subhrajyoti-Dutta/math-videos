@@ -13,7 +13,7 @@ from shared.core.layout import normalized_point
 from shared.core.theme import load_theme
 from shared.components.visuals import label,math_label
 from shared.mathematics.complex_analysis import continued_zeta,partial_sum_path
-from chapter_one_layout import heading,caption,eq_at,text_at
+from chapter_one_layout import heading,caption,eq_at,plot_formula,text_at
 
 
 def path(points,color,width=2.7):
@@ -136,7 +136,7 @@ def complex_plane():
     p=rotation_plane()
     arrow=p.arrow(2j)
     return Anchor("complex_plane",{"title":heading("Lengths multiply; angles add"),
-        "formula":eq_at(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",.5,.22,.85,.11),
+        "formula":plot_formula(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",w=.85,h=.11),
         "plot":VGroup(p.axes,arrow),"caption":caption("The product is 2i.")})
 
 
@@ -174,7 +174,7 @@ def partial_objects(t,n=32):
 def zeta_input_output():
     a=partial_objects(4.)
     return Anchor("zeta_input_output",{"title":heading("One input, one complex output"),
-        "formula":eq_at(r"s=2+4i,\quad \zeta(s)=\sum_{n=1}^{\infty} n^{-s}",.5,.21,.85,.105),
+        "formula":plot_formula(r"s=2+4i,\quad \zeta(s)=\sum_{n=1}^{\infty} n^{-s}",w=.85,h=.105),
         "plot":VGroup(a["planes"],a["names"],a["input"],a["arrows"],a["tail"],a["finite"],a["actual"]),
         "caption":caption("Cyan: 32-term path. Gold ring: true zeta value. Tail error at most 1/32.")})
 
@@ -291,7 +291,7 @@ def zeta_map(continued=False):
         note=caption("Grid approaches Re(s)=1 from the right; pole excluded. Outputs clipped to view.")
     return Anchor("continued_zeta_map" if continued else "partial_zeta_map",
         {"title":heading("Beyond the original series" if continued else "A grid transformed by zeta"),
-         "formula":eq_at(r"s\mapsto\zeta(s)",.5,.21,.85,.10),
+         "formula":plot_formula(r"s\mapsto\zeta(s)",w=.85,h=.10),
          "plot":VGroup(p.axes,q.axes,inputs,outputs,boundary,pole,names),"caption":note})
 
 
@@ -326,7 +326,7 @@ def critical_line_and_pair(arrays):
     from chapter_one_layout import graph
     wave=graph(ax,x,w,th["zeros_imaginary"],2.7)
     return Anchor("critical_line_and_pair",{"title":heading("Why should zeros know about primes?"),
-        "formula":eq_at(r"\rho=\frac12\pm 14.134725\ldots i",.5,.215,.86,.10),
+        "formula":plot_formula(r"\rho=\frac12\pm 14.134725\ldots i",w=.86,h=.10),
         "left":VGroup(strip,p.axes,edges,line,marks,heights),
         "right":VGroup(ax,wave),
         "caption":caption("One conjugate pair and its actual wave contribution; different axis scales on the left.")})

@@ -135,3 +135,29 @@ def test_operator_spacing_uses_neighbor_glyph_bounds(monkeypatch):
         compact_expression(tokens,y=.8)
         gaps=[b.get_left()[0]-a.get_right()[0] for a,b in zip(tokens,tokens[1:])]
         assert min(gaps)>0 and np.allclose(gaps,gaps[0],atol=1e-8)
+
+
+
+def test_enlarged_basel_plot_header_clearance(monkeypatch):
+    import math
+    from manim import VGroup,DashedLine,Dot
+    from shared.core.layout import normalized_point
+    from shared.core.layout_audit import check_regions
+    from shared.core.theme import load_theme
+    from shared.components.visuals import plot_axes
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import graph,plot_formula,heading,caption
+    th=load_theme()
+    ax=plot_axes(x_range=[0,30,10],y_range=[0,1.8,.5],x_length=10.4,y_length=4.25,numbers=True)
+    ax.move_to(normalized_point(.52,.56))
+    n=np.arange(1,31);vals=np.cumsum(1/n.astype(float)**2)
+    limit=math.pi**2/6
+    line=DashedLine(ax.c2p(0,limit),ax.c2p(30,limit),color=th["prime_arithmetic"])
+    trace=graph(ax,n,vals,th["analytic_trend_real"],3)
+    dots=VGroup(*[Dot(ax.c2p(i,val),radius=.045) for i,val in zip(n,vals)])
+    check_regions({"title":heading("Square each denominator"),
+                   "formula":plot_formula(r"\frac{\pi^2}{6}\approx1.644934",w=.8),
+                   "plot":VGroup(ax,line,trace,dots),
+                   "caption":caption("Actual finite partial sums; the Basel result is not proved here.")})

@@ -8,7 +8,7 @@ from shared.core.documentary_scene import DocumentaryPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import normalized_point
 from shared.components.visuals import label,plot_axes
-from chapter_one_layout import heading,caption,eq_at,text_at,integer_ruler,chapter_card,graph
+from chapter_one_layout import heading,caption,eq_at,plot_formula,text_at,integer_ruler,chapter_card,graph
 from chapter_two_layout import fraction_row,term_bars,harmonic_terms,real_data,real_plot,zeta_real_curve,zeta_terms_and_primes
 
 
@@ -174,7 +174,7 @@ class BaselToZeta(ConnectedBeat):
         n=np.arange(1,31);vals=np.cumsum(1/n.astype(float)**2)
         limit=math.pi**2/6
         line=DashedLine(ax.c2p(0,limit),ax.c2p(30,limit),color=gold,stroke_width=2)
-        limit_label=eq_at(r"\frac{\pi^2}{6}\approx1.644934",.5,.22,.8,.11)
+        limit_label=plot_formula(r"\frac{\pi^2}{6}\approx1.644934",w=.8,h=.11)
         trace=graph(ax,n,vals,cyan,3)
         dots=VGroup(*[Dot(ax.c2p(i,val),radius=.045,color=cyan) for i,val in zip(n,vals)])
         cap=caption("Actual finite partial sums; the Basel result is not proved here.")

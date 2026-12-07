@@ -165,3 +165,23 @@ def test_persistent_argand_and_uniform_zeta_grid(monkeypatch):
     assert pairs and any(h for a,b,h in pairs) and any(not h for a,b,h in pairs)
     for a,b,h in pairs:
         assert len(a.get_points())==len(b.get_points())
+
+
+
+def test_expanded_critical_strip_formula_clearance(monkeypatch):
+    from manim import VGroup
+    from shared.core.layout_audit import check_regions
+    from shared.mathematics.complex_analysis import zeta_zero
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import heading,caption,plot_formula
+    from chapter_three_layout import zero_overview
+    arrays={"zeros":np.asarray([complex(zeta_zero(i)) for i in (1,2,3)])}
+    p,strip,edges,line,marks,heights=zero_overview(arrays)
+    for tex in (r"0<\operatorname{Re}(s)<1",r"\operatorname{Re}(s)=\frac12",
+                r"\zeta(\rho)=0,\quad 0<\operatorname{Re}(\rho)<1\quad\Longrightarrow\quad\operatorname{Re}(\rho)=\frac12"):
+        check_regions({"title":heading("The critical strip"),
+                       "formula":plot_formula(tex,w=.89),
+                       "plot":VGroup(p.axes,strip,edges,line,marks,heights),
+                       "caption":caption("Different real and imaginary axis scales.")})
