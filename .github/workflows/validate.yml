@@ -41,9 +41,26 @@ jobs:
           cp "$video" preview-qa/SmokeTest.mp4
           ffmpeg -v error -y -i "$video" -vf fps=2 preview-qa/frame-%03d.png
           test -f preview-qa/frame-001.png
+          for item in qa01:ArithmeticDesign qa02:GeometryDesign; do
+            id=${item%%:*}
+            class=${item#*:}
+            clip=$(find "videos/001_riemann_hypothesis/previews/$id" -name "$class.mp4" -not -path '*/partial_movie_files/*' -print -quit)
+            test -n "$clip"
+            mkdir -p "preview-qa/$id"
+            cp "$clip" "preview-qa/$id/$class.mp4"
+            ffmpeg -v error -y -i "$clip" -vf fps=2 "preview-qa/$id/frame-%03d.png"
+            test -f "preview-qa/$id/frame-001.png"
+          done
       - uses: actions/upload-artifact@v4
         with:
-          name: manim-smoke-preview
+          name: manim-visual-calibration
           path: preview-qa/
           if-no-files-found: error
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parallel-render-logs
+          path: videos/001_riemann_hypothesis/qa/generated/batch-*/
+          if-no-files-found: ignore
           retention-days: 7
