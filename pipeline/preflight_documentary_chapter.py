@@ -70,7 +70,7 @@ def run(root,workers=2,resolution=270):
     boundaries={}
     for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
         pair=out/f"boundary_{a}_{b}";pair.mkdir()
-        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair)
+        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
     motion=[]
     review_windows={"opening":{"sum_actual_waves"},
                     "d02":{"reveal_prime_leaves","align_matching_prime_multisets"},
@@ -114,7 +114,8 @@ def inspect_existing(root,folder,resolution=270):
         try:
             left=locate_video(folder/a,SCENES[a]["class"])
             right=locate_video(folder/b,SCENES[b]["class"])
-            record["metrics"]=boundary(left,right,folder/a,folder/b,profile,pair)
+            record["metrics"]=boundary(left,right,folder/a,folder/b,profile,pair,
+                                       require_raw=(folder/a/"raw_exit_1.png").exists() or (folder/b/"raw_entry_1.png").exists())
             record["passed"]=True
         except ValueError as exc:
             record["error"]=str(exc)

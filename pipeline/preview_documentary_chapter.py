@@ -75,7 +75,7 @@ def main():
     boundaries={}
     for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
         pair=out/f"boundary_{a}_{b}";pair.mkdir()
-        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair)
+        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
     total=sum(p.frames for p in plans.values())
     silent=concat_clips(clips,out,profile,total)
     voices=[];groups=[];cursor=0

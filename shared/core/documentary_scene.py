@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 from manim import RendererType,config
 from shared.core.compact_scene import CompactPrototype
+from shared.core.chapter_encoding import configure_chapter_writer
 from shared.core.scheduled_scene import SceneClock
 from shared.core.theme import typography_identity
 from shared.narration.cache import write_json
@@ -22,9 +23,12 @@ class DocumentaryPrototype(CompactPrototype):
             raise ValueError("Documentary sample schedule required")
         self.arrays,_,_=load_bundle(root)
         clock=SceneClock(self,decode_schedule(plan["schedules"][name]))
+        capture=configure_chapter_writer(self.renderer.file_writer,clock.schedule.frames) if plan.get("chapter")=="ch01" else None
         self.layout_checks=[];self.motion_checks=[]
         self.animate_timed(clock)
         clock.finish()
+        if capture is not None:
+            capture.save(Path(os.environ["MATH_VIDEO_RENDER_DIR"]))
         if not self.layout_checks or not self.motion_checks:
             raise ValueError("Missing documentary visual checkpoints")
         write_json(Path(os.environ["MATH_VIDEO_RENDER_DIR"])/"layout_report.json",

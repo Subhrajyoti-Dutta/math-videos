@@ -45,14 +45,15 @@ def test_frame_grid_and_failures():
 
 
 @pytest.mark.parametrize("fps", [30, 60])
-def test_lossless_remux_real_mp4(tmp_path, fps):
+@pytest.mark.parametrize("frames", [61, 62])
+def test_lossless_remux_real_mp4(tmp_path, fps, frames):
     if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
         pytest.skip("FFmpeg/ffprobe unavailable")
     source = tmp_path / "source.mp4"
     drift = tmp_path / "drift.mp4"
     scale = 512*fps
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i",
-                    f"testsrc2=size=320x180:rate={fps}:duration=2",
+                    f"testsrc2=size=320x180:rate={fps}", "-frames:v", str(frames),
                     "-c:v", "libx264", "-threads", "1",
                     "-video_track_timescale", str(scale), str(source)], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(source),

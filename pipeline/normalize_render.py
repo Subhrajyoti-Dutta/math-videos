@@ -105,6 +105,7 @@ def normalize_video(path, profile):
                         "-c:v", "copy", "-bsf:v", expression,
                         "-avoid_negative_ts", "disabled",
                         "-video_track_timescale", str(timescale),
+                        "-movie_timescale", str(timescale),
                         str(temporary)], check=True)
         fixed = probe(temporary, hashes=True)
         if inspect(fixed, profile, exact=True) != indexes:

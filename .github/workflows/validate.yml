@@ -87,6 +87,8 @@ jobs:
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/render_results.json
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/*/render.log
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/*/layout_*.png
+            videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/*/raw_*.png
+            videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/boundary_*/boundary_metrics.json
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/*/*_motion_*.png
             videos/001_riemann_hypothesis/qa/generated/documentary-preflight-*/boundary_*/*.png
           if-no-files-found: ignore

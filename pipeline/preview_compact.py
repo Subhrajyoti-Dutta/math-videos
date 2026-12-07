@@ -74,13 +74,30 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
     return {"video":str(clip),"frames":schedule.frames,"log":str(log),"layout":layout}
 
 
-def boundary(a,b,af,bf,profile,out):
+def boundary(a,b,af,bf,profile,out,*,require_raw=False):
     compare_states(json.loads((af/"exit_anchor.json").read_text()),json.loads((bf/"entry_anchor.json").read_text()),profile)
     left,right=edge_frames(a,profile,last=True),edge_frames(b,profile)
     metrics={"boundary":difference(left[-1],right[0]),"outgoing_settle":difference(left[0],left[-1]),"incoming_settle":difference(right[0],right[-1])}
     for key,frames in (("out",left),("in",right)):
         for i,frame in enumerate(frames):
             Image.fromarray(frame).save(out/f"boundary_{key}_{i+1}.png")
+    if require_raw:
+        def raw_frames(folder,edge):
+            images=[]
+            for i in range(1,4):
+                with Image.open(folder/f"raw_{edge}_{i}.png") as im:
+                    frame=np.asarray(im.convert("RGB"))
+                if frame.shape!=(profile.height,profile.width,3):
+                    raise ValueError("Raw anchor frame dimensions differ")
+                images.append(frame)
+            return images
+        raw_left,raw_right=raw_frames(af,"exit"),raw_frames(bf,"entry")
+        metrics.update(raw_boundary=difference(raw_left[-1],raw_right[0]),
+                       raw_outgoing_settle=difference(raw_left[0],raw_left[-1]),
+                       raw_incoming_settle=difference(raw_right[0],raw_right[-1]))
+        for side,frames in (("out",raw_left),("in",raw_right)):
+            for i,frame in enumerate(frames):
+                Image.fromarray(frame).save(out/f"raw_boundary_{side}_{i+1}.png")
     write_json(out/"boundary_metrics.json",metrics)
     for name,result in metrics.items():
         try:
