@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "artist": "Chris Zabriskie",
+  "album": "Cylinders",
+  "copyright": "© 2014 Chris Zabriskie",
+  "artist_source": "https://chriszabriskie.com/cylinders/",
+  "permission_source": "https://chriszabriskie.com/use/",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "tracks": [
+    {
+      "id": "cylinder_01",
+      "title": "Cylinder One",
+      "file": "Chris Zabriskie - 01 - Cylinder One.ogg",
+      "duration_seconds_approx": 176,
+      "sha1": null,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chris_Zabriskie_-_01_-_Cylinder_One.ogg"
+    },
+    {
+      "id": "cylinder_02",
+      "title": "Cylinder Two",
+      "file": "Chris Zabriskie - 02 - Cylinder Two.ogg",
+      "duration_seconds_approx": 228,
+      "sha1": "f1a5d5d5a2cd79116c0d6cbd279eccf443116eea",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chris_Zabriskie_-_02_-_Cylinder_Two.ogg"
+    },
+    {
+      "id": "cylinder_05",
+      "title": "Cylinder Five",
+      "file": "Chris Zabriskie - 05 - Cylinder Five.ogg",
+      "duration_seconds_approx": 174,
+      "sha1": "df7e46841dfa2b9c706a516da3add66bd391b010",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chris_Zabriskie_-_05_-_Cylinder_Five.ogg"
+    },
+    {
+      "id": "cylinder_09",
+      "title": "Cylinder Nine",
+      "file": "Chris Zabriskie - 09 - Cylinder Nine.ogg",
+      "duration_seconds_approx": 323,
+      "sha1": "54965e1f99fd49f16a19d342441ea9e62296c238",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chris_Zabriskie_-_09_-_Cylinder_Nine.ogg"
+    },
+    {
+      "id": "cylinder_03",
+      "title": "Cylinder Three",
+      "file": "Chris Zabriskie - 03 - Cylinder Three.ogg",
+      "duration_seconds_approx": 166,
+      "sha1": null,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Chris_Zabriskie_-_03_-_Cylinder_Three.ogg"
+    }
+  ],
+  "notes": "Preferred tracks in owner-ranked order. Commons Ogg copies of licensed recordings; not lossless masters. Three archive SHA-1 values confirmed; One and Three use media/duration validation and local SHA-256 provenance, pending direct checksum verification. No final track placements approved."
+}

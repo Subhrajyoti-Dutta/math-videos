@@ -188,3 +188,7 @@ Read the compact edition teaching_review.md as well as script.md, pacing_plan.js
 ## Compact Andrew audio generation
 
 Run `python -m pipeline.generate_paced_narration 001 --edition compact --acknowledge-source-review`, followed by `python -m pipeline.validate_all 001 --stage compact-audio`. No dependencies added. Explicit edition identity, separate cache and locator under audio/andrew_compact/ prevent mixing the full and compact scripts. Matching prior cache entries are copied for reuse. The review report uses actual sample counts and words, preserves the legacy transition and ending reserves as provisional budgets, and includes the proposed outro in the runtime comparison. It is not the final storyboard or cue authoring. Read recording_source_review.md, and review the measured report before moving to the compact storyboard stage.
+
+## Preferred music auditions
+
+Run `python -m pipeline.audition_music 001` after compact-timing validation. Downloads the five owner-ranked Cylinders tracks to `.cache/music/cylinders`, checks media format and length and archive SHA-1 where known; records local SHA-256 and license. Builds matched voice-only and ducked music excerpts of s01 and s29 from the measured compact timeline. `--download-only` skips audio auditions. Listen to `audio/music_auditions/latest.m3u`. Music excerpts are provisional; do not infer emotion or approve final placements from filenames. Preserve license attribution and disclose edits in final credits. No additional dependencies. No audio committed.

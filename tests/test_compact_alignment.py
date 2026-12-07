@@ -24,7 +24,7 @@ def test_synthetic_compact_grid():
     for s,g,i,t in rows:
         words=g["text"].split()
         if not segments or segments[-1]["id"]!=s["segment_id"]:
-            segments.append({"id":s["segment_id"],"start":cursor/RATE,"duration":0.,"words":[]})
+            segments.append({"id":s["segment_id"],"text":" ".join(q["text"] for q in s["groups"]),"start":cursor/RATE,"duration":0.,"words":[]})
         starts=[{"word":w,"start":cursor/RATE+.1+j*.3,"duration":.2} for j,w in enumerate(words)]
         groups.append({"id":f"{s['segment_id']}_g{i:02d}","scene_id":s["scene_id"],"text":g["text"],
                        "words":starts,"editorial":t})
