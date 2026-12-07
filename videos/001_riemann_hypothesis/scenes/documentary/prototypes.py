@@ -11,7 +11,7 @@ from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import label,math_label,plot_axes,tile
 from shared.mathematics.number_theory import primes_up_to
 from shared.core.anchors import install_anchor,record_anchor
-from chapter_one_layout import integer_strip
+from chapter_one_layout import integer_strip,chapter_card
 
 
 def text_at(text,x,y,w=.86,h=.075,*,role="text",size="body"):
@@ -40,23 +40,38 @@ def wave_data(arrays):
 class DocumentaryOpening(DocumentaryPrototype):
     def animate_timed(self,c):
         th=self.theme
+        revised=any(e.id=="revision:card:end" for e in c.schedule.events)
+        if revised:
+            c.wait_until("revision:blank:end")
+            card=chapter_card(1,"A pattern nobody put there")
+            end=c.schedule.event("revision:card:end").frame
+            c.play_until(c.cursor+round(.6*c.schedule.fps),FadeIn(card))
+            c.wait_until(end-round(.6*c.schedule.fps))
+            c.play_until("revision:card:end",FadeOut(card))
         x,waves,baseline,vertices=wave_data(self.arrays)
         gold=th["prime_arithmetic"];cyan=th["analytic_trend_real"];purple=th["zeros_imaginary"]
-        left_heading=text_at("Three waves",.28,.13,.39,.07,role="zeros_imaginary",size="title")
-        right_heading=text_at("Exact weighted count",.72,.13,.39,.07,role="prime_arithmetic",size="body")
+        left_heading=text_at("Three waves",.27,.13,.39,.085,role="zeros_imaginary",size="title")
+        right_heading=text_at("Weighted count",.73,.13,.39,.085,role="prime_arithmetic",size="title")
+        common_height=min(left_heading.height,right_heading.height)
+        for item in (left_heading,right_heading):
+            item.scale_to_fit_height(common_height)
         bound=max(.5,np.ceil(np.max(np.abs(waves[:3]))*2)/2)
+        small=place_in_box(plot_axes(x_range=[0,60,20],y_range=[0,65,20],
+                                     x_length=5.25,y_length=3.8,numbers=True),(.73,.49),(.41,.53))
+        top=small.c2p(0,65)[1];bottom=small.c2p(0,0)[1]
+        height=(top-bottom)*.24
         panels=[];curves=[]
-        for i,y in enumerate((.32,.52,.72)):
-            ax=place_in_box(plot_axes(x_range=[0,60,15],y_range=[-bound,bound,bound],
-                                      x_length=5.1,y_length=.93),(.27,y),(.39,.15))
+        for i,y in enumerate(np.linspace(top-height/2,bottom+height/2,3)):
+            ax=plot_axes(x_range=[0,60,15],y_range=[-bound,bound,bound],
+                         x_length=5.10,y_length=height)
+            ax.move_to([normalized_point(.27,.49)[0],y,0])
             curve=graph(ax,x,waves[i],purple,2.4)
             panels.append(ax);curves.append(curve)
-        small=place_in_box(plot_axes(x_range=[0,60,20],y_range=[0,65,20],
-                                     x_length=5.25,y_length=3.8,numbers=True),(.72,.49),(.41,.53))
         step=graph(small,vertices[:,0],vertices[:,1],gold,2.8)
         mid=float(self.arrays["psi0"][np.searchsorted(self.arrays["reconstruction_x"],13)])
-        marker=Dot(small.c2p(13,mid),radius=.065,color=gold)
-        tag=text_at("Jump at 13",.73,.805,.26,.06,role="prime_arithmetic",size="caption")
+        marker=Dot(small.c2p(13,mid),radius=.082,color=gold).set_z_index(4)
+        guide=Line(small.c2p(13,0),small.c2p(13,mid),color=gold,stroke_width=2).set_z_index(3)
+        tag=label("13",role="prime_arithmetic",size="caption").next_to(small.c2p(13,0),DOWN,buff=.13)
         self.shot(c,"d01",1)
         self.move(c,2.4,FadeIn(left_heading),*[FadeIn(ax) for ax in panels],
                   LaggedStart(*[Create(curve) for curve in curves],lag_ratio=.18),
@@ -67,14 +82,16 @@ class DocumentaryOpening(DocumentaryPrototype):
         self.move(c,.8,FadeIn(question),until="d01:extra:right")
         self.extra(c,"d01","right")
         self.move(c,2.1,FadeOut(question),FadeIn(right_heading),FadeIn(small),Create(step),
-                  FadeIn(marker),FadeIn(tag),until="d01:shot:2",window="introduce_exact_staircase")
+                  FadeIn(marker),Create(guide),FadeIn(tag),until="d01:shot:2",window="introduce_exact_staircase")
         self.check_layout(c,"two_pictures",wave_title=left_heading,waves=VGroup(*panels,*curves),
-                          count_title=right_heading,count_plot=VGroup(small,step,marker),number=tag)
+                          count_title=right_heading,count_plot=VGroup(small,step,marker,guide,tag))
         self.shot(c,"d01",2)
         main=place_in_box(plot_axes(x_range=[0,60,20],y_range=[0,65,20],
                                      x_length=11.2,y_length=4.2,numbers=True),(.5,.565),(.84,.53))
         target_step=graph(main,vertices[:,0],vertices[:,1],gold,2.8)
-        main_marker=Dot(main.c2p(13,mid),radius=.065,color=gold)
+        main_marker=Dot(main.c2p(13,mid),radius=.082,color=gold).set_z_index(4)
+        main_guide=Line(main.c2p(13,0),main.c2p(13,mid),color=gold,stroke_width=2).set_z_index(3)
+        main_tag=label("13",role="prime_arithmetic",size="caption").next_to(main.c2p(13,0),DOWN,buff=.13)
         heading=text_at("Adding the waves",.5,.105,.82,.08,size="title")
         exact=text_at("Exact weighted count",.28,.895,.38,.065,role="prime_arithmetic",size="caption")
         finite=text_at("Finite approximation",.73,.895,.38,.065,role="analytic_trend_real",size="caption")
@@ -82,7 +99,7 @@ class DocumentaryOpening(DocumentaryPrototype):
         counter=text_at("Baseline",.5,.20,.65,.065,role="analytic_trend_real",size="caption")
         # Move the existing count into the centre; the axes and values agree.
         self.move(c,1.35,Transform(small,main),Transform(step,target_step),Transform(marker,main_marker),
-                  FadeOut(left_heading),FadeOut(right_heading),FadeOut(tag),
+                  FadeOut(left_heading),FadeOut(right_heading),Transform(tag,main_tag),Transform(guide,main_guide),
                   *[FadeOut(o) for o in (*panels,*curves)],FadeIn(heading),
                   until="d01:shot:3",window="split_to_common_axes")
         # A tight cue window can use the first part of the planned hold for the
@@ -90,29 +107,32 @@ class DocumentaryOpening(DocumentaryPrototype):
         self.shot(c,"d01",3)
         self.move(c,.7,FadeIn(curve),FadeIn(counter),FadeIn(exact),FadeIn(finite),
                   until="d01:hold:3:start")
-        self.check_layout(c,"baseline",title=heading,counter=counter,plot=VGroup(small,step,curve,marker),
+        self.check_layout(c,"baseline",title=heading,counter=counter,plot=VGroup(small,step,curve,marker,guide,tag),
                           exact=exact,approximation=finite)
         c.wait_until("d01:hold:3:start")
         finish=c.schedule.event("d01:hold:3:end").frame
         start=c.cursor
         budget=finish-start
-        cumulative=np.vstack((baseline,baseline+np.cumsum(waves[:20],axis=0)))
-        for j,k in enumerate((1,5,20)):
+        counts=(1,3,6,10,20,35,50) if revised else (1,5,20)
+        if max(counts)>len(waves):
+            raise ValueError("Insufficient computed zero pairs")
+        cumulative=np.vstack((baseline,baseline+np.cumsum(waves[:max(counts)],axis=0)))
+        for j,k in enumerate(counts):
             # Use corresponding numerical points, not shape interpolation
             # between unrelated mathematical objects. Label only settled totals.
             target=graph(main,x,cumulative[k],cyan,3)
             new_counter=text_at(f"{k} wave" if k==1 else f"{k} waves",.5,.20,.65,.065,
                                 role="analytic_trend_real",size="caption")
-            end=start+round(budget*(.23,.46,.74)[j])
+            end=start+round(budget*.76*(j+1)/len(counts))
             c.play_until(end,Transform(curve,target),FadeOut(counter),FadeIn(new_counter))
             counter=new_counter
         self.review_motion(c,"sum_actual_waves",start)
-        self.check_layout(c,"twenty_wave_reconstruction",title=heading,counter=counter,
-                          plot=VGroup(small,step,curve,marker),exact=exact,approximation=finite)
+        self.check_layout(c,"final_wave_reconstruction",title=heading,counter=counter,
+                          plot=VGroup(small,step,curve,marker,guide,tag),exact=exact,approximation=finite)
         c.wait_until("d01:hold:3:end")
         self.extra(c,"d01","explain")
-        pointer=Line(main.c2p(13,0),main.c2p(13,mid),color=gold,stroke_width=2)
-        self.move(c,1.4,Create(pointer),marker.animate.scale(1.45),until="d01:shot:4",window="focus_jump")
+        pointer=guide
+        self.move(c,1.4,marker.animate.scale(1.45),until="d01:shot:4",window="focus_jump")
         self.shot(c,"d01",4)
         # Revisit a genuine wave without drawing an invented counterexample.
         inset_ax=place_in_box(plot_axes(x_range=[0,60,15],y_range=[-bound,bound,bound],
@@ -126,13 +146,13 @@ class DocumentaryOpening(DocumentaryPrototype):
         date=text_at("1859  •  Millennium Prize Problem",.5,.205,.78,.065,role="muted",size="caption")
         self.move(c,1.35,FadeOut(heading),FadeOut(inset_ax),FadeOut(inset_wave),
                   FadeIn(title),FadeIn(date),until="d01:shot:5",window="title_reveal")
-        self.check_layout(c,"title",title=title,date=date,plot=VGroup(small,step,curve,pointer,marker),
+        self.check_layout(c,"title",title=title,date=date,plot=VGroup(small,step,curve,pointer,marker,tag),
                           exact=exact,approximation=finite)
         self.shot(c,"d01",5)
         settled=integer_strip()
         numbers=settled.objects["numbers"]
         new_heading=settled.objects["title"]
-        self.move(c,2.0,*[FadeOut(o) for o in (small,step,curve,marker,pointer,exact,finite,title,date)],
+        self.move(c,2.0,*[FadeOut(o) for o in (small,step,curve,marker,pointer,tag,exact,finite,title,date)],
                   FadeIn(new_heading),LaggedStart(*[FadeIn(m) for m in numbers],lag_ratio=.035),
                   window="return_to_integers")
         self.check_layout(c,"integer_strip",title=new_heading,integers=numbers)

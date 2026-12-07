@@ -11,6 +11,7 @@ import numpy as np
 from pipeline.project import ROOT,project_dir,read_yaml
 from pipeline.documentary_chapter import SCENES,CHAPTER_CUES
 from pipeline.documentary_timing import schedule_for,encode_schedule
+from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.generate_documentary_chapter import generate,latest,validate_bundle
 from pipeline.preview_documentary import padded_voice
 from pipeline.audition_documentary import file_hash
@@ -52,13 +53,15 @@ def main():
     parent=root/"previews/documentary_ch01"
     parent.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
-    plans={};holds={}
+    plans={};holds={};revised={}
     for name,spec in SCENES.items():
-        plans[name],holds[name]=schedule_for(name,beats,audio["samples"][name],profile.fps,
+        source=audio["samples"][name]
+        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name}_revised.wav")
+        plans[name],holds[name]=schedule_for(name,beats,revised[name],profile.fps,
                                             specification=spec,extra_cues=CHAPTER_CUES)
         print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
     plan_path=out/"documentary_plan.json"
-    write_json(plan_path,{"edition":"documentary","chapter":"ch01","identity":audio["audition_identity"],
+    write_json(plan_path,{"edition":"documentary","chapter":"ch01","visual_revision":REVISION,"identity":audio["audition_identity"],
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
@@ -80,8 +83,8 @@ def main():
     silent=concat_clips(clips,out,profile,total)
     voices=[];groups=[];cursor=0
     for name,spec in SCENES.items():
-        sample=audio["samples"][name]
-        voice=padded_voice(bundle/sample["file"],out/name/"voice.wav",plans[name])
+        sample=revised[name]
+        voice=padded_voice(out/f"{name}_revised.wav",out/name/"voice.wav",plans[name])
         voices.append(voice)
         for g in sample["planned"]["groups"]:
             groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
@@ -125,9 +128,10 @@ def main():
             "source_audio_report_sha256":file_hash(bundle/"report.json"),"math_key":math_manifest["key"],
             "profile":profile.tag,"frames":total,"audio_samples":len(voice),
             "seconds":total/profile.fps,"additional_seconds":added,
+            "visual_revision":REVISION,"audio_edits":{k:r["visual_revision"] for k,r in revised.items()},
             "boundaries":boundaries,"holds":holds,"scenes":results,"motion_reviews":motion,
             "music":music_info,"review_video":review.name,"review_sha256":file_hash(review),
-            "limitations":"Chapter 1 only. Opening source PCM unchanged; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
+            "limitations":"Chapter 1 only. Source speech PCM unchanged; extra chapter-card and observation silence inserted; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
     write_json(out/"report.json",report)
     write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
     print(f"Chapter 1 PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")

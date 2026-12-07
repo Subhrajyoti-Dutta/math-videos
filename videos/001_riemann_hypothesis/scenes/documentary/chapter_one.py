@@ -2,16 +2,16 @@
 import math
 import numpy as np
 from manim import (VGroup, Line, Dot, Rectangle, Arrow, FadeIn, FadeOut, Create,
-                   Transform, TransformFromCopy, LaggedStart, Indicate, UP, DOWN)
+                   Transform, TransformFromCopy, LaggedStart, Indicate, UpdateFromAlphaFunc, UP, DOWN)
 from shared.core.documentary_scene import DocumentaryPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import tile,label
-from shared.components.factor_tree import factor_layout,tree_group,LEAF_ORDER
+from shared.components.factor_tree import factor_layout,tree_group,TREES,ALIGNED_X
 from chapter_one_layout import density_diagram
 from chapter_one_layout import (text_at,eq_at,heading,caption,graph,integer_strip,
     factor_multiset,number_line,prime_number_line,count_parts,plot_group,
-    count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset)
+    count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset,count_view,zoom_count_curve)
 
 
 class ChapterBeat(DocumentaryPrototype):
@@ -112,11 +112,13 @@ class ArithmeticIngredients(ChapterBeat):
         c.wait_until("d02:hold:3:start")
         end=c.schedule.event("d02:hold:3:end").frame
         start_frame=c.cursor
-        rows=[[t["leaves"][i] for i in order] for t,order in zip((left,right),LEAF_ORDER)]
-        # Matching primes move on separate paths to the two comparison rows.
-        transforms=[Transform(m,target,path_arc=(.40 if r==1 and i==1 else -.40 if r==1 and i==2 else 0))
-                    for r,(row,targets) in enumerate(zip(rows,lay["aligned"]))
-                    for i,(m,target) in enumerate(zip(row,targets))]
+        rows=[list(t["leaves"]) for t in (left,right)]
+        # Keep each leaf in its original left-to-right order, with no swapping
+        # of numerals during the transition. Compare the multiset in place.
+        transforms=[Transform(m,tile(n,role="prime_arithmetic",width=.86,height=.86)
+                              .move_to(normalized_point(x,y)))
+                    for row,values,y in zip(rows,TREES,(.39,.62))
+                    for m,n,x in zip(row,values[2:],ALIGNED_X)]
         branches=[m for t in (left,right) for m in (t["root"],*t["parents"],*t["top_edges"],*t["leaf_edges"])]
         c.play_until(start_frame+max(1,round((end-start_frame)*.66)),
                      *transforms,*[FadeOut(m) for m in branches],FadeOut(lay["question"]),
@@ -126,9 +128,10 @@ class ArithmeticIngredients(ChapterBeat):
                           second=VGroup(*rows[1]),first_label=lay["labels"][0],second_label=lay["labels"][1])
         c.wait_until("d02:hold:3:end")
         self.extra(c,"d02","match")
-        self.move(c,1.25,Indicate(rows[0][0],color=th["prime_arithmetic"]),
-                  Indicate(rows[0][1],color=th["prime_arithmetic"]),
-                  Indicate(rows[1][0],color=th["prime_arithmetic"]),Indicate(rows[1][1],color=th["prime_arithmetic"]),
+        pairs=[[(row[i]) for row,values in zip(rows,TREES) for i,n in enumerate(values[2:]) if n==value]
+               for value in (2,3,5)]
+        self.move(c,3.8,LaggedStart(*[LaggedStart(*[Indicate(m,color=th["text"],scale_factor=1.14) for m in pair],
+                                                    lag_ratio=0) for pair in pairs],lag_ratio=.85),
                   until="d02:shot:4",window="retain_duplicate_twos")
         self.shot(c,"d02",4)
         self.move(c,1.3,FadeOut(lay["title"]),FadeIn(lay["theorem"]),FadeIn(lay["condition"]),
@@ -171,34 +174,38 @@ class InfinitePrimes(ChapterBeat):
         plus=eq_at(r"N=P+1",.5,.79,.8,.12)
         self.move(c,.9,FadeIn(plus),until="d03:extra:divides",window="one_more_than_product")
         self.extra(c,"d03","divides")
-        example_title=heading("For example, divide by 3")
-        example=eq_at(r"2\times3\times5=30",.5,.23,.8,.11)
-        # Ten triples (30 dots) and one extra dot, all explicitly counted.
-        blocks=[]
-        for i in range(10):
-            x=.16+.073*i
-            rect=Rectangle(width=.87,height=.50,color=th["axes"],stroke_width=1.6)
-            rect.move_to(normalized_point(x,.50))
-            dots3=VGroup(*[Dot(rect.get_center()+np.array([(j-1)*.20,0.,0.]),radius=.061,color=gold)
-                           for j in range(3)])
-            blocks.append(VGroup(rect,dots3))
-        block_group=VGroup(*blocks)
-        self.move(c,1.3,*[FadeOut(m) for m in (*selected,dots,last,title,product,plus)],
-                  FadeIn(example_title),FadeIn(example),LaggedStart(*[FadeIn(m) for m in blocks],lag_ratio=.08),
+        example_title=heading("Dividing by 3: what is left?")
+        example=eq_at(r"30=3\times10",.5,.245,.82,.13)
+        # A labelled number line near the product, not unexplained dot groups.
+        # All equally spaced marks are literal integers; multiples of 3 are gold.
+        point=lambda n:np.array(normalized_point(.17+(n-27)*.11,.51))
+        ruler=VGroup(Line(point(27),point(33),color=th["axes"],stroke_width=3))
+        for n in range(27,34):
+            role="prime_arithmetic" if n%3==0 else "muted"
+            ruler.add(Line(point(n)+UP*.10,point(n)+DOWN*.10,color=th[role],stroke_width=3),
+                      label(n,role=role,size="body").next_to(point(n),DOWN,buff=.17))
+        multiples=caption("Gold marks: multiples of 3")
+        exact=Dot(point(30),radius=.09,color=gold)
+        self.move(c,1.6,*[FadeOut(m) for m in (*selected,dots,last,title,product,plus)],
+                  FadeIn(example_title),FadeIn(example),Create(ruler),FadeIn(exact),FadeIn(multiples),
                   until="d03:shot:2",window="divisible_blocks")
         self.shot(c,"d03",2)
-        extra=Dot(np.array(normalized_point(.91,.50)),radius=.082,color=th["analytic_trend_real"])
-        result=eq_at(r"31=3\cdot10+1",.5,.67,.8,.12)
-        general=eq_at(r"N\bmod p_i=1",.5,.81,.8,.10)
-        self.move(c,.75,FadeIn(extra),FadeIn(result),FadeIn(general),until="d03:hold:2:start",window="one_left_over")
+        extra=Dot(point(31),radius=.09,color=th["analytic_trend_real"])
+        step=Arrow(point(30)+UP*.44,point(31)+UP*.44,buff=0,color=th["analytic_trend_real"],stroke_width=4)
+        one=label("+1",role="analytic_trend_real",size="body").next_to(step,UP,buff=.08)
+        result=eq_at(r"31=3\cdot10+1",.5,.68,.8,.12)
+        general=text_at("Remainder: 1",.5,.80,.65,.085,role="analytic_trend_real",size="title")
+        self.move(c,1.2,Create(step),FadeIn(one),TransformFromCopy(exact,extra),FadeIn(result),FadeIn(general),
+                  until="d03:hold:2:start",window="one_left_over")
+        block_group=VGroup(ruler,exact,step,one)
         self.check_layout(c,"remainder_one",title=example_title,example=example,
-                          blocks=VGroup(block_group,extra),result=result,general=general)
+                          number_line=VGroup(block_group,extra),result=result,general=general,caption=multiples)
         self.hold(c,"d03",2)
         self.extra(c,"d03","factor")
         proof=heading("The list was not complete")
-        conclusion=eq_at(r"q\mid N,\quad q\notin\{p_1,\ldots,p_k\}",.5,.43,.85,.14)
+        conclusion=text_at("Every listed prime leaves remainder 1.",.5,.43,.85,.13,size="title")
         note=text_at("N need not itself be prime. A prime divisor is missing from the list.",.5,.68,.86,.10)
-        self.fade_to(c,[example_title,example,block_group,extra,result,general],[proof,conclusion,note],
+        self.fade_to(c,[example_title,example,block_group,extra,result,general,multiples],[proof,conclusion,note],
                      until="d03:shot:3",window="euclid_contradiction")
         self.check_layout(c,"euclid",title=proof,conclusion=conclusion,note=note)
         self.shot(c,"d03",3)
@@ -254,6 +261,23 @@ class InfinitePrimes(ChapterBeat):
 
 
 class CountingPrimes(ChapterBeat):
+    def zoom(self,c,parts,plot,target,*,until,window,seconds=2.0,extra=()):
+        start=c.cursor
+        finish=min(c.schedule.event(until).frame if isinstance(until,str) else until,
+                   start+round(seconds*c.schedule.fps))
+        if finish<=start:
+            raise ValueError(f"No zoom time: {window}")
+        # Keep curve identity on screen. Only axes/labels update to the new
+        # units; no full-graph crossfade is used.
+        c.play_until(finish,UpdateFromAlphaFunc(parts["gold"],
+            lambda mob,alpha:zoom_count_curve(self.arrays,parts,target,alpha,mob)),
+            Transform(parts["labels"],target["labels"]),*extra)
+        self.review_motion(c,window,start)
+        self.remove(plot)
+        new_plot=plot_group(target)
+        self.add(new_plot)
+        return new_plot
+
     def animate_timed(self,c):
         th=self.theme;gold=th["prime_arithmetic"];cyan=th["analytic_trend_real"]
         start=self.begin(c,prime_number_line(self.arrays))
@@ -325,31 +349,37 @@ class CountingPrimes(ChapterBeat):
         self.shot(c,"d04",2)
         next_parts=count_parts(self.arrays,100);next_plot=plot_group(next_parts)
         next_caption=caption("At 100, exactly 25 primes",role="prime_arithmetic")
-        self.move(c,1.2,FadeOut(plot),*[FadeOut(m) for m in ends],FadeIn(next_plot),
-                  FadeOut(count_label),FadeIn(next_caption),until="d04:extra:thousand",window="scale_to_hundred")
-        plot,count_label=next_plot,next_caption
+        plot=self.zoom(c,parts,plot,next_parts,until="d04:extra:thousand",window="scale_to_hundred",
+                       seconds=1.8,extra=(*[FadeOut(m) for m in ends],FadeOut(count_label),FadeIn(next_caption)))
+        parts,count_label=next_parts,next_caption
         self.extra(c,"d04","thousand")
         next_parts=count_parts(self.arrays,1000);next_plot=plot_group(next_parts)
         next_caption=caption("At 1,000, exactly 168 primes",role="prime_arithmetic")
-        self.move(c,1.1,FadeOut(plot),FadeIn(next_plot),FadeOut(count_label),FadeIn(next_caption),
-                  until="d04:extra:name",window="scale_to_thousand")
-        plot,count_label=next_plot,next_caption
+        plot=self.zoom(c,parts,plot,next_parts,until="d04:extra:name",window="scale_to_thousand",
+                       seconds=1.8,extra=(FadeOut(count_label),FadeIn(next_caption)))
+        parts,count_label=next_parts,next_caption
         self.extra(c,"d04","name")
         formula=eq_at(r"\pi(x)=\#\{p\leq x\}",.5,.22,.85,.10)
         self.move(c,1.0,FadeIn(formula),until="d04:extra:million")
         self.extra(c,"d04","million")
         million=count_parts(self.arrays,1_000_000)
-        large=place_in_box(plot_group(million),(.35,.535),(.56,.49))
-        # Keep the actual sampled count and exact inset in distinct regions;
-        # never cover the high-end count with a decorative callout.
-        inset=place_in_box(plot_group(count_parts(self.arrays,30)),(.80,.535),(.24,.26))
-        inset_title=text_at("Exact steps to 30",.80,.36,.25,.06,size="caption")
-        mini=VGroup(inset_title,inset)
         cap=caption("At 1,000,000: exactly 78,498 primes (sampled curve)",role="prime_arithmetic")
-        self.move(c,1.8,FadeOut(plot),FadeIn(large),FadeIn(mini),FadeOut(count_label),FadeIn(cap),
-                  until="d04:hold:2:start",window="scale_to_million")
-        self.check_layout(c,"million",title=new_title,formula=formula,large_plot=large,inset=mini,caption=cap)
-        self.hold(c,"d04",2)
+        plot=self.zoom(c,parts,plot,million,until="d04:hold:2:start",window="scale_to_million",
+                       seconds=2.1,extra=(FadeOut(count_label),FadeIn(cap)))
+        self.check_layout(c,"million",title=new_title,formula=formula,plot=plot,caption=cap)
+        c.wait_until("d04:hold:2:start")
+        end=c.schedule.event("d04:hold:2:end").frame
+        begin=c.cursor;budget=end-begin
+        local=count_view(self.arrays,499950,500050)
+        zoom_note=caption("Same staircase, zoomed near 500,000: exact individual steps",role="prime_arithmetic")
+        plot=self.zoom(c,million,plot,local,until=begin+round(budget*.32),window="zoom_to_half_million",
+                       seconds=budget*.32/c.schedule.fps,extra=(FadeOut(cap),FadeIn(zoom_note)))
+        self.check_layout(c,"local_exact_staircase",title=new_title,formula=formula,plot=plot,caption=zoom_note)
+        c.wait_until(begin+round(budget*.66))
+        million_return=count_parts(self.arrays,1_000_000)
+        plot=self.zoom(c,local,plot,million_return,until=begin+round(budget*.91),window="zoom_back_to_million",
+                       seconds=budget*.25/c.schedule.fps,extra=(FadeOut(zoom_note),FadeIn(cap)))
+        c.wait_until("d04:hold:2:end")
         self.shot(c,"d04",3)
         density_title=heading("Primes become less common")
         windows=[(1,100),(1001,1100),(100001,100100)]
@@ -360,17 +390,36 @@ class CountingPrimes(ChapterBeat):
             y=.34+.18*j
             desc=text_at(f"{a:,} to {b:,}",.21,y,.27,.07,size="caption")
             origin=np.array(normalized_point(.39,y))
-            end=np.array(normalized_point(.83,y))
+            end=np.array(normalized_point(.79,y))
             base=Line(origin,end,color=th["axes"],stroke_width=12)
             fill=Line(origin,origin+(end-origin)*(n/100),color=gold,stroke_width=12)
-            value=text_at(f"{n} / 100",.87,y-.055,.14,.05,role="prime_arithmetic",size="caption")
-            rows.append(VGroup(desc,base,fill,value))
-        bars=VGroup(*rows)
+            value=text_at(f"{n} / 100",.88,y,.13,.06,role="prime_arithmetic",size="caption")
+            rows.append((desc,base,fill,value))
+        bars=VGroup(*[VGroup(*row) for row in rows])
         density_note=caption("Three equal-size windows; the measured fractions vary")
-        self.fade_to(c,[new_title,formula,large,mini,cap],[density_title,bars,density_note],
-                     until="d04:extra:density",window="measure_density")
-        self.check_layout(c,"density_windows",title=density_title,windows=bars,caption=density_note)
+        self.move(c,1.0,FadeOut(new_title),FadeOut(formula),FadeOut(plot),FadeOut(cap),
+                  FadeIn(density_title),FadeIn(density_note),
+                  *[FadeIn(m) for row in rows for m in row[:2]],until="d04:extra:density")
         self.extra(c,"d04","density")
+        begin=c.cursor;end=min(c.schedule.event("d04:extra:estimate").frame-round(3*c.schedule.fps),
+                              begin+round(5.4*c.schedule.fps))
+        if end-begin<3:
+            raise ValueError("No readable density-bar animation budget")
+        # Grow each fill, then expose its numerical count. Leave at least
+        # three seconds for comparing the finished rows before moving on.
+        for i,(_,_,fill,value) in enumerate(rows):
+            stop=begin+round((end-begin)*(i+1)/len(rows))
+            mid=c.cursor+max(1,round((stop-c.cursor)*.70))
+            if mid>=stop:
+                raise ValueError("Density reveal too short")
+            c.play_until(mid,Create(fill))
+            c.play_until(stop,FadeIn(value))
+        self.review_motion(c,"measure_density",begin)
+        self.check_layout(c,"density_windows",title=density_title,windows=bars,caption=density_note)
+        # Let the audience read the completed comparison while the narrator
+        # describes the average decline. The inserted paragraph pause also
+        # belongs to this visual, not the next graph.
+        self.extra(c,"d04","estimate")
         density=density_diagram()
         self.fade_to(c,[density_title,bars,density_note],list(density.values()),until="d04:extra:trend",
                      window="density_to_curve")
@@ -390,17 +439,38 @@ class CountingPrimes(ChapterBeat):
         self.shot(c,"d04",4)
         # One fixed coordinate system, progressively finer rectangle
         # partitions. All heights are evaluated at their own left endpoints.
-        coarse=density_diagram(4)
-        slices=coarse["slices"]
-        finer=density_diagram(16)
-        self.two_stage(c,[LaggedStart(*[FadeIn(rect) for rect in slices],lag_ratio=.15)],
-                       [FadeOut(slices),FadeIn(finer["slices"])],
-                       until="d04:extra:integral",window="accumulate_density_slices",seconds=2.4)
-        self.check_layout(c,"density_slices",title=area["title"],formula=area["formula"],
-                          plot=VGroup(area["plot"],finer["slices"]),caption=area["caption"])
+        slices=density_diagram(4)["slices"]
+        begin=c.cursor
+        integral_cue=c.schedule.event("d04:extra:integral").frame
+        theorem_cue=c.schedule.event("d04:shot:5").frame
+        # Initial coarse slice view, then exact splits on one coordinate map.
+        first_end=begin+round((integral_cue-begin)*.34)
+        c.play_until(first_end,LaggedStart(*[FadeIn(rect) for rect in slices],lag_ratio=.12))
+        def split(old_group,n,stop,*extra):
+            target=density_diagram(n)["slices"]
+            old=list(old_group)
+            self.remove(old_group);self.add(*old)
+            transforms=[]
+            for i,rect in enumerate(old):
+                transforms.extend((Transform(rect,target[2*i]),TransformFromCopy(rect,target[2*i+1])))
+            c.play_until(stop,*transforms,*extra)
+            self.remove(*old,*list(target)[1::2]);self.add(target)
+            return target
+        slices=split(slices,8,integral_cue)
         self.extra(c,"d04","integral")
+        integral_label=eq_at(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",.5,.22,.85,.10)
+        # Part of the additional pause after the integral sentence is
+        # reserved for the last refinement and a settled comparison.
+        budget=theorem_cue-c.cursor
+        refinement_end=c.cursor+round(budget*.55)
+        slices=split(slices,16,c.cursor+round(budget*.26),Transform(area["formula"],integral_label))
+        slices=split(slices,32,refinement_end)
+        self.review_motion(c,"accumulate_density_slices",begin)
+        self.check_layout(c,"density_slices",title=area["title"],formula=area["formula"],
+                          plot=VGroup(area["plot"],slices),caption=area["caption"])
+        c.wait_until(refinement_end+round((theorem_cue-refinement_end)*.50))
         estimate=count_and_estimate(self.arrays)
-        self.fade_to(c,[*area.values(),finer["slices"]],list(estimate.objects.values()),until="d04:shot:5",
+        self.fade_to(c,[*area.values(),slices],list(estimate.objects.values()),until="d04:shot:5",
                      window="integral_to_count_overlay")
         self.shot(c,"d04",5)
         # The theorem concerns x/ln x, not the integral's absolute error.

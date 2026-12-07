@@ -85,15 +85,27 @@ def schedule_for(name, beats, sample, fps, *, specification=None, extra_cues=Non
             word_end=max(w["start"]+w["duration"] for w in g["words"])
             begin=min(word_end,g["start"]+g["duration"])
             next_onset=groups[j+1]["words"][0]["start"] if j+1<len(groups) else frames/SAMPLE_RATE
-            end=min(begin+shot["hold_after_seconds"],next_onset,frames/SAMPLE_RATE)
-            if end-begin < shot["hold_after_seconds"]-.20:
+            extension=sample.get("visual_revision",{}).get("extended_after",{}).get(shot["pause_after"],0)
+            requested=shot["hold_after_seconds"]+extension
+            end=min(begin+requested,next_onset,frames/SAMPLE_RATE)
+            if end-begin < requested-.20:
                 raise ValueError(f"Measured hold too short {bid}:{i}: {end-begin:.3f}s")
             add(f"{bid}:hold:{i}:start",begin,shot["pause_after"])
             add(f"{bid}:hold:{i}:end",end,"End of observation")
-            holds.append({"beat":bid,"shot":i,"requested_seconds":shot["hold_after_seconds"],
+            holds.append({"beat":bid,"shot":i,"requested_seconds":requested,
                           "metadata_gap_seconds":end-begin})
         for key,phrase in extra.get(bid,{}).items():
             add(f"{bid}:extra:{key}",onset(phrase),phrase)
+    revision=sample.get("visual_revision",{})
+    for i,(start,end) in revision.get("windows",{}).items():
+        add(f"revision:pause:{i}:start",start,"Additional observation window")
+        add(f"revision:pause:{i}:end",end,"End of additional observation window")
+        # These are optional diagnostic events; the canonical shot/hold
+        # and spoken cue events remain required.
+        events[-2:]=[Event(e.id,e.frame,e.global_seconds,e.description,False) for e in events[-2:]]
+    if revision.get("lead_seconds"):
+        add("revision:blank:end",2.5,"End of quiet opening")
+        add("revision:card:end",revision["lead_seconds"],"End of chapter title")
     if len({e.id for e in events})!=len(events):
         raise ValueError("Duplicate cue ID")
     return SceneSchedule(name,name,fps,0,total,0.,duration,0.,frames/SAMPLE_RATE,

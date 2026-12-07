@@ -15,6 +15,7 @@ from pipeline.project import project_dir
 from pipeline.documentary_chapter import SCENES,CHAPTER_CUES,CHAPTER_CONCEPT_ENDINGS
 from pipeline.audition_documentary import groups_for
 from pipeline.documentary_timing import schedule_for,encode_schedule
+from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.preview_compact import render_one,boundary
 from pipeline.render_batch import execute_jobs
 from pipeline.render_profiles import load_profile,locate_video
@@ -51,9 +52,9 @@ def run(root,workers=2,resolution=270):
     plan_path=out/"synthetic_plan.json"
     plans={};holds={}
     for name,spec in SCENES.items():
-        plans[name],holds[name]=schedule_for(name,beats,synthetic_samples(beats,spec),30,
+        plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec)),30,
                                              specification=spec,extra_cues=CHAPTER_CUES)
-    write_json(plan_path,{"edition":"documentary","chapter":"ch01","status":"SYNTHETIC_OFFLINE_QA_ONLY",
+    write_json(plan_path,{"edition":"documentary","chapter":"ch01","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
@@ -75,7 +76,8 @@ def run(root,workers=2,resolution=270):
     review_windows={"opening":{"sum_actual_waves"},
                     "d02":{"reveal_prime_leaves","align_matching_prime_multisets"},
                     "d03":{"one_left_over","five_consecutive_integers"},
-                    "d04":{"count_each_prime_once","accumulate_density_slices"},
+                    "d04":{"count_each_prime_once","scale_to_hundred","scale_to_thousand","scale_to_million",
+                           "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
                     "d05":{"signed_vertical_differences","transfer_to_zero_baseline","magnify_actual_residual"}}
     for r in results:
         name=r["scene"]

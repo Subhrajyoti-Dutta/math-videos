@@ -43,3 +43,46 @@ def test_magnified_residual_inset_at_noninteger_x(monkeypatch):
         # Text and the deliberately joined ruler marks should not collide.
         check_regions({"heading":inset[0],"coordinate":inset[1],
                        "count":inset[4],"estimate":inset[6],"difference":inset[7]})
+
+
+
+def test_revised_pcm_preserves_every_original_sample(tmp_path):
+    import wave
+    import numpy as np
+    from pipeline.documentary_revision import revise_sample,OPENING_LEAD
+    from pipeline.preflight_documentary_chapter import synthetic_samples
+    chapter=json.loads((project_dir("001")/"editions/documentary/chapters/ch01.json").read_text())
+    beats={b["id"]:b for b in chapter["beats"]}
+    for name,spec in SCENES.items():
+        sample=synthetic_samples(beats,spec)
+        old=np.ones(sample["planned"]["frames"],dtype="<i2")
+        source=tmp_path/f"{name}_old.wav";dest=tmp_path/f"{name}_new.wav"
+        with wave.open(str(source),"wb") as w:
+            w.setnchannels(1);w.setsampwidth(2);w.setframerate(SAMPLE_RATE);w.writeframes(old.tobytes())
+        revised=revise_sample(name,sample,source,dest)
+        with wave.open(str(dest),"rb") as w:
+            data=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2")
+        assert np.array_equal(data[data!=0],old)
+        assert len(data)==revised["planned"]["frames"]
+        plan,holds=schedule_for(name,beats,revised,30,specification=spec,extra_cues=CHAPTER_CUES)
+        assert plan.frames*SAMPLE_RATE//30>=len(data)
+        if name=="opening":
+            assert plan.event("revision:blank:end").frame==75
+            assert plan.event("revision:card:end").frame==round(OPENING_LEAD*30)
+
+
+def test_exact_local_count_preserves_absolute_counts(monkeypatch):
+    import numpy as np
+    from shared.mathematics.number_theory import primes_up_to
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import count_window
+    primes=np.asarray(primes_up_to(500100))
+    x,y=count_window(primes,499950,500050)
+    assert x[0]==499950 and x[-1]==500050
+    assert y[0]==np.searchsorted(primes,499950,side="right")
+    assert y[-1]==np.searchsorted(primes,500050,side="right")
+    vertical=np.flatnonzero(np.diff(x)==0)
+    assert len(vertical)==y[-1]-y[0]
+    assert np.all(np.diff(y)[vertical]==1)
+    assert np.all(np.isin(x[vertical],primes))

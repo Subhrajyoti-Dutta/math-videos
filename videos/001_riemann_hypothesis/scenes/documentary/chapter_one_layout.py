@@ -100,7 +100,8 @@ def count_parts(arrays,limit,*,overlay=False,trend=False):
     if trend:
         px=np.asarray(arrays["prime_x"])
         curves.append(graph(ax,px,px/np.log(px),th["analytic_trend_real"],2.8))
-    return {"axes":ax,"labels":VGroup(xl,yl),"curves":VGroup(*curves),"gold":gold,"count":count}
+    return {"axes":ax,"labels":VGroup(xl,yl),"curves":VGroup(*curves),"gold":gold,"count":count,
+            "view":(0,limit,0,ymax)}
 
 
 def plot_group(parts):
@@ -201,3 +202,82 @@ def difference_inset(x,count,estimate):
     delta=text_at(f"Signed difference: {count-estimate:+.1f}",.76,.765,.32,.065,
                   size="caption",role="zeros_imaginary")
     return VGroup(top,where,ruler,*marks,delta)
+
+
+def chapter_card(number,title):
+    """Reusable understated chapter title; no opening logo or extra intro."""
+    return VGroup(text_at(f"Chapter {number}",.5,.40,.82,.10,role="prime_arithmetic",size="title"),
+                  text_at(title,.5,.56,.84,.13,size="title"))
+
+
+def count_window(primes,lo,hi):
+    """True right-continuous count, exact vertical steps for a narrow window."""
+    left=int(np.searchsorted(primes,lo,side="right"))
+    right=int(np.searchsorted(primes,hi,side="right"))
+    if hi-lo<=1500:
+        pp=np.asarray(primes[left:right],dtype=float)
+        xx=np.r_[lo,np.repeat(pp,2),hi]
+        yy=np.r_[left,np.column_stack((np.arange(left,right),np.arange(left+1,right+1))).ravel(),right]
+    else:
+        xx=np.linspace(lo,hi,1201)
+        yy=np.searchsorted(primes,xx,side="right")
+    return xx,yy
+
+
+def count_view(arrays,lo,hi):
+    """Local window: the same pi(x), with absolute count labels, not reset to 0."""
+    th=load_theme();primes=np.asarray(arrays["primes"])
+    x,y=count_window(primes,lo,hi)
+    bottom=int(y[0])-2;top=int(y[-1])+2
+    ax=plot_axes(x_range=[lo,hi,(hi-lo)/5],y_range=[bottom,top,(top-bottom)/4],
+                 x_length=10.4,y_length=3.35)
+    ax.shift(np.asarray(normalized_point(.53,.535))+np.array([-5.2,-1.675,0])-ax.c2p(lo,bottom))
+    labels=VGroup(VGroup(label(f"{lo:,}",size="caption",role="muted").next_to(ax.c2p(lo,bottom),DOWN,buff=.12),
+                         label(f"{hi:,}",size="caption",role="muted").next_to(ax.c2p(hi,bottom),DOWN,buff=.12)),
+                  VGroup(label(f"{bottom:,}",size="caption",role="muted").next_to(ax.c2p(lo,bottom),LEFT,buff=.12),
+                         label(f"{top:,}",size="caption",role="prime_arithmetic").next_to(ax.c2p(lo,top),LEFT,buff=.12)))
+    gold=graph(ax,x,y,th["prime_arithmetic"],3)
+    return {"axes":ax,"labels":labels,"curves":VGroup(gold),"gold":gold,"view":(lo,hi,bottom,top)}
+
+
+def zoom_count_curve(arrays,source,target,alpha,mob):
+    """A continuous viewport change: reproject numerical counts every frame.
+
+    The interval widths interpolate geometrically, not via a path morph or a
+    crossfade. Tick labels are handled independently by the scene.
+    """
+    if alpha<=0:
+        return mob
+    if alpha>=1:
+        return mob.become(target["gold"].copy())
+    a,b,c,d=source["view"];A,B,C,D=target["view"]
+    width=(b-a)*((B-A)/(b-a))**alpha
+    height=(d-c)*((D-C)/(d-c))**alpha
+    # Interpolate centers relative to the endpoint widths. For a fixed left
+    # edge (0 to 10 -> 0 to 100), the left edge stays exactly fixed.
+    lo=(1-alpha)*a+alpha*A
+    bottom=(1-alpha)*c+alpha*C
+    if a!=A:
+        ratio=(width-(b-a))/((B-A)-(b-a)) if (B-A)!=(b-a) else alpha
+        lo=a+(A-a)*ratio
+    if c!=C:
+        ratio=(height-(d-c))/((D-C)-(d-c)) if (D-C)!=(d-c) else alpha
+        bottom=c+(C-c)*ratio
+    hi=lo+width;top=bottom+height
+    primes=np.asarray(arrays["primes"])
+    xx,yy=count_window(primes,lo,hi)
+    ca,cb=np.searchsorted(primes,[a,b],side="right")
+    cA,cB=np.searchsorted(primes,[A,B],side="right")
+    span=max(1,int(yy[-1]-yy[0]))
+    # Interpolate padding relative to the actual count range in view. This
+    # keeps every visible point mathematically correct, without clipping.
+    lower=(1-alpha)*(ca-c)/max(1,cb-ca)+alpha*(cA-C)/max(1,cB-cA)
+    upper=(1-alpha)*(d-cb)/max(1,cb-ca)+alpha*(D-cB)/max(1,cB-cA)
+    bottom=yy[0]-max(0,lower)*span
+    top=yy[-1]+max(0,upper)*span
+    height=max(1,top-bottom)
+    base=source["axes"].c2p(a,c)
+    dx=source["axes"].c2p(b,c)-base
+    dy=source["axes"].c2p(a,d)-base
+    pts=base+((xx-lo)/width)[:,None]*dx+((yy-bottom)/height)[:,None]*dy
+    return mob.set_points_as_corners(pts)

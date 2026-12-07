@@ -49,6 +49,7 @@ CHAPTER_CUES = {
         "name": "The mathematical name for this counter is pi of x",
         "million": "look as far as a million.",
         "density": "Near a large number x",
+        "estimate": "So rather than predicting individual primes",
         "trend": "One approximation is x divided by log x.",
         "better": "A better approximation accumulates the changing density",
         "integral": "Mathematicians call that the logarithmic integral.",
