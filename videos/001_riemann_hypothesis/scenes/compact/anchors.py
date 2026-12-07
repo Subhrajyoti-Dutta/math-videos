@@ -28,3 +28,13 @@ def factor_seed():
     return Anchor("prime_tiles_factor_60",{
         f"integer_{n}":integer_tile(n,.92).move_to(normalized_point(x,y))
         for n,x,y in ((60,.5,.30),(2,.37,.60),(3,.5,.60),(5,.63,.60))})
+
+
+def factor_leaf_row():
+    """Keep multiplicity: the two tiles labelled 2 are distinct factors."""
+    from shared.components.visuals import math_label
+    from shared.core.layout import place_in_box
+    tiles={f"factor_{i+1}_{n}":integer_tile(n,.88).move_to(normalized_point(x,.48))
+           for i,(n,x) in enumerate(zip((2,2,3,5),(.32,.44,.56,.68)))}
+    tiles["factor_product"]=place_in_box(math_label(r"60=2^2\times3\times5"),(.5,.30),(.62,.10))
+    return Anchor("factor_leaf_row",tiles)

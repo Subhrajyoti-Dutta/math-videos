@@ -1,8 +1,8 @@
 schema: 1
 status: review_candidate
-sequence: [s01, s02]
+sequence: [s01, s02, s03]
 music_track: cylinder_01
-music_status: proposed
+music_status: approved_opening_mix
 scenes:
   s01:
     file: scenes/compact/s01_opening.py
@@ -10,3 +10,6 @@ scenes:
   s02:
     file: scenes/compact/s02_spiral.py
     class: PrimeSpiral
+  s03:
+    file: scenes/compact/s03_factorisation.py
+    class: Factorisation

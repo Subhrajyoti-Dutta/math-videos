@@ -131,8 +131,9 @@ def main():
     print("Preparing or validating cached numerical data...",flush=True)
     _,math_manifest,_=prepare(root)
     selected=spec["sequence"]
-    if selected!=["s01","s02"]:
-        raise ValueError("This review is the first connected pair")
+    expected_prefix=[s["id"] for s in board["scenes"][:len(selected)]]
+    if len(selected)<2 or selected!=expected_prefix or any(s not in spec["scenes"] for s in selected):
+        raise ValueError("Prototype must be a contiguous opening sequence")
     parent=root/"previews"/"compact_prototypes"
     parent.mkdir(parents=True,exist_ok=True)
     out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
@@ -151,12 +152,16 @@ def main():
         raise ValueError(f"Prototype render failed: {out/'render_results.json'}")
     clips=[Path(r["video"]) for r in results]
     print("Checking anchor states and decoded boundary pixels...",flush=True)
-    metrics=boundary(*clips,out/"s01",out/"s02",profile,out)
+    metrics={}
+    for i,(a,b) in enumerate(zip(selected,selected[1:])):
+        pair_dir=out/f"boundary_{a}_{b}"
+        pair_dir.mkdir()
+        metrics[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair_dir)
     total=sum(schedule[s].frames for s in selected)
     print("Joining verified clips...",flush=True)
     silent=concat_clips(clips,out,profile,total)
     voices=[];groups=[];cursor=0
-    for s in board["scenes"][:2]:
+    for s in board["scenes"][:len(selected)]:
         voice,gs=excerpt(bundle/"narration_full.wav",s,word_groups=data["groups"])
         voices.append(voice)
         for g in gs:

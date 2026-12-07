@@ -69,6 +69,9 @@ def existing_video(root,data,board,trans,alignment):
     report=json.loads((out/"report.json").read_text())
     if report["identity"]!=data["identity"]:
         return None
+    # This audition deliberately covers only s01/s02. Do not remux a longer preview.
+    if [s["scene"] for s in report["scenes"]]!=["s01","s02"]:
+        return None
     plan_path=out/"compact_plan.json"
     if sha(plan_path)!=report["alignment_sha256"]:
         raise ValueError("Prototype plan checksum mismatch")
