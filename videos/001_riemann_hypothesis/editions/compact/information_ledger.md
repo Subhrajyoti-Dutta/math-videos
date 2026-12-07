@@ -10,7 +10,7 @@ Legacy IDs: ch01_p001, ch01_p002, ch01_p003, ch01_p004, ch01_p005.
 
 **Required on screen:** Show separate real pair contributions, then baseline plus 20 pairs; exact ψ₀ separately labeled. More than 150 years since 1859; prize is not yet awarded in the recorded cutoff.
 
-**Narrated:** Here are three waves. They seem to have little to do with whole numbers. But watch what happens when we begin adding waves like these together. Something resembling a staircase appears. The jumps in the exact staircase mark primes and their powers. Each wave comes from conjugate zeros of a complex function. Why should a wave know anything about thirteen? And what is so special about one half? For more than a century and a half, this connection has fascinated mathematicians. It is the heart of the Riemann Hypothesis, a million-dollar problem with a remarkable formal-proof announcement in November 2026. To understand why, let's go back to the integers.
+**Narrated:** Here are three waves. Nothing here looks like a prime number. But what happens if we start with a smooth curve and add waves like these? Something resembling a staircase appears. The jumps in the exact staircase mark primes and their powers. Each wave comes from a pair of conjugate zeros of a complex function. Why should a wave know anything about thirteen? And what is so special about one half? For more than a century and a half, this connection has fascinated mathematicians. It is the heart of the Riemann Hypothesis, a million-dollar problem with a remarkable formal-proof announcement in November 2026. To understand why, let's go back to the integers.
 
 ## s02 — The pattern of primes
 
@@ -20,7 +20,7 @@ Legacy IDs: ch01_p006, ch01_p007, ch01_p008, ch01_p009, ch01_p010.
 
 **Required on screen:** 1 is neither prime nor composite; 4=2×2. Ulam spiral, crowded and empty regions, true integer coordinates.
 
-**Narrated:** A prime is an integer greater than one divisible only by one and itself. One is not prime. Two lights up, three lights up, four disappears because it is two times two, and five lights up. Arrange the integers in a square spiral and highlight only the primes. This is the Ulam spiral. These striking diagonals are produced by an exact rule, not chance. Can we explain them?
+**Narrated:** Two, three and five are prime: greater than one, divisible only by one and themselves. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens. This is the Ulam spiral. Diagonal streaks, crowded regions, empty regions. Nothing was chosen at random. A simple rule creates an intricate pattern.
 
 ## s03 — The atoms of multiplication
 
@@ -40,7 +40,7 @@ Legacy IDs: ch01_p015, ch01_p016, ch01_p017, ch01_p018, ch01_p019.
 
 **Required on screen:** N=∏p+1; N mod p=1 for every listed p; N need not be prime.
 
-**Narrated:** Could there be a largest prime? Euclid says imagine our list is complete. Multiply every prime on it and add one. Division by any listed prime leaves remainder one. That does not mean the new number must itself be prime. But it is greater than one, so it has a prime divisor, and that divisor must be missing from the list. There are infinitely many primes.
+**Narrated:** Could there be a largest prime? Euclid asks us to imagine a complete list. Multiply its primes together and add one. What remainder would division by any listed prime give? One, every time. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.
 
 ## s05 — How large can a prime gap be?
 
@@ -50,7 +50,7 @@ Legacy IDs: ch01_p020, ch01_p021, ch01_p022, ch01_p023, ch01_p024.
 
 **Required on screen:** Show 6!=1×2×3×4×5×6=720; 722÷2, 723÷3, 724÷4, 725÷5, 726÷6; general n!+k, 2≤k≤n. Endpoints not assumed prime.
 
-**Narrated:** Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. How large can a prime gap get? Six factorial is seven hundred and twenty. Add two through six. Seven hundred and twenty-two is divisible by two. Seven hundred and twenty-three is divisible by three. The same works for each remaining number: the factorial already contains the divisor. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.
+**Narrated:** Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common. Seven hundred and twenty-two is divisible by two; seven hundred and twenty-three by three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.
 
 ## s06 — The prime-counting staircase
 
@@ -60,7 +60,7 @@ Legacy IDs: ch01_p025, ch01_p026, ch01_p027, ch01_p028.
 
 **Required on screen:** π(x)=#{p≤x}; π(10)=4, π(100)=25, π(1000)=168, π(10⁶)=78,498. Right-continuous graph.
 
-**Narrated:** Instead of asking where the next prime is, count how many we have passed. The prime-counting function, pi of x, rises by one at every prime. At ten the count is four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out. At a million there are seventy-eight thousand, four hundred and ninety-eight primes. From far away this staircase looks remarkably smooth.
+**Narrated:** Maybe looking for the next prime is the wrong question. Instead, move along the integers and keep a running total. Every time we meet a prime, go up one step. This is pi of x, the number of primes at or below x. At ten, four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out to a million: seventy-eight thousand, four hundred and ninety-eight. From far away this staircase looks remarkably smooth.
 
 ## s07 — Gauss, the trend and logarithmic integral
 
@@ -70,7 +70,7 @@ Legacy IDs: ch01_p029, ch01_p030, ch01_p031, ch01_p032.
 
 **Required on screen:** Density heuristic 1/ln x; Li₂(x)=∫₂ˣdt/ln t; π(x)∼x/ln x. Later distinguish conventional li(x)=Ei(ln x), offset li(2).
 
-**Narrated:** Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error shrinks; absolute error need not. Rather than using one density for all numbers below x, accumulate the changing density along the number line. This gives the logarithmic integral. Each little slice of area contributes to our estimate. Watch the curves come together.
+**Narrated:** Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error tends to zero; absolute error need not. But why use the same density for every number below x? Let it change as we move along. Add up the little slices of area beneath that curve. This gives the logarithmic integral. Watch the curves come together.
 
 ## s08 — The information left behind
 
@@ -120,7 +120,7 @@ Legacy IDs: ch02_p020, ch02_p021, ch02_p022, ch02_p023, ch02_p024.
 
 **Required on screen:** Exponent tuples for 12 (2,1,0) and 30 (1,1,1); product of n⁻ˢ terms gives (product n)⁻ˢ; finite-row demonstration, infinite identity only after convergence.
 
-**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Try to make the same number a different way. You cannot: unique factorisation gives exactly one choice for each integer.
+**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
 
 ## s13 — Euler's bridge
 
@@ -250,7 +250,7 @@ Legacy IDs: ch04_p021, ch04_p022, ch04_p023, ch04_p024, ch04_p025, ch04_p026, ch
 
 **Required on screen:** −ζ′(s)/ζ(s)=∑p ln p/(p^s−1)=∑n Λ(n)n⁻ˢ, Re(s)>1. Log derivative ζ′/ζ; each p^k weighted ln p; local multiplicity shown.
 
-**Narrated:** Go back to Euler's product. Take its logarithmic derivative, the derivative divided by the function, with a minus sign. Products become sums. A single prime contributes log p divided by p to s minus one. Expand it geometrically. Those are exactly the weights we just invented. Summing over primes gives the von Mangoldt coefficients. On the other side, negative zeta prime over zeta has singularities at its zeros. The same expression contains arithmetic and information about zeros.
+**Narrated:** Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. Focus on one prime's contribution: log p divided by p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
 
 ## s26 — The filter and moving contour
 
@@ -270,7 +270,7 @@ Legacy IDs: ch04_p031, ch04_p032, ch04_p033, ch04_p034.
 
 **Required on screen:** Full readable formula ψ₀(x)=x−lim[T→∞]∑_{|Imρ|≤T}x^ρ/ρ−ln(2π)−½ln(1−x⁻²), x>1; heights avoid ordinates. Each term color-coded; neither correction omitted.
 
-**Narrated:** Here is what comes out. Start with x. Subtract the sum over nontrivial zeros of x to rho divided by rho. Subtract log two pi, and half the logarithm of one minus one over x squared. Take the zero sum in a prescribed symmetric limit in height, counting multiplicity. At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
+**Narrated:** Here's what comes out. Start with x, the smooth trend. The sum subtracts a correction for each nontrivial zero: x raised to rho, divided by rho. The two remaining terms come from the other residues. Sum symmetrically in zero height, counting multiplicity. Remember the filter's half weight at equality? At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
 
 ## s28 — A zero becomes a wave
 
@@ -290,7 +290,7 @@ Legacy IDs: ch04_p042, ch04_p043, ch04_p044, ch04_p045.
 
 **Required on screen:** Same x=2…60 axes; exact ψ/ψ₀ independently computed; baseline x−ln(2π)−½ln(1−x⁻²); N=1,5,20,50 pairs. No finite exact claim.
 
-**Narrated:** Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That is the connection we saw at the beginning. But why does one half matter?
+**Narrated:** Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That answers our opening question about thirteen. But why does one half matter?
 
 ## s30 — Why the real part controls growth
 
@@ -300,7 +300,7 @@ Legacy IDs: ch04_p046, ch04_p047, ch04_p048, ch04_p049, ch04_p050.
 
 **Required on screen:** x^0.5=1000, x^0.8≈63095.7 at 10⁶ before coefficients; hypothetical off-line β=.8 not observed. |π(x)−li(x)|≤C√x ln x for sufficiently large x iff RH.
 
-**Narrated:** Compare two growth factors. A fixed critical-line pair carries square root x. Imagine, purely hypothetically, a zero with real part point eight. Its factor is x to point eight. What happens as x grows? At a million, a thousand versus about sixty-three thousand. These are growth factors before coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. Big O describes an upper growth bound, not an exact error.
+**Narrated:** Compare two growth factors. A fixed critical-line pair has a square-root envelope. Imagine, purely hypothetically, a zero with real part point eight. Its factor is x to point eight. What happens as x grows? At a million, a thousand versus about sixty-three thousand. These are growth factors before coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. Big O describes an upper growth bound, not an exact error.
 
 ## s31 — A numerical bound and the complete bridge
 

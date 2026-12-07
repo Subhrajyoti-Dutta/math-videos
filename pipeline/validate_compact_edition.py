@@ -26,8 +26,8 @@ def validate_compact(root):
     if [i for s in segments for i in s["legacy_paragraph_ids"]]!=old_ids:
         raise ValueError("Legacy paragraph coverage mismatch")
     transitions=json.loads((root/"transitions.json").read_text())["transitions"]
-    if plan.get("editorial_revision")!=5:
-        raise ValueError("Expected discovery-led editorial pass 5")
+    if plan.get("editorial_revision") not in (5,6):
+        raise ValueError("Expected discovery-led editorial revision 5 or 6")
     for i,(s,old_scene) in enumerate(zip(segments,legacy["scenes"])):
         entry="opening_dark_canvas" if i==0 else transitions[i-1]["anchor"]
         exit_anchor="end_credits" if i==len(segments)-1 else transitions[i]["anchor"]

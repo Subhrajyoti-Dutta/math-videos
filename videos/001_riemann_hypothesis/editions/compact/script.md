@@ -1,29 +1,29 @@
 # The Hidden Pattern Behind Prime Numbers — compact edition
 
-**Production candidate, editorial pass 5: discovery-led teaching** | Research cutoff inherited: 2026-12-07
+**Production candidate, editorial pass 6: intuitive spoken narrative** | Research cutoff inherited: 2026-12-07
 
-Owner's target: 20–25 minutes including the shared outro. 2,919 spoken words. Six chapters. The full 5,854-word script and its measured 45:42 Andrew timeline remain a separate reference; no previous audio or timestamps are overwritten. Exact runtime requires new synthesis and retiming. Keep required on-screen information visible for reading; it is not optional decoration. Dates in the script are inherited claims, not a fresh source audit.
+Owner's target: 20–25 minutes including the shared outro. 2,929 spoken words. Six chapters. The full 5,854-word script and its measured 45:42 Andrew timeline remain a separate reference; no previous audio or timestamps are overwritten. Exact runtime requires new synthesis and retiming. Keep required on-screen information visible for reading; it is not optional decoration. Dates in the script are inherited claims, not a fresh source audit.
 
 Only narration markers are spoken. Scene-level paragraphs correspond to compact IDs; legacy paragraph and scene mapping lives in pacing_plan.json. Do not mix compact and legacy alignments.
 
 ## I. The mystery of prime numbers
 
-Chapter ID: `ch01` | 582 spoken words
+Chapter ID: `ch01` | 592 spoken words
 
 <!-- narration:start -->
-Here are three waves. They seem to have little to do with whole numbers. But watch what happens when we begin adding waves like these together. Something resembling a staircase appears. The jumps in the exact staircase mark primes and their powers. Each wave comes from conjugate zeros of a complex function. Why should a wave know anything about thirteen? And what is so special about one half? For more than a century and a half, this connection has fascinated mathematicians. It is the heart of the Riemann Hypothesis, a million-dollar problem with a remarkable formal-proof announcement in November 2026. To understand why, let's go back to the integers.
+Here are three waves. Nothing here looks like a prime number. But what happens if we start with a smooth curve and add waves like these? Something resembling a staircase appears. The jumps in the exact staircase mark primes and their powers. Each wave comes from a pair of conjugate zeros of a complex function. Why should a wave know anything about thirteen? And what is so special about one half? For more than a century and a half, this connection has fascinated mathematicians. It is the heart of the Riemann Hypothesis, a million-dollar problem with a remarkable formal-proof announcement in November 2026. To understand why, let's go back to the integers.
 
-A prime is an integer greater than one divisible only by one and itself. One is not prime. Two lights up, three lights up, four disappears because it is two times two, and five lights up. Arrange the integers in a square spiral and highlight only the primes. This is the Ulam spiral. These striking diagonals are produced by an exact rule, not chance. Can we explain them?
+Two, three and five are prime: greater than one, divisible only by one and themselves. Four is two times two; one does not qualify. Arrange the integers in a square spiral and colour just the primes. Look at what happens. This is the Ulam spiral. Diagonal streaks, crowded regions, empty regions. Nothing was chosen at random. A simple rule creates an intricate pattern.
 
 Take sixty. Split it into four times fifteen, or six times ten. Keep factoring until every leaf is prime. Do the two trees really give us the same ingredients? Two, two, three and five, in either case. The fundamental theorem of arithmetic says every integer greater than one has a unique prime factorisation apart from order. Remember that uniqueness. It will become our bridge to an infinite product.
 
-Could there be a largest prime? Euclid says imagine our list is complete. Multiply every prime on it and add one. Division by any listed prime leaves remainder one. That does not mean the new number must itself be prime. But it is greater than one, so it has a prime divisor, and that divisor must be missing from the list. There are infinitely many primes.
+Could there be a largest prime? Euclid asks us to imagine a complete list. Multiply its primes together and add one. What remainder would division by any listed prime give? One, every time. The new number need not be prime, but it is greater than one and must have a prime divisor outside our list. So the list was incomplete. There are infinitely many primes.
 
-Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. How large can a prime gap get? Six factorial is seven hundred and twenty. Add two through six. Seven hundred and twenty-two is divisible by two. Seven hundred and twenty-three is divisible by three. The same works for each remaining number: the factorial already contains the divisor. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.
+Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. Let's construct a gap ourselves. Six factorial is seven hundred and twenty. Add two through six. Notice what all five numbers have in common. Seven hundred and twenty-two is divisible by two; seven hundred and twenty-three by three. Every remaining offset works too, because the factorial contains its divisor. Larger factorials give arbitrarily long runs of composites. Infinitely many primes, yet arbitrarily large gaps.
 
-Instead of asking where the next prime is, count how many we have passed. The prime-counting function, pi of x, rises by one at every prime. At ten the count is four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out. At a million there are seventy-eight thousand, four hundred and ninety-eight primes. From far away this staircase looks remarkably smooth.
+Maybe looking for the next prime is the wrong question. Instead, move along the integers and keep a running total. Every time we meet a prime, go up one step. This is pi of x, the number of primes at or below x. At ten, four; at a hundred, twenty-five; at a thousand, one hundred and sixty-eight. Zoom out to a million: seventy-eight thousand, four hundred and ninety-eight. From far away this staircase looks remarkably smooth.
 
-Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error shrinks; absolute error need not. Rather than using one density for all numbers below x, accumulate the changing density along the number line. This gives the logarithmic integral. Each little slice of area contributes to our estimate. Watch the curves come together.
+Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error tends to zero; absolute error need not. But why use the same density for every number below x? Let it change as we move along. Add up the little slices of area beneath that curve. This gives the logarithmic integral. Watch the curves come together.
 
 We have not explained the irregularity. We have only hidden it by zooming out. Subtract the smooth estimate from the exact staircase and magnify what remains. There it is again: the fluctuation, neither constant nor simply periodic. Where was this information stored?
 <!-- narration:end -->
@@ -32,7 +32,7 @@ We have not explained the irregularity. We have only hidden it by zooming out. S
 
 ## II. Discovering the hidden mathematical bridge
 
-Chapter ID: `ch02` | 368 spoken words
+Chapter ID: `ch02` | 371 spoken words
 
 <!-- narration:start -->
 Imagine walking halfway to a wall, then halfway again, and again. Does taking infinitely many steps mean travelling infinitely far? The total approaches the original distance. But try one plus a half plus a third and so on. The terms shrink. Is that enough? Group one third with one quarter, then the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
@@ -41,7 +41,7 @@ Square the denominators. Euler solved the Basel problem: the sum equals pi squar
 
 Look just at powers of two, including one. Raise each to negative s. Each term is the previous one multiplied by two to negative s. Can we replace this entire row with a single expression? Multiply the row by its ratio and subtract. Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three, five, seven and every prime.
 
-Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Try to make the same number a different way. You cannot: unique factorisation gives exactly one choice for each integer.
+Now multiply the rows, choosing one term from each. The zeroth power, one, means we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two, three and five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
 
 That is the surprise. This sum over every positive integer equals this product over primes. Euler's product formula. The condition matters: real part of s greater than one. Absolute convergence justifies rearrangement there. Outside it we cannot simply reuse either expression. We have encoded the primes in a function. How could a function of complex numbers return that information?
 <!-- narration:end -->
@@ -74,7 +74,7 @@ The functional equation links s and one minus s. The completed function xi satis
 
 ## IV. The secret encoded in the zeros
 
-Chapter ID: `ch04` | 830 spoken words
+Chapter ID: `ch04` | 827 spoken words
 
 <!-- narration:start -->
 A complex zero is an input where both output coordinates vanish. Zeta's trivial zeros, at negative even integers, follow from the functional equation. Its other zeros live elsewhere.
@@ -83,17 +83,17 @@ Every nontrivial zero lies strictly between real part zero and one. There are in
 
 Return to our prime staircase and change its rule. At two, four and eight, add the same amount, the natural logarithm of two. At three and nine, log three. At five and twenty-five, log five. What about six? Nothing. It is not a power of a single prime. These are von Mangoldt weights; their cumulative sum is Chebyshev's psi function. Its large-scale trend is simply x. Why this strange weighting?
 
-Go back to Euler's product. Take its logarithmic derivative, the derivative divided by the function, with a minus sign. Products become sums. A single prime contributes log p divided by p to s minus one. Expand it geometrically. Those are exactly the weights we just invented. Summing over primes gives the von Mangoldt coefficients. On the other side, negative zeta prime over zeta has singularities at its zeros. The same expression contains arithmetic and information about zeros.
+Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. Focus on one prime's contribution: log p divided by p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
 
 We want to count the weights up to x, not sum them all. Imagine a filter: indices smaller than x pass, larger ones do not; equality gets half weight. Complex integration implements that filter. Multiply our negative logarithmic derivative by x to s over s. Start the integration path to the right of one, then move it left. Watch the singularities it crosses. Each crossed singularity contributes a residue. The pole gives x; nontrivial zeros give corrections; trivial zeros and another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
 
-Here is what comes out. Start with x. Subtract the sum over nontrivial zeros of x to rho divided by rho. Subtract log two pi, and half the logarithm of one minus one over x squared. Take the zero sum in a prescribed symmetric limit in height, counting multiplicity. At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
+Here's what comes out. Start with x, the smooth trend. The sum subtracts a correction for each nontrivial zero: x raised to rho, divided by rho. The two remaining terms come from the other residues. Sum symmetrically in zero height, counting multiplicity. Remember the filter's half weight at equality? At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
 
 Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit.
 
-Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That is the connection we saw at the beginning. But why does one half matter?
+Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That answers our opening question about thirteen. But why does one half matter?
 
-Compare two growth factors. A fixed critical-line pair carries square root x. Imagine, purely hypothetically, a zero with real part point eight. Its factor is x to point eight. What happens as x grows? At a million, a thousand versus about sixty-three thousand. These are growth factors before coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. Big O describes an upper growth bound, not an exact error.
+Compare two growth factors. A fixed critical-line pair has a square-root envelope. Imagine, purely hypothetically, a zero with real part point eight. Its factor is x to point eight. What happens as x grows? At a million, a thousand versus about sixty-three thousand. These are growth factors before coefficients and oscillations. Controlling the entire infinite zero sum is subtler. But RH is equivalent to saying that, for sufficiently large x, the absolute prime-count error is bounded by a constant times square root x times log x. Big O describes an upper growth bound, not an exact error.
 
 Put a number on this. At a million the exact count is seventy-eight thousand, four hundred and ninety-eight; the conventional logarithmic integral is about seventy-eight thousand, six hundred and twenty-eight. The discrepancy is about one hundred and thirty. Schoenfeld's RH-dependent bound is about five hundred and fifty. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x. The weighted staircase likewise has error big O of square root x times log squared x. The geometry of zeros controls arithmetic fluctuations.
 <!-- narration:end -->

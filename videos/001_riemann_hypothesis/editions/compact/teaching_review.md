@@ -1,4 +1,4 @@
-# Discovery-led editorial pass 5
+# Discovery-led editorial pass 6
 
 The owner wants original intuitive mathematical teaching inspired by 3Blue1Brown, visually motivated reasoning, excellent transformations, natural Andrew delivery, dynamic thinking pauses and a tasteful instrumental score. The earlier compact pass preserved topics but sometimes announced answers too early or recited dense formulae. This pass improves the spoken progression, not just the gap table.
 
@@ -19,13 +19,18 @@ The owner wants original intuitive mathematical teaching inspired by 3Blue1Brown
 4. Verify every required on-screen information item with sufficient reading time. Mapping all 206 paragraphs is not proof of complete information equivalence.
 5. Recheck 20–25 minute runtime including proposed 18-second outro. If needed, remove redundant wording, not mathematical meaning or observation time. YouTube Studio end-screen placement still requires verification.
 
+
+## Spoken-language refinement
+
+Pass 6 strengthens motivating questions and natural delivery. Earlier factor trees explain Euler's unique choices; the half-weight filter motivates the midpoint; reconstruction answers the opening question about thirteen. Euclid and the factorial example include real prediction opportunities. The two smaller explicit-formula terms remain mandatory, full-size, color-coded notation even though narration explains their role instead of reciting them. The 12-second reconstruction hold is unchanged. Earlier full-length audio and all legacy semantic IDs remain intact. Historical assertions are inherited, not newly verified.
+
 ## Scene-level review
 
 ### s01: Visual mystery before definitions
 
 Entry: `opening_dark_canvas` → exit: `prime_row_1_30`. Sparse curiosity; lift after the reconstruction appears.
 
-- Group 1: **During speech:** Three computed pair corrections; staircase not yet revealed. **After speech:** Align axes and establish the baseline; Accumulate to twenty actual conjugate pairs and reveal independent exact staircase; Compare the labeled finite approximation with the exact reference (5.00s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Show three computed example pair corrections; introduce baseline separately. Do not reveal staircase until silent motion. **After speech:** Align axes and establish the baseline; Accumulate to twenty actual conjugate pairs and reveal independent exact staircase; Compare the labeled finite approximation with the exact reference (5.00s minimum gap, including natural speech silence).
 - Group 2: **During speech:** Mark jump at thirteen, leave the question unanswered. **After speech:** Trace the highlighted jump to thirteen; Hold the mystery (2.50s minimum gap, including natural speech silence).
 - Group 3: **During speech:** Preserve wave and staircase shapes through the established integer-row transition. **After speech:** Keep the current relationship visible while the thought settles. (1.20s minimum gap, including natural speech silence).
 
@@ -33,8 +38,8 @@ Entry: `opening_dark_canvas` → exit: `prime_row_1_30`. Sparse curiosity; lift 
 
 Entry: `prime_row_1_30` → exit: `prime_tiles_factor_60`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
-- Group 1: **During speech:** Grow the Ulam spiral. **After speech:** Grow the Ulam spiral. (4.00s minimum gap, including natural speech silence).
-- Group 2: **During speech:** Let the pattern settle. **After speech:** Let the pattern settle. (1.40s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Highlight genuine primes, then lay first spiral rings without revealing full pattern. **After speech:** Grow successive integer rings with computed primes; Observe emerging diagonals (4.00s minimum gap, including natural speech silence).
+- Group 2: **During speech:** Name the spiral after the pattern emerges. **After speech:** Let the pattern settle. (1.40s minimum gap, including natural speech silence).
 
 ### s03: Discover unique factorisation
 
@@ -47,29 +52,29 @@ Entry: `prime_tiles_factor_60` → exit: `factor_leaf_row`. Subtle instrumental 
 
 Entry: `factor_leaf_row` → exit: `prime_line_open_end`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
-- Group 1: **During speech:** Construct N and invite prediction. **After speech:** Construct N and invite prediction. (2.50s minimum gap, including natural speech silence).
-- Group 2: **During speech:** Show divisor q outside list. **After speech:** Show divisor q outside list. (1.00s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Construct N without revealing remainder. **After speech:** Show one division setup; Allow prediction (2.50s minimum gap, including natural speech silence).
+- Group 2: **During speech:** Reveal remainder one and existence of unlisted divisor. **After speech:** Show divisor q outside list. (1.00s minimum gap, including natural speech silence).
 
 ### s05: Infinity permits arbitrary gaps
 
 Entry: `prime_line_open_end` → exit: `gap_cursor_line`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
-- Group 1: **During speech:** Place the five consecutive composites. **After speech:** Place the five consecutive composites. (3.00s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Place factorial offsets without marking their divisors. **After speech:** Align 722 through 726 with offsets 2 through 6; Allow viewer to notice divisibility pattern (3.00s minimum gap, including natural speech silence).
 - Group 2: **During speech:** Connect each offset to its divisor. **After speech:** Connect each offset to its divisor. (1.00s minimum gap, including natural speech silence).
 
 ### s06: Change question from location to count
 
 Entry: `gap_cursor_line` → exit: `pi_curve_1e6`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
-- Group 1: **During speech:** Build the true staircase from markers. **After speech:** Build the true staircase from markers. (2.50s minimum gap, including natural speech silence).
-- Group 2: **During speech:** Zoom through exact counts. **After speech:** Zoom through exact counts. (2.00s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Start with integer row and cursor. **After speech:** Build the true staircase from markers. (2.50s minimum gap, including natural speech silence).
+- Group 2: **During speech:** Label π(x), show exact counts as named; zoom before describing the broad shape. **After speech:** Hold the large-scale staircase for observation (2.00s minimum gap, including natural speech silence).
 
 ### s07: Average behavior does not erase absolute error
 
 Entry: `pi_curve_1e6` → exit: `pi_li_overlay`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
 - Group 1: **During speech:** Show density windows and ratio. **After speech:** Show density windows and ratio. (1.00s minimum gap, including natural speech silence).
-- Group 2: **During speech:** Accumulate area, overlay estimate and actual staircase. **After speech:** Accumulate area, overlay estimate and actual staircase. (3.00s minimum gap, including natural speech silence).
+- Group 2: **During speech:** Accumulate changing density slices before naming the integral. **After speech:** Overlay the integrated estimate and staircase; Compare (3.00s minimum gap, including natural speech silence).
 
 ### s08: Expose missing information
 
@@ -106,7 +111,7 @@ Entry: `prime_geometric_rows` → exit: `unique_tuple_product`. No musical hint 
 
 - Group 1: **During speech:** Show unselected rows and target. **After speech:** Keep rows still; allow prediction without hints that reveal answer (4.00s minimum gap, including natural speech silence).
 - Group 2: **During speech:** Reveal 4,3,1 during first sentence; reset at second question. **After speech:** Hold unselected rows for thirty (3.00s minimum gap, including natural speech silence).
-- Group 3: **During speech:** Highlight 2,3,5 and recall matching factor leaves. **After speech:** Arrange exponent choices into integer terms; Observe one-to-one relationship (2.00s minimum gap, including natural speech silence).
+- Group 3: **During speech:** Highlight 2,3,5; recall matched factor leaves from sixty, then transform choices into integer terms. **After speech:** Arrange exponent choices into integer terms; Observe one-to-one relationship (2.00s minimum gap, including natural speech silence).
 
 ### s13: Unique factorisation explains product
 
@@ -196,7 +201,7 @@ Entry: `critical_line_question` → exit: `weighted_staircase`. Subtle instrumen
 
 Entry: `weighted_staircase` → exit: `log_derivative_bridge`. Subtle instrumental texture; duck beneath speech, allow observation without distracting accents.
 
-- Group 1: **During speech:** Build negative logarithmic derivative and isolate prime factor. **After speech:** Expand the factor and align powers p,p²,p³ with equal log p weights; Compare with weighted staircase (3.50s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Show logarithm, differentiation and sign change on separate aligned lines, then isolate one prime contribution. Keep logarithmic derivative definition visible. **After speech:** Expand the factor and align powers p,p²,p³ with equal log p weights; Compare with weighted staircase (3.50s minimum gap, including natural speech silence).
 - Group 2: **During speech:** Connect coefficients and ψ jumps; retain Re(s)>1 for series. **After speech:** Keep the current relationship visible while the thought settles. (1.00s minimum gap, including natural speech silence).
 
 ### s26: Filter turns series into count
@@ -211,8 +216,8 @@ Entry: `log_derivative_bridge` → exit: `residue_term_tokens`. Minimal bed unde
 
 Entry: `residue_term_tokens` → exit: `single_zero_token`. Quiet during formula reading.
 
-- Group 1: **During speech:** Reveal each formula term as named, connect to residue family. **After speech:** Align complete formula; Trace leading trend and corrections; Allow reading time (4.00s minimum gap, including natural speech silence).
-- Group 2: **During speech:** Magnify jump, show left and right limits without midpoint. **After speech:** Mark exact midpoint; Compare (2.00s minimum gap, including natural speech silence).
+- Group 1: **During speech:** Build the full explicit formula including both smaller corrections, −ln(2π) and −½ln(1−x⁻²), with distinct colors. Explain their roles; do not omit or shrink them. **After speech:** Align complete formula and trace all four contributions; Allow reading time (4.00s minimum gap, including natural speech silence).
+- Group 2: **During speech:** Recall half-weight filter and magnify a jump; show left and right limits without initially marking midpoint. **After speech:** Mark exact midpoint; Compare (2.00s minimum gap, including natural speech silence).
 - Group 3: **During speech:** Keep midpoint convention, isolate zero token. **After speech:** Keep the current relationship visible while the thought settles. (1.20s minimum gap, including natural speech silence).
 
 ### s28: Rotating exponentials yield real waves
