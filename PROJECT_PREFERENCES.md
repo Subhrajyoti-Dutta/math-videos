@@ -15,6 +15,19 @@ This file is the durable, model-independent production brief. Read it alongside 
 - For the first Riemann Hypothesis video, aim for a substantial, captivating 30–45 minute explanation with no more than six chapters (current draft: six, 44 minutes). The owner has requested improved pacing before final production; do not rush a concept to meet an arbitrary duration. Changes to total runtime need explicit review, especially the new outro.
 - Prioritize visual and mathematical quality, not merely generating many animations quickly. Work step by step, with a review gate before scaling to the whole video.
 
+## Scriptwriting and audiovisual rhythm
+
+The approved preference is natural speech with flexible, content-dependent silence, including substantial silent demonstrations when appropriate. Maintain Andrew's approved pitch and rate. Write for the ear and for the moving mathematical objects, not as a continuous lecture or a fixed-duration voiceover.
+
+Apply these editorial guidelines when developing scripts (the specific wording, animation and timing remain subject to review):
+
+- Use coherent spoken thought groups. Keep natural connected phrasing where it aids comprehension; do not mechanically split every sentence or slow down the voice.
+- Give genuine prediction questions room before revealing their answers. Let a visual transformation, derivation or experiment sometimes carry the explanation without speech, then narrate its interpretation. Avoid speaking an answer before the audience can observe the relevant visual.
+- Separate a dense derivation into understandable steps. Use equations, diagrams and animated examples to communicate relationships that are awkward to recite; retain important spoken definitions, reasoning, caveats and context so the video remains educational, not merely decorative.
+- Vary pacing according to the subject: fluent narrative for historical context, brief gaps for ordinary statements, longer observation or prediction holds for substantial mathematics. Base a silent demonstration on planned visual action plus observation time; confirm with actual playback. Never pad a script or video just to meet a runtime.
+- Treat spoken text, editorial pause plans, music directions, on-screen notation and transitions as distinct artifacts. Keep pause/music/visual annotations out of TTS input. Preserve stable paragraph and scene identities where practical, and realign all affected cues after generating new narration.
+- End each topic with a satisfying mathematical conclusion; then bridge into the same reusable channel outro. Do not repeat the outro invitation in every topic-specific script; maintain it as a separate shared script and animation.
+
 ## Confirmed technical and workflow preferences
 
 - Use Python/Manim Community and reusable components rather than repeating the expensive iterative Remotion workflow. Prefer scalable, maintainable scene modules over needless complexity. Mathematical videos are primarily purposeful 2D mathematical motion; use 3D when it explains something better, not as decoration.
