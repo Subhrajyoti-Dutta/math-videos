@@ -36,33 +36,31 @@ class ComplexNumbers(ConnectedBeat):
                   until="d11:extra:numberline",window="riemann_question")
         self.extra(c,"d11","numberline")
         p=rotation_plane()
-        axis=VGroup(p.axes[0],*p.axes[2:10])
+        axis=p.real_axis
         arrow=p.arrow(2,color=cyan)
         new=heading("The real number line")
         cap=caption("Right is positive. Left is negative.")
         self.fade_to(c,[title,paper,euler,note],[new,axis,arrow,cap],
                      until="d11:shot:2",window="real_direction")
         self.shot(c,"d11",2)
-        vertical=VGroup(p.axes[1],*p.axes[10:])
-        real=eq_at(r"\operatorname{Re}",.68,.56,.14,.07)
-        imag=eq_at(r"\operatorname{Im}",.45,.32,.13,.06)
+        vertical=p.imag_axis
+        grid=p.grid
         newtitle=heading("A second, perpendicular direction")
         unit=p.arrow(1,color=cyan)
         self.move(c,1.1,Transform(arrow,unit),FadeOut(new),FadeIn(newtitle),
-                  Create(vertical),FadeIn(real),FadeIn(imag),FadeOut(cap),
+                  Create(vertical),FadeIn(grid),FadeOut(cap),
                   until="d11:extra:i_squared",window="grow_complex_axes")
         self.extra(c,"d11","i_squared")
         begin=c.cursor;end=c.schedule.event("d11:shot:3").frame
         mid=begin+round((end-begin)*.34)
-        i_label=label("i",role="zeros_imaginary",size="caption").next_to(p.project(1j),RIGHT,buff=.12)
-        c.play_until(mid,Rotate(arrow,angle=math.pi/2,about_point=p.project(0)),FadeIn(i_label))
+        c.play_until(mid,Rotate(arrow,angle=math.pi/2,about_point=p.project(0)))
         stop=begin+round((end-begin)*.68)
         c.play_until(stop,Rotate(arrow,angle=math.pi/2,about_point=p.project(0)))
         identity=eq_at(r"i^2=-1",.5,.22,.85,.11)
         c.play_until(end-1,FadeIn(identity))
         self.review_motion(c,"rotate_unit",begin)
         self.check_layout(c,"two_quarter_turns",title=newtitle,formula=identity,
-                          plot=VGroup(axis,vertical,real,imag,arrow,i_label))
+                          plot=VGroup(grid,axis,vertical,arrow))
         self.shot(c,"d11",3)
         double=eq_at(r"1\cdot2=2",.5,.22,.85,.11)
         begin=c.cursor;end=c.schedule.event("d11:hold:3:start").frame
@@ -70,7 +68,7 @@ class ComplexNumbers(ConnectedBeat):
         if finish-begin<3:
             raise ValueError("Insufficient doubling demonstration time")
         mid=begin+max(1,round((finish-begin)*.34))
-        c.play_until(mid,Transform(arrow,p.arrow(1,color=cyan)),FadeOut(i_label),FadeOut(identity))
+        c.play_until(mid,Transform(arrow,p.arrow(1,color=cyan)),FadeOut(identity))
         c.play_until(finish,Transform(arrow,p.arrow(2,color=cyan)),FadeIn(double))
         identity=double
         self.review_motion(c,"double_length",begin)
@@ -92,7 +90,7 @@ class ComplexNumbers(ConnectedBeat):
         vy=DashedLine(big.project(3),big.project(point),color=purple,stroke_width=2)
         xlab=label("3",role="prime_arithmetic",size="caption").next_to(hx,DOWN,buff=.08)
         ylab=label("4",role="zeros_imaginary",size="caption").next_to(vy,RIGHT,buff=.08)
-        self.fade_to(c,[newtitle,axis,vertical,real,imag,arrow,identity],
+        self.fade_to(c,[newtitle,axis,vertical,grid,arrow,identity],
                      [ztitle,zformula,big.axes,zarrow,hx,vy,xlab,ylab],
                      until="d11:shot:4",window="rectangular_coordinates")
         self.shot(c,"d11",4)
@@ -309,7 +307,7 @@ class AnalyticContinuation(ConnectedBeat):
         c.wait_until("d14:hold:2:end")
         self.extra(c,"d14","r")
         self.extra(c,"d14","fraction")
-        p=Plane((.5,.55),(-1.5,2.5),(-4,4),width=8.4,height=3.4,compressed=True,
+        p=Plane((.5,.55),(-1.5,2.5),(-4,4),width=8.4,height=3.4,compressed=True,complex_ticks=False,
                 xticks=(-1,1,2),yticks=(-3,-1,1,3))
         r=np.linspace(-.999,.75,180);y=1/(1-r)
         good=p.trace(r+1j*y,cyan)

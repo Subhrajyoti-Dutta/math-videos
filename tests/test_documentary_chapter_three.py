@@ -91,3 +91,54 @@ def test_chapter_three_anchor_factories(monkeypatch):
     for p in (*arrow_planes(),*map_planes("square"),*map_planes("zeta")):
         assert np.isclose(np.linalg.norm(p.project(1)-p.project(0)),
                           np.linalg.norm(p.project(1j)-p.project(0)))
+
+
+
+def test_argand_plane_uses_wide_equal_unit_grid_and_integrated_labels(monkeypatch):
+    from shared.core.layout import FRAME_WIDTH
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import rotation_plane,single_plane,Plane,GRID_OPACITY
+    p=rotation_plane()
+    assert p.real_axis[0].get_length()>=.60*FRAME_WIDTH
+    assert np.isclose(p.units[0],p.units[1])
+    assert set(p.y_labels)=={-3,-2,-1,1,2,3}
+    for y,m in p.y_labels.items():
+        assert m.tex_string==f"{y:g}i"
+        anchor=p.project(1j*y)
+        assert np.isclose(m.get_center()[1],anchor[1])
+        assert m.get_right()[0]<anchor[0]
+    assert len(p.grid)==18
+    assert np.isclose(p.grid[0].get_stroke_opacity(),GRID_OPACITY)
+    for line in p.grid:
+        a,b=line.get_start(),line.get_end()
+        if np.isclose(a[0],b[0]):
+            assert np.isclose((a[0]-p.project(0)[0])/p.units[0],
+                              round((a[0]-p.project(0)[0])/p.units[0]))
+            assert np.isclose(a[1],p.project(p.ylim[0]*1j)[1])
+            assert np.isclose(b[1],p.project(p.ylim[1]*1j)[1])
+        else:
+            assert np.isclose(a[1],b[1])
+            assert np.isclose((a[1]-p.project(0)[1])/p.units[1],
+                              round((a[1]-p.project(0)[1])/p.units[1]))
+    assert single_plane().real_axis[0].get_length()>.5*FRAME_WIDTH
+    real=Plane((.5,.55),(-2,2),(-2,2),complex_ticks=False)
+    assert real.y_labels[1].tex_string=="1"
+
+
+def test_argand_arrowheads_are_small_without_changing_endpoints(monkeypatch):
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import rotation_plane,arrow_planes,ARROW_TIP_LENGTH,ARROW_TIP_RATIO
+    for p,start,end in ((rotation_plane(),0,1),(rotation_plane(),0,-2j),
+                        (rotation_plane(),0,2+1j),(arrow_planes()[1],1,1+1/64)):
+        arrow=p.arrow(end,start)
+        a,b=p.project(start),p.project(end)
+        assert np.allclose(arrow.get_start(),a,atol=1e-8)
+        assert np.allclose(arrow.get_end(),b,atol=1e-8)
+        length=np.linalg.norm(b-a)
+        direction=(b-a)/length
+        tip_length=np.ptp(arrow.get_tip().get_all_points()@direction)
+        assert 0<tip_length<=min(ARROW_TIP_LENGTH,ARROW_TIP_RATIO*length)+1e-7

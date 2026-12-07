@@ -11,7 +11,7 @@ from manim import (VGroup,VMobject,Line,Arrow,Dot,DashedLine,Rectangle,Circle,
 from shared.core.anchors import Anchor
 from shared.core.layout import normalized_point
 from shared.core.theme import load_theme
-from shared.components.visuals import label
+from shared.components.visuals import label,math_label
 from shared.mathematics.complex_analysis import continued_zeta,partial_sum_path
 from chapter_one_layout import heading,caption,eq_at,text_at
 
@@ -23,9 +23,17 @@ def path(points,color,width=2.7):
     return VMobject(stroke_color=color,stroke_width=width).set_points_as_corners(points)
 
 
+# Compact tips in logical scene units, independent of resolution.
+ARROW_TIP_LENGTH=.12
+ARROW_TIP_RATIO=.13
+GRID_STROKE_WIDTH=1.25
+GRID_OPACITY=.24
+
+
 class Plane:
     """Fixed affine viewport; every curve, arrow and marker uses project()."""
-    def __init__(self,center,xlim,ylim,*,width=5.0,height=3.35,xticks=None,yticks=None,compressed=False):
+    def __init__(self,center,xlim,ylim,*,width=5.0,height=3.35,xticks=None,yticks=None,
+                 compressed=False,complex_ticks=True,grid=False,axis_names=False):
         self.xlim=xlim;self.ylim=ylim
         x0,x1=xlim;y0,y1=ylim
         ux=width/(x1-x0);uy=height/(y1-y0)
@@ -42,21 +50,56 @@ class Plane:
         xticks=tick_values(xlim) if xticks is None else xticks
         yticks=tick_values(ylim) if yticks is None else yticks
         yy=min(y1,max(y0,0));xx=min(x1,max(x0,0))
-        axes=[Line(self.project(x0+1j*yy),self.project(x1+1j*yy),color=th["axes"],stroke_width=2),
-              Line(self.project(xx+1j*y0),self.project(xx+1j*y1),color=th["axes"],stroke_width=2)]
+        # Named groups allow a number line to grow into a plane without
+        # depending on positional indices in a list of tick marks.
+        self.real_axis=VGroup(Line(self.project(x0+1j*yy),self.project(x1+1j*yy),
+                                   color=th["axes"],stroke_width=2))
+        self.imag_axis=VGroup(Line(self.project(xx+1j*y0),self.project(xx+1j*y1),
+                                   color=th["axes"],stroke_width=2))
+        self.x_labels={};self.y_labels={}
         for x in xticks:
             if x==0 or not x0<=x<=x1:
                 continue
             p=self.project(x+1j*yy)
-            axes.extend((Line(p+UP*.055,p+DOWN*.055,color=th["axes"],stroke_width=1.5),
-                         label(f"{x:g}",size="caption",role="muted").scale(.8).next_to(p,DOWN,buff=.09)))
+            tick=Line(p+UP*.055,p+DOWN*.055,color=th["axes"],stroke_width=1.5)
+            name=label(f"{x:g}",size="caption",role="muted").scale(.8).next_to(p,DOWN,buff=.09)
+            self.real_axis.add(tick,name);self.x_labels[x]=name
         for y in yticks:
             if y==0 or not y0<=y<=y1:
                 continue
             p=self.project(xx+1j*y)
-            axes.extend((Line(p+LEFT*.055,p+RIGHT*.055,color=th["axes"],stroke_width=1.5),
-                         label(f"{y:g}",size="caption",role="muted").scale(.8).next_to(p,LEFT,buff=.09)))
-        self.axes=VGroup(*axes)
+            tick=Line(p+LEFT*.055,p+RIGHT*.055,color=th["axes"],stroke_width=1.5)
+            if complex_ticks:
+                # The coefficient and i form one mathematical label.
+                name=math_label(f"{y:g}i",color=th["muted"],
+                                font_size=.8*th["caption_font_size"])
+            else:
+                name=label(f"{y:g}",size="caption",role="muted").scale(.8)
+            name.next_to(p,LEFT,buff=.09)
+            self.imag_axis.add(tick,name);self.y_labels[y]=name
+        if axis_names:
+            self.real_axis.add(math_label(r"\mathrm{Re}",font_size=th["body_font_size"])
+                               .next_to(self.project(x1+1j*yy),RIGHT,buff=.14))
+            self.imag_axis.add(math_label(r"\mathrm{Im}",font_size=th["body_font_size"])
+                               .next_to(self.project(xx+1j*y1),RIGHT,buff=.14))
+            if x0<0<x1 and y0<0<y1:
+                self.real_axis.add(label("0",size="caption",role="muted").scale(.8)
+                                   .next_to(self.project(0),DOWN,buff=.09))
+        self.grid=VGroup()
+        if grid:
+            # One true unit per grid cell on both axes, behind the data.
+            for x in range(math.ceil(x0),math.floor(x1)+1):
+                if x!=0:
+                    self.grid.add(Line(self.project(x+1j*y0),self.project(x+1j*y1),
+                                       color=th["muted"],stroke_width=GRID_STROKE_WIDTH,
+                                       stroke_opacity=GRID_OPACITY))
+            for y in range(math.ceil(y0),math.floor(y1)+1):
+                if y!=0:
+                    self.grid.add(Line(self.project(x0+1j*y),self.project(x1+1j*y),
+                                       color=th["muted"],stroke_width=GRID_STROKE_WIDTH,
+                                       stroke_opacity=GRID_OPACITY))
+            self.grid.set_z_index(-1)
+        self.axes=VGroup(*([self.grid] if grid else []),self.real_axis,self.imag_axis)
 
     def project(self,z):
         z=np.asarray(z,dtype=complex)-self.mid
@@ -68,7 +111,8 @@ class Plane:
     def arrow(self,z,start=0j,color=None):
         th=load_theme()
         return Arrow(self.project(start),self.project(z),buff=0,stroke_width=4,
-                     color=color or th["analytic_trend_real"],max_tip_length_to_length_ratio=.22)
+                     color=color or th["analytic_trend_real"],tip_length=ARROW_TIP_LENGTH,
+                     max_tip_length_to_length_ratio=ARROW_TIP_RATIO)
 
     def dot(self,z,color=None,radius=.065):
         return Dot(self.project(z),radius=radius,color=color or load_theme()["prime_arithmetic"]).set_z_index(3)
@@ -78,13 +122,16 @@ class Plane:
 
 
 def single_plane():
-    return Plane((.5,.55),(-4.5,4.5),(-4.5,4.5),width=8.6,height=4.0,
-                 xticks=(-4,-2,2,4),yticks=(-4,-2,2,4))
+    return Plane((.5,.55),(-9.5,9.5),(-4.5,4.5),width=8.6,height=4.0,
+                 xticks=(-8,-6,-4,-2,2,4,6,8),yticks=(-4,-3,-2,-1,1,2,3,4),
+                 grid=True,axis_names=True)
 
 
 def rotation_plane():
-    return Plane((.5,.55),(-2.5,2.5),(-2.5,2.5),width=8.6,height=3.8,
-                 xticks=(-2,-1,1,2),yticks=(-2,-1,1,2))
+    # Wider real range rather than unequal unit scaling.
+    return Plane((.5,.565),(-6.5,6.5),(-3.1,3.1),width=9.25,height=4.4,
+                 xticks=(-6,-5,-4,-3,-2,-1,1,2,3,4,5,6),
+                 yticks=(-3,-2,-1,1,2,3),grid=True,axis_names=True)
 
 
 def complex_plane():
