@@ -46,7 +46,10 @@ def retime(legacy,old_transitions,data,raw_hash):
     board=deepcopy(legacy);transitions=deepcopy(old_transitions)
     by_id={s["id"]:s for s in data["segments"]}
     groups={}
-    for g in data["groups"]:groups.setdefault(g["segment_id"],[]).append(g)
+    next_group={}
+    for i,g in enumerate(data["groups"]):
+        groups.setdefault(g["segment_id"],[]).append(g)
+        next_group[g["id"]]=data["groups"][i+1] if i+1<len(data["groups"]) else None
     final=0;source=0;pauses=0
     # Retain reserved outgoing transition windows; absorb other old holds into newly authored narration gaps.
     # Preserve the last scene's full concluding hold. Round only final end up to a whole second for legacy validator.
@@ -81,10 +84,18 @@ def retime(legacy,old_transitions,data,raw_hash):
             for g in groups[seg["id"]]:
                 if not g["editorial"]["phases"]:continue
                 start=max(w["start"]+w["duration"] for w in g["words"])
-                nextg=next((x for x in data["groups"] if x["start_frame"]>g["start_frame"]),None)
+                nextg=next_group[g["id"]]
                 stop=nextg["words"][0]["start"] if nextg else data["duration_seconds"]
+                # At a scene cut the next speech lead belongs to the next scene.
+                # Reserve the complete demonstration in the outgoing scene;
+                # a shortfall is exposed for review, not hidden inside the transition.
+                stop=min(stop,b/1000)
+                available=max(0.,stop-start)
                 holds.append({"group_id":g["id"],"start":round(final/1000+start-a/1000,3),
-                              "end":round(final/1000+stop-a/1000,3),"planned_seconds":g["editorial"]["target_seconds"],
+                              "end":round(final/1000+max(start,stop)-a/1000,3),
+                              "planned_seconds":g["editorial"]["target_seconds"],
+                              "available_seconds":round(available,3),
+                              "review_shortfall_seconds":round(max(0.,g["editorial"]["target_seconds"]-available),3),
                               "phases":g["editorial"]["phases"]})
             beat["editorial_holds"]=holds
         lookup={b["segment_id"]:b for b in scene["beats"]}
@@ -121,6 +132,14 @@ def main():
     for fps in (30,60):
         schedules=compile_board(board,transitions["transitions"],fps)
         print(f"{fps}fps: {sum(s.frames for s in schedules)} frames")
+    holds=[h for s in board["scenes"] for b in s["beats"] for h in b["editorial_holds"]]
+    shortfalls=[h for h in holds if h["review_shortfall_seconds"]>.05]
+    write_json(out/"review_report.json",{"status":"candidate","narration_seconds":board["narration_seconds"],
+               "transition_and_final_hold_seconds":board["added_visual_seconds"],
+               "runtime_seconds_excluding_outro":board["target_duration_seconds"],
+               "visual_hold_count":len(holds),"hold_shortfalls":shortfalls,
+               "requires_visual_review":True})
+    print(f"Visual holds: {len(holds)}; {len(shortfalls)} need review for available time")
     print(f"Andrew timing candidate: {out/'storyboard.yaml'}")
     print("Review runtime, holds and transition playback before promoting. Legacy tracked files untouched. Outro excluded.")
 
