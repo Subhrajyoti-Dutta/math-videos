@@ -1,13 +1,258 @@
+# Source register synchronized with research.md bibliography.
+# Status describes this audit, not a blanket endorsement of every claim in the report.
+# Recheck dated claims before recording and publication.
+research_cutoff: '2026-12-07'
+audit_date: '2026-12-07'
 sources:
+  - id: A1
+    url: "https://www.claymath.org/collections/riemanns-1859-manuscript/"
+    purpose: "Riemann, B. (1859). *Über die Anzahl der Primzahlen unter einer gegebenen Größe*. CMI manuscript and translation."
+    audit_status: verified
+    audit_note: "CMI manuscript collection page; original manuscript not independently transcribed."
+    narration_reference: true
+  - id: A2
+    url: "https://www.claymath.org/millennium/riemann-hypothesis/"
+    purpose: "Clay Mathematics Institute. Riemann Hypothesis and official problem description by Enrico Bombieri."
+    audit_status: verified
+    audit_note: "Official statement and Active label, checked 2026-12-07."
+    narration_reference: true
+  - id: A3
+    url: "https://www.claymath.org/wp-content/uploads/2022/03/millennium_prize_rules_0.pdf"
+    purpose: "Clay Mathematics Institute (2018). Millennium Prize description and rules."
+    audit_status: verified_alternate
+    audit_note: "Official rules HTML confirms publication, two-year period and acceptance; PDF not re-read."
+    narration_reference: true
+    audit_url: "https://www.claymath.org/millennium-problems/rules/"
+  - id: A4
+    url: "https://www.claymath.org/news/millennium-prize-problems-update/"
+    purpose: "Clay Mathematics Institute (December 4, 2026). Millennium Prize Problems Update."
+    audit_status: verified_search_extract
+    audit_note: "Full dated official statement retrieved in search; direct open failed."
+    narration_reference: true
+  - id: A5
+    url: "https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf"
+    purpose: "Clay Mathematics Institute (2004). Historical and mathematical discussion of RH."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: true
+  - id: A6
+    url: "https://www.gutenberg.org/files/71655/71655-h/71655-h.htm"
+    purpose: "Hilbert, D. (1900). Mathematical Problems."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: A7
+    url: "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/"
+    purpose: "University of St Andrews, MacTutor. Leonhard Euler."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: B1
+    url: "https://dlmf.nist.gov/25.2"
+    purpose: "NIST DLMF. §25.2 Definition and Expansions."
+    audit_status: verified
+    audit_note: "DLMF definition, series, analytic continuation and products."
+    narration_reference: true
+  - id: B2
+    url: "https://dlmf.nist.gov/25.4"
+    purpose: "NIST DLMF. §25.4 Reflection Formulas."
+    audit_status: verified
+    audit_note: "DLMF reflection formulas."
+    narration_reference: true
+  - id: B3
+    url: "https://dlmf.nist.gov/25.10"
+    purpose: "NIST DLMF. §25.10 Zeros."
+    audit_status: verified
+    audit_note: "DLMF zero distribution and critical line."
+    narration_reference: true
+  - id: B4
+    url: "https://dlmf.nist.gov/25.16"
+    purpose: "NIST DLMF. §25.16 Mathematical Applications."
+    audit_status: verified
+    audit_note: "DLMF distribution of primes and equivalent bounds."
+    narration_reference: true
+  - id: B5
+    url: "https://dlmf.nist.gov/27.4"
+    purpose: "NIST DLMF. §27.4 Euler Products and Dirichlet Series."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: B6
+    url: "https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/"
+    purpose: "Tao, T. (2021). The Riemann zeta function and the prime number theorem."
+    audit_status: verified
+    audit_note: "Theorem 8 explicit formula for noninteger x, logarithmic derivative, PNT and RH discussion."
+    narration_reference: true
+  - id: B7
+    url: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+    purpose: "Schoenfeld, L. (1976). *Sharper Bounds for the Chebyshev Functions θ(x) and ψ(x). II*. Mathematics of Computation 30, 337–360. DOI."
+    audit_status: verified_secondary
+    audit_note: "Bound corroborated by secondary mathematical references; full original paper not independently reviewed."
+    narration_reference: true
+  - id: B8
+    url: "https://arxiv.org/abs/math/0008177"
+    purpose: "Lagarias, J. C. (2002). An elementary problem equivalent to the Riemann hypothesis (includes Robin's criterion)."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: B9
+    url: "https://www.jstor.org/stable/2007890"
+    purpose: "Odlyzko, A. M. (1987). On the distribution of spacings between zeros of the zeta function."
+    audit_status: pending
+    audit_note: "Original paper not reopened in this audit; only qualitative random-matrix context used."
+    narration_reference: true
+  - id: B10
+    url: "https://doi.org/10.1515/crll.1985.357.138"
+    purpose: "Odlyzko, A. M., and te Riele, H. J. J. (1985). Disproof of the Mertens conjecture."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: B11
+    url: "https://doi.org/10.1017/fmp.2020.6"
+    purpose: "Rodgers, B., and Tao, T. (2020). The de Bruijn–Newman constant is non-negative."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: B12
+    url: "https://mathscinet.ams.org/"
+    purpose: "Montgomery, H. L. (1973). *The pair correlation of zeros of the zeta function*. Author's collected bibliographic record and discussion via MathSciNet search. Consult the original proceedings article before quoting exact theorem hypotheses."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: C1
+    url: "https://doi.org/10.1007/s40687-019-0199-8"
+    purpose: "Pratt, K., Robles, N., Zaharescu, A., and Zeindler, D. (2020). More than five-twelfths of the zeros of ζ are on the critical line."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: C2
+    url: "https://doi.org/10.1112/blms.12460"
+    purpose: "Platt, D., and Trudgian, T. (2021). The Riemann hypothesis is true up to 3·10¹²."
+    audit_status: verified_abstract
+    audit_note: "Journal abstract verifies rigorous finite-height result."
+    narration_reference: true
+    audit_url: "https://londmathsoc.onlinelibrary.wiley.com/doi/abs/10.1112/blms.12460"
+  - id: C3
+    url: "https://annals.math.princeton.edu/2026/203-2/p06"
+    purpose: "Guth, L., and Maynard, J. (2026; preprint 2024). New large value estimates for Dirichlet polynomials."
+    audit_status: verified_abstract
+    audit_note: "Annals official abstract and publication date March 1, 2026."
+    narration_reference: false
+  - id: C4
+    url: "https://arxiv.org/abs/2608.13637"
+    purpose: "Alpöge, L., and Furman, R. (August 13, 2026). More than two thirds of the zeta zeros are simple and on the critical line."
+    audit_status: verified_abstract
+    audit_note: "arXiv indexed metadata and abstract via ADS; direct arXiv open failed. Preprint."
+    narration_reference: true
+    audit_url: "https://scixplorer.org/abs/2026arXiv260813637A/abstract?ads_compat=1&fromADS=true"
+  - id: C5
+    url: "https://arxiv.org/abs/2609.02882"
+    purpose: "Lamzouri, Y. (September 2, 2026). A new proof that more than 2/3 of the zeros of the Riemann zeta function are simple and on the critical line."
+    audit_status: verified_abstract
+    audit_note: "arXiv indexed author abstract; direct open failed. Preprint."
+    narration_reference: true
+  - id: C6
+    url: "https://www.anthropic.com/research/riemann-zeta"
+    purpose: "Anthropic (August 2026). AI-assisted critical-line proportion result."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: C7
+    url: "https://arxiv.org/abs/2609.24167"
+    purpose: "(September 2026). Proportions of the non-trivial zeros of the Riemann zeta function. Further refinement preprint."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: D1
+    url: "https://alpo.ge/remark.pdf"
+    purpose: "Alpöge, L. (November 20, 2026). Original announcement."
+    audit_status: verified_text_only
+    audit_note: "Author announcement PDF text inspected; screenshot failed; no reconstruction of proof."
+    narration_reference: true
+  - id: D2
+    url: "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/"
+    purpose: "Lean FRO and Mathlib Initiative (November 21, 2026). Joint verification statement."
+    audit_status: verified
+    audit_note: "Joint statement dated November 21; certification of correct statement and proof."
+    narration_reference: true
+  - id: D3
+    url: "https://math.mit.edu/~drew/grh/"
+    purpose: "Sutherland, A. V. (November 2026). Independent verification records for the original proof."
+    audit_status: verified
+    audit_note: "MIT independent verification records, updated November 27; original source counts, checks and caveats."
+    narration_reference: true
+  - id: D4
+    url: "https://math.mit.edu/~drew/shortgrh/"
+    purpose: "Sutherland, A. V. (November 2026). Independent verification records for the shorter proof."
+    audit_status: verified
+    audit_note: "MIT shorter-proof verification records, source counts and checked Chebyshev bound."
+    narration_reference: true
+  - id: D5
+    url: "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/"
+    purpose: "Rubinstein, M. (November 2026). Expository guides to the Alpöge–Claude proof."
+    audit_status: verified
+    audit_note: "Rubinstein's verification and explicitly incomplete human-readable guide."
+    narration_reference: true
+  - id: D6
+    url: "https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/"
+    purpose: "Sahay, A., Sawin, W., and Silberman, L. (November 24, 2026). GRH Polymath project announcement."
+    audit_status: verified_search_extract
+    audit_note: "Dated author guest post retrieved in search; direct open failed."
+    narration_reference: true
+    audit_url: "https://terrytao.wordpress.com/2026/11/24/"
+  - id: D7
+    url: "https://arxiv.org/abs/2611.38136"
+    purpose: "Liu, B. (November 27, 2026). On a complete written proof of the Riemann Hypothesis. Preprint; complete independent review not established here."
+    audit_status: unverified
+    audit_note: "Direct arXiv retrieval failed; not used in narration."
+    narration_reference: false
+  - id: D8
+    url: "https://www.nature.com/articles/d41586-026-03812-7"
+    purpose: "Castelvecchi, D. (November 20, updated November 23, 2026). Nature coverage of AI-assisted and human-written proof announcements."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: D9
+    url: "https://math216.wordpress.com/2026/11/20/"
+    purpose: "Vakil, R. (November 20, 2026). Announcement concerning Masullo's proposed proof."
+    audit_status: pending
+    audit_note: "Bibliography carried over; not independently reopened in this audit."
+    narration_reference: false
+  - id: D10
+    url: null
+    purpose: "Heidelberg Laureate Forum (2018). Michael Atiyah's RH proof claim. Historical example; original talk source not independently verified in this preparation. Do not quote without retrieving the original record."
+    audit_status: missing_direct_link
+    audit_note: "Historical claim without direct original source; not used in narration."
+    narration_reference: false
+  - id: H1
+    url: "https://mathworld.wolfram.com/RiemannHypothesis.html"
+    purpose: "Historical milestone summary: Hardy, Selberg and subsequent proportion bounds."
+    audit_status: verified_secondary
+    audit_note: "Historical reference summary; not original Hardy or Selberg papers."
+    narration_reference: true
+  - id: H2
+    url: "https://www.claymath.org/millennium-problems/"
+    purpose: "CMI prize fund and allocation in 2000."
+    audit_status: verified_search_extract
+    audit_note: "CMI official overview confirms $1 million per problem."
+    narration_reference: true
   - id: CLAY
-    url: https://www.claymath.org/millennium/riemann-hypothesis/
-    purpose: official problem and prize information
+    url: "https://www.claymath.org/millennium/riemann-hypothesis/"
+    purpose: "Legacy alias for A2; preserve existing references."
+    alias_of: A2
+    audit_status: verified
   - id: NIST-ZETA
-    url: https://dlmf.nist.gov/25.2
-    purpose: definition and analytic continuation
+    url: "https://dlmf.nist.gov/25.2"
+    purpose: "Legacy alias for B1; preserve existing references."
+    alias_of: B1
+    audit_status: verified
   - id: NIST-ZEROS
-    url: https://dlmf.nist.gov/25.10
-    purpose: zeros and critical strip
+    url: "https://dlmf.nist.gov/25.10"
+    purpose: "Legacy alias for B3; preserve existing references."
+    alias_of: B3
+    audit_status: verified
   - id: NIST-APPLICATIONS
-    url: https://dlmf.nist.gov/25.16
-    purpose: number-theoretic applications
+    url: "https://dlmf.nist.gov/25.16"
+    purpose: "Legacy alias for B4; preserve existing references."
+    alias_of: B4
+    audit_status: verified
