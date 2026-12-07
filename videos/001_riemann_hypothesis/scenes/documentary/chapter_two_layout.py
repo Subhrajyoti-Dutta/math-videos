@@ -29,7 +29,7 @@ def fraction_row(exponent=1,*,symbolic=False,primes=False,y=.32):
 def term_bars(exponent,*,y=.62):
     th=load_theme();bars=[]
     for n,x in zip(range(1,6),(.19,.33,.47,.61,.75)):
-        length=2.0*n**(-exponent)
+        length=2.65*n**(-exponent)
         bottom=np.array(normalized_point(x,y+.13))
         bar=Rectangle(width=.68,height=length,fill_color=th["analytic_trend_real"],fill_opacity=.66,
                       stroke_color=th["analytic_trend_real"],stroke_width=1.4)
@@ -56,8 +56,8 @@ def real_data():
 
 def real_plot(exponent=4.):
     th=load_theme()
-    ax=plot_axes(x_range=[1,6,1],y_range=[0,8,2],x_length=8.6,y_length=3.10,numbers=True)
-    ax.move_to(normalized_point(.5,.57))
+    ax=plot_axes(x_range=[1,6,1],y_range=[0,8,2],x_length=10.4,y_length=4.25,numbers=True)
+    ax.move_to(normalized_point(.52,.56))
     ax.add(label("s",size="caption",role="muted").next_to(ax.c2p(6,0),UP,buff=.12))
     s,z=real_data()
     curve=graph(ax,s,z,th["analytic_trend_real"],3)

@@ -18,12 +18,22 @@ def eq_at(tex,x,y,w=.86,h=.12):
     return place_in_box(math_label(tex),(x,y),(w,h))
 
 
+# Documentary visual hierarchy: chapter cards are the only default large
+# titles. Keep a quiet left-aligned locator for ordinary demonstrations.
+PLOT_WIDTH=10.4
+PLOT_HEIGHT=4.35
+PLOT_CENTER=(.53,.555)
+
+
 def heading(text):
-    return text_at(text,.5,.105,.86,.085,size="title")
+    item=text_at(text,.5,.080,.86,.047,size="body")
+    item.scale(.88)
+    item.shift(RIGHT*(normalized_point(.065,.080)[0]-item.get_left()[0]))
+    return item
 
 
 def caption(text,role="muted"):
-    return text_at(text,.5,.885,.86,.065,size="caption",role=role)
+    return text_at(text,.5,.922,.88,.045,size="caption",role=role)
 
 
 def graph(ax,x,y,color,width=2.8):
@@ -40,7 +50,7 @@ def integer_strip():
     numbers=VGroup(*[tile(n,role="prime_arithmetic" if n in primes else "muted",
                            width=.70,height=.70).move_to(normalized_point(.15+(i%10)*.078,.34+(i//10)*.16))
                      for i,n in enumerate(range(1,31))])
-    return Anchor("integer_strip",{"title":text_at("The integers",.5,.14,.8,.085,size="title"),"numbers":numbers})
+    return Anchor("integer_strip",{"title":heading("The integers"),"numbers":numbers})
 
 
 def factor_multiset():
@@ -90,8 +100,8 @@ def count_parts(arrays,limit,*,overlay=False,trend=False):
         x=np.asarray(arrays["prime_x"]);y=np.asarray(arrays["prime_pi"])
     ymax=math.ceil(max(count,float(np.max(arrays["li_from_two"])) if overlay else count)*1.13)
     # Position axes first; all other geometry is computed in that coordinate map.
-    ax=plot_axes(x_range=[0,limit,limit/5],y_range=[0,ymax,ymax/4],x_length=10.4,y_length=3.35)
-    ax.move_to(normalized_point(.53,.535))
+    ax=plot_axes(x_range=[0,limit,limit/5],y_range=[0,ymax,ymax/4],x_length=PLOT_WIDTH,y_length=PLOT_HEIGHT)
+    ax.move_to(normalized_point(*PLOT_CENTER))
     xl=VGroup(label("0",size="caption",role="muted").next_to(ax.c2p(0,0),DOWN,buff=.12),
               label(f"{limit:,}",size="caption",role="muted").next_to(ax.c2p(limit,0),DOWN,buff=.12))
     yl=VGroup(label(f"{count:,}",size="caption",role="prime_arithmetic").next_to(ax.c2p(0,count),LEFT,buff=.12))
@@ -125,7 +135,7 @@ def residual_parts(arrays):
     # it from the real data, rather than clipping to a hard-coded range.
     bound=math.ceil(max(1.,float(np.max(np.abs(y))))*1.15)
     ax=plot_axes(x_range=[0,1_000_000,200_000],y_range=[-bound,bound,bound],
-                 x_length=10.4,y_length=3.35).move_to(normalized_point(.53,.535))
+                 x_length=PLOT_WIDTH,y_length=PLOT_HEIGHT).move_to(normalized_point(*PLOT_CENTER))
     labs=VGroup(label("0",size="caption",role="muted").next_to(ax.c2p(0,0),LEFT,buff=.12),
                 label(str(bound),size="caption",role="muted").next_to(ax.c2p(0,bound),LEFT,buff=.12),
                 label(str(-bound),size="caption",role="muted").next_to(ax.c2p(0,-bound),LEFT,buff=.12),
@@ -153,8 +163,8 @@ def density_diagram(partitions=None):
     """
     th=load_theme()
     x=np.linspace(2,100,180)
-    ax=plot_axes(x_range=[2,100,49],y_range=[0,1.6,.4],x_length=10.4,y_length=3.35)
-    ax.move_to(normalized_point(.53,.535))
+    ax=plot_axes(x_range=[2,100,49],y_range=[0,1.6,.4],x_length=PLOT_WIDTH,y_length=PLOT_HEIGHT)
+    ax.move_to(normalized_point(*PLOT_CENTER))
     labels=VGroup(label("2",size="caption",role="muted").next_to(ax.c2p(2,0),DOWN,buff=.12),
                   label("100",size="caption",role="muted").next_to(ax.c2p(100,0),DOWN,buff=.12),
                   label("1",size="caption",role="muted").next_to(ax.c2p(2,1),LEFT,buff=.12))
@@ -263,8 +273,8 @@ def count_project(view,x,y):
     """Affine projection into the shared plot rectangle, for every element."""
     lo,hi,bottom,top=view
     x,y=np.broadcast_arrays(np.asarray(x,dtype=float),np.asarray(y,dtype=float))
-    origin=np.asarray(normalized_point(.53,.535))+np.array([-5.2,-1.675,0.])
-    return origin+((x-lo)/(hi-lo))[...,None]*np.array([10.4,0.,0.])+((y-bottom)/(top-bottom))[...,None]*np.array([0.,3.35,0.])
+    origin=np.asarray(normalized_point(*PLOT_CENTER))+np.array([-PLOT_WIDTH/2,-PLOT_HEIGHT/2,0.])
+    return origin+((x-lo)/(hi-lo))[...,None]*np.array([PLOT_WIDTH,0.,0.])+((y-bottom)/(top-bottom))[...,None]*np.array([0.,PLOT_HEIGHT,0.])
 
 
 def count_ticks(lo,hi):
@@ -318,7 +328,7 @@ def count_view(arrays,lo,hi):
     view=count_bounds(primes,lo,hi)
     _,_,bottom,top=view
     ax=Axes(x_range=[lo,hi,max(1,(hi-lo)/5)],y_range=[bottom,top,max(1,(top-bottom)/4)],
-            x_length=10.4,y_length=3.35,tips=False,
+            x_length=PLOT_WIDTH,y_length=PLOT_HEIGHT,tips=False,
             axis_config={"color":th["axes"],"stroke_width":th["stroke_width"],
                          "include_numbers":False,"include_ticks":False})
     ax.shift(count_project(view,lo,bottom)-ax.c2p(lo,bottom))

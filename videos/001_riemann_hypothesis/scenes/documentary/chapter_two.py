@@ -169,8 +169,8 @@ class BaselToZeta(ConnectedBeat):
         self.move(c,1.0,FadeIn(partial),until="d07:shot:2")
         self.shot(c,"d07",2)
         # Exact finite sums, sampled at actual integer N, against exact limit.
-        ax=plot_axes(x_range=[0,30,10],y_range=[0,1.8,.5],x_length=8.6,y_length=3.1,numbers=True)
-        ax.move_to(normalized_point(.5,.55))
+        ax=plot_axes(x_range=[0,30,10],y_range=[0,1.8,.5],x_length=10.4,y_length=4.25,numbers=True)
+        ax.move_to(normalized_point(.52,.56))
         n=np.arange(1,31);vals=np.cumsum(1/n.astype(float)**2)
         limit=math.pi**2/6
         line=DashedLine(ax.c2p(0,limit),ax.c2p(30,limit),color=gold,stroke_width=2)

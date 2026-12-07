@@ -485,16 +485,24 @@ class CountingPrimes(ChapterBeat):
         pnt_formula=eq_at(r"\frac{\pi(x)}{x/\ln x}\longrightarrow1",.5,.22,.85,.10)
         pnt_caption=caption("1896: Hadamard and de la Vallée Poussin | Gold: count, cyan: x / ln x")
         pnt_plot=plot_group(count_parts(self.arrays,1_000_000,trend=True))
-        self.fade_to(c,list(estimate.objects.values()),[pnt_title,pnt_formula,pnt_plot,pnt_caption],
-                     until="d04:hold:5:start",window="state_prime_number_theorem")
+        # Same sampled prime count, same graph stage; change only the
+        # comparison curve, formula and explanatory labels.
+        self.move(c,1.8,Transform(estimate.objects["plot"],pnt_plot),
+                  FadeOut(estimate.objects["title"]),FadeIn(pnt_title),
+                  FadeOut(estimate.objects["formula"]),FadeIn(pnt_formula),
+                  FadeOut(estimate.objects["legend"]),FadeIn(pnt_caption),
+                  until="d04:hold:5:start",window="state_prime_number_theorem")
+        pnt_plot=estimate.objects["plot"]
         # Replace the theorem-only overlay with the canonical integral
         # comparison during its authored observation window.
         c.wait_until("d04:hold:5:start")
         end=c.schedule.event("d04:hold:5:end").frame
         c.wait_until(c.cursor+max(1,round((end-c.cursor)*.70)))
-        current=[pnt_title,pnt_formula,pnt_plot,pnt_caption]
         target=count_and_estimate(self.arrays)
-        c.play_until(end-1,*[FadeOut(m) for m in current],*[FadeIn(m) for m in target.objects.values()])
+        c.play_until(end-1,Transform(pnt_plot,target.objects["plot"]),
+                     FadeOut(pnt_title),FadeIn(target.objects["title"]),
+                     FadeOut(pnt_formula),FadeIn(target.objects["formula"]),
+                     FadeOut(pnt_caption),FadeIn(target.objects["legend"]))
         self.check_layout(c,"count_estimate_exit",**target.objects)
         self.settle(c,target)
         c.wait_until("d04:hold:5:end")
@@ -554,9 +562,16 @@ class MissingInformation(ChapterBeat):
         endpoints=residual_guides(r["axes"],x,y-li,ix)
         residual_title=heading("The leftover information")
         residual_caption=caption("Purple: residual   |   Gold dashes: measured differences")
-        self.move(c,1.4,FadeOut(title),FadeIn(residual_title),FadeOut(plot),FadeIn(rplot),
+        # Keep the coordinate stage moving into the residual view.
+        # The old count curves are retired; a signed residual is a different
+        # quantity, not merely a rescaled copy of either count curve.
+        old_axes,old_labels,old_curves=plot
+        self.remove(plot);self.add(old_axes,old_labels,old_curves)
+        self.move(c,2.1,FadeOut(title),FadeIn(residual_title),
+                  Transform(old_axes,r["axes"]),Transform(old_labels,r["labels"]),FadeOut(old_curves),
                   FadeOut(lines),FadeIn(endpoints),FadeOut(inset),FadeOut(note),FadeIn(residual_caption),
                   until="d05:shot:3",window="transfer_to_zero_baseline")
+        self.remove(old_axes,old_labels,old_curves);self.add(rplot)
         self.shot(c,"d05",3)
         self.move(c,1.0,Create(r["curve"]),until="d05:hold:3:start",window="reveal_residual_trace")
         self.remove(rplot,r["curve"]);rplot=residual_group(r);self.add(rplot)

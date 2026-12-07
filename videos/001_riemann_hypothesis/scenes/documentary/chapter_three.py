@@ -9,7 +9,7 @@ from chapter_two import ConnectedBeat
 from chapter_two_layout import euler_boundary
 from chapter_one_layout import heading,caption,eq_at,text_at,chapter_card
 from chapter_three_layout import (Plane,single_plane,rotation_plane,complex_plane,arrow_planes,panel_names,
-    zeta_value,partial_objects,zeta_input_output,map_groups,map_planes,zeta_map,
+    zeta_value,partial_objects,zeta_input_output,map_groups,map_planes,mapping_pairs,zeta_map,
     zero_overview,critical_line_and_pair)
 from shared.components.visuals import label
 from shared.mathematics.complex_analysis import partial_sum_path
@@ -82,47 +82,56 @@ class ComplexNumbers(ConnectedBeat):
         self.move(c,1.2,Rotate(arrow,angle=math.pi/2,about_point=p.project(0)),Transform(identity,quarter),
                   until="d11:extra:coordinates",window="quarter_turn")
         self.extra(c,"d11","coordinates")
-        big=single_plane();point=3+4j
+        big=p;point=3+4j
         ztitle=heading("Two ways to describe the same number")
         zformula=eq_at(r"z=3+4i",.5,.22,.85,.11)
         zarrow=big.arrow(point,color=cyan)
         hx=DashedLine(big.project(0),big.project(3),color=gold,stroke_width=2)
         vy=DashedLine(big.project(3),big.project(point),color=purple,stroke_width=2)
-        xlab=label("3",role="prime_arithmetic",size="caption").next_to(hx,DOWN,buff=.08)
+        xlab=label("3",role="prime_arithmetic",size="caption").next_to(hx,UP,buff=.10)
         ylab=label("4",role="zeros_imaginary",size="caption").next_to(vy,RIGHT,buff=.08)
-        self.fade_to(c,[newtitle,axis,vertical,grid,arrow,identity],
-                     [ztitle,zformula,big.axes,zarrow,hx,vy,xlab,ylab],
-                     until="d11:shot:4",window="rectangular_coordinates")
+        begin=c.cursor;end=c.schedule.event("d11:shot:4").frame
+        mid=begin+max(1,round((end-begin)*.48))
+        c.play_until(mid,FadeOut(newtitle),FadeIn(ztitle),FadeOut(identity),FadeIn(zformula),
+                     Transform(arrow,zarrow))
+        c.play_until(end,Create(hx),Create(vy),FadeIn(xlab),FadeIn(ylab))
+        zarrow=arrow
+        self.review_motion(c,"rectangular_coordinates",begin)
         self.shot(c,"d11",4)
         polar=eq_at(r"|z|=\sqrt{3^2+4^2}=5,\quad \theta=\arctan(4/3)",.5,.22,.85,.11)
         polar_note=caption("Length and direction encode the same point as its two coordinates.")
-        self.move(c,1.1,Transform(zformula,polar),FadeIn(polar_note),until="d11:shot:5",
+        self.move(c,1.25,FadeOut(zformula),FadeIn(polar),FadeIn(polar_note),until="d11:shot:5",
                   window="polar_coordinates")
+        zformula=polar
         self.check_layout(c,"rectangular_and_polar",title=ztitle,formula=zformula,
                           plot=VGroup(big.axes,zarrow,hx,vy,xlab,ylab),caption=polar_note)
         self.shot(c,"d11",5)
-        c.wait_until("d11:hold:5:start")
-        end=c.schedule.event("d11:hold:5:end").frame;begin=c.cursor
-        q=rotation_plane()
+        q=p
         first=2*cmath.exp(1j*math.pi/6)
         second=cmath.exp(1j*math.pi/3)
-        a=q.arrow(first,color=cyan);b=q.arrow(second,color=purple)
+        b=q.arrow(second,color=purple)
         mul=heading("Lengths multiply; angles add")
         start_formula=eq_at(r"2e^{i30^\circ}\cdot e^{i60^\circ}",.5,.22,.85,.11)
-        c.play_until(begin+round((end-begin)*.30),
-                     *[FadeOut(m) for m in (ztitle,zformula,big.axes,zarrow,hx,vy,xlab,ylab,polar_note)],
-                     FadeIn(mul),FadeIn(start_formula),FadeIn(q.axes),FadeIn(a),FadeIn(b))
+        # Set up during the spoken explanation, not in the short pause.
+        self.move(c,1.1,FadeOut(ztitle),FadeIn(mul),FadeOut(zformula),FadeIn(start_formula),
+                  Transform(zarrow,q.arrow(first,color=cyan)),FadeIn(b),
+                  *[FadeOut(m) for m in (hx,vy,xlab,ylab,polar_note)],
+                  until="d11:hold:5:start",window="multiplication_setup")
+        c.wait_until("d11:hold:5:start")
+        end=c.schedule.event("d11:hold:5:end").frame;begin=c.cursor
         product=eq_at(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",.5,.22,.85,.11)
-        c.play_until(begin+round((end-begin)*.66),
-                     Rotate(a,angle=math.pi/3,about_point=q.project(0)),FadeOut(b),Transform(start_formula,product))
+        final_note=caption("The product is 2i.")
+        stop=begin+max(1,round((end-begin)*.52))
+        c.play_until(stop,Rotate(zarrow,angle=math.pi/3,about_point=q.project(0)),
+                     FadeOut(b),FadeOut(start_formula),FadeIn(product),FadeIn(final_note))
         self.review_motion(c,"multiply_angles",begin)
         target=complex_plane()
-        c.play_until(begin+round((end-begin)*.86),
-                     Transform(mul,target.objects["title"]),Transform(start_formula,target.objects["formula"]),
-                     FadeIn(target.objects["caption"]))
-        self.check_layout(c,"complex_plane_exit",**target.objects)
-        self.settle(c,target)
+        self.check_layout(c,"complex_plane_exit",title=mul,formula=product,plot=VGroup(grid,axis,vertical,zarrow),caption=final_note)
         c.wait_until("d11:hold:5:end")
+        # Leave the settled result visible throughout the final spoken
+        # sentence. The exit anchor is the same grid, formula and arrow.
+        self.settle(c,target)
+
 
 
 class TurningArrows(ConnectedBeat):
@@ -130,8 +139,8 @@ class TurningArrows(ConnectedBeat):
         th=self.theme;cyan=th["analytic_trend_real"];purple=th["zeros_imaginary"];gold=th["prime_arithmetic"]
         state=self.begin(c,complex_plane())
         self.first(c,"d12:shot:1")
-        p=Plane((.26,.55),(0,3),(-1.5,1.5),height=3.35,xticks=(1,2,3),yticks=(-1,1))
-        q=Plane((.73,.55),(-.5,.5),(-.5,.5),height=3.35,xticks=(-.25,.25),yticks=(-.25,.25))
+        p=Plane((.26,.585),(0,3),(-1.5,1.5),height=4.25,xticks=(1,2,3),yticks=(-1,1))
+        q=Plane((.73,.585),(-.5,.5),(-.5,.5),height=4.25,xticks=(-.25,.25),yticks=(-.25,.25))
         names=panel_names("Input s","Second term")
         input_dot=p.dot(2+1j,purple)
         title=heading("What does a complex exponent do?")
@@ -207,10 +216,14 @@ class TurningArrows(ConnectedBeat):
             return UpdateFromAlphaFunc(moving,update)
         n1=caption("t moves from 0 to 1: the arrow lengths do not change.")
         c.play_until(begin+round((end-begin)*.38),animate_t(0,1),Transform(newnote,n1))
-        n4=caption("t moves from 1 to 4: the endpoint traces a different value.")
-        c.play_until(begin+round((end-begin)*.84),animate_t(1,4),Transform(newnote,n4))
-        self.review_motion(c,"partial_sum_motion",begin)
+        n2=caption("t moves from 1 to 2: the endpoint changes again.")
+        c.play_until(begin+round((end-begin)*.84),animate_t(1,2),Transform(newnote,n2))
         c.wait_until("d12:hold:4:end")
+        # Continue moving while the narrator describes the curling path;
+        # use the spoken interval rather than rushing all examples in silence.
+        n4=caption("t moves from 2 to 4: same lengths, different directions.")
+        self.move(c,3.2,animate_t(2,4),Transform(newnote,n4),until="d12:extra:endpoint")
+        self.review_motion(c,"partial_sum_motion",begin)
         self.extra(c,"d12","endpoint")
         target=zeta_input_output()
         self.move(c,1.1,Transform(newtitle,target.objects["title"]),Transform(newformula,target.objects["formula"]),
@@ -279,8 +292,23 @@ class FunctionMaps(ConnectedBeat):
                      [newtitle,newformula,pp.axes,qq.axes,inputs,boundary,pole,names2,newnote],
                      until="d13:extra:actual",window="zeta_input_domain")
         self.extra(c,"d13","actual")
-        self.move(c,3.8,LaggedStart(*[Create(m) for m in outputs],lag_ratio=.12),
-                  until="d13:shot:5",window="zeta_grid")
+        pairs=mapping_pairs("partial",pp,qq)
+        vertical=[(a,b) for a,b,h in pairs if not h]
+        horizontal=[(a,b) for a,b,h in pairs if h]
+        if not vertical or not horizontal:
+            raise ValueError("Missing corresponding grid families")
+        ordered=[vertical[0],horizontal[0],*vertical[1:],*horizontal[1:]]
+        start=c.cursor;end=c.schedule.event("d13:shot:5").frame
+        finish=min(end,start+round(8.0*c.schedule.fps))
+        if finish-start<6:
+            raise ValueError("Insufficient grid mapping budget")
+        first=start+round((finish-start)*.20);second=start+round((finish-start)*.40)
+        c.play_until(first,TransformFromCopy(*ordered[0]))
+        c.play_until(second,TransformFromCopy(*ordered[1]))
+        c.play_until(finish,LaggedStart(*[TransformFromCopy(a,b) for a,b in ordered[2:]],lag_ratio=.10))
+        self.review_motion(c,"zeta_grid",start)
+        # Consolidate only after the actual source-to-image paths are settled.
+        self.remove(*[b for _,b in ordered]);self.add(outputs)
         self.shot(c,"d13",5)
         self.check_layout(c,"partial_zeta_map",**target.objects)
         self.settle(c,target)
@@ -429,9 +457,13 @@ class CriticalLine(ConnectedBeat):
         newtitle=heading("The critical strip")
         stripformula=eq_at(r"0<\operatorname{Re}(s)<1",.5,.21,.85,.105)
         stripnote=caption("Nontrivial zeros lie inside this strip. Different real and imaginary axis scales.")
-        self.fade_to(c,[title,formula,p.axes,q.axes,names,origin,note,a,b],
-                     [newtitle,stripformula,strip,stripplane.axes,edges,stripnote],
-                     until="d15:extra:first",window="critical_strip")
+        # Move the existing input coordinate stage into the expanded
+        # critical strip; retain the identity of the input axes.
+        self.move(c,2.8,Transform(p.axes,stripplane.axes),FadeOut(q.axes),FadeOut(names),
+                  FadeOut(origin),FadeOut(a),FadeOut(b),FadeOut(title),FadeIn(newtitle),
+                  FadeOut(formula),FadeIn(stripformula),FadeOut(note),FadeIn(stripnote),
+                  FadeIn(strip),Create(edges),until="d15:extra:first",window="critical_strip")
+        self.remove(p.axes);self.add(stripplane.axes)
         self.extra(c,"d15","first")
         begin=c.cursor;end=c.schedule.event("d15:shot:3").frame
         # Positive zeros appear in spoken order. Conjugates are not drawn

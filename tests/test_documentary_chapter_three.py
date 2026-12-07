@@ -103,13 +103,13 @@ def test_argand_plane_uses_wide_equal_unit_grid_and_integrated_labels(monkeypatc
     p=rotation_plane()
     assert p.real_axis[0].get_length()>=.60*FRAME_WIDTH
     assert np.isclose(p.units[0],p.units[1])
-    assert set(p.y_labels)=={-3,-2,-1,1,2,3}
+    assert set(p.y_labels)=={-3,-2,-1,1,2,3,4}
     for y,m in p.y_labels.items():
         assert m.tex_string==f"{y:g}i"
         anchor=p.project(1j*y)
         assert np.isclose(m.get_center()[1],anchor[1])
         assert m.get_right()[0]<anchor[0]
-    assert len(p.grid)==18
+    assert len(p.grid)==23
     assert np.isclose(p.grid[0].get_stroke_opacity(),GRID_OPACITY)
     for line in p.grid:
         a,b=line.get_start(),line.get_end()
@@ -142,3 +142,26 @@ def test_argand_arrowheads_are_small_without_changing_endpoints(monkeypatch):
         direction=(b-a)/length
         tip_length=np.ptp(arrow.get_tip().get_all_points()@direction)
         assert 0<tip_length<=min(ARROW_TIP_LENGTH,ARROW_TIP_RATIO*length)+1e-7
+
+
+
+def test_persistent_argand_and_uniform_zeta_grid(monkeypatch):
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import rotation_plane,single_plane,map_data,map_planes,mapping_pairs
+    p,q=rotation_plane(),single_plane()
+    assert p.xlim==q.xlim and p.ylim==q.ylim and p.units==q.units
+    for z in (0,1,-2j,3+4j):
+        assert np.allclose(p.project(z),q.project(z))
+    lines=map_data("partial")
+    hs=[z for z,w,h in lines if h];vs=[z for z,w,h in lines if not h]
+    assert np.allclose(np.diff([z[0].imag for z in hs]),.5)
+    assert np.allclose(np.diff([z[0].real for z in vs]),.5)
+    assert all(np.isclose(z[0].imag,-3) and np.isclose(z[-1].imag,3) for z in vs)
+    assert all(z.real.min()>1 for z,w,h in lines)
+    assert all(np.isclose(z[0].real,1.001) for z in hs)
+    p,q=map_planes("zeta")
+    pairs=mapping_pairs("partial",p,q)
+    assert pairs and any(h for a,b,h in pairs) and any(not h for a,b,h in pairs)
+    for a,b,h in pairs:
+        assert len(a.get_points())==len(b.get_points())

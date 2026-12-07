@@ -93,7 +93,7 @@ def test_count_zoom_ticks_and_points_share_one_viewport(monkeypatch):
     from shared.mathematics.number_theory import primes_up_to
     root=project_dir("001")
     monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
-    from chapter_one_layout import count_bounds,count_zoom_bounds,count_project,count_window,count_ticks
+    from chapter_one_layout import count_bounds,count_zoom_bounds,count_project,count_window,count_ticks,PLOT_HEIGHT
     primes=np.asarray(primes_up_to(1_000_000))
     views=[count_bounds(primes,lo,hi) for lo,hi in
            ((0,10),(0,100),(0,1000),(0,1_000_000),(499950,500050),(0,1_000_000))]
@@ -108,7 +108,7 @@ def test_count_zoom_ticks_and_points_share_one_viewport(monkeypatch):
             assert np.all(np.diff(x)>=0)
             for x_tick in count_ticks(lo,hi):
                 assert lo-1e-8<=x_tick<=hi+1e-8
-                assert np.isclose(count_project(view,x_tick,bottom)[1],xy[0,1]-(y[0]-bottom)/(top-bottom)*3.35)
+                assert np.isclose(count_project(view,x_tick,bottom)[1],xy[0,1]-(y[0]-bottom)/(top-bottom)*PLOT_HEIGHT)
             if hi-lo<=1500:
                 for n in (2,3,5,7):
                     if lo<n<=hi:

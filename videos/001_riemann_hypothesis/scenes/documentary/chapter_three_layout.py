@@ -121,34 +121,32 @@ class Plane:
         return path(self.project(z),color,width)
 
 
-def single_plane():
-    return Plane((.5,.55),(-9.5,9.5),(-4.5,4.5),width=8.6,height=4.0,
-                 xticks=(-8,-6,-4,-2,2,4,6,8),yticks=(-4,-3,-2,-1,1,2,3,4),
+def rotation_plane():
+    """Persistent widescreen Argand stage, including the 3+4i example."""
+    return Plane((.5,.59),(-8.5,8.5),(-3.5,4.5),width=10.4,height=4.55,
+                 xticks=(-8,-6,-4,-2,2,4,6,8),yticks=(-3,-2,-1,1,2,3,4),
                  grid=True,axis_names=True)
 
 
-def rotation_plane():
-    # Wider real range rather than unequal unit scaling.
-    return Plane((.5,.565),(-6.5,6.5),(-3.1,3.1),width=9.25,height=4.4,
-                 xticks=(-6,-5,-4,-3,-2,-1,1,2,3,4,5,6),
-                 yticks=(-3,-2,-1,1,2,3),grid=True,axis_names=True)
+def single_plane():
+    return rotation_plane()
 
 
 def complex_plane():
     p=rotation_plane()
     arrow=p.arrow(2j)
-    return Anchor("complex_plane",{"title":heading("Multiplication turns and stretches"),
-        "formula":eq_at(r"2e^{i\pi/6}\cdot e^{i\pi/3}=2i",.5,.22,.85,.11),
-        "plot":VGroup(p.axes,arrow),"caption":caption("Lengths multiply; angles add.")})
+    return Anchor("complex_plane",{"title":heading("Lengths multiply; angles add"),
+        "formula":eq_at(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",.5,.22,.85,.11),
+        "plot":VGroup(p.axes,arrow),"caption":caption("The product is 2i.")})
 
 
 def arrow_planes():
-    return (Plane((.26,.55),(0,3),(-.5,4.5),height=3.35,xticks=(1,2,3),yticks=(1,2,3,4)),
-            Plane((.73,.55),(-.2,1.85),(-.9,.9),height=3.35,xticks=(.5,1,1.5),yticks=(-.5,.5)))
+    return (Plane((.26,.585),(-.7,4.2),(-.6,4.6),width=5.6,height=4.25,xticks=(1,2,3,4),yticks=(1,2,3,4)),
+            Plane((.73,.585),(-.2,1.85),(-.9,.9),width=5.6,height=4.25,xticks=(.5,1,1.5),yticks=(-.5,.5)))
 
 
 def panel_names(left="Input",right="Output"):
-    return VGroup(text_at(left,.26,.30,.40,.06,size="body"),text_at(right,.73,.30,.40,.06,size="body"))
+    return VGroup(text_at(left,.26,.285,.40,.045,size="caption"),text_at(right,.73,.285,.40,.045,size="caption"))
 
 
 @lru_cache(maxsize=256)
@@ -183,13 +181,13 @@ def zeta_input_output():
 
 def map_planes(kind):
     if kind=="square":
-        return (Plane((.26,.55),(-2.2,2.2),(-2.2,2.2),xticks=(-2,-1,1,2),yticks=(-2,-1,1,2)),
-                Plane((.73,.55),(-4.5,4.5),(-4.5,4.5),xticks=(-4,-2,2,4),yticks=(-4,-2,2,4)))
-    return (Plane((.26,.55),(-2.5,3.2),(-2.2,2.2),xticks=(-2,-1,1,2,3),yticks=(-2,-1,1,2)),
-            Plane((.73,.55),(-1.,5.5),(-2.8,2.8),xticks=(1,2,3,4,5),yticks=(-2,-1,1,2)))
+        return (Plane((.26,.585),(-2.2,2.2),(-2.2,2.2),height=4.25,xticks=(-2,-1,1,2),yticks=(-2,-1,1,2)),
+                Plane((.73,.585),(-4.5,4.5),(-4.5,4.5),height=4.25,xticks=(-4,-2,2,4),yticks=(-4,-2,2,4)))
+    return (Plane((.26,.585),(-2.5,3.5),(-3.,3.),width=5.5,height=4.25,xticks=(-2,-1,1,2,3),yticks=(-3,-2,-1,1,2,3)),
+            Plane((.73,.585),(-1.,5.5),(-3.,3.),width=5.6,height=4.25,xticks=(1,2,3,4,5),yticks=(-3,-2,-1,1,2,3)))
 
 
-def split_visible(z,w,q,pole_radius=0.):
+def visible_indices(z,w,q,pole_radius=0.):
     """Split sampled paths at pole exclusions and off-screen output runs.
 
     No bridge is drawn across the singularity or a clipped region.
@@ -205,17 +203,21 @@ def split_visible(z,w,q,pole_radius=0.):
             u=np.clip(((1-old)*delta.conjugate()).real/abs(delta)**2,0.,1.) if delta else 0.
             if abs(old+u*delta-1)<=pole_radius:
                 if len(run)>1:
-                    pieces.append(w[run])
+                    pieces.append(np.asarray(run,dtype=int))
                 run=[]
         if valid:
             run.append(i)
         else:
             if len(run)>1:
-                pieces.append(w[run])
+                pieces.append(np.asarray(run,dtype=int))
             run=[]
     if len(run)>1:
-        pieces.append(w[run])
+        pieces.append(np.asarray(run,dtype=int))
     return pieces
+
+
+def split_visible(z,w,q,pole_radius=0.):
+    return [np.asarray(w)[indices] for indices in visible_indices(z,w,q,pole_radius)]
 
 
 @lru_cache(maxsize=3)
@@ -228,13 +230,15 @@ def map_data(kind):
     if kind not in ("partial","continued"):
         raise ValueError("Unknown map type")
     if kind=="partial":
-        horizontal=[np.linspace(1.25,3.,61)+1j*y for y in (-2.,-1.,-.5,0.,.5,1.,2.)]
-        vertical=[x+1j*np.linspace(-2.,2.,65) for x in (1.25,1.75,2.25,2.75)]
+        # The dashed line at 1 is the domain boundary, not a series
+        # evaluation. Uniform half-unit spacing extends to the viewport.
+        horizontal=[np.linspace(1.001,3.5,161)+1j*y for y in np.arange(-3,3.01,.5)]
+        vertical=[x+1j*np.linspace(-3.,3.,241) for x in np.arange(1.5,3.51,.5)]
     else:
         # Keep the original right-half-plane paths and extend horizontally
         # on the other side. Do not join across the pole.
-        horizontal=[np.linspace(-2.5,1.25,81)+1j*y for y in (-2.,-1.,-.5,0.,.5,1.,2.)]
-        vertical=[x+1j*np.linspace(-2.,2.,65) for x in (-2.,-1.,0.,.5,1.)]
+        horizontal=[np.linspace(-2.5,1.001,181)+1j*y for y in np.arange(-3,3.01,.5)]
+        vertical=[x+1j*np.linspace(-3.,3.,241) for x in np.arange(-2.5,1.01,.5)]
     result=[]
     for i,z in enumerate(horizontal+vertical):
         w=np.asarray([complex(np.nan,np.nan) if abs(a-1)<=.17 else zeta_value(complex(a)) for a in z])
@@ -256,13 +260,27 @@ def map_groups(kind):
     return p,q,inputs,outputs
 
 
+def mapping_pairs(kind,p,q):
+    """Corresponding visible source fragments and computed output paths.
+
+    The same sampled parameter indices define both endpoints of the
+    animation. Interpolation depicts transport, not intermediate zeta values.
+    """
+    th=load_theme();pairs=[]
+    for z,w,horizontal in map_data(kind):
+        color=th["zeros_imaginary"] if horizontal else th["analytic_trend_real"]
+        for ix in visible_indices(z,w,q,0 if kind=="square" else .17):
+            pairs.append((p.trace(z[ix],color,1.9),q.trace(w[ix],color,2.1),horizontal))
+    return pairs
+
+
 def zeta_map(continued=False):
     p,q,inputs,outputs=map_groups("partial")
     if continued:
         _,_,more_inputs,more_outputs=map_groups("continued")
         inputs.add(*more_inputs);outputs.add(*more_outputs)
     th=load_theme()
-    boundary=DashedLine(p.project(1-2.2j),p.project(1+2.2j),color=th["prime_arithmetic"],stroke_width=1.6)
+    boundary=DashedLine(p.project(1+1j*p.ylim[0]),p.project(1+1j*p.ylim[1]),color=th["prime_arithmetic"],stroke_width=1.6)
     pole=Circle(radius=.085,color=th["prime_arithmetic"],stroke_width=2,
                 fill_color=th["background"],fill_opacity=1).move_to(p.project(1)).set_z_index(4)
     if continued:
@@ -270,7 +288,7 @@ def zeta_map(continued=False):
         note=caption("Computed continuation; pole excluded. Off-screen output segments are clipped.")
     else:
         names=panel_names("Inputs to the right of 1","Output zeta(s)")
-        note=caption("Same colors identify input grid lines and their computed images.")
+        note=caption("Grid approaches Re(s)=1 from the right; pole excluded. Outputs clipped to view.")
     return Anchor("continued_zeta_map" if continued else "partial_zeta_map",
         {"title":heading("Beyond the original series" if continued else "A grid transformed by zeta"),
          "formula":eq_at(r"s\mapsto\zeta(s)",.5,.21,.85,.10),
@@ -280,11 +298,13 @@ def zeta_map(continued=False):
 def zero_overview(arrays,*,pair_only=False):
     """The y-axis is compressed relative to x: explicitly disclose this."""
     th=load_theme()
-    p=Plane((.50 if not pair_only else .30,.55),(-.25,1.25),(-28,28),
-            width=5.0 if not pair_only else 4.2,height=3.35,xticks=(0,.5,1),yticks=(-20,-10,10,20),compressed=True)
+    p=Plane((.50 if not pair_only else .30,.57),(-.25,1.25),(-28,28),
+            width=8.2 if not pair_only else 4.2,height=4.65 if not pair_only else 4.0,
+            xticks=(0,.5,1),yticks=(-20,-10,10,20),compressed=True)
     lo=p.project(0-28j);hi=p.project(1+28j)
     strip=Rectangle(width=hi[0]-lo[0],height=hi[1]-lo[1],fill_color=th["analytic_trend_real"],
-                    fill_opacity=.12,stroke_opacity=0).move_to((lo+hi)/2)
+                    fill_opacity=.12,stroke_opacity=0).move_to((lo+hi)/2).set_z_index(-1)
+    p.real_axis.add(label("0",size="caption",role="muted").next_to(p.project(0),DOWN,buff=.13))
     edges=VGroup(*[Line(p.project(x-28j),p.project(x+28j),color=th["axes"],stroke_width=2) for x in (0,1)])
     line=DashedLine(p.project(.5-28j),p.project(.5+28j),color=th["prime_arithmetic"],stroke_width=2.4)
     zeros=np.asarray(arrays["zeros"],dtype=complex)[:1 if pair_only else 3]
@@ -302,7 +322,7 @@ def critical_line_and_pair(arrays):
     bound=max(1.,float(np.max(np.abs(w)))*1.12)
     xmax=float(x[-1])
     ax=plot_axes(x_range=[0,xmax,xmax/3],y_range=[-bound,bound,bound],
-                 x_length=4.7,y_length=2.6).move_to(normalized_point(.75,.55))
+                 x_length=4.7,y_length=3.8).move_to(normalized_point(.75,.57))
     from chapter_one_layout import graph
     wave=graph(ax,x,w,th["zeros_imaginary"],2.7)
     return Anchor("critical_line_and_pair",{"title":heading("Why should zeros know about primes?"),
