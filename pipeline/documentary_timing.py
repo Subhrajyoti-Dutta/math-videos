@@ -38,7 +38,7 @@ EXTRA = {
 }
 
 
-def schedule_for(name, beats, sample, fps):
+def schedule_for(name, beats, sample, fps, *, specification=None, extra_cues=None):
     """Use provider word onsets and decoded PCM duration, never old scene times.
 
     Return a separate sample timeline. Holds use the actual available gap and
@@ -46,7 +46,8 @@ def schedule_for(name, beats, sample, fps):
     """
     if fps not in (30,60):
         raise ValueError("Documentary prototype uses 30/60fps")
-    ids=PROTOTYPES[name]["beats"]
+    ids=(PROTOTYPES[name] if specification is None else specification)["beats"]
+    extra=EXTRA if extra_cues is None else extra_cues
     if tuple(sample["beats"]) != ids:
         raise ValueError("Wrong audition sample")
     result=sample["planned"]
@@ -91,7 +92,7 @@ def schedule_for(name, beats, sample, fps):
             add(f"{bid}:hold:{i}:end",end,"End of observation")
             holds.append({"beat":bid,"shot":i,"requested_seconds":shot["hold_after_seconds"],
                           "metadata_gap_seconds":end-begin})
-        for key,phrase in EXTRA[bid].items():
+        for key,phrase in extra.get(bid,{}).items():
             add(f"{bid}:extra:{key}",onset(phrase),phrase)
     if len({e.id for e in events})!=len(events):
         raise ValueError("Duplicate cue ID")

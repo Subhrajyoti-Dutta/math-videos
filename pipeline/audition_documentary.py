@@ -46,7 +46,7 @@ CONCEPT_ENDINGS = {
 }
 
 
-def groups_for(beats, minimum_boundary_gap=PAUSE_POLICY["beat_seconds"]):
+def groups_for(beats, minimum_boundary_gap=PAUSE_POLICY["beat_seconds"], *, concept_endings=CONCEPT_ENDINGS):
     """Split at complete paragraph/selected concept endings and authored holds.
 
     Return the full visual-gap targets; balanced listening targets are derived
@@ -67,7 +67,7 @@ def groups_for(beats, minimum_boundary_gap=PAUSE_POLICY["beat_seconds"]):
                 end -= 1
             target = PAUSE_POLICY["question_seconds"] if text[end-1] == "?" else PAUSE_POLICY["paragraph_seconds"]
             add_cut(end,target,"Allow the previous thought to settle","paragraph")
-        for phrase in CONCEPT_ENDINGS.get(beat["id"], ()):
+        for phrase in concept_endings.get(beat["id"], ()):
             if text.count(phrase) != 1:
                 raise ValueError(f"Missing/ambiguous concept ending: {beat['id']}")
             end = text.index(phrase)+len(phrase)

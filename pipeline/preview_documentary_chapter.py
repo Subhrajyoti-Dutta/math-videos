@@ -1,0 +1,140 @@
+"""First connected documentary chapter, preserving the approved opening audio."""
+import argparse
+import asyncio
+import json
+from pathlib import Path
+import tempfile
+import threading
+import subprocess
+import numpy as np
+
+from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.documentary_chapter import SCENES,CHAPTER_CUES
+from pipeline.documentary_timing import schedule_for,encode_schedule
+from pipeline.generate_documentary_chapter import generate,latest,validate_bundle
+from pipeline.preview_documentary import padded_voice
+from pipeline.audition_documentary import file_hash
+from pipeline.preview_compact import render_one,boundary,concat_clips,mux
+from pipeline.render_profiles import load_profile,add_profile_arguments
+from pipeline.render_batch import execute_jobs
+from pipeline.render import output_lock,positive_int
+from pipeline.math_data import prepare
+from pipeline.motion_review import contact_sheet
+from pipeline.audition_music import LIBRARY,CACHE,write_pcm
+from pipeline.compact_music_bed import build_bed
+from shared.narration.cache import SAMPLE_RATE,write_json,assemble
+from shared.narration.pacing import mix_music
+from shared.narration.music import load_music_settings
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video_id")
+    parser.add_argument("--workers",type=int)
+    parser.add_argument("--audio-only",action="store_true",help="Prepare and validate Chapter 1 narration only")
+    parser.add_argument("--reuse-audio",action="store_true",help="Use existing validated Chapter 1 audio without synthesis")
+    parser.add_argument("--voice-only",action="store_true",help="Skip music placement")
+    add_profile_arguments(parser)
+    args=parser.parse_args()
+    root=project_dir(args.video_id)
+    bundle=latest(root) if args.reuse_audio else asyncio.run(generate(root))
+    audio,beats=validate_bundle(root,bundle)
+    if args.audio_only:
+        print(f"Chapter 1 voice playlist: {bundle/'review.m3u'}")
+        return
+    profile=load_profile(True,args.resolution,args.fps)
+    if profile.renderer!="cairo" or profile.fps not in (30,60):
+        raise ValueError("Documentary chapter requires Cairo at 30/60fps")
+    rendering=read_yaml(ROOT/"config/rendering.yaml")
+    workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
+    threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
+    _,math_manifest,_=prepare(root)
+    parent=root/"previews/documentary_ch01"
+    parent.mkdir(parents=True,exist_ok=True)
+    out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+    plans={};holds={}
+    for name,spec in SCENES.items():
+        plans[name],holds[name]=schedule_for(name,beats,audio["samples"][name],profile.fps,
+                                            specification=spec,extra_cues=CHAPTER_CUES)
+        print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
+    plan_path=out/"documentary_plan.json"
+    write_json(plan_path,{"edition":"documentary","chapter":"ch01","identity":audio["audition_identity"],
+                          "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
+    cancel=threading.Event()
+    def job(name):
+        filename="prototypes.py" if name=="opening" else "chapter_one.py"
+        source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
+        return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
+                          plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
+    print(f"Chapter review folder: {out}",flush=True)
+    results=execute_jobs(list(SCENES),workers,job,cancel_event=cancel,fail_fast=True)
+    write_json(out/"render_results.json",results)
+    if not all(r["ok"] for r in results):
+        raise ValueError(f"Chapter render failed; see {out/'render_results.json'}; reuse audio on retry")
+    clips=[Path(r["video"]) for r in results]
+    boundaries={}
+    for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
+        pair=out/f"boundary_{a}_{b}";pair.mkdir()
+        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair)
+    total=sum(p.frames for p in plans.values())
+    silent=concat_clips(clips,out,profile,total)
+    voices=[];groups=[];cursor=0
+    for name,spec in SCENES.items():
+        sample=audio["samples"][name]
+        voice=padded_voice(bundle/sample["file"],out/name/"voice.wav",plans[name])
+        voices.append(voice)
+        for g in sample["planned"]["groups"]:
+            groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
+        cursor+=len(voice)
+    voice=np.concatenate(voices)
+    if len(voice)*profile.fps!=total*SAMPLE_RATE:
+        raise ValueError("Chapter PCM/frame mismatch")
+    # Copy original padded PCM chunks, not a rescaled float conversion.
+    if assemble([(out/name/"voice.wav",0) for name in SCENES],out/"voice.wav")!=len(voice):
+        raise ValueError("Raw voice assembly mismatch")
+    mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
+    music_info=None
+    review=out/"01_voice_only.mp4"
+    if not args.voice_only:
+        lib=json.loads(LIBRARY.read_text())
+        order=("cylinder_01","cylinder_02","cylinder_05","cylinder_09","cylinder_03")
+        tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in order]
+        CACHE.mkdir(parents=True,exist_ok=True)
+        with output_lock(CACHE):
+            music,placements=build_bed(tracks,len(voice),4.0)
+        mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=len(voices[0]))
+        write_pcm(out/"mix.wav",mixed)
+        mux(silent,out/"mix.wav",out/"02_with_music.mp4")
+        review=out/"02_with_music.mp4"
+        music_info={"placements":placements,"mix":mix,"artist":lib["artist"],
+                    "artist_source":lib["artist_source"],"license":lib["license"],
+                    "license_url":lib["license_url"],"changes":"Edited excerpts, fades, crossfades and gain"}
+    motion=[]
+    for r in results:
+        name=r["scene"]
+        folder=out/name
+        for check in r["layout"]["checks"]:
+            frame=min(plans[name].frames-1,check["frame"])
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}",
+                            "-i",r["video"],"-frames:v","1",str(folder/f"layout_{check['name']}.png")],check=True)
+        motion.extend(dict(scene=name,**contact_sheet(r["video"],folder,name,w,profile,plans[name].frames))
+                      for w in r["layout"]["motion_checks"])
+    added=(total-plans["opening"].frames)/profile.fps
+    report={"edition":"documentary","chapter":"ch01","status":"rendered_candidate",
+            "audition_identity":audio["audition_identity"],"source_audio_folder":bundle.name,
+            "source_audio_report_sha256":file_hash(bundle/"report.json"),"math_key":math_manifest["key"],
+            "profile":profile.tag,"frames":total,"audio_samples":len(voice),
+            "seconds":total/profile.fps,"additional_seconds":added,
+            "boundaries":boundaries,"holds":holds,"scenes":results,"motion_reviews":motion,
+            "music":music_info,"review_video":review.name,"review_sha256":file_hash(review),
+            "limitations":"Chapter 1 only. Opening source PCM unchanged; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
+    write_json(out/"report.json",report)
+    write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
+    print(f"Chapter 1 PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")
+    print(f"Watch: {review}")
+    print(f"Report: {out/'report.json'}")
+    print(report["limitations"])
+
+
+if __name__=="__main__":
+    main()

@@ -10,6 +10,8 @@ from shared.core.documentary_scene import DocumentaryPrototype
 from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import label,math_label,plot_axes,tile
 from shared.mathematics.number_theory import primes_up_to
+from shared.core.anchors import install_anchor,record_anchor
+from chapter_one_layout import integer_strip
 
 
 def text_at(text,x,y,w=.86,h=.075,*,role="text",size="body"):
@@ -127,15 +129,14 @@ class DocumentaryOpening(DocumentaryPrototype):
         self.check_layout(c,"title",title=title,date=date,plot=VGroup(small,step,curve,pointer,marker),
                           exact=exact,approximation=finite)
         self.shot(c,"d01",5)
-        primes=set(primes_up_to(30))
-        numbers=VGroup(*[tile(n,role="prime_arithmetic" if n in primes else "muted",
-                               width=.70,height=.70).move_to(normalized_point(.15+(i%10)*.078,.34+(i//10)*.16))
-                         for i,n in enumerate(range(1,31))])
-        new_heading=text_at("The integers",.5,.14,.8,.085,size="title")
+        settled=integer_strip()
+        numbers=settled.objects["numbers"]
+        new_heading=settled.objects["title"]
         self.move(c,2.0,*[FadeOut(o) for o in (small,step,curve,marker,pointer,exact,finite,title,date)],
                   FadeIn(new_heading),LaggedStart(*[FadeIn(m) for m in numbers],lag_ratio=.035),
                   window="return_to_integers")
         self.check_layout(c,"integer_strip",title=new_heading,integers=numbers)
+        record_anchor(self,install_anchor(self,settled),"exit")
 
 
 class Powers:
