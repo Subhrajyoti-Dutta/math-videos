@@ -17,6 +17,7 @@ from shared.narration.cache import SAMPLE_RATE, cached_segment, write_json
 from shared.narration.edge_provider import synthesize
 from shared.narration.script_parser import parse_script
 from shared.narration.pacing import build_version, mix_music, pause_plan
+from shared.narration.music import load_music_settings
 
 
 def resolve_voice(root, config, override=None):
@@ -98,7 +99,7 @@ async def generate_preview(root, config, settings, provider_version, *, voice=No
                 "comparison":plain,"paced":paced,"editorial_pause_plan":editorial,"music":None}
         playlist=["01_comparison.wav","02_paced.wav"]
         if music is not None:
-            report["music"]=add_music(folder,folder/"02_paced.wav",Path(music),rights,paced,config["music"])
+            report["music"]=add_music(folder,folder/"02_paced.wav",Path(music),rights,paced,load_music_settings())
             playlist.append(report["music"]["file"])
         write_json(folder/"report.json",report)
         (folder/"playlist.m3u").write_text("#EXTM3U\n"+"\n".join(playlist)+"\n")

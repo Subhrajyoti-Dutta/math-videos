@@ -29,6 +29,7 @@ from pipeline.generate_paced_narration import latest,validate_bundle
 from pipeline.align_compact import build
 from pipeline.audition_music import LIBRARY,CACHE,acquire,excerpt,decode_track,write_pcm
 from shared.narration.pacing import mix_music
+from shared.narration.music import load_music_settings
 from shared.narration.cache import SAMPLE_RATE,write_json
 
 
@@ -155,7 +156,7 @@ def main():
     silent=concat_clips(clips,out,profile,total)
     voices=[];groups=[];cursor=0
     for s in board["scenes"][:2]:
-        voice,gs=excerpt(bundle/"narration_full.wav",s)
+        voice,gs=excerpt(bundle/"narration_full.wav",s,word_groups=data["groups"])
         voices.append(voice)
         for g in gs:
             groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
@@ -170,7 +171,7 @@ def main():
         music_path,rights=acquire(track)
     print("Mixing continuous music and exact narration samples...",flush=True)
     music=decode_track(music_path,len(voice))
-    mixed,mix=mix_music(voice,music,groups,read_yaml(ROOT/"config/pacing.yaml")["music"])
+    mixed,mix=mix_music(voice,music,groups,load_music_settings())
     write_pcm(out/"voice.wav",voice)
     write_pcm(out/"mix.wav",mixed)
     mux(silent,out/"voice.wav",out/"01_voice_only.mp4")

@@ -18,6 +18,7 @@ from pipeline.align_compact import build
 from pipeline.render import output_lock
 from shared.narration.cache import SAMPLE_RATE,write_json
 from shared.narration.pacing import mix_music
+from shared.narration.music import load_music_settings
 
 LIBRARY=ROOT/"config/music_library.json"
 CACHE=ROOT/".cache/music/cylinders"
@@ -74,7 +75,7 @@ def acquire(track,cache=CACHE):
                        archive_checksum_verified=bool(track["sha1"]))
 
 
-def excerpt(source,scene):
+def excerpt(source,scene,*,word_groups=None):
     # Exactly the aligned scene PCM, followed by its scheduled silent padding.
     a,b=scene["audio_start_frame"],scene["audio_end_frame"]
     with wave.open(str(source),"rb") as f:
@@ -87,6 +88,10 @@ def excerpt(source,scene):
     voice=np.frombuffer(payload+b"\0\0"*scene["pad_samples"],dtype="<i2").astype(np.float64)/32768.
     offset=scene["video_start"]
     groups=[{"words":[{"start":g["speech_start"]-offset,"duration":g["speech_end"]-g["speech_start"]}]} for g in scene["editorial_groups"]]
+    if word_groups is not None:
+        groups=[{"words":[dict(w,start=w["start"]-a/SAMPLE_RATE) for w in g["words"]] for g in word_groups if g["scene_id"]==scene["id"]]
+        if not groups:
+            raise ValueError("Missing measured scene word boundaries")
     return voice,groups
 
 
@@ -129,13 +134,13 @@ def main():
         data,digest(folder/"timestamps.json"))
     parent=root/"audio/music_auditions"
     parent.mkdir(parents=True,exist_ok=True)
-    settings=read_yaml(ROOT/"config/pacing.yaml")["music"]
+    settings=load_music_settings()
     with output_lock(parent):
         out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
         entries=[];playlist=[]
         for scene_id in ("s01","s29"):
             scene=next(s for s in board["scenes"] if s["id"]==scene_id)
-            voice,groups=excerpt(folder/"narration_full.wav",scene)
+            voice,groups=excerpt(folder/"narration_full.wav",scene,word_groups=data["groups"])
             baseline=f"{scene_id}_00_voice_only.wav"
             write_pcm(out/baseline,voice)
             playlist.append(baseline)

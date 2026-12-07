@@ -123,22 +123,28 @@ def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE):
     if min(vrms,mrms)<1e-8:
         raise ValueError("Silent narration or music")
     low=10**(settings["speech_relative_db"]/20)
-    high=10**(settings["pause_relative_db"]/20)
+    high=low*settings["pause_gain_multiplier"] if "pause_gain_multiplier" in settings else 10**(settings["pause_relative_db"]/20)
     if not 0<low<=high<1:
         raise ValueError("Music levels must be below speech and duck during speech")
-    # Smooth control at 100 Hz, with anticipation before the next thought group.
-    hop=max(1,rate//100)
-    grid=np.arange(0,len(voice),hop)
-    attack=max(1,round(settings["attack_seconds"]*rate))
-    release=max(1,round(settings["release_seconds"]*rate))
-    targets=np.array([low if speaking[i:min(len(voice),i+hop+attack)].any() else high for i in grid])
-    gains=np.empty_like(targets)
-    value=low
-    for i,target in enumerate(targets):
-        tau=attack if target<value else release
-        value=target+(value-target)*math.exp(-hop/tau)
-        gains[i]=value
-    envelope=np.interp(np.arange(len(voice)),grid,gains)*vrms/mrms
+    lifted=[]
+    if "pause_gain_multiplier" in settings:
+        from shared.narration.music import pause_envelope
+        gain,lifted=pause_envelope(len(voice),groups,settings,rate)
+        envelope=gain*low*vrms/mrms
+    else:
+        # Smooth control at 100 Hz, with anticipation before the next thought group.
+        hop=max(1,rate//100)
+        grid=np.arange(0,len(voice),hop)
+        attack=max(1,round(settings["attack_seconds"]*rate))
+        release=max(1,round(settings["release_seconds"]*rate))
+        targets=np.array([low if speaking[i:min(len(voice),i+hop+attack)].any() else high for i in grid])
+        gains=np.empty_like(targets)
+        value=low
+        for i,target in enumerate(targets):
+            tau=attack if target<value else release
+            value=target+(value-target)*math.exp(-hop/tau)
+            gains[i]=value
+        envelope=np.interp(np.arange(len(voice)),grid,gains)*vrms/mrms
     fade=max(1,round(settings["fade_seconds"]*rate))
     ramp=np.minimum(1,np.minimum(np.arange(len(voice))/fade,np.arange(len(voice)-1,-1,-1)/fade))
     stereo=voice[:,None]+music*(envelope*ramp)[:,None]
@@ -149,4 +155,7 @@ def mix_music(voice, music, groups, settings, rate=SAMPLE_RATE):
     scale=min(1.,limit/max(peak,1e-12))
     return stereo*scale, {"voice_rms":vrms,"music_rms_before_gain":mrms,"peak_gain":scale,
                           "speech_relative_db":settings["speech_relative_db"],
-                          "pause_relative_db":settings["pause_relative_db"]}
+                          "pause_relative_db":20*math.log10(high),
+                          "pause_gain_multiplier":high/low,
+                          "music_policy_revision":settings.get("revision",1),
+                          "lifted_intervals":lifted}

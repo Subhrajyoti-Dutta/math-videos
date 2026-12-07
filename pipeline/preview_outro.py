@@ -26,6 +26,7 @@ from shared.branding.outro_design import FOLDER,settings,guide_svg
 from shared.narration.cache import SAMPLE_RATE,cached_segment,frame_count,validate_words,write_json
 from shared.narration.edge_provider import synthesize
 from shared.narration.pacing import mix_music
+from shared.narration.music import load_music_settings
 
 PARENT=ROOT/".cache/outro"
 
@@ -98,7 +99,7 @@ async def generate(root,profile):
         clip=render_visual(out,profile,cfg)
         write_pcm(out/"voice_only.wav",voice)
         music=decode_track(music_path,len(voice))
-        mixed,metrics=mix_music(voice,music,[group],read_yaml(ROOT/"config/pacing.yaml")["music"])
+        mixed,metrics=mix_music(voice,music,[group],load_music_settings())
         write_pcm(out/"music_mix.wav",mixed)
         mux(clip,out/"voice_only.wav",out/"01_voice_only.mp4")
         mux(clip,out/"music_mix.wav",out/"02_with_music.mp4")
