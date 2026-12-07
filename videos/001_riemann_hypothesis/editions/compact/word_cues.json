@@ -1,0 +1,570 @@
+{
+  "schema": 1,
+  "editorial_revision": 6,
+  "cues": [
+    {
+      "scene_id": "s01",
+      "group": 1,
+      "phrase": "smooth curve",
+      "event": "Introduce baseline"
+    },
+    {
+      "scene_id": "s01",
+      "group": 2,
+      "phrase": "primes and their powers",
+      "event": "Distinguish exact jumps"
+    },
+    {
+      "scene_id": "s01",
+      "group": 2,
+      "phrase": "thirteen",
+      "event": "Highlight thirteen"
+    },
+    {
+      "scene_id": "s01",
+      "group": 3,
+      "phrase": "Riemann Hypothesis",
+      "event": "Introduce title"
+    },
+    {
+      "scene_id": "s02",
+      "group": 1,
+      "phrase": "square spiral",
+      "event": "Begin spiral"
+    },
+    {
+      "scene_id": "s02",
+      "group": 2,
+      "phrase": "Ulam spiral",
+      "event": "Name spiral"
+    },
+    {
+      "scene_id": "s03",
+      "group": 1,
+      "phrase": "four times fifteen",
+      "event": "First factor branch"
+    },
+    {
+      "scene_id": "s03",
+      "group": 1,
+      "phrase": "six times ten",
+      "event": "Second factor branch"
+    },
+    {
+      "scene_id": "s03",
+      "group": 2,
+      "phrase": "unique prime factorisation",
+      "event": "State uniqueness"
+    },
+    {
+      "scene_id": "s04",
+      "group": 1,
+      "phrase": "add one",
+      "event": "Add one without revealing remainder"
+    },
+    {
+      "scene_id": "s04",
+      "group": 2,
+      "phrase": "prime divisor outside our list",
+      "event": "Reveal missing divisor"
+    },
+    {
+      "scene_id": "s05",
+      "group": 1,
+      "phrase": "Six factorial",
+      "event": "Construct factorial"
+    },
+    {
+      "scene_id": "s05",
+      "group": 1,
+      "phrase": "Add two through six",
+      "event": "Place offsets"
+    },
+    {
+      "scene_id": "s06",
+      "group": 2,
+      "phrase": "pi of x",
+      "event": "Name staircase"
+    },
+    {
+      "scene_id": "s06",
+      "group": 2,
+      "phrase": "At ten",
+      "event": "Count at ten"
+    },
+    {
+      "scene_id": "s06",
+      "group": 2,
+      "phrase": "at a hundred",
+      "event": "Zoom to hundred"
+    },
+    {
+      "scene_id": "s06",
+      "group": 2,
+      "phrase": "at a thousand",
+      "event": "Zoom to thousand"
+    },
+    {
+      "scene_id": "s06",
+      "group": 2,
+      "phrase": "Zoom out to a million",
+      "event": "Zoom to million"
+    },
+    {
+      "scene_id": "s07",
+      "group": 1,
+      "phrase": "prime number theorem",
+      "event": "Reveal ratio"
+    },
+    {
+      "scene_id": "s07",
+      "group": 2,
+      "phrase": "little slices of area",
+      "event": "Build integral"
+    },
+    {
+      "scene_id": "s07",
+      "group": 2,
+      "phrase": "logarithmic integral",
+      "event": "Name estimate"
+    },
+    {
+      "scene_id": "s08",
+      "group": 1,
+      "phrase": "Subtract the smooth estimate",
+      "event": "Build residual"
+    },
+    {
+      "scene_id": "s09",
+      "group": 2,
+      "phrase": "Group one third",
+      "event": "Group dyadic blocks"
+    },
+    {
+      "scene_id": "s10",
+      "group": 1,
+      "phrase": "Basel problem",
+      "event": "Introduce identity"
+    },
+    {
+      "scene_id": "s10",
+      "group": 1,
+      "phrase": "Vary the exponent",
+      "event": "Generalize zeta"
+    },
+    {
+      "scene_id": "s11",
+      "group": 1,
+      "phrase": "Multiply the row by its ratio",
+      "event": "Align shifted copy"
+    },
+    {
+      "scene_id": "s11",
+      "group": 2,
+      "phrase": "magnitude less than one",
+      "event": "Display condition"
+    },
+    {
+      "scene_id": "s12",
+      "group": 1,
+      "phrase": "twelve to negative s",
+      "event": "Set target without answer"
+    },
+    {
+      "scene_id": "s12",
+      "group": 2,
+      "phrase": "Now try thirty",
+      "event": "Reset rows"
+    },
+    {
+      "scene_id": "s12",
+      "group": 3,
+      "phrase": "factor trees for sixty",
+      "event": "Recall matching leaves"
+    },
+    {
+      "scene_id": "s13",
+      "group": 1,
+      "phrase": "product over primes",
+      "event": "Reveal product"
+    },
+    {
+      "scene_id": "s13",
+      "group": 2,
+      "phrase": "real part of s greater than one",
+      "event": "Show domain"
+    },
+    {
+      "scene_id": "s14",
+      "group": 1,
+      "phrase": "complex plane",
+      "event": "Grow plane"
+    },
+    {
+      "scene_id": "s15",
+      "group": 1,
+      "phrase": "Multiplying one by i",
+      "event": "First quarter turn"
+    },
+    {
+      "scene_id": "s15",
+      "group": 2,
+      "phrase": "polar coordinates",
+      "event": "Name polar coordinates"
+    },
+    {
+      "scene_id": "s16",
+      "group": 2,
+      "phrase": "Euler's formula",
+      "event": "Name equation after traces"
+    },
+    {
+      "scene_id": "s17",
+      "group": 1,
+      "phrase": "n to negative sigma",
+      "event": "Identify magnitude"
+    },
+    {
+      "scene_id": "s17",
+      "group": 1,
+      "phrase": "e to negative i t log n",
+      "event": "Identify phase"
+    },
+    {
+      "scene_id": "s17",
+      "group": 2,
+      "phrase": "length a quarter",
+      "event": "Fix vector length"
+    },
+    {
+      "scene_id": "s17",
+      "group": 3,
+      "phrase": "Return t to zero",
+      "event": "Reset vectors"
+    },
+    {
+      "scene_id": "s18",
+      "group": 1,
+      "phrase": "head to tail",
+      "event": "Add arrows"
+    },
+    {
+      "scene_id": "s18",
+      "group": 2,
+      "phrase": "mapped to the origin",
+      "event": "Define zero"
+    },
+    {
+      "scene_id": "s19",
+      "group": 1,
+      "phrase": "inside the unit disk",
+      "event": "Show shared domain"
+    },
+    {
+      "scene_id": "s19",
+      "group": 1,
+      "phrase": "At z equals two",
+      "event": "Set comparison"
+    },
+    {
+      "scene_id": "s19",
+      "group": 2,
+      "phrase": "identity theorem",
+      "event": "State uniqueness"
+    },
+    {
+      "scene_id": "s20",
+      "group": 1,
+      "phrase": "Pairing terms",
+      "event": "Pair terms"
+    },
+    {
+      "scene_id": "s20",
+      "group": 1,
+      "phrase": "eta function",
+      "event": "Reveal eta identity"
+    },
+    {
+      "scene_id": "s20",
+      "group": 1,
+      "phrase": "simple pole at one",
+      "event": "Mark pole"
+    },
+    {
+      "scene_id": "s21",
+      "group": 1,
+      "phrase": "line one half",
+      "event": "Show reflection axis"
+    },
+    {
+      "scene_id": "s22",
+      "group": 1,
+      "phrase": "negative even integers",
+      "event": "Mark trivial zeros"
+    },
+    {
+      "scene_id": "s23",
+      "group": 1,
+      "phrase": "first three",
+      "event": "Prepare zero markers"
+    },
+    {
+      "scene_id": "s23",
+      "group": 2,
+      "phrase": "critical line",
+      "event": "Show line after alignment"
+    },
+    {
+      "scene_id": "s23",
+      "group": 2,
+      "phrase": "every nontrivial zero",
+      "event": "State hypothesis"
+    },
+    {
+      "scene_id": "s24",
+      "group": 1,
+      "phrase": "What about six",
+      "event": "Leave six unanswered"
+    },
+    {
+      "scene_id": "s24",
+      "group": 2,
+      "phrase": "von Mangoldt weights",
+      "event": "Name weighting"
+    },
+    {
+      "scene_id": "s24",
+      "group": 2,
+      "phrase": "Chebyshev's psi function",
+      "event": "Name count"
+    },
+    {
+      "scene_id": "s25",
+      "group": 1,
+      "phrase": "Differentiate and change the sign",
+      "event": "Build negative log derivative"
+    },
+    {
+      "scene_id": "s25",
+      "group": 1,
+      "phrase": "Expand it geometrically",
+      "event": "Prepare expansion"
+    },
+    {
+      "scene_id": "s25",
+      "group": 2,
+      "phrase": "singularities at its zeros",
+      "event": "Connect quotient to zeros"
+    },
+    {
+      "scene_id": "s26",
+      "group": 1,
+      "phrase": "equality gets half weight",
+      "event": "Show half-weight filter"
+    },
+    {
+      "scene_id": "s26",
+      "group": 2,
+      "phrase": "move it left",
+      "event": "Prepare contour sweep"
+    },
+    {
+      "scene_id": "s27",
+      "group": 1,
+      "phrase": "Start with x",
+      "event": "Introduce leading trend"
+    },
+    {
+      "scene_id": "s27",
+      "group": 1,
+      "phrase": "divided by rho",
+      "event": "Build zero contribution"
+    },
+    {
+      "scene_id": "s27",
+      "group": 1,
+      "phrase": "two remaining terms",
+      "event": "Show smaller corrections"
+    },
+    {
+      "scene_id": "s27",
+      "group": 2,
+      "phrase": "half weight at equality",
+      "event": "Recall filter"
+    },
+    {
+      "scene_id": "s28",
+      "group": 1,
+      "phrase": "conjugate below",
+      "event": "Pair conjugates"
+    },
+    {
+      "scene_id": "s28",
+      "group": 2,
+      "phrase": "Gamma controls frequency",
+      "event": "Connect frequency"
+    },
+    {
+      "scene_id": "s28",
+      "group": 2,
+      "phrase": "beta controls growth",
+      "event": "Show envelope"
+    },
+    {
+      "scene_id": "s29",
+      "group": 1,
+      "phrase": "Add one conjugate pair",
+      "event": "Prepare first pair"
+    },
+    {
+      "scene_id": "s29",
+      "group": 2,
+      "phrase": "Try five pairs",
+      "event": "Prepare five-pair reconstruction"
+    },
+    {
+      "scene_id": "s29",
+      "group": 4,
+      "phrase": "possible overshoot",
+      "event": "Highlight discrepancy"
+    },
+    {
+      "scene_id": "s29",
+      "group": 5,
+      "phrase": "midpoint convention",
+      "event": "State limiting identity"
+    },
+    {
+      "scene_id": "s30",
+      "group": 1,
+      "phrase": "purely hypothetically",
+      "event": "Mark hypothetical example"
+    },
+    {
+      "scene_id": "s30",
+      "group": 2,
+      "phrase": "absolute prime-count error",
+      "event": "Show qualified bound"
+    },
+    {
+      "scene_id": "s31",
+      "group": 1,
+      "phrase": "conventional logarithmic integral",
+      "event": "Distinguish li convention"
+    },
+    {
+      "scene_id": "s31",
+      "group": 1,
+      "phrase": "Schoenfeld's RH-dependent bound",
+      "event": "Display conditional bound"
+    },
+    {
+      "scene_id": "s32",
+      "group": 1,
+      "phrase": "Hilbert listed RH",
+      "event": "Advance timeline"
+    },
+    {
+      "scene_id": "s32",
+      "group": 1,
+      "phrase": "Hardy proved",
+      "event": "Distinguish infinitely many from all"
+    },
+    {
+      "scene_id": "s33",
+      "group": 1,
+      "phrase": "three trillion",
+      "event": "Show verified height"
+    },
+    {
+      "scene_id": "s33",
+      "group": 2,
+      "phrase": "sparse exceptions",
+      "event": "Distinguish hypothetical exceptions"
+    },
+    {
+      "scene_id": "s34",
+      "group": 1,
+      "phrase": "An award requires",
+      "event": "Display prize conditions"
+    },
+    {
+      "scene_id": "s34",
+      "group": 1,
+      "phrase": "In August 2026",
+      "event": "Date preprint claim"
+    },
+    {
+      "scene_id": "s35",
+      "group": 1,
+      "phrase": "expressed in Lean",
+      "event": "Show attributed record"
+    },
+    {
+      "scene_id": "s35",
+      "group": 1,
+      "phrase": "A formal proof",
+      "event": "Distinguish proof from numerical evidence"
+    },
+    {
+      "scene_id": "s36",
+      "group": 1,
+      "phrase": "certified the formal statement",
+      "event": "Display attributed certification"
+    },
+    {
+      "scene_id": "s36",
+      "group": 1,
+      "phrase": "Dirichlet L-functions",
+      "event": "Clarify scope"
+    },
+    {
+      "scene_id": "s37",
+      "group": 1,
+      "phrase": "still listed RH as active",
+      "event": "Show dated institutional status"
+    },
+    {
+      "scene_id": "s38",
+      "group": 1,
+      "phrase": "remainder one or three",
+      "event": "Sort mod-four primes"
+    },
+    {
+      "scene_id": "s39",
+      "group": 2,
+      "phrase": "twelfth harmonic number",
+      "event": "Build harmonic sum"
+    },
+    {
+      "scene_id": "s39",
+      "group": 2,
+      "phrase": "Which side is larger",
+      "event": "Leave comparison pending"
+    },
+    {
+      "scene_id": "s39",
+      "group": 3,
+      "phrase": "every positive integer",
+      "event": "Reveal universal criterion"
+    },
+    {
+      "scene_id": "s40",
+      "group": 1,
+      "phrase": "random matrices",
+      "event": "Show illustrative spacing comparison"
+    },
+    {
+      "scene_id": "s41",
+      "group": 1,
+      "phrase": "Euler's product",
+      "event": "Recall product"
+    },
+    {
+      "scene_id": "s41",
+      "group": 1,
+      "phrase": "zeros become waves",
+      "event": "Recall wave bank"
+    }
+  ]
+}

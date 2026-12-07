@@ -17,3 +17,7 @@ python -m pipeline.validate_all 001 --stage compact-audio
 ```
 
 Uses the approved local Andrew audition and unchanged pitch/rate. Audio goes into audio/andrew_compact/review-*/; matching full-edition/preview cache entries are copied, not modified. The full audio remains intact. Review compact_review.json: actual PCM duration, editorial gaps, contiguous source slices, estimated total including preserved transition reserve and proposed outro, and any visual hold shortfalls. This is not a production storyboard. New measured word cues, shot windows, actual visual readability, music and outro approval remain subsequent stages. Acknowledgement refers to recording_source_review.md and its unresolved sources; internal review only.
+
+## Measured compact alignment
+
+After successful local synthesis, run `python -m pipeline.validate_all 001 --stage compact-timing`. The module validates actual compact PCM and metadata, binds separately authored word cues, and generates a new storyboard, transitions, 30/60fps schedules and review report in the bundle's alignment/ folder. Source samples are untouched. Scene-end padding is computed on a common 30fps grid (exact at 60fps); preserve full authored gaps before transition motion, with at least three settled preview frames. Old transition reserves remain the total budget. Required phase-start events must be executed in timed scenes. This is a timing candidate, not an activated production render or acoustic alignment guarantee. No TTS regeneration needed.

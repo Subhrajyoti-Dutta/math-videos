@@ -85,6 +85,13 @@ def compile_scene(board_scene, transition, fps, *, scene_id=None, start=None, en
         add(f"{sid}:end",beat["video_end"],"Narration segment ends")
         for i,cue in enumerate(beat["cues"],1):
             add(f"{sid}:cue:{i}",cue["video_seconds"],cue["phrase"]+" | "+cue["event"],True)
+    for group in board_scene.get("editorial_groups", []):
+        add(group["id"]+":speech_start",group["speech_start"],"Thought starts")
+        add(group["id"]+":gap_start",group["gap_start"],"Deliberate gap begins")
+        for phase in group["phases"]:
+            add(phase["id"]+":start",phase["start"],phase["action"],True)
+            add(phase["id"]+":end",phase["end"],"End visual phase")
+        add(group["id"]+":gap_end",group["gap_end"],"Minimum gap completed")
     for i,shot in enumerate(board_scene["choreography"]["shots"],1):
         add(f"shot:{i}:start",shot["start"],shot["action"])
         add(f"shot:{i}:end",shot["end"],"End shot")
@@ -98,7 +105,8 @@ def compile_scene(board_scene, transition, fps, *, scene_id=None, start=None, en
     audio_start = min(board_scene["audio_end"],board_scene["audio_start"]+start-a)
     audio_end = min(board_scene["audio_end"],board_scene["audio_start"]+end-a)
     return SceneSchedule(scene_id or board_scene["id"],board_scene["id"],fps,origin,finish,
-                         float(start),float(end),round(audio_start,3),round(audio_end,3),
+                         float(start),float(end),audio_start if "audio_start_frame" in board_scene else round(audio_start,3),
+                         audio_end if "audio_end_frame" in board_scene else round(audio_end,3),
                          tuple(sorted(events,key=lambda e:e.frame)))
 
 
