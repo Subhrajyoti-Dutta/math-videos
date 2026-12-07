@@ -89,7 +89,14 @@ def excerpt(source,scene,*,word_groups=None):
     offset=scene["video_start"]
     groups=[{"words":[{"start":g["speech_start"]-offset,"duration":g["speech_end"]-g["speech_start"]}]} for g in scene["editorial_groups"]]
     if word_groups is not None:
-        groups=[{"words":[dict(w,start=w["start"]-a/SAMPLE_RATE) for w in g["words"]] for g in word_groups if g["scene_id"]==scene["id"]]
+        groups = [
+            {"words": [
+                dict(w, start=w["start"] - a / SAMPLE_RATE)
+                for w in g["words"]
+            ]}
+            for g in word_groups
+            if g["scene_id"] == scene["id"]
+        ]
         if not groups:
             raise ValueError("Missing measured scene word boundaries")
     return voice,groups
