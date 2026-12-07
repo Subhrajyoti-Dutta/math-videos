@@ -51,7 +51,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     profile=load_profile(True,resolution,30)
     parent=root/"qa/generated"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="documentary-preflight-" if chapter==1 else "documentary-ch02-preflight-",dir=parent))
+    out=Path(tempfile.mkdtemp(prefix="documentary-preflight-" if chapter==1 else f"documentary-ch{chapter:02d}-preflight-",dir=parent))
     plan_path=out/"synthetic_plan.json"
     plans={};holds={}
     for name,spec in SCENES.items():
@@ -84,6 +84,8 @@ def run(root,workers=2,resolution=270,*,chapter=1):
                     "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
     if chapter==2:
         review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","expand_nine_products","cancel_matching_powers"}}
+    if chapter==3:
+        review_windows={"d11":{"rotate_unit","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","continue_grid"},"d15":{"reveal_zeros","critical_line"}}
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:
@@ -106,7 +108,7 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
     """Diagnose every boundary in an existing offline run; never rerender."""
     parent=(root/"qa/generated").resolve()
     folder=Path(folder).resolve()
-    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-" if chapter==1 else "documentary-ch02-preflight-"):
+    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-" if chapter==1 else f"documentary-ch{chapter:02d}-preflight-"):
         raise ValueError("Select an existing Chapter 1 offline preflight directory")
     profile=load_profile(True,resolution,30)
     stored=json.loads((folder/"render_results.json").read_text())
@@ -145,7 +147,7 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--chapter",type=int,choices=(1,2),default=1)
+    parser.add_argument("--chapter",type=int,choices=(1,2,3),default=1)
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--resolution",type=int,default=270)
     parser.add_argument("--inspect-existing",type=Path,help="Check all four boundaries in an existing preflight run without rendering")

@@ -31,7 +31,7 @@ from shared.narration.music import load_music_settings
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--chapter",type=int,choices=(1,2),default=1)
+    parser.add_argument("--chapter",type=int,choices=(1,2,3),default=1)
     parser.add_argument("--workers",type=int)
     parser.add_argument("--audio-only",action="store_true",help="Prepare and validate Chapter 1 narration only")
     parser.add_argument("--reuse-audio",action="store_true",help="Use existing validated Chapter 1 audio without synthesis")

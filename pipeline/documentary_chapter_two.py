@@ -45,9 +45,12 @@ def chapter_config(number):
         return ch.SCENES,ch.CHAPTER_CUES,ch.CHAPTER_CONCEPT_ENDINGS,{"opening":"01_opening"}
     if number==2:
         return SCENES,CHAPTER_CUES,CHAPTER_CONCEPT_ENDINGS,REUSE
-    raise ValueError("Only documentary chapters 1 and 2 are implemented")
+    if number==3:
+        from pipeline import documentary_chapter_three as ch
+        return ch.SCENES,ch.CHAPTER_CUES,ch.CHAPTER_CONCEPT_ENDINGS,{}
+    raise ValueError("Only documentary chapters 1–3 are implemented")
 
 def scene_file(number,name):
     if name in ("opening","euler"):
         return "prototypes.py"
-    return "chapter_one.py" if number==1 else "chapter_two.py"
+    return {1:"chapter_one.py",2:"chapter_two.py",3:"chapter_three.py"}[number]

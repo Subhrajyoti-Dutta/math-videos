@@ -43,7 +43,7 @@ def revise_sample(name,sample,source=None,destination=None,*,chapter=1):
         if len(matches)!=1 or matches[0]+1>=len(groups):
             raise ValueError(f"Missing safe revision pause boundary {name}: {phrase}")
         additions[matches[0]]=round(seconds*SAMPLE_RATE)
-    lead=round((OPENING_LEAD if name=="opening" else CHAPTER_CARD+0.5 if chapter==2 and name=="d06" else 0)*SAMPLE_RATE)
+    lead=round((OPENING_LEAD if name=="opening" else CHAPTER_CARD+0.5 if (chapter,name) in ((2,"d06"),(3,"d11")) else 0)*SAMPLE_RATE)
     edits=[(0,lead)] if lead else []
     shifted=lead
     windows={}
