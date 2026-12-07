@@ -196,3 +196,7 @@ Run `python -m pipeline.audition_music 001` after compact-timing validation. Dow
 ## Universal outro preview
 
 Use `python -m pipeline.preview_outro 001`, then `python -m pipeline.validate_all 001 --stage outro`. The shared candidate uses original mathematical geometry, fixed brand theme, separately cached approved voice and proposed Cylinder One. Output lives in `.cache/outro/review-*/`. The existing compact timing remains unchanged. Read `docs/outro_review.md`: use the actual YouTube Studio template/snap grid and preview before approving placement, keep the first-upload CTA accurate, and render the topic-specific bridge to the fixed anchor when the finale is implemented. No fake buttons or thumbnails. Pin the approved master after real playback review.
+
+## Outro v2 placement calibration
+
+The owner requires two videos and one channel-logo Subscribe element. The selected candidate places two stacked videos on the right and avatar on the left, leaving a small header above. Use the clean 18-second render for final assembly. Upload only the separate 30-second `03_studio_test_ONLY.mp4` as an unlisted test, set three real elements from 17s to the end and check the actual Studio snap grid and preview. `studio_layout_guide.svg` is a provisional reference, not a verified template or video layer. Preserve the existing outro entry anchor; the settled header changes to v2. Reuse unchanged cached speech; no main narration or timeline changes.

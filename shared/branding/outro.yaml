@@ -1,5 +1,5 @@
 schema: 1
-revision: 1
+revision: 2
 status: preview_candidate
 duration_seconds: 18
 trace_end_seconds: 4
@@ -11,11 +11,18 @@ music_track: cylinder_01
 music_source_start_seconds: 0
 music_status: proposed
 tagline: Stay curious.
-# Normalized top-left canvas coordinates. These are our reserved areas,
-# not verified YouTube element positions or dimensions.
-header_box: [0.05, 0.05, 0.95, 0.20]
-overlay_clear_box: [0.05, 0.24, 0.95, 0.94]
+# Normalized top-left coordinates. These are conservative design reserves
+# and suggested targets, NOT official YouTube coordinates.
+layout: stacked_right
+header_box: [0.055, 0.06, 0.47, 0.225]
+subscribe_clear_box: [0.05, 0.26, 0.48, 0.90]
+video_clear_box: [0.50, 0.08, 0.95, 0.90]
+overlay_targets:
+  subscribe: [0.16, 0.3622222222, 0.36, 0.7177777778]
+  video_1: [0.56, 0.14, 0.90, 0.48]
+  video_2: [0.56, 0.50, 0.90, 0.84]
 studio_layout_status: unverified
+studio_test_duration_seconds: 30
 bridge_anchor: outro_entry_v1
 curve:
   radius: 1.65

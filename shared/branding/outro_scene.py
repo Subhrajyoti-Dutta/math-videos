@@ -30,7 +30,16 @@ def header_mark(cfg,theme):
     trace.set_points_as_corners(curve_points(cfg))
     place_in_box(trace,(.105,.125),(.085,.12))
     title=Text(cfg["tagline"],font=theme["font"],font_size=44,color=theme["text"])
-    place_in_box(title,(.34,.125),(.33,.10))
+    place_in_box(title,(.29,.125),(.28,.10))
+    # Check actual vector and text bounds, not only intended positions.
+    from shared.core.layout import FRAME_WIDTH,FRAME_HEIGHT
+    from shared.branding.outro_design import contains
+    for obj in (trace,title):
+        left,right=obj.get_left()[0],obj.get_right()[0]
+        top,bottom=obj.get_top()[1],obj.get_bottom()[1]
+        bounds=[left/FRAME_WIDTH+.5,.5-top/FRAME_HEIGHT,right/FRAME_WIDTH+.5,.5-bottom/FRAME_HEIGHT]
+        if not contains(cfg["header_box"],bounds):
+            raise ValueError("Outro mark/text outside header reserve")
     return trace,title
 
 
@@ -68,6 +77,6 @@ class UniversalOutro(MathScene):
         self.play(Transform(trace,mark),FadeOut(guide),FadeOut(a),FadeOut(b),FadeOut(d),
                   FadeIn(title),run_time=cfg["layout_end_seconds"]-cfg["trace_end_seconds"])
         # Canonical settled layout, with no imitation clickable cards or buttons.
-        final=install_anchor(self,Anchor("outro_header_v1",{"mark":mark,"tagline":title}))
+        final=install_anchor(self,Anchor("outro_header_v2",{"mark":mark,"tagline":title}))
         record_anchor(self,final,"exit")
         self.wait(cfg["duration_seconds"]-cfg["layout_end_seconds"])
