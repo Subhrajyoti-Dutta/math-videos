@@ -9,6 +9,8 @@ Create clear, intuitive, original mathematics videos efficiently. Use Manim Comm
 - Keep mathematical calculations independent of animation code. Use shared components and central theme; generalize only proven reusable patterns.
 - Each scene has a stable ID, one independently renderable scene class and a corresponding storyboard entry. Keep narration, visual beats and timing explicit.
 - Do not invent audio timestamps. Use actual alignment after narration is generated; provisional durations must be marked estimates.
+- Prefer discovery-led visual teaching: motivate with a question, show a concrete example and let viewers predict, reveal the mathematical relationship through continuous transformations, then introduce notation and rigorous conditions. Preserve recurring mathematical objects and matching scene-boundary compositions. Use original branding; treat other creators as teaching references, not templates to copy.
+- Before full scene production, prototype and review the hardest visual, an explanation of a core mathematical operation, and a discovery/prediction scene. Save choreography and checks in the repository.
 - Use readable labels, safe margins, clear axes and purposeful motion. Avoid overlap, clipping, overcrowding and unnecessary camera movement.
 - Preview changed scenes at low resolution, inspect representative frames and transitions, then record visual QA. Do not claim inspection or rendering that did not occur.
 - Test computations, compare boundary cases and validate manifests. Never silently change mathematical meaning for aesthetic reasons.

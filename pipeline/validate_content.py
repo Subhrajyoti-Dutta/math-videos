@@ -34,6 +34,8 @@ def validate_content(root):
             raise ValueError("Outline and manifest duration differ")
         print(f"Outline and target duration: {sum(minutes)} minutes PASS")
     storyboard = read_yaml(root / "storyboard.yaml")
+    from pipeline.validate_storyboard import validate_choreography
+    validate_choreography(storyboard)
     estimated = sum(s.get("estimated_seconds", 0) for s in storyboard["scenes"])
     if estimated != manifest.get("target_duration_seconds"):
         if storyboard.get("timing_status") != "provisional":

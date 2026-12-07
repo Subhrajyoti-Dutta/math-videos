@@ -43,8 +43,40 @@ def valid_cue(segment, cue):
     return False
 
 
+def validate_choreography(board):
+    """Check revised visual planning without requiring local audio or rendering."""
+    if board.get('visual_revision', 0) < 2:
+        return
+    previous = 'opening_dark_canvas'
+    shot_count = 0
+    for scene in board['scenes']:
+        label = scene['id']
+        plan = scene['choreography']
+        require(plan['entry_anchor'] == previous, f'{label}: discontinuous entry anchor.')
+        for key in ('entry_anchor', 'exit_anchor', 'viewer_question', 'pause_action', 'visual_acceptance'):
+            require(isinstance(plan[key], str) and bool(plan[key].strip()), f'{label}: missing {key}.')
+        require(scene['visual_pause'] == plan['pause_action'], f'{label}: conflicting pause directions.')
+        beats = scene['beats']
+        by_id = {b['segment_id']: b for b in beats}
+        seen = []
+        for shot in plan['shots']:
+            ids = shot['segments']
+            require(bool(ids) and all(i in by_id for i in ids), f'{label}: invalid shot beat IDs.')
+            require(bool(shot['action'].strip()), f'{label}: empty shot action.')
+            require(ms(shot['start']) == ms(by_id[ids[0]]['video_start']), f'{label}: shot start not aligned.')
+            require(ms(shot['end']) == ms(by_id[ids[-1]]['video_end']), f'{label}: shot end not aligned.')
+            require(ms(scene['video_start']) <= ms(shot['start']) < ms(shot['end']) <= ms(scene['pause_start']), f'{label}: shot outside narrated interval.')
+            seen.extend(ids)
+            shot_count += 1
+        require(seen == [b['segment_id'] for b in beats], f'{label}: choreography coverage missing, duplicated or reordered.')
+        previous = plan['exit_anchor']
+    require(previous == 'end_credits', 'Final anchor must be end_credits.')
+    print(f'Choreography PASS: {len(board["scenes"])} scenes, {shot_count} shot windows, continuous named anchors.')
+
+
 def validate(storyboard_path, timestamp_path, source_path=None):
     board = yaml.safe_load(storyboard_path.read_text(encoding='utf-8'))
+    validate_choreography(board)
     raw = timestamp_path.read_bytes()
     timestamps = json.loads(raw)
     require(board['script_hash'] == timestamps['script_hash'], 'Script hash mismatch: regenerate the storyboard for the current narration.')

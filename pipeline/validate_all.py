@@ -4,14 +4,14 @@ from datetime import datetime, timezone
 import subprocess
 import sys
 
-from pipeline.project import ROOT, project_dir
+from pipeline.project import ROOT, project_dir, read_yaml
 from shared.narration.cache import write_json
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration"), default="all")
+    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration", "storyboard"), default="all")
     parser.add_argument("--scene", default="s00")
     parser.add_argument("--render", action="store_true", help="Render selected scene before checking")
     parser.add_argument("--frames", action="store_true", help="Extract preview frames for manual QA")
@@ -27,6 +27,8 @@ def main():
         "render": ["-m", "pipeline.validate_render", args.video_id, "--scene", args.scene] + (["--render"] if args.render else []) + (["--frames"] if args.frames else []),
         "narration": ["-m", "pipeline.validate_narration", args.video_id],
     }
+    if args.stage == "storyboard" or read_yaml(root / "storyboard.yaml").get("timing_status") == "narration_aligned":
+        commands["storyboard"] = ["-m", "pipeline.validate_storyboard", args.video_id]
     results = []
     for stage, cmd in commands.items():
         if args.stage not in ("all", stage):

@@ -2,6 +2,12 @@ video_id: '001'
 title: The Hidden Pattern Behind Prime Numbers
 timing_status: narration_aligned
 approval_status: draft_for_review
+visual_revision: 2
+choreography_policy: >-
+  Original discovery-led pedagogy inspired by 3Blue1Brown: concrete examples, prediction,
+  continuous mathematical transformations, labels after intuition, and rigorous caveats.
+  Choreography refines beat visuals; preserve existing narration, cues and timings.
+  Entry/exit anchors specify matching composition handoffs, not rendered state.
 research_cutoff: '2026-12-07'
 target_duration_seconds: 2640
 narration_seconds: 2310.064
@@ -133,7 +139,7 @@ scenes:
   audio_end: 50.93
   extra_pause_seconds: 10.502
   pause_start: 50.93
-  visual_pause: Keep the teaser staircase and zero-wave overlay visible; settle title into a prime-row match cut.
+  visual_pause: "After rewind, hold the integer row and let viewers look for a common property; no return to the teaser after the rewind."
   visual: Begin with three separate oscillations from actual conjugate zeta-zero pairs over x=2..60; combine into the truncated
     reconstruction on one shared scale, not a pure sum without baseline.
   components:
@@ -147,6 +153,25 @@ scenes:
   - D2
   qa: Compute baseline and pair corrections, verify ψ₀ midpoint at prime powers; no arbitrary waves or exact finite-reconstruction
     claim.
+  choreography:
+    entry_anchor: opening_dark_canvas
+    exit_anchor: prime_row_1_30
+    viewer_question: "Can the same oscillations explain an integer pattern?"
+    shots:
+    - segments: ["ch01_p001","ch01_p002"]
+      start: 0
+      end: 18.058
+      action: "Open already on three actual correction curves on a common x domain. On combine, merge them with baseline and add precomputed pairs up to N=20 (show N). Reveal independent gold ψ reference only at staircase cue; highlight jumps at prime powers including 4 and 8."
+    - segments: ["ch01_p003","ch01_p004"]
+      start: 18.308
+      end: 46.302
+      action: "Pin x=13, match half symbol to the critical line; keep the puzzle in view while title and dated proof note enter as small overlays."
+    - segments: ["ch01_p005"]
+      start: 46.552
+      end: 50.68
+      action: "Rewind along the plot axis; transform integer ticks into tiles and preserve gold 13."
+    pause_action: "After rewind, hold the integer row and let viewers look for a common property; no return to the teaser after the rewind."
+    visual_acceptance: "Actual pair corrections and independently computed ψ₀; finite approximation distinguished from exact staircase."
   beats:
   - segment_id: ch01_p001
     source_start: 0.0
@@ -234,7 +259,7 @@ scenes:
   audio_end: 89.164
   extra_pause_seconds: 8.752
   pause_start: 99.666
-  visual_pause: Let the wide spiral resolve, then spotlight one diagonal and return to the small prime row.
+  visual_pause: "Predict whether another spiral ring is uniform; reveal the next computed ring, then zoom into 2,3,5 and bring 60 into focus."
   visual: Reveal 1–5 on the row; reject 1 explicitly, highlight 2 and 3, dim 4 with its 2×2 factor, highlight 5; leave other
     labels stationary.
   components:
@@ -245,6 +270,25 @@ scenes:
   - H3
   - A5
   qa: Verify spiral coordinate orientation and sieve against known primes; 1 neither prime nor composite.
+  choreography:
+    entry_anchor: prime_row_1_30
+    exit_anchor: prime_tiles_factor_60
+    viewer_question: "What happens when the same integers are rearranged?"
+    shots:
+    - segments: ["ch01_p006","ch01_p007"]
+      start: 61.432
+      end: 78.026
+      action: "Classify 1–5 using divisibility; make 4 a 2×2 square, keep 1 neutral, then extend the same row through 30."
+    - segments: ["ch01_p008","ch01_p009"]
+      start: 78.276
+      end: 97.294
+      action: "Move labeled tiles along a square spiral; after 49 dissolve to a computed dot field and zoom out to 101×101. Trace one diagonal and expose an empty region."
+    - segments: ["ch01_p010"]
+      start: 97.544
+      end: 99.416
+      action: "Return to the first prime tiles; keep the visual object in view under the question."
+    pause_action: "Predict whether another spiral ring is uniform; reveal the next computed ring, then zoom into 2,3,5 and bring 60 into focus."
+    visual_acceptance: "Check coordinates and primes against sieve; no random dots."
   beats:
   - segment_id: ch01_p006
     source_start: 50.93
@@ -323,7 +367,7 @@ scenes:
   audio_end: 126.668
   extra_pause_seconds: 5.251
   pause_start: 145.922
-  visual_pause: Give the viewer time to compare the matching prime leaves.
+  visual_pause: "Hide the second tree leaves briefly and invite prediction; reveal matching four leaves."
   visual: Place two 60 trees side by side; left 4×15→2×2 and 3×5, right 6×10→2×3 and 2×5. Build each branch when spoken.
   components:
   - factor_tree
@@ -332,6 +376,25 @@ scenes:
   - A5
   - B6
   qa: Assert both trees have same leaf multiset and product 60.
+  choreography:
+    entry_anchor: prime_tiles_factor_60
+    exit_anchor: factor_leaf_row
+    viewer_question: "Do different factorisation paths end in the same leaves?"
+    shots:
+    - segments: ["ch01_p011"]
+      start: 108.418
+      end: 124.234
+      action: "Start 60 between two paths; expand 4×15 left and 6×10 right. Keep left leaves visible while right branches grow."
+    - segments: ["ch01_p012","ch01_p013"]
+      start: 124.484
+      end: 136.614
+      action: "Move corresponding leaves into matching columns; collapse paired 2s into the exponent before naming the theorem."
+    - segments: ["ch01_p014"]
+      start: 136.864
+      end: 145.672
+      action: "Compress the factor tree into gold prime tiles with product signs, then into a prime list."
+    pause_action: "Hide the second tree leaves briefly and invite prediction; reveal matching four leaves."
+    visual_acceptance: "Same multiset (2,2,3,5), not merely a set; example illustrates, not proves, uniqueness."
   beats:
   - segment_id: ch01_p011
     source_start: 89.164
@@ -393,7 +456,7 @@ scenes:
   audio_end: 161.566
   extra_pause_seconds: 6.126
   pause_start: 186.071
-  visual_pause: Leave the contradiction and q outside the list on screen, then open the number line.
+  visual_pause: "Replay 2×3×5+1=31 as a concrete example alongside the general argument; end on an open number line."
   visual: Draw a finite boxed list p₁,…,pₖ and question the last item.
   components:
   - number_line
@@ -402,6 +465,25 @@ scenes:
   sources:
   - A5
   qa: Check N mod each listed prime equals 1; q is a divisor, not necessarily N.
+  choreography:
+    entry_anchor: factor_leaf_row
+    exit_anchor: prime_line_open_end
+    viewer_question: "Can a finite list contain all primes?"
+    shots:
+    - segments: ["ch01_p015"]
+      start: 151.173
+      end: 154.509
+      action: "Reuse gold prime tiles in a symbolic p1…pk list with a closed bracket."
+    - segments: ["ch01_p016","ch01_p017"]
+      start: 154.759
+      end: 177.809
+      action: "Multiply into P, add a separate unit; for each listed p show divisible blocks plus remainder 1. Highlight an unlisted prime divisor q, not necessarily P+1 itself."
+    - segments: ["ch01_p018","ch01_p019"]
+      start: 178.059
+      end: 185.821
+      action: "Open the bracket and extend the number line; do not identify q as the next prime."
+    pause_action: "Replay 2×3×5+1=31 as a concrete example alongside the general argument; end on an open number line."
+    visual_acceptance: "Euclid proof requires a prime divisor, not primality of P+1."
   beats:
   - segment_id: ch01_p015
     source_start: 126.668
@@ -475,7 +557,7 @@ scenes:
   audio_end: 213.864
   extra_pause_seconds: 8.752
   pause_start: 244.495
-  visual_pause: Keep 722–726 highlighted while the viewer checks the factors; widen the symbolic gap.
+  visual_pause: "Sweep the divisor check across all five tiles; leave cursor on number line."
   visual: Place 11 and 13 on a measured line with gap 2; pan to 23 and 29 with gap 6; show composites in between.
   components:
   - number_line
@@ -485,6 +567,25 @@ scenes:
   - A5
   - B6
   qa: Assert factorial and every displayed factorization; prove symbolic composite run.
+  choreography:
+    entry_anchor: prime_line_open_end
+    exit_anchor: gap_cursor_line
+    viewer_question: "Can an interval of consecutive integers have no prime at all?"
+    shots:
+    - segments: ["ch01_p020"]
+      start: 192.197
+      end: 202.373
+      action: "Bracket gaps 11–13 and 23–29 on the same number line."
+    - segments: ["ch01_p021","ch01_p022"]
+      start: 202.623
+      end: 226.537
+      action: "Form 6! as product tiles; under aligned 722–726 show divisor 2…6 by highlighting a matching factor of 720 and the added divisor."
+    - segments: ["ch01_p023","ch01_p024"]
+      start: 226.787
+      end: 244.245
+      action: "Generalize to n!, stretch the composite run, then return to the prime row and cursor."
+    pause_action: "Sweep the divisor check across all five tiles; leave cursor on number line."
+    visual_acceptance: "n!+2 through n!+n composite; do not assert 721 or 727 prime from construction."
   beats:
   - segment_id: ch01_p020
     source_start: 161.566
@@ -556,7 +657,7 @@ scenes:
   audio_end: 262.456
   extra_pause_seconds: 8.752
   pause_start: 301.839
-  visual_pause: Hold π(10⁶)=78,498 and a magnified view of individual jumps.
+  visual_pause: "Alternate step inset and large-scale silhouette; ask which features survive zoom."
   visual: Move a scanning cursor along integers; replace next-prime question with cumulative counter.
   components:
   - prime_count
@@ -566,6 +667,25 @@ scenes:
   - B4
   - B6
   qa: Check π(10), π(100), π(1000), π(10⁶); preserve right continuity.
+  choreography:
+    entry_anchor: gap_cursor_line
+    exit_anchor: pi_curve_1e6
+    viewer_question: "What becomes regular when we count rather than predict the next prime?"
+    shots:
+    - segments: ["ch01_p025","ch01_p026"]
+      start: 253.247
+      end: 275.313
+      action: "Slide the gap cursor right, raising a staircase step above the same number line at each prime; show π(10)=4 before scaling."
+    - segments: ["ch01_p027"]
+      start: 275.563
+      end: 286.243
+      action: "Read x and π(x) from cursor projections; introduce notation after the picture."
+    - segments: ["ch01_p028"]
+      start: 286.493
+      end: 301.589
+      action: "Zoom from 100 to 1000 to 10^6 using explicit axis rescaling and counts; retain a small individual-step inset."
+    pause_action: "Alternate step inset and large-scale silhouette; ask which features survive zoom."
+    visual_acceptance: "Exact step height one at primes, right-continuous π; disclose large-scale sampling."
   beats:
   - segment_id: ch01_p025
     source_start: 213.864
@@ -632,7 +752,7 @@ scenes:
   audio_end: 335.144
   extra_pause_seconds: 7.876
   pause_start: 383.279
-  visual_pause: Let the integral-area demonstration complete; hold π and li overlay.
+  visual_pause: "Sweep x across area and staircase together; show an extra slice, finish with π and li overlay."
   visual: Show Gauss historical date band and computed equal-width windows at increasing scales; compare empirical fractions
     to 1/log x without claiming monotonic local density.
   components:
@@ -645,6 +765,25 @@ scenes:
   - B4
   - B6
   qa: Use conventional li, not ∫₂ˣ alone, and distinguish toy relative-error illustration.
+  choreography:
+    entry_anchor: pi_curve_1e6
+    exit_anchor: pi_li_overlay
+    viewer_question: "Why does the staircase look smooth from far away?"
+    shots:
+    - segments: ["ch01_p029"]
+      start: 310.591
+      end: 334.183
+      action: "Compare computed prime densities in windows at increasing x; relate to a 1/log x curve without claiming an exact local law."
+    - segments: ["ch01_p030","ch01_p031"]
+      start: 334.433
+      end: 364.011
+      action: "Overlay x/log x on π; separate the ratio tending to 1 from an absolute gap."
+    - segments: ["ch01_p032"]
+      start: 364.261
+      end: 383.029
+      action: "Replace constant density rectangle by variable-height slices, accumulate into li; label lower limit 2 and li(2) offset if using conventional li."
+    pause_action: "Sweep x across area and staircase together; show an extra slice, finish with π and li overlay."
+    visual_acceptance: "Distinguish density estimate, asymptotic ratio, and conventional logarithmic integral."
   beats:
   - segment_id: ch01_p029
     source_start: 262.456
@@ -713,7 +852,7 @@ scenes:
   audio_end: 361.542
   extra_pause_seconds: 5.251
   pause_start: 417.553
-  visual_pause: Hold the residual without narration; chapter II starts on a clean baseline.
+  visual_pause: "Sweep the cursor across differing residual magnitudes; show signs honestly; finish on residual."
   visual: Subtract the cyan li curve from gold π and move actual differences into an aligned lower residual plot.
   components:
   - residual_plot
@@ -723,6 +862,21 @@ scenes:
   - B4
   - B6
   qa: Residual calculated from same x samples and same li convention.
+  choreography:
+    entry_anchor: pi_li_overlay
+    exit_anchor: residual_trace
+    viewer_question: "What information disappeared when we smoothed the primes?"
+    shots:
+    - segments: ["ch01_p033","ch01_p034"]
+      start: 391.155
+      end: 404.389
+      action: "Measure signed vertical distance between π and li with moving cursor; transfer each arrow to residual panel; upper curves remain faint."
+    - segments: ["ch01_p035","ch01_p036"]
+      start: 404.639
+      end: 416.553
+      action: "Trace residual with zero baseline, isolate irregularity as the unresolved object."
+    pause_action: "Sweep the cursor across differing residual magnitudes; show signs honestly; finish on residual."
+    visual_acceptance: "Residual is π−li, not ψ−x; do not invent a zero crossing."
   beats:
   - segment_id: ch01_p033
     source_start: 335.144
@@ -774,7 +928,7 @@ scenes:
   audio_end: 424.818
   extra_pause_seconds: 8.752
   pause_start: 486.08
-  visual_pause: Compare finite partial-sum behavior and the limit in both panels.
+  visual_pause: "Ask whether shrinking terms alone suffice; replay three groups and their lower bounds, then retain reciprocal-square row."
   visual: Clear residual and open chapter II on a sum with ellipsis.
   components:
   - series_tiles
@@ -784,6 +938,25 @@ scenes:
   - B1
   - B6
   qa: Test finite geometric sum and harmonic grouping inequality.
+  choreography:
+    entry_anchor: residual_trace
+    exit_anchor: convergent_series_tiles
+    viewer_question: "What makes infinitely many small quantities add to something finite?"
+    shots:
+    - segments: ["ch02_p001","ch02_p002","ch02_p003"]
+      start: 422.804
+      end: 449.704
+      action: "Transition from residual to unit strip and wall; animate 1/2,1/4,1/8… leaving visible remainder."
+    - segments: ["ch02_p004","ch02_p005"]
+      start: 449.954
+      end: 479.796
+      action: "Swap to harmonic terms on same scale, regroup 3–4,5–8,… into blocks with lower bound 1/2."
+    - segments: ["ch02_p006"]
+      start: 480.046
+      end: 485.83
+      action: "Compare two accumulated lengths and reveal why harmonic blocks keep growing."
+    pause_action: "Ask whether shrinking terms alone suffice; replay three groups and their lower bounds, then retain reciprocal-square row."
+    visual_acceptance: "Exact groups and inequalities; finite geometric partial sum does not reach wall."
   beats:
   - segment_id: ch02_p001
     source_start: 361.542
@@ -865,7 +1038,7 @@ scenes:
   audio_end: 505.384
   extra_pause_seconds: 9.627
   pause_start: 575.398
-  visual_pause: Let the exponent slider move through several values; settle at s=2.
+  visual_pause: "Compare s=2 and 3 at same N and show omitted-tail direction; return to symbolic sum."
   visual: Transform 1/n to 1/n² term by term, show exact first four fractions.
   components:
   - series_tiles
@@ -874,6 +1047,25 @@ scenes:
   sources:
   - B1
   qa: Test ζ(2), ζ(3), ζ(4), valid real range and limiting labels.
+  choreography:
+    entry_anchor: convergent_series_tiles
+    exit_anchor: zeta_sum_row
+    viewer_question: "What changes when denominators are squared, cubed or raised further?"
+    shots:
+    - segments: ["ch02_p007","ch02_p008"]
+      start: 494.832
+      end: 522.802
+      action: "Replace 1/n tiles by 1/n² on same baseline; display target Basel value only when spoken, without pretending to prove it."
+    - segments: ["ch02_p009","ch02_p010","ch02_p011"]
+      start: 523.052
+      end: 557.728
+      action: "Use exponent tracker with live partial sum and independently evaluated ζ(s); morph square to cube to fourth power."
+    - segments: ["ch02_p012","ch02_p013"]
+      start: 557.978
+      end: 575.148
+      action: "Move s toward 1 from right with separate overflow scale; spotlight denominators rather than an unexplained pole graphic."
+    pause_action: "Compare s=2 and 3 at same N and show omitted-tail direction; return to symbolic sum."
+    visual_acceptance: "Series only s>1 here; no finite-N equality to ζ or decorative proof of Basel identity."
   beats:
   - segment_id: ch02_p007
     source_start: 424.818
@@ -957,7 +1149,7 @@ scenes:
   audio_end: 558.964
   extra_pause_seconds: 8.752
   pause_start: 638.605
-  visual_pause: Hold cancellation lines and the four prime-factor cards for reading.
+  visual_pause: "Expand one collapsed factor and collapse it again; preserve prime identity and ratio."
   visual: Reveal Euler's identity in two empty panels, sum on left and placeholder on right.
   components:
   - series_tiles
@@ -966,6 +1158,25 @@ scenes:
   - B1
   - B6
   qa: Geometric ratio must have modulus <1; all exponents correct.
+  choreography:
+    entry_anchor: zeta_sum_row
+    exit_anchor: prime_geometric_rows
+    viewer_question: "Can we isolate the contribution of a single prime?"
+    shots:
+    - segments: ["ch02_p014","ch02_p015"]
+      start: 585.025
+      end: 601.739
+      action: "Extract powers 1,2,4,8… from integer row; reciprocal terms directly underneath."
+    - segments: ["ch02_p016","ch02_p017"]
+      start: 601.989
+      end: 624.871
+      action: "Shift a copy by one term below original, align and cancel common terms; derive S(1−r)=1 under |r|<1."
+    - segments: ["ch02_p018","ch02_p019"]
+      start: 625.121
+      end: 638.355
+      action: "Collapse to p=2 fraction; duplicate geometry for 3,5,7 and keep exponent choices visible."
+    pause_action: "Expand one collapsed factor and collapse it again; preserve prime identity and ratio."
+    visual_acceptance: "Ratio p^(-s); geometric condition |r|<1; full Euler product only Re(s)>1."
   beats:
   - segment_id: ch02_p014
     source_start: 505.384
@@ -1036,8 +1247,7 @@ scenes:
   audio_end: 618.966
   extra_pause_seconds: 17.503
   pause_start: 707.359
-  visual_pause: Replay the factor-selection puzzle silently, first show 12 without selection, then reveal 4×3×1; also replay
-    30.
+  visual_pause: "New silent prediction puzzle: show 45, wait with unselected rows, reveal 1×9×5 and 45^(-s), gather tuples into product."
   visual: Join the prime factors with multiplication signs; leave space for expanded rows.
   components:
   - factor_selector
@@ -1047,6 +1257,25 @@ scenes:
   - B1
   - B6
   qa: Check selected exponent tuples produce 12 and 30 exactly once.
+  choreography:
+    entry_anchor: prime_geometric_rows
+    exit_anchor: unique_tuple_product
+    viewer_question: "Which choices of prime powers construct an integer exactly once?"
+    shots:
+    - segments: ["ch02_p020","ch02_p021","ch02_p022"]
+      start: 647.357
+      end: 672.673
+      action: "Use fixed exponent columns and highlight one choice per prime row including k=0; selected tiles connect to product term."
+    - segments: ["ch02_p023"]
+      start: 672.923
+      end: 696.515
+      action: "Show target 12 before spoken answer; select 4,3,1 at existing cue, then do 30 with 2,3,5. Reuse matching factor leaves from chapter I."
+    - segments: ["ch02_p024"]
+      start: 696.765
+      end: 707.109
+      action: "Map tuples to ordered integer terms; show finite prime list omits 7-containing integers."
+    pause_action: "New silent prediction puzzle: show 45, wait with unselected rows, reveal 1×9×5 and 45^(-s), gather tuples into product."
+    visual_acceptance: "45 uses exponents (0,2,1); one selection per prime, no duplicate denominator."
   beats:
   - segment_id: ch02_p020
     source_start: 558.964
@@ -1125,7 +1354,7 @@ scenes:
   audio_end: 682.388
   extra_pause_seconds: 11.377
   pause_start: 788.284
-  visual_pause: Hold the complete Euler identity and its convergence condition before the complex-plane transition.
+  visual_pause: "Match one remaining integer with its factors, then show barrier Re(s)=1 and fade to real line."
   visual: Reveal ζ(s)=∏ₚ(1−p⁻ˢ)⁻¹ in full.
   components:
   - equation_morph
@@ -1135,6 +1364,25 @@ scenes:
   - B1
   - B6
   qa: Display convergence condition on final identity; no product outside it.
+  choreography:
+    entry_anchor: unique_tuple_product
+    exit_anchor: zeta_domain_boundary
+    viewer_question: "How can two different expressions be the same function?"
+    shots:
+    - segments: ["ch02_p025","ch02_p026","ch02_p027"]
+      start: 724.862
+      end: 738.346
+      action: "Keep factor selector beside sorted integer terms, trace matched terms before compressing into Euler identity."
+    - segments: ["ch02_p028","ch02_p029"]
+      start: 738.596
+      end: 763.494
+      action: "Show real s tracker then extend to Re(s)>1 domain mask; outside region do not evaluate via original expressions."
+    - segments: ["ch02_p030","ch02_p031","ch02_p032"]
+      start: 763.744
+      end: 787.284
+      action: "Retain product-to-sum arrow while moving toward unexplored region; bring horizontal number line to center."
+    pause_action: "Match one remaining integer with its factors, then show barrier Re(s)=1 and fade to real line."
+    visual_acceptance: "Finite truncations not full ζ; original product does not extend everywhere."
   beats:
   - segment_id: ch02_p025
     source_start: 618.966
@@ -1227,7 +1475,7 @@ scenes:
   audio_end: 742.716
   extra_pause_seconds: 6.126
   pause_start: 859.989
-  visual_pause: Hold the real-axis impossibility and the upward direction i.
+  visual_pause: "Predict a second quarter turn; show endpoint −1 then restore axes with i up."
   visual: Show the 1859 paper title in a typeset historical card; use licensed manuscript scan only if provenance/rights are
     confirmed; then dissolve into real axis.
   components:
@@ -1239,6 +1487,25 @@ scenes:
   - B1
   - B6
   qa: No unlicensed manuscript or invented historical quote; i²=−1.
+  choreography:
+    entry_anchor: zeta_domain_boundary
+    exit_anchor: imaginary_unit_plane
+    viewer_question: "What number could square to minus one?"
+    shots:
+    - segments: ["ch03_p001"]
+      start: 799.661
+      end: 825.941
+      action: "Keep number line under a small dated Riemann source card instead of full-screen montage."
+    - segments: ["ch03_p002","ch03_p003"]
+      start: 826.191
+      end: 849.625
+      action: "Move real multiplier from positive to negative, plot square on second real line always nonnegative; −1 unreachable."
+    - segments: ["ch03_p004"]
+      start: 849.875
+      end: 859.739
+      action: "Rotate unit arrow out of real line, add imaginary axis only at i introduction; mark i²=−1."
+    pause_action: "Predict a second quarter turn; show endpoint −1 then restore axes with i up."
+    visual_acceptance: "Real-square argument and i² relation correct."
   beats:
   - segment_id: ch03_p001
     source_start: 682.388
@@ -1295,7 +1562,7 @@ scenes:
   audio_end: 807.11
   extra_pause_seconds: 7.876
   pause_start: 930.509
-  visual_pause: Replay a quarter-turn and show the final Cartesian/polar coordinates.
+  visual_pause: "Predict direction of product of two quarter-turn arrows; confirm and end on unit vector angle tracker."
   visual: Plot 1,i,−1,−i at exact cardinal coordinates, equal unit axes.
   components:
   - complex_plane
@@ -1305,6 +1572,25 @@ scenes:
   - B1
   - B2
   qa: Equal axes scale; verify rotation and polar coordinates numerically.
+  choreography:
+    entry_anchor: imaginary_unit_plane
+    exit_anchor: polar_vector
+    viewer_question: "What does multiplication look like on a plane?"
+    shots:
+    - segments: ["ch03_p005","ch03_p006"]
+      start: 866.115
+      end: 893.485
+      action: "Reuse unit arrow; trace successive 90-degree turns starting from 1 then a non-real point."
+    - segments: ["ch03_p007","ch03_p008"]
+      start: 893.735
+      end: 914.937
+      action: "Attach coordinate projections to a+ib; morph to r and θ without moving endpoint."
+    - segments: ["ch03_p009"]
+      start: 915.187
+      end: 930.259
+      action: "Multiply two example vectors by scaling then rotating; keep equal units and angle arcs."
+    pause_action: "Predict direction of product of two quarter-turn arrows; confirm and end on unit vector angle tracker."
+    visual_acceptance: "Nonzero polar form; angles modulo 2π; consistent units."
   beats:
   - segment_id: ch03_p005
     source_start: 742.716
@@ -1377,7 +1663,7 @@ scenes:
   audio_end: 835.998
   extra_pause_seconds: 7.001
   pause_start: 967.273
-  visual_pause: Animate one additional slow rotation with synchronized sine/cosine projections.
+  visual_pause: "Advance through quarter and half turns; align trace and dot at each, ending with phasor and projections."
   visual: Focus on unit circle, label θ and fixed horizontal reference.
   components:
   - unit_circle
@@ -1387,6 +1673,21 @@ scenes:
   - B1
   - B2
   qa: Projection traces match sin/cos with correct sign and phase.
+  choreography:
+    entry_anchor: polar_vector
+    exit_anchor: unit_phasor_projection
+    viewer_question: "Why is a complex exponential a rotating arrow?"
+    shots:
+    - segments: ["ch03_p010","ch03_p011"]
+      start: 938.385
+      end: 948.715
+      action: "Keep unit vector; grow horizontal and vertical projections into cos θ and sin θ; reveal Euler formula on cue."
+    - segments: ["ch03_p012","ch03_p013"]
+      start: 948.965
+      end: 967.023
+      action: "One θ tracker drives circle and traces through full rotation; distinguish real and imaginary projections."
+    pause_action: "Advance through quarter and half turns; align trace and dot at each, ending with phasor and projections."
+    visual_acceptance: "Geometric illustration of identity, not proof from definition; radians and signs correct."
   beats:
   - segment_id: ch03_p010
     source_start: 807.11
@@ -1445,7 +1746,7 @@ scenes:
   audio_end: 901.654
   extra_pause_seconds: 8.752
   pause_start: 1039.93
-  visual_pause: Keep the quarter-length arrow exactly downward, then return to the Basel value.
+  visual_pause: "Compare varying t at fixed σ with varying σ at t=0; finish σ=2 and several arrows ready to sum."
   visual: Introduce s=σ+it in input plane; σ cyan horizontal, t violet vertical.
   components:
   - complex_vector
@@ -1454,6 +1755,21 @@ scenes:
   sources:
   - B1
   qa: For n=2 and t=π/(2 log 2), term equals −i/4.
+  choreography:
+    entry_anchor: unit_phasor_projection
+    exit_anchor: complex_term_arrows
+    viewer_question: "Which part of complex exponent controls length, and which rotation?"
+    shots:
+    - segments: ["ch03_p014","ch03_p015","ch03_p016"]
+      start: 974.274
+      end: 1010.438
+      action: "Return to n^-s row; highlight one term, split exponent into σ,t; preserve colors when linking n^-σ to length and −t log n to angle on phasor."
+    - segments: ["ch03_p017"]
+      start: 1010.688
+      end: 1039.68
+      action: "Lock σ=2, choose n=2; predict downward arrow at π/(2 log 2), then animate n=3,4 with distinct phases; end with separate term arrows."
+    pause_action: "Compare varying t at fixed σ with varying σ at t=0; finish σ=2 and several arrows ready to sum."
+    visual_acceptance: "n=2 term at specified t equals −i/4; n positive, real log."
   beats:
   - segment_id: ch03_p014
     source_start: 835.998
@@ -1535,7 +1851,7 @@ scenes:
   audio_end: 952.738
   extra_pause_seconds: 5.251
   pause_start: 1099.766
-  visual_pause: Trace one more valid input-output trajectory entirely in Re(s)>1.
+  visual_pause: "Trace second valid input path and both endpoints; stop series at boundary."
   visual: Add n=1…N arrows head-to-tail for σ=2, show sampled endpoint converging; compare to mpmath ζ(s), label finite partial
     sum.
   components:
@@ -1546,6 +1862,25 @@ scenes:
   - B1
   - B3
   qa: Partial sums only Re(s)>1; output evaluated independently, label finite N.
+  choreography:
+    entry_anchor: complex_term_arrows
+    exit_anchor: dual_plane_domain
+    viewer_question: "How does an input point become an output point?"
+    shots:
+    - segments: ["ch03_p018","ch03_p019"]
+      start: 1048.682
+      end: 1068.276
+      action: "Join arrows head-to-tail without changing lengths; distinguish finite endpoint from ζ output. Split into fixed input/output planes."
+    - segments: ["ch03_p020","ch03_p021"]
+      start: 1068.526
+      end: 1085.48
+      action: "Move input along σ=2, trace sampled output path, mark output origin; shade Re(s)>1 and stop series at boundary."
+    - segments: ["ch03_p022","ch03_p023"]
+      start: 1085.73
+      end: 1099.516
+      action: "Use sparse mesh of sample paths entirely in convergence region; draw corresponding output curves with matching parameter markers, not arbitrary morphs."
+    pause_action: "Trace second valid input path and both endpoints; stop series at boundary."
+    visual_acceptance: "Cache evaluated ζ, label scales, avoid poles, no global one-to-one claim."
   beats:
   - segment_id: ch03_p018
     source_start: 901.654
@@ -1621,7 +1956,7 @@ scenes:
   audio_end: 1021.39
   extra_pause_seconds: 7.876
   pause_start: 1173.669
-  visual_pause: 'Hold the z=2 contrast: divergence versus continued value −1.'
+  visual_pause: "Ask which panel gives a value at z=2; reveal −1 only on fraction panel."
   visual: Ask how the function can outlive its series; use a split of definition versus expression.
   components:
   - convergence_region
@@ -1632,6 +1967,25 @@ scenes:
   - B1
   - B6
   qa: At z=2 partial sums diverge while rational extension is −1.
+  choreography:
+    entry_anchor: dual_plane_domain
+    exit_anchor: continued_function_demo
+    viewer_question: "How can a function have values where one expression fails?"
+    shots:
+    - segments: ["ch03_p024","ch03_p025","ch03_p026"]
+      start: 1105.017
+      end: 1128.413
+      action: "Temporarily use geometric series and fraction side-by-side; matching evaluation dots inside unit disk with finite truncation error visible."
+    - segments: ["ch03_p027","ch03_p028"]
+      start: 1128.663
+      end: 1154.065
+      action: "Move z outside disk avoiding 1; at z=2 fraction remains defined while partial-sum tiles grow."
+    - segments: ["ch03_p029"]
+      start: 1154.315
+      end: 1173.419
+      action: "Highlight overlap and connected analytic extension with actual evaluation dots and pole marker."
+    pause_action: "Ask which panel gives a value at z=2; reveal −1 only on fraction panel."
+    visual_acceptance: "Identity theorem hypotheses; divergent series not ordinary sum −1."
   beats:
   - segment_id: ch03_p024
     source_start: 952.738
@@ -1714,7 +2068,7 @@ scenes:
   audio_end: 1075.886
   extra_pause_seconds: 6.126
   pause_start: 1236.041
-  visual_pause: Hold the full-plane pole marker and the eta quotient caveat.
+  visual_pause: "Trace short valid path in strip with independently evaluated ζ; finish on dual planes."
   visual: Flip signs to η(s)=∑(−1)^(n−1)n⁻ˢ; group successive terms, shade Re(s)>0 for convergence.
   components:
   - series_tiles
@@ -1723,6 +2077,21 @@ scenes:
   sources:
   - B1
   qa: Check eta identity where valid; do not mark removable denominator zeros as poles.
+  choreography:
+    entry_anchor: continued_function_demo
+    exit_anchor: continued_zeta_planes
+    viewer_question: "Can cancellation give us a new expression for zeta?"
+    shots:
+    - segments: ["ch03_p030","ch03_p031"]
+      start: 1181.545
+      end: 1211.075
+      action: "Align reciprocal terms in two rows, alternate signs, highlight even terms and derive η=(1−2^(1−s))ζ by matching in Re(s)>1."
+    - segments: ["ch03_p032","ch03_p033"]
+      start: 1211.325
+      end: 1235.791
+      action: "Divide where factor nonzero; expand input mask to Re(s)>0, mark denominator exceptions; trace sampled continued ζ outside original series domain and mark simple pole at 1."
+    pause_action: "Trace short valid path in strip with independently evaluated ζ; finish on dual planes."
+    visual_acceptance: "Meromorphic continuation; original series invalid in strip; quotient exceptions not extra poles."
   beats:
   - segment_id: ch03_p030
     source_start: 1021.39
@@ -1786,7 +2155,7 @@ scenes:
   audio_end: 1126.04
   extra_pause_seconds: 7.001
   pause_start: 1292.321
-  visual_pause: Show the hypothetical mirrored quartet briefly, then remove it before the actual zeros.
+  visual_pause: "Ask whether hypothetical quartet satisfies symmetry; show yes, remove all hypothetical points."
   visual: Dim the plane and introduce symmetry motif.
   components:
   - critical_strip
@@ -1797,6 +2166,25 @@ scenes:
   - B2
   - B3
   qa: Verify quartet coordinates; hypothetical styling cannot be confused with real zeros.
+  choreography:
+    entry_anchor: continued_zeta_planes
+    exit_anchor: critical_strip_empty
+    viewer_question: "Does reflection symmetry force every zero onto a mirror?"
+    shots:
+    - segments: ["ch03_p034","ch03_p035"]
+      start: 1242.167
+      end: 1264.425
+      action: "Keep input plane; introduce completed ξ symmetry and mirror at Re=1/2, not symmetry of raw ζ values."
+    - segments: ["ch03_p036","ch03_p037"]
+      start: 1264.675
+      end: 1283.093
+      action: "Build hypothetical off-line quartet with conjugation/reflection, then remove as counterexample to symmetry implying alignment."
+    - segments: ["ch03_p038","ch03_p039"]
+      start: 1283.343
+      end: 1291.321
+      action: "Keep strip and faint center line; leave empty space for actual zeros."
+    pause_action: "Ask whether hypothetical quartet satisfies symmetry; show yes, remove all hypothetical points."
+    visual_acceptance: "ξ symmetry distinct from ζ functional-equation factors; hypothetical styling explicit."
   beats:
   - segment_id: ch03_p034
     source_start: 1075.886
@@ -1868,7 +2256,7 @@ scenes:
   audio_end: 1163.184
   extra_pause_seconds: 4.376
   pause_start: 1336.466
-  visual_pause: Hold real-zero and complex-zero comparison.
+  visual_pause: "Pin input −2 and output 0, then move focus to strip."
   visual: Show f(x)=x−2 crossing axis at 2, then label f(2)=0.
   components:
   - real_function
@@ -1877,6 +2265,21 @@ scenes:
   sources:
   - B3
   qa: Trivial zero coordinates exactly negative even integers; pole symbol distinct.
+  choreography:
+    entry_anchor: critical_strip_empty
+    exit_anchor: zero_search_strip
+    viewer_question: "What does a zero mean when both input and output are complex?"
+    shots:
+    - segments: ["ch04_p001","ch04_p002"]
+      start: 1299.322
+      end: 1314.788
+      action: "Match real graph crossing zero to output origin of paired planes; show input dot separately."
+    - segments: ["ch04_p003","ch04_p004"]
+      start: 1315.038
+      end: 1336.216
+      action: "Trace negative even inputs to output origin using continued ζ; return to strip without invented zeros."
+    pause_action: "Pin input −2 and output 0, then move focus to strip."
+    visual_acceptance: "Trivial zeros at negative even integers, pole at 1 not zero."
   beats:
   - segment_id: ch04_p001
     source_start: 1126.04
@@ -1930,7 +2333,7 @@ scenes:
   audio_end: 1230.858
   extra_pause_seconds: 10.502
   pause_start: 1408.516
-  visual_pause: Let the first three actual zero coordinates and RH statement settle; hypothetical dots must disappear.
+  visual_pause: "Compare real coordinates and imaginary heights, then bring back prime staircase as second panel."
   visual: Shade strictly 0<Re(s)<1, keep boundary lines dashed and labelled, show vertical range with continuation arrows.
   components:
   - critical_strip
@@ -1940,6 +2343,25 @@ scenes:
   - B3
   - A2
   qa: Verify first three zeros using mpmath at sufficient precision; line and strip correct.
+  choreography:
+    entry_anchor: zero_search_strip
+    exit_anchor: critical_line_question
+    viewer_question: "Why do all visible nontrivial zeros line up?"
+    shots:
+    - segments: ["ch04_p005","ch04_p006","ch04_p007","ch04_p008"]
+      start: 1340.842
+      end: 1374.352
+      action: "Shade strip, reveal computed zero coordinates individually, with exact real scale and numerical imaginary labels; draw projection guides to common x."
+    - segments: ["ch04_p009","ch04_p010","ch04_p011"]
+      start: 1374.602
+      end: 1395.43
+      action: "Trace Re=1/2 through existing points; name critical line and universal RH statement, show sample count."
+    - segments: ["ch04_p012","ch04_p013"]
+      start: 1395.68
+      end: 1408.266
+      action: "Reuse hypothetical quartet in distinct styling then remove; ask why coordinate matters for primes."
+    pause_action: "Compare real coordinates and imaginary heights, then bring back prime staircase as second panel."
+    visual_acceptance: "Actual zeros and finite sample clearly labeled; no finite plot proves universal theorem."
   beats:
   - segment_id: ch04_p005
     source_start: 1163.184
@@ -2058,7 +2480,7 @@ scenes:
   audio_end: 1296.52
   extra_pause_seconds: 10.502
   pause_start: 1484.68
-  visual_pause: Let viewers inspect exact weighted steps at 4, 8 and 9 against π.
+  visual_pause: "Sweep through 4,6,8,9 and show jump/no-jump; finish on Λ and ψ."
   visual: Bring back π(x) gold staircase from chapter I on identical small domain.
   components:
   - prime_count
@@ -2068,6 +2490,25 @@ scenes:
   - B6
   - B4
   qa: Check prime powers and logarithmic weights, distinguish π/ψ units.
+  choreography:
+    entry_anchor: critical_line_question
+    exit_anchor: weighted_staircase
+    viewer_question: "Why count prime powers with logarithmic weights?"
+    shots:
+    - segments: ["ch04_p014","ch04_p015","ch04_p016"]
+      start: 1419.018
+      end: 1449.302
+      action: "Match old π plot and cursor, transform jumps at primes to log p; add p²,p³… jumps preserving base-prime identity."
+    - segments: ["ch04_p017","ch04_p018"]
+      start: 1449.552
+      end: 1465.162
+      action: "Use 6 as nonexample; two different factors mean no prime-power weight. Show Λ bars below staircase and accumulate."
+    - segments: ["ch04_p019","ch04_p020"]
+      start: 1465.412
+      end: 1484.43
+      action: "Overlay π faintly with separately labeled scales, preserve weighted bars for derivation."
+    pause_action: "Sweep through 4,6,8,9 and show jump/no-jump; finish on Λ and ψ."
+    visual_acceptance: "Weight log p not log(p^k); distinguish ψ and ψ₀."
   beats:
   - segment_id: ch04_p014
     source_start: 1230.858
@@ -2161,7 +2602,7 @@ scenes:
   audio_end: 1360.718
   extra_pause_seconds: 10.502
   pause_start: 1559.38
-  visual_pause: Hold both representations of −ζ′/ζ and the prime-power coefficients.
+  visual_pause: "Replay coefficients at 2,4,8; hold local pole and arithmetic series together."
   visual: Bring back Euler product, underline product symbol and each prime factor.
   components:
   - equation_morph
@@ -2171,6 +2612,25 @@ scenes:
   - B1
   - B6
   qa: Check signs, parentheses, multiplicities and convergence domain.
+  choreography:
+    entry_anchor: weighted_staircase
+    exit_anchor: log_derivative_bridge
+    viewer_question: "Where do logarithmic weights come from algebraically?"
+    shots:
+    - segments: ["ch04_p021","ch04_p022","ch04_p023"]
+      start: 1495.182
+      end: 1522.586
+      action: "Re-expand one Euler factor in familiar row; use aligned log and derivative steps; highlight −ζ′/ζ and single-prime term log p/(p^s−1)."
+    - segments: ["ch04_p024","ch04_p025","ch04_p026"]
+      start: 1522.836
+      end: 1549.112
+      action: "Expand single-prime term into power row; move coefficients into Λ bars, assemble across primes; arithmetic and analytic sides stay visible."
+    - segments: ["ch04_p027"]
+      start: 1549.362
+      end: 1559.13
+      action: "Zoom to local model ζ(s)≈C(s−ρ)^m, transform log derivative to −m/(s−ρ), link singularity to zero."
+    pause_action: "Replay coefficients at 2,4,8; hold local pole and arithmetic series together."
+    visual_acceptance: "Correct signs, multiplicity, Re(s)>1 for Dirichlet series, local log branch."
   beats:
   - segment_id: ch04_p021
     source_start: 1296.52
@@ -2253,7 +2713,7 @@ scenes:
   audio_end: 1421.228
   extra_pause_seconds: 13.127
   pause_start: 1630.392
-  visual_pause: Replay the finite contour crossing slowly; leave rigor caveat visible.
+  visual_pause: "Replay filter at prime power, sweep finite contour with orientation and limit caveat; leave tokens in order."
   visual: 'Build Perron filter: x/n>1 passes, x/n<1 excluded, equality half. Display vertical c>1 contour and −ζ′(s)/ζ(s)·x^s/s
     integrand. Move a finite rectangular contour left around poles, mark orientation, residue events and label schematic;
     insert cue transitions at filter, integration path, shift and residue phrases. No claim that moving an infinite contour
@@ -2265,6 +2725,21 @@ scenes:
   sources:
   - B6
   qa: Schematic contour explicitly finite, residues and signs correct; no unjustified infinite contour claim.
+  choreography:
+    entry_anchor: log_derivative_bridge
+    exit_anchor: residue_term_tokens
+    viewer_question: "How does a complex integral pick out weights below x?"
+    shots:
+    - segments: ["ch04_p028"]
+      start: 1569.882
+      end: 1612.554
+      action: "Use cursor x over Λ bars; x/n>1 passes, =1 half, <1 blocked. Only then reveal integrand and vertical c>1 path at existing cues; move finite rectangular contour, pause at crossed singularities and transfer each residue to token row."
+    - segments: ["ch04_p029","ch04_p030"]
+      start: 1612.804
+      end: 1630.142
+      action: "Group tokens by pole at 1, nontrivial zeros, s=0 and trivial zeros; assemble explicit formula without implying finite contour proves infinite identity."
+    pause_action: "Replay filter at prime power, sweep finite contour with orientation and limit caveat; leave tokens in order."
+    visual_acceptance: "Perron midpoint, signs and multiplicity correct; schematic only, rigorous limits not proved here."
   beats:
   - segment_id: ch04_p028
     source_start: 1360.718
@@ -2332,7 +2807,7 @@ scenes:
   audio_end: 1456.716
   extra_pause_seconds: 10.502
   pause_start: 1679.007
-  visual_pause: Hold full explicit formula and midpoint zoom for reading.
+  visual_pause: "Sweep through jump, compare midpoint to right-continuous count, magnify pair token."
   visual: As narration progresses, build ψ₀(x)=x−∑ρ x^ρ/ρ−log(2π)−½log(1−x⁻²), x>1. Color term families consistently; show
     sum over nontrivial zeros.
   components:
@@ -2342,6 +2817,21 @@ scenes:
   sources:
   - B6
   qa: Verify formula terms, x>1, symmetric truncation and midpoint.
+  choreography:
+    entry_anchor: residue_term_tokens
+    exit_anchor: single_zero_token
+    viewer_question: "What does each term contribute to staircase?"
+    shots:
+    - segments: ["ch04_p031","ch04_p032"]
+      start: 1643.519
+      end: 1669.401
+      action: "Bring residue tokens into formula slots; highlight baseline, nontrivial-zero sum, constant and small correction separately. Keep ψ₀ reference and symmetric-limit label."
+    - segments: ["ch04_p033","ch04_p034"]
+      start: 1669.651
+      end: 1678.757
+      action: "At x=8 show left/right levels and midpoint; isolate one conjugate pair for next scene."
+    pause_action: "Sweep through jump, compare midpoint to right-continuous count, magnify pair token."
+    visual_acceptance: "Log signs, symmetric summation, multiplicity and discontinuity convention correct."
   beats:
   - segment_id: ch04_p031
     source_start: 1421.228
@@ -2412,7 +2902,7 @@ scenes:
   audio_end: 1527.154
   extra_pause_seconds: 8.752
   pause_start: 1759.947
-  visual_pause: Replay conjugate-pair cancellation and overlay three real corrections.
+  visual_pause: "Slow one rotation and follow real projection, then combine three computed curves using same cursor."
   visual: Set ρ=β+iγ and transform x^ρ=x^β e^(iγ log x); denominator remains in correction card.
   components:
   - complex_vector
@@ -2422,6 +2912,25 @@ scenes:
   - B6
   - B2
   qa: Compute −2Re(x^ρ/ρ) independently and compare to real cosine form.
+  choreography:
+    entry_anchor: single_zero_token
+    exit_anchor: zero_wave_bank
+    viewer_question: "How can a complex zero turn into real oscillation?"
+    shots:
+    - segments: ["ch04_p035","ch04_p036"]
+      start: 1689.509
+      end: 1705.023
+      action: "Reuse complex power geometry with x^ρ; set u=log x, rotating arrow with γu and amplitude x^β, then divide by ρ and apply minus sign."
+    - segments: ["ch04_p037","ch04_p038"]
+      start: 1705.273
+      end: 1735.427
+      action: "Mirror conjugate arrows and project onto real axis; imaginary terms cancel, cosine amplitude and phase appear; plot first three pair contributions."
+    - segments: ["ch04_p039","ch04_p040","ch04_p041"]
+      start: 1735.677
+      end: 1759.697
+      action: "Stack curves with synchronized x/u cursor, add values vertically, leave baseline separate and keep imperfect spectrum analogy small."
+    pause_action: "Slow one rotation and follow real projection, then combine three computed curves using same cursor."
+    visual_acceptance: "Actual −2Re(x^ρ/ρ); frequency γ in log x, amplitude 2x^β/|ρ| and phase arg ρ."
   beats:
   - segment_id: ch04_p035
     source_start: 1456.716
@@ -2518,7 +3027,7 @@ scenes:
   audio_end: 1585.682
   extra_pause_seconds: 17.503
   pause_start: 1827.227
-  visual_pause: Run the silent hero comparison with N=1,5,20,50 using precomputed data; end with exact and approximate overlay.
+  visual_pause: "Hero replay N=1,5,20,50 using cached arrays, zoom into jump at 8 and show overshoot; finish on real-coordinate projection and inset."
   visual: Split exact ψ₀ reference and truncated formula on identical x range 2..60. Baseline x−log(2π)−½log(1−x⁻²), then
     add 1,5,20 conjugate pairs with N label; preserve axes, show overshoot near jumps; optional precomputed 50-pair extra
     hold after scene. Use specific word cues for one, five, twenty and overshoot.
@@ -2529,6 +3038,25 @@ scenes:
   sources:
   - B6
   qa: Use independent ψ₀ reference; inspect overshoot; never assert monotone convergence.
+  choreography:
+    entry_anchor: zero_wave_bank
+    exit_anchor: reconstruction_and_line
+    viewer_question: "Can zeros alone supply the missing oscillatory detail?"
+    shots:
+    - segments: ["ch04_p042"]
+      start: 1768.699
+      end: 1805.083
+      action: "Begin with ψ₀ reference and baseline on same axes x=2…60; on narrated cues add 1,5,20 precomputed pairs, keep N and reference fixed. Reveal error inset at overshoot cue, no flattering axis rescale."
+    - segments: ["ch04_p043","ch04_p044"]
+      start: 1805.333
+      end: 1823.775
+      action: "Use same cursor to inspect jump and non-jump; mark midpoint at x=8 and limit statement only after finite experiment."
+    - segments: ["ch04_p045"]
+      start: 1824.025
+      end: 1826.977
+      action: "Match selected zero dot back to line and show β projection; retain reconstruction inset."
+    pause_action: "Hero replay N=1,5,20,50 using cached arrays, zoom into jump at 8 and show overshoot; finish on real-coordinate projection and inset."
+    visual_acceptance: "Independent sieve reference, deterministic zeros, no false smoothing or monotonic convergence."
   beats:
   - segment_id: ch04_p042
     source_start: 1527.154
@@ -2601,7 +3129,7 @@ scenes:
   audio_end: 1656.868
   extra_pause_seconds: 10.502
   pause_start: 1915.916
-  visual_pause: Hold the two growth envelopes and factor comparison at a million.
+  visual_pause: "Move x across two growth curves and compare ratio; return to prime-count error with C unspecified."
   visual: Compare x^0.5 and x^0.8 envelopes for a fixed γ with separate hypothetical label; show β=0.8 is not an observed
     zero, use coefficients only when comparing actual corrections.
   components:
@@ -2613,6 +3141,25 @@ scenes:
   - B4
   - B6
   qa: Verify growth factors and distinguish individual wave estimates from whole sum.
+  choreography:
+    entry_anchor: reconstruction_and_line
+    exit_anchor: error_bound_frame
+    viewer_question: "What would change if a zero had larger real part?"
+    shots:
+    - segments: ["ch04_p046","ch04_p047"]
+      start: 1844.73
+      end: 1877.044
+      action: "Keep fixed γ, compare growth-only x^1/2 and hypothetical x^0.8 on equal axes; coral hypothetical. At x=10^6 show 1000 vs 63095.7, not actual errors."
+    - segments: ["ch04_p048"]
+      start: 1877.294
+      end: 1886.006
+      action: "Zoom from one wave to many; show sum estimation is a separate task."
+    - segments: ["ch04_p049","ch04_p050"]
+      start: 1886.256
+      end: 1915.666
+      action: "Recall π−li residual; overlay symbolic ±C√x log x band with x0 label, distinguish theorem from illustration."
+    pause_action: "Move x across two growth curves and compare ratio; return to prime-count error with C unspecified."
+    visual_acceptance: "β=0.8 hypothetical; growth factor not actual error; Big O quantifiers."
   beats:
   - segment_id: ch04_p046
     source_start: 1585.682
@@ -2689,7 +3236,7 @@ scenes:
   audio_end: 1736.004
   extra_pause_seconds: 12.252
   pause_start: 2005.554
-  visual_pause: Hold the prime-count example and bound, then display full conceptual bridge.
+  visual_pause: "Inspect actual error versus bound side-by-side, fade into dated 1859 point next to critical line."
   visual: At 10⁶ display π=78,498, conventional li≈78,627.55, abs(E)≈129.55 and Schoenfeld √x log x/(8π)≈549.70 (x≥2657 under
     RH); use axis showing discrepancy inside bound, distinguish example from theorem.
   components:
@@ -2703,6 +3250,21 @@ scenes:
   - B4
   - B6
   qa: Verify conventional li and Schoenfeld threshold/constant; compare rounded values consistently.
+  choreography:
+    entry_anchor: error_bound_frame
+    exit_anchor: bridge_and_history
+    viewer_question: "How large is error at concrete scale?"
+    shots:
+    - segments: ["ch04_p051","ch04_p052"]
+      start: 1926.418
+      end: 1971.428
+      action: "Fix x=10^6, mark π=78498, li≈78627.55 and signed gap; compare absolute error with Schoenfeld bound in same units, threshold x≥2657."
+    - segments: ["ch04_p053","ch04_p054","ch04_p055"]
+      start: 1971.678
+      end: 2004.554
+      action: "Keep ψ bound distinct; arrange prime row→Euler factors→zero line→wave reconstruction in connected chain; retain line for history."
+    pause_action: "Inspect actual error versus bound side-by-side, fade into dated 1859 point next to critical line."
+    visual_acceptance: "Compute conventional li, discrepancy and constant; no next-prime guarantee or bound attainment."
   beats:
   - segment_id: ch04_p051
     source_start: 1656.868
@@ -2788,7 +3350,7 @@ scenes:
   audio_end: 1794.398
   extra_pause_seconds: 2.625
   pause_start: 2076.2
-  visual_pause: Keep the historical milestones together in a dated strip.
+  visual_pause: "Compare infinitely many, positive proportion and all as logically distinct labels; leave finite-range frame."
   visual: Timeline begins 1859 then 1866, no invented portrait or quotations.
   components:
   - timeline
@@ -2801,6 +3363,21 @@ scenes:
   - B3
   - B6
   qa: Dates and lower bounds tied to registered source IDs; historical subset schematic only.
+  choreography:
+    entry_anchor: bridge_and_history
+    exit_anchor: historical_evidence_line
+    viewer_question: "How did partial progress differ from universal statement?"
+    shots:
+    - segments: ["ch05_p001","ch05_p002","ch05_p003"]
+      start: 2017.806
+      end: 2048.33
+      action: "Keep strip as anchor; add dated 1859,1896,1900 timeline, mark Re(s)=1 separately for PNT."
+    - segments: ["ch05_p004","ch05_p005"]
+      start: 2048.58
+      end: 2075.95
+      action: "At Hardy use schematic unbounded markers labeled infinitely many, not all; Selberg lower-bound fraction diagram beside line."
+    pause_action: "Compare infinitely many, positive proportion and all as logically distinct labels; leave finite-range frame."
+    visual_acceptance: "1896 concerns zero-free boundary, not RH; abstract count diagram not actual samples."
   beats:
   - segment_id: ch05_p001
     source_start: 1736.004
@@ -2864,7 +3441,7 @@ scenes:
   audio_end: 1855.802
   extra_pause_seconds: 3.501
   pause_start: 2140.229
-  visual_pause: Extend the finite verification window into schematic untested space; no fake zeros.
+  visual_pause: "Move threshold higher symbolically but keep beyond-region arrow."
   visual: Show numerical search window expanding vertically with sampled actual zero dots in inset.
   components:
   - critical_strip
@@ -2874,6 +3451,21 @@ scenes:
   - C2
   - B3
   qa: Finite height is not a count; schematic points beyond region are not actual zeros.
+  choreography:
+    entry_anchor: historical_evidence_line
+    exit_anchor: finite_vs_universal
+    viewer_question: "Why can enormous finite verification fail to settle infinite claim?"
+    shots:
+    - segments: ["ch05_p006","ch05_p007","ch05_p008"]
+      start: 2078.825
+      end: 2114.149
+      action: "Reuse strip and scale break, shade certified |t|≤3×10^12, distinguish height from number; show only a few computed points."
+    - segments: ["ch05_p009","ch05_p010","ch05_p011"]
+      start: 2114.399
+      end: 2139.979
+      action: "Extend unknown region beyond break; illustrate sparse exception family using squares among integers, not zero positions; end universal quantifier."
+    pause_action: "Move threshold higher symbolically but keep beyond-region arrow."
+    visual_acceptance: "Height and scale break labeled; no fabricated counterexamples or unverified zeros."
   beats:
   - segment_id: ch05_p006
     source_start: 1794.398
@@ -2951,7 +3543,7 @@ scenes:
   audio_end: 1913.466
   extra_pause_seconds: 3.501
   pause_start: 2201.394
-  visual_pause: Hold the three prize evaluation gates; no automatic-award claim.
+  visual_pause: "Keep proportion bound and universal goal side-by-side; move date cursor from Aug/Sept to Nov."
   visual: Show 2000, seven problems, $1M each; no check or payout animation.
   components:
   - timeline
@@ -2963,6 +3555,21 @@ scenes:
   - C4
   - C5
   qa: Prize eligibility and dated preprints separate; source cards read correctly.
+  choreography:
+    entry_anchor: finite_vs_universal
+    exit_anchor: proof_announcement_date
+    viewer_question: "What would count as winning the prize?"
+    shots:
+    - segments: ["ch05_p012","ch05_p013","ch05_p014"]
+      start: 2143.73
+      end: 2175.982
+      action: "Turn universal proof goal into dated prize-rule card; distinguish eligibility, waiting and acceptance from cash amount."
+    - segments: ["ch05_p015"]
+      start: 2176.232
+      end: 2201.144
+      action: "Return to lower-bound proportion graphic, update 2026 preprint with date and preprint label; separate bound from exact fraction."
+    pause_action: "Keep proportion bound and universal goal side-by-side; move date cursor from Aug/Sept to Nov."
+    visual_acceptance: "Lower bound not exact percentage; current prize rules/status recheck before release."
   beats:
   - segment_id: ch05_p012
     source_start: 1855.802
@@ -3032,7 +3639,7 @@ scenes:
   audio_end: 1967.012
   extra_pause_seconds: 2.625
   pause_start: 2258.441
-  visual_pause: Hold dated announcement and labelled proof-check schematic.
+  visual_pause: "Trace one toy inference with assumptions; return to generic checking pipeline."
   visual: 'Nov 20 announcement: Alpöge with Claude, Lean formal proof; use typeset citation card, not fake terminal capture.'
   components:
   - timeline
@@ -3043,6 +3650,21 @@ scenes:
   - D3
   - D2
   qa: Check announcement date and source counts against original and MIT; schematic proof graph not source code.
+  choreography:
+    entry_anchor: proof_announcement_date
+    exit_anchor: proof_check_pipeline
+    viewer_question: "What distinguishes a formal proof from checking examples?"
+    shots:
+    - segments: ["ch05_p016","ch05_p017"]
+      start: 2204.895
+      end: 2227.849
+      action: "Keep line and date cursor; show actual announcement attribution and independently sourced record counts only as spoken."
+    - segments: ["ch05_p018","ch05_p019","ch05_p020"]
+      start: 2228.099
+      end: 2258.191
+      action: "Contrast finite verification loop with generic statement→definitions→lemmas→kernel-check diagram, labeled not actual proof graph."
+    pause_action: "Trace one toy inference with assumptions; return to generic checking pipeline."
+    visual_acceptance: "No fake log or claim about unexamined proof mechanism."
   beats:
   - segment_id: ch05_p016
     source_start: 1913.466
@@ -3114,7 +3736,7 @@ scenes:
   audio_end: 2047.62
   extra_pause_seconds: 3.501
   pause_start: 2341.674
-  visual_pause: Keep proof certification and human-readable exposition in distinct panels.
+  visual_pause: "Keep certificate and explanation in two panels, leave slot for Clay's decision."
   visual: 'Show four verification questions: correct statement, proof builds, assumptions, independent checks; not a fake
     verification log.'
   components:
@@ -3128,6 +3750,21 @@ scenes:
   - D5
   - D6
   qa: Use official certification and independently checked records; scope Dirichlet only.
+  choreography:
+    entry_anchor: proof_check_pipeline
+    exit_anchor: certification_and_exposition
+    viewer_question: "What does independent checking establish, and what remains to understand?"
+    shots:
+    - segments: ["ch05_p021","ch05_p022"]
+      start: 2261.066
+      end: 2296.716
+      action: "Use generic pipeline and four checkpoints, attach joint verification source and MIT check at dates; keep RH and Dirichlet GRH scope distinct."
+    - segments: ["ch05_p023","ch05_p024"]
+      start: 2296.966
+      end: 2341.424
+      action: "Put shorter version alongside original, then compare checker acceptance with human explanation using wave reconstruction as example of explanation, not proof."
+    pause_action: "Keep certificate and explanation in two panels, leave slot for Clay's decision."
+    visual_acceptance: "Verified scope only; no fabricated dependencies or award."
   beats:
   - segment_id: ch05_p021
     source_start: 1967.012
@@ -3202,7 +3839,7 @@ scenes:
   audio_end: 2098.786
   extra_pause_seconds: 3.501
   pause_start: 2396.341
-  visual_pause: Hold separate date-stamped CMI and formal-proof statuses.
+  visual_pause: "Return to mathematical objects, retain small as-of date and source note."
   visual: Show Dec 4 CMI statement as attributed paraphrase and date, with link in description; no claim official award.
   components:
   - timeline
@@ -3214,6 +3851,21 @@ scenes:
   - A3
   - D2
   qa: Recheck official CMI status before publication; don't imply an award.
+  choreography:
+    entry_anchor: certification_and_exposition
+    exit_anchor: two_statuses_and_bridge
+    viewer_question: "Can mathematical verification and administrative prize status differ?"
+    shots:
+    - segments: ["ch05_p025","ch05_p026"]
+      start: 2345.175
+      end: 2375.545
+      action: "Carry two panels from s36; add Clay dated statement and Active status as separate item."
+    - segments: ["ch05_p027","ch05_p028"]
+      start: 2375.795
+      end: 2395.341
+      action: "Remove administrative panels and keep mathematical bridge; use prime row as entry to consequences."
+    pause_action: "Return to mathematical objects, retain small as-of date and source note."
+    visual_acceptance: "Recheck date-sensitive statements before publication; no prize prediction."
   beats:
   - segment_id: ch05_p025
     source_start: 2047.62
@@ -3282,7 +3934,7 @@ scenes:
   audio_end: 2152.634
   extra_pause_seconds: 5.251
   pause_start: 2453.69
-  visual_pause: Let the limitation cards resolve into the mod-4 split.
+  visual_pause: "Classify 7,11,13 by remainder, place 12 center for divisor experiment."
   visual: Return to π and li plus conditional/equivalent bound; next prime remains individually irregular.
   components:
   - recap_path
@@ -3294,6 +3946,21 @@ scenes:
   - D3
   - D4
   qa: No unsupported claim about twin primes, Goldbach or RSA; mod-4 character values correct.
+  choreography:
+    entry_anchor: two_statuses_and_bridge
+    exit_anchor: arithmetic_divisors_12
+    viewer_question: "What can RH tell us about primes, and what can it not tell us?"
+    shots:
+    - segments: ["ch06_p001","ch06_p002","ch06_p003"]
+      start: 2399.842
+      end: 2431.926
+      action: "Reuse residual band and number line, compare count bound to next-prime location; twin primes, Goldbach and crypto as qualified text."
+    - segments: ["ch06_p004"]
+      start: 2432.176
+      end: 2453.44
+      action: "Separate odd prime tiles by residue 1 or 3 mod 4, exclude 2; introduce related Dirichlet L-functions, return to 12 tile."
+    pause_action: "Classify 7,11,13 by remainder, place 12 center for divisor experiment."
+    visual_acceptance: "RH not GRH, no exact prime locations; correct residue classification."
   beats:
   - segment_id: ch06_p001
     source_start: 2098.786
@@ -3349,7 +4016,7 @@ scenes:
   audio_end: 2197.812
   extra_pause_seconds: 10.502
   pause_start: 2504.119
-  visual_pause: Hold the Lagarias inequality and n=12 example for independent reading.
+  visual_pause: "Inspect n=12, switch to n=1 equality and return to universal statement; neither example proves RH."
   visual: Build divisors 1,2,3,4,6,12 and σ(12)=28. Then H₁₂=∑ₖ₌₁¹²1/k≈3.10321; evaluate H₁₂+e^(H₁₂)log H₁₂≈28.32 (computed;
     round consistently); compare 28≤RHS. Reveal ∀n≥1 σ(n)≤Hₙ+e^(Hₙ)log Hₙ ⇔ RH; n=1 equality; single n=12 is illustration
     only. Insert reading hold and use word triggers for divisors, harmonic number, right side and every positive integer.
@@ -3360,6 +4027,17 @@ scenes:
   sources:
   - B8
   qa: Check H12 and RHS with actual computation; universal quantifier and equality at n=1.
+  choreography:
+    entry_anchor: arithmetic_divisors_12
+    exit_anchor: inequality_and_zero_line
+    viewer_question: "Could familiar arithmetic encode the same universal statement?"
+    shots:
+    - segments: ["ch06_p005"]
+      start: 2458.941
+      end: 2503.869
+      action: "Build factor pairs (1,12),(2,6),(3,4); collect six divisor tiles and sum 28. Build harmonic row independently, reveal H12 and computed RHS on cue. Compare 28≤28.32; expand n=12 to ∀n≥1 and pair with critical line."
+    pause_action: "Inspect n=12, switch to n=1 equality and return to universal statement; neither example proves RH."
+    visual_acceptance: "Accurate RHS, universal equivalence and n=1 equality."
   beats:
   - segment_id: ch06_p005
     source_start: 2152.634
@@ -3409,7 +4087,7 @@ scenes:
   audio_end: 2242.866
   extra_pause_seconds: 6.126
   pause_start: 2559.675
-  visual_pause: Keep the unresolved questions visible beside the line.
+  visual_pause: "Highlight one gap and one frequency relation from s28; fade gap annotations, keep zero line and wave inset."
   visual: Show normalized adjacent gaps of computed zeta zeros alongside a clearly labelled illustrative or seeded GUE eigenvalue
     spacing sample; no exact equality from resemblance. Add finite-field analogues as distinct setting, not proof transfer.
   components:
@@ -3421,6 +4099,21 @@ scenes:
   - A2
   - B3
   qa: Normalize spacings and label illustrative sample; no false exact distribution equivalence.
+  choreography:
+    entry_anchor: inequality_and_zero_line
+    exit_anchor: unresolved_zero_gaps
+    viewer_question: "Does horizontal coordinate explain entire zero pattern?"
+    shots:
+    - segments: ["ch06_p006"]
+      start: 2514.621
+      end: 2534.589
+      action: "Measure gaps between actual adjacent ordinates, unfold into spacing marks with explicit normalization, compare separately labeled seeded GUE sample; finite-field analogues distinct."
+    - segments: ["ch06_p007","ch06_p008"]
+      start: 2534.839
+      end: 2559.425
+      action: "Return to dots and bracket heights, gaps and multiplicities as unresolved questions; shift focus to first wave pair."
+    pause_action: "Highlight one gap and one frequency relation from s28; fade gap annotations, keep zero line and wave inset."
+    visual_acceptance: "Normalized spacings; GUE illustrative, no all-simple assertion."
   beats:
   - segment_id: ch06_p006
     source_start: 2197.812
@@ -3467,7 +4160,7 @@ scenes:
   audio_end: 2310.064
   extra_pause_seconds: 7.001
   pause_start: 2632.999
-  visual_pause: Settle the recurring prime–zero–wave motif; reserve last seconds for readable source and credits card.
+  visual_pause: "Hold final matched reconstruction for reading, then simple credits/source card; no runtime extension."
   visual: Revisit opening wave frame as a match cut.
   components:
   - recap_path
@@ -3481,6 +4174,25 @@ scenes:
   - B6
   - D2
   qa: Reuse numerical reconstruction with same conventions; credits and status date readable.
+  choreography:
+    entry_anchor: unresolved_zero_gaps
+    exit_anchor: end_credits
+    viewer_question: "Can we now read the opening picture differently?"
+    shots:
+    - segments: ["ch06_p009","ch06_p010"]
+      start: 2565.801
+      end: 2577.571
+      action: "Start from line and wave inset, restore opening framing and prime row; classify same first five integers."
+    - segments: ["ch06_p011","ch06_p012"]
+      start: 2577.821
+      end: 2599.167
+      action: "Compress established factor selector, ζ planes, computed zeros and reconstruction with same visual vocabulary."
+    - segments: ["ch06_p013","ch06_p014","ch06_p015","ch06_p016"]
+      start: 2599.417
+      end: 2632.999
+      action: "Move from integer row to matched weighted staircase; bring back line and waves, resolve into one composition, end with title and credits."
+    pause_action: "Hold final matched reconstruction for reading, then simple credits/source card; no runtime extension."
+    visual_acceptance: "Same independent data and finite-N label as opening/climax; original identity."
   beats:
   - segment_id: ch06_p009
     source_start: 2242.866

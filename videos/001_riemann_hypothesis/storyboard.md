@@ -1,5 +1,5 @@
 # Detailed visual storyboard | The Hidden Pattern Behind Prime Numbers
-**Video 001 · Riemann Hypothesis · Draft for approval · 7 December 2026**
+**Video 001 · Riemann Hypothesis · Visual revision 2 · Draft for approval · 7 December 2026**
 
 ## 1. Production summary
 
@@ -51,6 +51,8 @@ Chapter timings are deliberately near the repository's editorial targets (7/7/8/
 
 ## 4. Scene-by-scene storyboard
 
+**Revision 2 choreography takes precedence over earlier general visual notes where they conflict.** The detailed word cues and original narration remain unchanged. Choreography windows use existing paragraph timecodes, not newly inferred word times. Match outgoing/incoming anchor compositions across independently rendered scenes. See [visual_direction.md](visual_direction.md) for staging and review criteria.
+
 Each beat includes its actual narration segment, final video interval, and specific screen action. Exact audio-source ranges and all word triggers are stored in `storyboard.yaml`. A scene's final pause is included in its stated interval.
 
 ### Chapter 1 · The mystery of prime numbers
@@ -59,6 +61,18 @@ Each beat includes its actual narration segment, final video interval, and speci
 #### s01 · Cold open: the hidden staircase
 **Final time:** 00:00.000–01:01.432 · **Duration:** 61.432s · **Audio source:** 00:00.000–00:50.930
 **Components:** `explicit_formula`, `critical_strip`, `title_card`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/), [B3](https://dlmf.nist.gov/25.10), [A4](https://www.claymath.org/news/millennium-prize-problems-update/), [D2](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+
+**Discovery question:** Can the same oscillations explain an integer pattern?
+
+**Continuity:** `opening_dark_canvas` → `prime_row_1_30`.
+
+**Choreography (final-video times):**
+
+- 00:00.000–00:18.058 · ch01_p001–ch01_p002: Open already on three actual correction curves on a common x domain. On combine, merge them with baseline and add precomputed pairs up to N=20 (show N). Reveal independent gold ψ reference only at staircase cue; highlight jumps at prime powers including 4 and 8.
+- 00:18.308–00:46.302 · ch01_p003–ch01_p004: Pin x=13, match half symbol to the critical line; keep the puzzle in view while title and dated proof note enter as small overlays.
+- 00:46.552–00:50.680 · ch01_p005: Rewind along the plot axis; transform integer ticks into tiles and preserve gold 13.
+
+**Visual QA:** Actual pair corrections and independently computed ψ₀; finite approximation distinguished from exact staircase.
 
 **ch01_p001 · 00:00.000–00:07.344**
 > Look at these waves. Individually, they don't look particularly remarkable. But watch what happens when we combine them.
@@ -91,13 +105,25 @@ Word cues: `00:32.834` “million-dollar” → prize card; `00:35.447` “Novem
 
 Visual: Reverse the camera framing from staircase to integer row 1–30; keep gold prime identity for next scene.
 
-**Visual-only pause:** 00:50.930–01:01.432 (10.502s). Keep the teaser staircase and zero-wave overlay visible; settle title into a prime-row match cut.
+**Visual-only pause:** 00:50.930–01:01.432 (10.502s). undefined
 
 **Acceptance check:** Compute baseline and pair corrections, verify ψ₀ midpoint at prime powers; no arbitrary waves or exact finite-reconstruction claim.
 
 #### s02 · The pattern of primes
 **Final time:** 01:01.432–01:48.418 · **Duration:** 46.986s · **Audio source:** 00:50.930–01:29.164
 **Components:** `integer_grid`, `ulam_spiral`, `number_line`. **Source anchors:** [H3](https://mathshistory.st-andrews.ac.uk/Extras/Ulam_spiral/), [A5](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf).
+
+**Discovery question:** What happens when the same integers are rearranged?
+
+**Continuity:** `prime_row_1_30` → `prime_tiles_factor_60`.
+
+**Choreography (final-video times):**
+
+- 01:01.432–01:18.026 · ch01_p006–ch01_p007: Classify 1–5 using divisibility; make 4 a 2×2 square, keep 1 neutral, then extend the same row through 30.
+- 01:18.276–01:37.294 · ch01_p008–ch01_p009: Move labeled tiles along a square spiral; after 49 dissolve to a computed dot field and zoom out to 101×101. Trace one diagonal and expose an empty region.
+- 01:37.544–01:39.416 · ch01_p010: Return to the first prime tiles; keep the visual object in view under the question.
+
+**Visual QA:** Check coordinates and primes against sieve; no random dots.
 
 **ch01_p006 · 01:01.432–01:15.112**
 > One, two, three, four, five. Keep only the numbers greater than one whose only positive divisors are one and themselves. Two lights up. Three lights up. Four disappears. Five lights up.
@@ -126,13 +152,25 @@ Visual: Hold exact rule in a small caption while switching between labelled loca
 
 Visual: Dim everything except a question card: Can we explain it? Preserve a small prime row as transition.
 
-**Visual-only pause:** 01:39.666–01:48.418 (8.752s). Let the wide spiral resolve, then spotlight one diagonal and return to the small prime row.
+**Visual-only pause:** 01:39.666–01:48.418 (8.752s). undefined
 
 **Acceptance check:** Verify spiral coordinate orientation and sieve against known primes; 1 neither prime nor composite.
 
 #### s03 · The atoms of multiplication
 **Final time:** 01:48.418–02:31.173 · **Duration:** 42.755s · **Audio source:** 01:29.164–02:06.668
 **Components:** `factor_tree`, `equation_morph`. **Source anchors:** [A5](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Do different factorisation paths end in the same leaves?
+
+**Continuity:** `prime_tiles_factor_60` → `factor_leaf_row`.
+
+**Choreography (final-video times):**
+
+- 01:48.418–02:04.234 · ch01_p011: Start 60 between two paths; expand 4×15 left and 6×10 right. Keep left leaves visible while right branches grow.
+- 02:04.484–02:16.614 · ch01_p012–ch01_p013: Move corresponding leaves into matching columns; collapse paired 2s into the exponent before naming the theorem.
+- 02:16.864–02:25.672 · ch01_p014: Compress the factor tree into gold prime tiles with product signs, then into a prime list.
+
+**Visual QA:** Same multiset (2,2,3,5), not merely a set; example illustrates, not proves, uniqueness.
 
 **ch01_p011 · 01:48.418–02:04.234**
 > Consider sixty. Break it into four times fifteen, then break four into two times two, and fifteen into three times five. Start differently, with six times ten, and eventually we arrive at exactly the same collection of prime factors.
@@ -156,13 +194,25 @@ Visual: Transform leaves into 60=2²×3×5, then reveal theorem: unique up to or
 
 Visual: Show several composite tiles rebuilt from prime factors; return to 60 and fade to an open-ended prime list.
 
-**Visual-only pause:** 02:25.922–02:31.173 (5.251s). Give the viewer time to compare the matching prime leaves.
+**Visual-only pause:** 02:25.922–02:31.173 (5.251s). undefined
 
 **Acceptance check:** Assert both trees have same leaf multiset and product 60.
 
 #### s04 · Euclid and the infinite supply
 **Final time:** 02:31.173–03:12.197 · **Duration:** 41.024s · **Audio source:** 02:06.668–02:41.566
 **Components:** `number_line`, `equation_morph`, `proof_card`. **Source anchors:** [A5](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf).
+
+**Discovery question:** Can a finite list contain all primes?
+
+**Continuity:** `factor_leaf_row` → `prime_line_open_end`.
+
+**Choreography (final-video times):**
+
+- 02:31.173–02:34.509 · ch01_p015: Reuse gold prime tiles in a symbolic p1…pk list with a closed bracket.
+- 02:34.759–02:57.809 · ch01_p016–ch01_p017: Multiply into P, add a separate unit; for each listed p show divisible blocks plus remainder 1. Highlight an unlisted prime divisor q, not necessarily P+1 itself.
+- 02:58.059–03:05.821 · ch01_p018–ch01_p019: Open the bracket and extend the number line; do not identify q as the next prime.
+
+**Visual QA:** Euclid proof requires a prime divisor, not primality of P+1.
 
 **ch01_p015 · 02:31.173–02:34.509**
 > Could there be a final ingredient? A largest prime?
@@ -191,13 +241,25 @@ Visual: Cross out the completeness assumption, open the box to the right, and di
 
 Visual: Extend the number line, leave an empty interval ahead as a visual question.
 
-**Visual-only pause:** 03:06.071–03:12.197 (6.126s). Leave the contradiction and q outside the list on screen, then open the number line.
+**Visual-only pause:** 03:06.071–03:12.197 (6.126s). undefined
 
 **Acceptance check:** Check N mod each listed prime equals 1; q is a divisor, not necessarily N.
 
 #### s05 · How large can a prime gap be?
 **Final time:** 03:12.197–04:13.247 · **Duration:** 61.050s · **Audio source:** 02:41.566–03:33.864
 **Components:** `number_line`, `equation_morph`, `proof_card`. **Source anchors:** [A5](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Can an interval of consecutive integers have no prime at all?
+
+**Continuity:** `prime_line_open_end` → `gap_cursor_line`.
+
+**Choreography (final-video times):**
+
+- 03:12.197–03:22.373 · ch01_p020: Bracket gaps 11–13 and 23–29 on the same number line.
+- 03:22.623–03:46.537 · ch01_p021–ch01_p022: Form 6! as product tiles; under aligned 722–726 show divisor 2…6 by highlighting a matching factor of 720 and the added divisor.
+- 03:46.787–04:04.245 · ch01_p023–ch01_p024: Generalize to n!, stretch the composite run, then return to the prime row and cursor.
+
+**Visual QA:** n!+2 through n!+n composite; do not assert 721 or 727 prime from construction.
 
 **ch01_p020 · 03:12.197–03:22.373**
 > Eleven and thirteen are separated by two. Twenty-three and twenty-nine are separated by six. Can gaps between consecutive primes be arbitrarily large?
@@ -226,13 +288,25 @@ Visual: Generalize N!+k=k(N!/k+1), 2≤k≤N; extend the symbolic run of N−1 c
 
 Visual: Split screen: infinite prime supply vs arbitrarily long composite runs; hold both true statements before transitioning to count.
 
-**Visual-only pause:** 04:04.495–04:13.247 (8.752s). Keep 722–726 highlighted while the viewer checks the factors; widen the symbolic gap.
+**Visual-only pause:** 04:04.495–04:13.247 (8.752s). undefined
 
 **Acceptance check:** Assert factorial and every displayed factorization; prove symbolic composite run.
 
 #### s06 · The prime-counting staircase
 **Final time:** 04:13.247–05:10.591 · **Duration:** 57.344s · **Audio source:** 03:33.864–04:22.456
 **Components:** `prime_count`, `axes`, `number_line`. **Source anchors:** [B4](https://dlmf.nist.gov/25.16), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What becomes regular when we count rather than predict the next prime?
+
+**Continuity:** `gap_cursor_line` → `pi_curve_1e6`.
+
+**Choreography (final-video times):**
+
+- 04:13.247–04:35.313 · ch01_p025–ch01_p026: Slide the gap cursor right, raising a staircase step above the same number line at each prime; show π(10)=4 before scaling.
+- 04:35.563–04:46.243 · ch01_p027: Read x and π(x) from cursor projections; introduce notation after the picture.
+- 04:46.493–05:01.589 · ch01_p028: Zoom from 100 to 1000 to 10^6 using explicit axis rescaling and counts; retain a small individual-step inset.
+
+**Visual QA:** Exact step height one at primes, right-continuous π; disclose large-scale sampling.
 
 **ch01_p025 · 04:13.247–04:21.623**
 > Perhaps we should ask a different question. Instead of asking where the next prime is, ask how many primes we have encountered so far.
@@ -256,13 +330,25 @@ Visual: Write π(x)=#{p≤x:p prime}, label axes x and count, highlight a horizo
 
 Visual: Rescale to x=10⁶, display 78,498 and an inset retaining exact small steps; large-scale plot may be sampled but explicitly marked as such.
 
-**Visual-only pause:** 05:01.839–05:10.591 (8.752s). Hold π(10⁶)=78,498 and a magnified view of individual jumps.
+**Visual-only pause:** 05:01.839–05:10.591 (8.752s). undefined
 
 **Acceptance check:** Check π(10), π(100), π(1000), π(10⁶); preserve right continuity.
 
 #### s07 · Gauss, the trend and logarithmic integral
 **Final time:** 05:10.591–06:31.155 · **Duration:** 80.564s · **Audio source:** 04:22.456–05:35.144
 **Components:** `density_windows`, `prime_count`, `integral_area`, `timeline`. **Source anchors:** [A5](https://www.claymath.org/library/annual_report/ar2004/04report_riemann.pdf), [B4](https://dlmf.nist.gov/25.16), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Why does the staircase look smooth from far away?
+
+**Continuity:** `pi_curve_1e6` → `pi_li_overlay`.
+
+**Choreography (final-video times):**
+
+- 05:10.591–05:34.183 · ch01_p029: Compare computed prime densities in windows at increasing x; relate to a 1/log x curve without claiming an exact local law.
+- 05:34.433–06:04.011 · ch01_p030–ch01_p031: Overlay x/log x on π; separate the ratio tending to 1 from an absolute gap.
+- 06:04.261–06:23.029 · ch01_p032: Replace constant density rectangle by variable-height slices, accumulate into li; label lower limit 2 and li(2) offset if using conventional li.
+
+**Visual QA:** Distinguish density estimate, asymptotic ratio, and conventional logarithmic integral.
 
 **ch01_p029 · 05:10.591–05:34.183**
 > A young Carl Friedrich Gauss examined tables of primes around the end of the eighteenth century. Looking beyond individual gaps, he found evidence of a slowly changing average density: roughly one divided by the natural logarithm of x. Imagine comparing windows of integers at progressively larger scales. The fraction coloured gold falls, but the fall has a recognisable shape.
@@ -286,13 +372,24 @@ Visual: Separate absolute and relative discrepancy using toy curves x and x+√x
 
 Visual: Accumulate slices of 1/log t for t≥2; write li(x)=li(2)+∫₂ˣdt/log t, include constant for consistent conventional li; overlay curve and zoom out.
 
-**Visual-only pause:** 06:23.279–06:31.155 (7.876s). Let the integral-area demonstration complete; hold π and li overlay.
+**Visual-only pause:** 06:23.279–06:31.155 (7.876s). undefined
 
 **Acceptance check:** Use conventional li, not ∫₂ˣ alone, and distinguish toy relative-error illustration.
 
 #### s08 · The information left behind
 **Final time:** 06:31.155–07:02.804 · **Duration:** 31.649s · **Audio source:** 05:35.144–06:01.542
 **Components:** `residual_plot`, `prime_count`, `chapter_card`. **Source anchors:** [B4](https://dlmf.nist.gov/25.16), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What information disappeared when we smoothed the primes?
+
+**Continuity:** `pi_li_overlay` → `residual_trace`.
+
+**Choreography (final-video times):**
+
+- 06:31.155–06:44.389 · ch01_p033–ch01_p034: Measure signed vertical distance between π and li with moving cursor; transfer each arrow to residual panel; upper curves remain faint.
+- 06:44.639–06:56.553 · ch01_p035–ch01_p036: Trace residual with zero baseline, isolate irregularity as the unresolved object.
+
+**Visual QA:** Residual is π−li, not ψ−x; do not invent a zero crossing.
 
 **ch01_p033 · 06:31.155–06:34.875**
 > Now subtract the smooth curve from the actual staircase.
@@ -314,7 +411,7 @@ Visual: Split trend and residual; display average distribution versus deviation 
 
 Visual: Hold residual with a question, then morph its baseline into the opening series for chapter II.
 
-**Visual-only pause:** 06:57.553–07:02.804 (5.251s). Hold the residual without narration; chapter II starts on a clean baseline.
+**Visual-only pause:** 06:57.553–07:02.804 (5.251s). undefined
 
 **Acceptance check:** Residual calculated from same x samples and same li convention.
 
@@ -324,6 +421,18 @@ Visual: Hold residual with a question, then morph its baseline into the opening 
 #### s09 · When infinitely many terms converge
 **Final time:** 07:02.804–08:14.832 · **Duration:** 72.028s · **Audio source:** 06:01.542–07:04.818
 **Components:** `series_tiles`, `number_line`, `proof_card`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What makes infinitely many small quantities add to something finite?
+
+**Continuity:** `residual_trace` → `convergent_series_tiles`.
+
+**Choreography (final-video times):**
+
+- 07:02.804–07:29.704 · ch02_p001–ch02_p003: Transition from residual to unit strip and wall; animate 1/2,1/4,1/8… leaving visible remainder.
+- 07:29.954–07:59.796 · ch02_p004–ch02_p005: Swap to harmonic terms on same scale, regroup 3–4,5–8,… into blocks with lower bound 1/2.
+- 08:00.046–08:05.830 · ch02_p006: Compare two accumulated lengths and reveal why harmonic blocks keep growing.
+
+**Visual QA:** Exact groups and inequalities; finite geometric partial sum does not reach wall.
 
 **ch02_p001 · 07:02.804–07:08.444**
 > The answer begins with something that seems to have nothing to do with prime numbers: an infinite sum.
@@ -357,13 +466,25 @@ Visual: Group 1/3+1/4, 1/5+…+1/8, etc., each ≥1/2; animate rectangles under 
 
 Visual: Compare convergent versus divergent partial sums; hold the distinction before changing exponent.
 
-**Visual-only pause:** 08:06.080–08:14.832 (8.752s). Compare finite partial-sum behavior and the limit in both panels.
+**Visual-only pause:** 08:06.080–08:14.832 (8.752s). undefined
 
 **Acceptance check:** Test finite geometric sum and harmonic grouping inequality.
 
 #### s10 · Euler's Basel problem and zeta
 **Final time:** 08:14.832–09:45.025 · **Duration:** 90.193s · **Audio source:** 07:04.818–08:25.384
 **Components:** `series_tiles`, `equation_morph`, `real_function`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2).
+
+**Discovery question:** What changes when denominators are squared, cubed or raised further?
+
+**Continuity:** `convergent_series_tiles` → `zeta_sum_row`.
+
+**Choreography (final-video times):**
+
+- 08:14.832–08:42.802 · ch02_p007–ch02_p008: Replace 1/n tiles by 1/n² on same baseline; display target Basel value only when spoken, without pretending to prove it.
+- 08:43.052–09:17.728 · ch02_p009–ch02_p011: Use exponent tracker with live partial sum and independently evaluated ζ(s); morph square to cube to fourth power.
+- 09:17.978–09:35.148 · ch02_p012–ch02_p013: Move s toward 1 from right with separate overflow scale; spotlight denominators rather than an unexplained pole graphic.
+
+**Visual QA:** Series only s>1 here; no finite-N equality to ζ or decorative proof of Basel identity.
 
 **ch02_p007 · 08:14.832–08:24.768**
 > Now change the rule. Instead of dividing one by each whole number, divide one by its square. One plus a quarter plus a ninth plus a sixteenth, and so on.
@@ -400,13 +521,25 @@ Visual: Move cursor toward 1 from right with adaptive y-axis; show vertical dash
 
 Visual: Freeze formula sum over all integers; question where primes enter.
 
-**Visual-only pause:** 09:35.398–09:45.025 (9.627s). Let the exponent slider move through several values; settle at s=2.
+**Visual-only pause:** 09:35.398–09:45.025 (9.627s). undefined
 
 **Acceptance check:** Test ζ(2), ζ(3), ζ(4), valid real range and limiting labels.
 
 #### s11 · One geometric series per prime
 **Final time:** 09:45.025–10:47.357 · **Duration:** 62.332s · **Audio source:** 08:25.384–09:18.964
 **Components:** `series_tiles`, `equation_morph`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Can we isolate the contribution of a single prime?
+
+**Continuity:** `zeta_sum_row` → `prime_geometric_rows`.
+
+**Choreography (final-video times):**
+
+- 09:45.025–10:01.739 · ch02_p014–ch02_p015: Extract powers 1,2,4,8… from integer row; reciprocal terms directly underneath.
+- 10:01.989–10:24.871 · ch02_p016–ch02_p017: Shift a copy by one term below original, align and cancel common terms; derive S(1−r)=1 under |r|<1.
+- 10:25.121–10:38.355 · ch02_p018–ch02_p019: Collapse to p=2 fraction; duplicate geometry for 3,5,7 and keep exponent choices visible.
+
+**Visual QA:** Ratio p^(-s); geometric condition |r|<1; full Euler product only Re(s)>1.
 
 **ch02_p014 · 09:45.025–09:49.705**
 > Euler's insight was to look at the same infinite sum in an entirely different way.
@@ -438,13 +571,25 @@ Visual: Substitute r=2⁻ˢ and box factor 1/(1−2⁻ˢ).
 
 Visual: Duplicate factor cards for 3,5,7, dots for later primes; distinct labels and fixed factor order.
 
-**Visual-only pause:** 10:38.605–10:47.357 (8.752s). Hold cancellation lines and the four prime-factor cards for reading.
+**Visual-only pause:** 10:38.605–10:47.357 (8.752s). undefined
 
 **Acceptance check:** Geometric ratio must have modulus <1; all exponents correct.
 
 #### s12 · Build every integer exactly once
 **Final time:** 10:47.357–12:04.862 · **Duration:** 77.505s · **Audio source:** 09:18.964–10:18.966
 **Components:** `factor_selector`, `factor_tree`, `equation_morph`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Which choices of prime powers construct an integer exactly once?
+
+**Continuity:** `prime_geometric_rows` → `unique_tuple_product`.
+
+**Choreography (final-video times):**
+
+- 10:47.357–11:12.673 · ch02_p020–ch02_p022: Use fixed exponent columns and highlight one choice per prime row including k=0; selected tiles connect to product term.
+- 11:12.923–11:36.515 · ch02_p023: Show target 12 before spoken answer; select 4,3,1 at existing cue, then do 30 with 2,3,5. Reuse matching factor leaves from chapter I.
+- 11:36.765–11:47.109 · ch02_p024: Map tuples to ordered integer terms; show finite prime list omits 7-containing integers.
+
+**Visual QA:** 45 uses exponents (0,2,1); one selection per prime, no duplicate denominator.
 
 **ch02_p020 · 10:47.357–10:51.413**
 > Here is the surprising step. Multiply the factors together.
@@ -473,13 +618,25 @@ Word cues: `11:16.410` “twelve” → puzzle focus 12; `11:18.635` “choose f
 
 Visual: Map chosen exponent tuples to sorted integer terms, preserving unique prime factorization; explain finite products omit numbers containing omitted primes.
 
-**Visual-only pause:** 11:47.359–12:04.862 (17.503s). Replay the factor-selection puzzle silently, first show 12 without selection, then reveal 4×3×1; also replay 30.
+**Visual-only pause:** 11:47.359–12:04.862 (17.503s). undefined
 
 **Acceptance check:** Check selected exponent tuples produce 12 and 30 exactly once.
 
 #### s13 · Euler's bridge
 **Final time:** 12:04.862–13:19.661 · **Duration:** 74.799s · **Audio source:** 10:18.966–11:22.388
 **Components:** `equation_morph`, `convergence_region`, `chapter_card`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** How can two different expressions be the same function?
+
+**Continuity:** `unique_tuple_product` → `zeta_domain_boundary`.
+
+**Choreography (final-video times):**
+
+- 12:04.862–12:18.346 · ch02_p025–ch02_p027: Keep factor selector beside sorted integer terms, trace matched terms before compressing into Euler identity.
+- 12:18.596–12:43.494 · ch02_p028–ch02_p029: Show real s tracker then extend to Re(s)>1 domain mask; outside region do not evaluate via original expressions.
+- 12:43.744–13:07.284 · ch02_p030–ch02_p032: Retain product-to-sum arrow while moving toward unexplored region; bring horizontal number line to center.
+
+**Visual QA:** Finite truncations not full ζ; original product does not extend everywhere.
 
 **ch02_p025 · 12:04.862–12:07.334**
 > This is Euler's product formula.
@@ -523,7 +680,7 @@ Visual: Show the bridge as a simple line from integers to ζ, with Euler label.
 
 Visual: Rotate the line into the complex plane and introduce Riemann/chapter III.
 
-**Visual-only pause:** 13:08.284–13:19.661 (11.377s). Hold the complete Euler identity and its convergence condition before the complex-plane transition.
+**Visual-only pause:** 13:08.284–13:19.661 (11.377s). undefined
 
 **Acceptance check:** Display convergence condition on final identity; no product outside it.
 
@@ -533,6 +690,18 @@ Visual: Rotate the line into the complex plane and introduce Riemann/chapter III
 #### s14 · Riemann and the impossible square
 **Final time:** 13:19.661–14:26.115 · **Duration:** 66.454s · **Audio source:** 11:22.388–12:22.716
 **Components:** `historical_card`, `number_line`, `equation_morph`. **Source anchors:** [A1](https://www.claymath.org/collections/riemanns-1859-manuscript/), [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What number could square to minus one?
+
+**Continuity:** `zeta_domain_boundary` → `imaginary_unit_plane`.
+
+**Choreography (final-video times):**
+
+- 13:19.661–13:45.941 · ch03_p001: Keep number line under a small dated Riemann source card instead of full-screen montage.
+- 13:46.191–14:09.625 · ch03_p002–ch03_p003: Move real multiplier from positive to negative, plot square on second real line always nonnegative; −1 unreachable.
+- 14:09.875–14:19.739 · ch03_p004: Rotate unit arrow out of real line, add imaginary axis only at i introduction; mark i²=−1.
+
+**Visual QA:** Real-square argument and i² relation correct.
 
 **ch03_p001 · 13:19.661–13:45.941**
 > In November 1859, Bernhard Riemann published a paper on the number of primes below a given quantity. Its surviving manuscript is just six pages long. The title is modest; the mathematical bridge it builds is anything but. Rather than examining Euler's function only on a real number line, Riemann investigated its complex inputs. To follow him, we need a little geometry.
@@ -554,13 +723,25 @@ Visual: Draw y=x² on a small side plot, show nonnegative range and no real solu
 
 Visual: Reveal i²=−1 and introduce a vertical axis; no claim that i is a real number.
 
-**Visual-only pause:** 14:19.989–14:26.115 (6.126s). Hold the real-axis impossibility and the upward direction i.
+**Visual-only pause:** 14:19.989–14:26.115 (6.126s). undefined
 
 **Acceptance check:** No unlicensed manuscript or invented historical quote; i²=−1.
 
 #### s15 · Multiplication becomes geometry
 **Final time:** 14:26.115–15:38.385 · **Duration:** 72.270s · **Audio source:** 12:22.716–13:27.110
 **Components:** `complex_plane`, `complex_vector`, `equation_morph`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B2](https://dlmf.nist.gov/25.4).
+
+**Discovery question:** What does multiplication look like on a plane?
+
+**Continuity:** `imaginary_unit_plane` → `polar_vector`.
+
+**Choreography (final-video times):**
+
+- 14:26.115–14:53.485 · ch03_p005–ch03_p006: Reuse unit arrow; trace successive 90-degree turns starting from 1 then a non-real point.
+- 14:53.735–15:14.937 · ch03_p007–ch03_p008: Attach coordinate projections to a+ib; morph to r and θ without moving endpoint.
+- 15:15.187–15:30.259 · ch03_p009: Multiply two example vectors by scaling then rotating; keep equal units and angle arcs.
+
+**Visual QA:** Nonzero polar form; angles modulo 2π; consistent units.
 
 **ch03_p005 · 14:26.115–14:39.771**
 > Represent i by an arrow pointing upwards. The result is a two-dimensional number system. One is one unit to the right, i is one unit up, negative one is one unit left, and negative i is one unit down.
@@ -589,13 +770,24 @@ Visual: Transform same arrow into radius r and angle θ, retaining Cartesian poi
 
 Visual: Demonstrate multiplication of two nonzero complex numbers with r₁r₂ and θ₁+θ₂; keep example magnitudes/angles computable.
 
-**Visual-only pause:** 15:30.509–15:38.385 (7.876s). Replay a quarter-turn and show the final Cartesian/polar coordinates.
+**Visual-only pause:** 15:30.509–15:38.385 (7.876s). undefined
 
 **Acceptance check:** Equal axes scale; verify rotation and polar coordinates numerically.
 
 #### s16 · Euler's rotating arrow
 **Final time:** 15:38.385–16:14.274 · **Duration:** 35.889s · **Audio source:** 13:27.110–13:55.998
 **Components:** `unit_circle`, `projection_wave`, `equation_morph`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B2](https://dlmf.nist.gov/25.4).
+
+**Discovery question:** Why is a complex exponential a rotating arrow?
+
+**Continuity:** `polar_vector` → `unit_phasor_projection`.
+
+**Choreography (final-video times):**
+
+- 15:38.385–15:48.715 · ch03_p010–ch03_p011: Keep unit vector; grow horizontal and vertical projections into cos θ and sin θ; reveal Euler formula on cue.
+- 15:48.965–16:07.023 · ch03_p012–ch03_p013: One θ tracker drives circle and traces through full rotation; distinguish real and imaginary projections.
+
+**Visual QA:** Geometric illustration of identity, not proof from definition; radians and signs correct.
 
 **ch03_p010 · 15:38.385–15:43.929**
 > That is precisely the geometry hidden inside one of Euler's most famous formulas.
@@ -619,13 +811,24 @@ Word cues: `15:56.065` “horizontal projection” → cosine trace; `15:59.440`
 
 Visual: Hold circle and wave mapping; fade formula terms into the next exponential.
 
-**Visual-only pause:** 16:07.273–16:14.274 (7.001s). Animate one additional slow rotation with synchronized sine/cosine projections.
+**Visual-only pause:** 16:07.273–16:14.274 (7.001s). undefined
 
 **Acceptance check:** Projection traces match sin/cos with correct sign and phase.
 
 #### s17 · Complex powers: length and angle
 **Final time:** 16:14.274–17:28.682 · **Duration:** 74.408s · **Audio source:** 13:55.998–15:01.654
 **Components:** `complex_vector`, `equation_morph`, `parameter_readout`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2).
+
+**Discovery question:** Which part of complex exponent controls length, and which rotation?
+
+**Continuity:** `unit_phasor_projection` → `complex_term_arrows`.
+
+**Choreography (final-video times):**
+
+- 16:14.274–16:50.438 · ch03_p014–ch03_p016: Return to n^-s row; highlight one term, split exponent into σ,t; preserve colors when linking n^-σ to length and −t log n to angle on phasor.
+- 16:50.688–17:19.680 · ch03_p017: Lock σ=2, choose n=2; predict downward arrow at π/(2 log 2), then animate n=3,4 with distinct phases; end with separate term arrows.
+
+**Visual QA:** n=2 term at specified t equals −i/4; n positive, real log.
 
 **ch03_p014 · 16:14.274–16:22.938**
 > Now return to the zeta function. Instead of giving its exponent an ordinary real value, let s equal sigma plus i times t.
@@ -651,13 +854,25 @@ Visual: Hold σ=2; n=2 arrow length 1/4 rotates clockwise as t moves 0→π/(2 l
 
 Word cues: `16:56.000` “quarter” → label length; `16:57.701` “zero” → arrow points right; `17:04.938` “minus ninety degrees” → arrow points down; `17:18.426` “Basel value” → return t=0.
 
-**Visual-only pause:** 17:19.930–17:28.682 (8.752s). Keep the quarter-length arrow exactly downward, then return to the Basel value.
+**Visual-only pause:** 17:19.930–17:28.682 (8.752s). undefined
 
 **Acceptance check:** For n=2 and t=π/(2 log 2), term equals −i/4.
 
 #### s18 · From a complex sum to a map
 **Final time:** 17:28.682–18:25.017 · **Duration:** 56.335s · **Audio source:** 15:01.654–15:52.738
 **Components:** `phasor_chain`, `dual_plane`, `convergence_region`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B3](https://dlmf.nist.gov/25.10).
+
+**Discovery question:** How does an input point become an output point?
+
+**Continuity:** `complex_term_arrows` → `dual_plane_domain`.
+
+**Choreography (final-video times):**
+
+- 17:28.682–17:48.276 · ch03_p018–ch03_p019: Join arrows head-to-tail without changing lengths; distinguish finite endpoint from ζ output. Split into fixed input/output planes.
+- 17:48.526–18:05.480 · ch03_p020–ch03_p021: Move input along σ=2, trace sampled output path, mark output origin; shade Re(s)>1 and stop series at boundary.
+- 18:05.730–18:19.516 · ch03_p022–ch03_p023: Use sparse mesh of sample paths entirely in convergence region; draw corresponding output curves with matching parameter markers, not arbitrary morphs.
+
+**Visual QA:** Cache evaluated ζ, label scales, avoid poles, no global one-to-one claim.
 
 **ch03_p018 · 17:28.682–17:36.314**
 > Add them head to tail. The tip traces a sequence of partial sums, gradually approaching the output of the zeta function.
@@ -689,13 +904,25 @@ Visual: Shade right half-plane, add Euler product and no zeros in Re(s)>1; maint
 
 Visual: Pan toward left with the question of extending the function.
 
-**Visual-only pause:** 18:19.766–18:25.017 (5.251s). Trace one more valid input-output trajectory entirely in Re(s)>1.
+**Visual-only pause:** 18:19.766–18:25.017 (5.251s). undefined
 
 **Acceptance check:** Partial sums only Re(s)>1; output evaluated independently, label finite N.
 
 #### s19 · Analytic continuation without cheating
 **Final time:** 18:25.017–19:41.545 · **Duration:** 76.528s · **Audio source:** 15:52.738–17:01.390
 **Components:** `convergence_region`, `series_tiles`, `equation_morph`, `dual_plane`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** How can a function have values where one expression fails?
+
+**Continuity:** `dual_plane_domain` → `continued_function_demo`.
+
+**Choreography (final-video times):**
+
+- 18:25.017–18:48.413 · ch03_p024–ch03_p026: Temporarily use geometric series and fraction side-by-side; matching evaluation dots inside unit disk with finite truncation error visible.
+- 18:48.663–19:14.065 · ch03_p027–ch03_p028: Move z outside disk avoiding 1; at z=2 fraction remains defined while partial-sum tiles grow.
+- 19:14.315–19:33.419 · ch03_p029: Highlight overlap and connected analytic extension with actual evaluation dots and pole marker.
+
+**Visual QA:** Identity theorem hypotheses; divergent series not ordinary sum −1.
 
 **ch03_p024 · 18:25.017–18:29.745**
 > But how can we extend a function beyond the domain of the expression that defines it?
@@ -729,13 +956,24 @@ Word cues: `18:59.554` “negative one” → show continued value; `19:05.154` 
 
 Visual: Highlight shared open region and identity theorem on connected domain; use a continuous overlapping-region schematic, not a claim that arbitrary smooth curves must agree.
 
-**Visual-only pause:** 19:33.669–19:41.545 (7.876s). Hold the z=2 contrast: divergence versus continued value −1.
+**Visual-only pause:** 19:33.669–19:41.545 (7.876s). undefined
 
 **Acceptance check:** At z=2 partial sums diverge while rational extension is −1.
 
 #### s20 · The alternating route beyond one
 **Final time:** 19:41.545–20:42.167 · **Duration:** 60.622s · **Audio source:** 17:01.390–17:55.886
 **Components:** `series_tiles`, `equation_morph`, `convergence_region`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2).
+
+**Discovery question:** Can cancellation give us a new expression for zeta?
+
+**Continuity:** `continued_function_demo` → `continued_zeta_planes`.
+
+**Choreography (final-video times):**
+
+- 19:41.545–20:11.075 · ch03_p030–ch03_p031: Align reciprocal terms in two rows, alternate signs, highlight even terms and derive η=(1−2^(1−s))ζ by matching in Re(s)>1.
+- 20:11.325–20:35.791 · ch03_p032–ch03_p033: Divide where factor nonzero; expand input mask to Re(s)>0, mark denominator exceptions; trace sampled continued ζ outside original series domain and mark simple pole at 1.
+
+**Visual QA:** Meromorphic continuation; original series invalid in strip; quotient exceptions not extra poles.
 
 **ch03_p030 · 19:41.545–19:58.609**
 > For zeta, an alternating series provides a first glimpse of this continuation. Take the original terms, and alternate plus and minus signs. Pairing successive terms improves convergence. This series converges when the real part of s is greater than zero.
@@ -759,13 +997,25 @@ Visual: Show full continuation of ζ across C except simple pole at s=1; mark po
 
 Word cues: `20:25.315` “simple pole” → pole marker; `20:28.591` “not a zero” → contrast symbols.
 
-**Visual-only pause:** 20:36.041–20:42.167 (6.126s). Hold the full-plane pole marker and the eta quotient caveat.
+**Visual-only pause:** 20:36.041–20:42.167 (6.126s). undefined
 
 **Acceptance check:** Check eta identity where valid; do not mark removable denominator zeros as poles.
 
 #### s21 · A mirror that does not force alignment
 **Final time:** 20:42.167–21:39.322 · **Duration:** 57.155s · **Audio source:** 17:55.886–18:46.040
 **Components:** `critical_strip`, `zero_symmetry`, `equation_morph`, `chapter_card`. **Source anchors:** [B2](https://dlmf.nist.gov/25.4), [B3](https://dlmf.nist.gov/25.10).
+
+**Discovery question:** Does reflection symmetry force every zero onto a mirror?
+
+**Continuity:** `continued_zeta_planes` → `critical_strip_empty`.
+
+**Choreography (final-video times):**
+
+- 20:42.167–21:04.425 · ch03_p034–ch03_p035: Keep input plane; introduce completed ξ symmetry and mirror at Re=1/2, not symmetry of raw ζ values.
+- 21:04.675–21:23.093 · ch03_p036–ch03_p037: Build hypothetical off-line quartet with conjugation/reflection, then remove as counterexample to symmetry implying alignment.
+- 21:23.343–21:31.321 · ch03_p038–ch03_p039: Keep strip and faint center line; leave empty space for actual zeros.
+
+**Visual QA:** ξ symmetry distinct from ζ functional-equation factors; hypothetical styling explicit.
 
 **ch03_p034 · 20:42.167–20:45.623**
 > Now another structure becomes visible: symmetry.
@@ -797,7 +1047,7 @@ Visual: Fade hypothetical points completely, retain line and axes.
 
 Visual: End with the empty strip and question of actual zeros; continue directly to chapter IV.
 
-**Visual-only pause:** 21:32.321–21:39.322 (7.001s). Show the hypothetical mirrored quartet briefly, then remove it before the actual zeros.
+**Visual-only pause:** 21:32.321–21:39.322 (7.001s). undefined
 
 **Acceptance check:** Verify quartet coordinates; hypothetical styling cannot be confused with real zeros.
 
@@ -807,6 +1057,17 @@ Visual: End with the empty strip and question of actual zeros; continue directly
 #### s22 · What is a complex zero?
 **Final time:** 21:39.322–22:20.842 · **Duration:** 41.520s · **Audio source:** 18:46.040–19:23.184
 **Components:** `real_function`, `dual_plane`, `critical_strip`. **Source anchors:** [B3](https://dlmf.nist.gov/25.10).
+
+**Discovery question:** What does a zero mean when both input and output are complex?
+
+**Continuity:** `critical_strip_empty` → `zero_search_strip`.
+
+**Choreography (final-video times):**
+
+- 21:39.322–21:54.788 · ch04_p001–ch04_p002: Match real graph crossing zero to output origin of paired planes; show input dot separately.
+- 21:55.038–22:16.216 · ch04_p003–ch04_p004: Trace negative even inputs to output origin using continued ζ; return to strip without invented zeros.
+
+**Visual QA:** Trivial zeros at negative even integers, pole at 1 not zero.
 
 **ch04_p001 · 21:39.322–21:42.826**
 > A zero is a point where a function has value zero.
@@ -828,13 +1089,25 @@ Visual: Plot actual trivial zeros at −2,−4,−6,−8; show dots only at nega
 
 Visual: Pan away from negative axis to strip region, leaving pole at 1 distinct from zeros.
 
-**Visual-only pause:** 22:16.466–22:20.842 (4.376s). Hold real-zero and complex-zero comparison.
+**Visual-only pause:** 22:16.466–22:20.842 (4.376s). undefined
 
 **Acceptance check:** Trivial zero coordinates exactly negative even integers; pole symbol distinct.
 
 #### s23 · The critical line
 **Final time:** 22:20.842–23:39.018 · **Duration:** 78.176s · **Audio source:** 19:23.184–20:30.858
 **Components:** `critical_strip`, `zero_symmetry`, `equation_morph`. **Source anchors:** [B3](https://dlmf.nist.gov/25.10), [A2](https://www.claymath.org/millennium/riemann-hypothesis/).
+
+**Discovery question:** Why do all visible nontrivial zeros line up?
+
+**Continuity:** `zero_search_strip` → `critical_line_question`.
+
+**Choreography (final-video times):**
+
+- 22:20.842–22:54.352 · ch04_p005–ch04_p008: Shade strip, reveal computed zero coordinates individually, with exact real scale and numerical imaginary labels; draw projection guides to common x.
+- 22:54.602–23:15.430 · ch04_p009–ch04_p011: Trace Re=1/2 through existing points; name critical line and universal RH statement, show sample count.
+- 23:15.680–23:28.266 · ch04_p012–ch04_p013: Reuse hypothetical quartet in distinct styling then remove; ask why coordinate matters for primes.
+
+**Visual QA:** Actual zeros and finite sample clearly labeled; no finite plot proves universal theorem.
 
 **ch04_p005 · 22:20.842–22:31.762**
 > Shade the part of the input plane between real part zero and real part one. Every nontrivial zero lies strictly inside this critical strip. There are infinitely many of them.
@@ -885,13 +1158,25 @@ Visual: Show hypothetical hollow off-line quartet, clearly labelled counterexamp
 
 Visual: Hold the critical line and question why one half matters.
 
-**Visual-only pause:** 23:28.516–23:39.018 (10.502s). Let the first three actual zero coordinates and RH statement settle; hypothetical dots must disappear.
+**Visual-only pause:** 23:28.516–23:39.018 (10.502s). undefined
 
 **Acceptance check:** Verify first three zeros using mpmath at sufficient precision; line and strip correct.
 
 #### s24 · The weighted prime-power staircase
 **Final time:** 23:39.018–24:55.182 · **Duration:** 76.164s · **Audio source:** 20:30.858–21:36.520
 **Components:** `prime_count`, `prime_power_staircase`, `number_line`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/), [B4](https://dlmf.nist.gov/25.16).
+
+**Discovery question:** Why count prime powers with logarithmic weights?
+
+**Continuity:** `critical_line_question` → `weighted_staircase`.
+
+**Choreography (final-video times):**
+
+- 23:39.018–24:09.302 · ch04_p014–ch04_p016: Match old π plot and cursor, transform jumps at primes to log p; add p²,p³… jumps preserving base-prime identity.
+- 24:09.552–24:25.162 · ch04_p017–ch04_p018: Use 6 as nonexample; two different factors mean no prime-power weight. Show Λ bars below staircase and accumulate.
+- 24:25.412–24:44.430 · ch04_p019–ch04_p020: Overlay π faintly with separately labeled scales, preserve weighted bars for derivation.
+
+**Visual QA:** Weight log p not log(p^k); distinguish ψ and ψ₀.
 
 **ch04_p014 · 23:39.018–23:43.146**
 > Return to the prime-counting staircase from the beginning of the video.
@@ -930,13 +1215,25 @@ Visual: Compare π and ψ in separate axes (different units); add cyan y=x to ψ
 
 Visual: End with question why weights log p; transition ψ label into derivative.
 
-**Visual-only pause:** 24:44.680–24:55.182 (10.502s). Let viewers inspect exact weighted steps at 4, 8 and 9 against π.
+**Visual-only pause:** 24:44.680–24:55.182 (10.502s). undefined
 
 **Acceptance check:** Check prime powers and logarithmic weights, distinguish π/ψ units.
 
 #### s25 · The logarithmic derivative
 **Final time:** 24:55.182–26:09.882 · **Duration:** 74.700s · **Audio source:** 21:36.520–22:40.718
 **Components:** `equation_morph`, `factor_selector`, `local_pole`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Where do logarithmic weights come from algebraically?
+
+**Continuity:** `weighted_staircase` → `log_derivative_bridge`.
+
+**Choreography (final-video times):**
+
+- 24:55.182–25:22.586 · ch04_p021–ch04_p023: Re-expand one Euler factor in familiar row; use aligned log and derivative steps; highlight −ζ′/ζ and single-prime term log p/(p^s−1).
+- 25:22.836–25:49.112 · ch04_p024–ch04_p026: Expand single-prime term into power row; move coefficients into Λ bars, assemble across primes; arithmetic and analytic sides stay visible.
+- 25:49.362–25:59.130 · ch04_p027: Zoom to local model ζ(s)≈C(s−ρ)^m, transform log derivative to −m/(s−ρ), link singularity to zero.
+
+**Visual QA:** Correct signs, multiplicity, Re(s)>1 for Dirichlet series, local log branch.
 
 **ch04_p021 · 24:55.182–25:01.278**
 > Because it is the staircase that emerges directly when we take the logarithmic derivative of Euler's product.
@@ -973,13 +1270,24 @@ Visual: Display −ζ′/ζ=∑Λ(n)n⁻ˢ with two matched labels: analytic / a
 
 Visual: At a zero of multiplicity m use local model ζ(s)≈C(s−ρ)^m, so −ζ′/ζ≈−m/(s−ρ); show schematic singularity, not a literal complex height plot.
 
-**Visual-only pause:** 25:59.380–26:09.882 (10.502s). Hold both representations of −ζ′/ζ and the prime-power coefficients.
+**Visual-only pause:** 25:59.380–26:09.882 (10.502s). undefined
 
 **Acceptance check:** Check signs, parentheses, multiplicities and convergence domain.
 
 #### s26 · The filter and moving contour
 **Final time:** 26:09.882–27:23.519 · **Duration:** 73.637s · **Audio source:** 22:40.718–23:41.228
 **Components:** `contour_integral`, `prime_power_staircase`, `equation_morph`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** How does a complex integral pick out weights below x?
+
+**Continuity:** `log_derivative_bridge` → `residue_term_tokens`.
+
+**Choreography (final-video times):**
+
+- 26:09.882–26:52.554 · ch04_p028: Use cursor x over Λ bars; x/n>1 passes, =1 half, <1 blocked. Only then reveal integrand and vertical c>1 path at existing cues; move finite rectangular contour, pause at crossed singularities and transfer each residue to token row.
+- 26:52.804–27:10.142 · ch04_p029–ch04_p030: Group tokens by pole at 1, nontrivial zeros, s=0 and trivial zeros; assemble explicit formula without implying finite contour proves infinite identity.
+
+**Visual QA:** Perron midpoint, signs and multiplicity correct; schematic only, rigorous limits not proved here.
 
 **ch04_p028 · 26:09.882–26:52.554**
 > How can we turn that infinite series into a cumulative count? Imagine passing a filter over the series: it includes the weights whose integer index does not exceed x, and excludes the others. Complex integration implements such a filter, with half weight at the boundary. The resulting integral involves the negative logarithmic derivative multiplied by x to the power s, divided by s. Initially the integration path is to the right of one. Shift it leftwards. Whenever a singularity is crossed, a residue contributes to the result. A rigorous proof requires estimates to justify these operations and limits, but the geometry reveals where the terms originate.
@@ -998,13 +1306,24 @@ Visual: Use residue tokens: s=1 gives x, each nontrivial zero gives −x^ρ/ρ (
 
 Visual: Reveal explicit formula as destination, with midpoint convention and symmetric zero limit upcoming. Leave generous reading time.
 
-**Visual-only pause:** 27:10.392–27:23.519 (13.127s). Replay the finite contour crossing slowly; leave rigor caveat visible.
+**Visual-only pause:** 27:10.392–27:23.519 (13.127s). undefined
 
 **Acceptance check:** Schematic contour explicitly finite, residues and signs correct; no unjustified infinite contour claim.
 
 #### s27 · The explicit formula, term by term
 **Final time:** 27:23.519–28:09.509 · **Duration:** 45.990s · **Audio source:** 23:41.228–24:16.716
 **Components:** `equation_morph`, `prime_power_staircase`, `formula_legend`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What does each term contribute to staircase?
+
+**Continuity:** `residue_term_tokens` → `single_zero_token`.
+
+**Choreography (final-video times):**
+
+- 27:23.519–27:49.401 · ch04_p031–ch04_p032: Bring residue tokens into formula slots; highlight baseline, nontrivial-zero sum, constant and small correction separately. Keep ψ₀ reference and symmetric-limit label.
+- 27:49.651–27:58.757 · ch04_p033–ch04_p034: At x=8 show left/right levels and midpoint; isolate one conjugate pair for next scene.
+
+**Visual QA:** Log signs, symmetric summation, multiplicity and discontinuity convention correct.
 
 **ch04_p031 · 27:23.519–27:38.471**
 > Start with x. Subtract the sum, over every nontrivial zero rho, of x raised to rho divided by rho. Subtract the logarithm of two pi. And subtract one half of the logarithm of one minus one over x squared.
@@ -1028,13 +1347,25 @@ Visual: Connect gold staircase to violet zero cloud by thin lines from each form
 
 Visual: Isolate one correction −x^ρ/ρ and clear the other terms for the next scene.
 
-**Visual-only pause:** 27:59.007–28:09.509 (10.502s). Hold full explicit formula and midpoint zoom for reading.
+**Visual-only pause:** 27:59.007–28:09.509 (10.502s). undefined
 
 **Acceptance check:** Verify formula terms, x>1, symmetric truncation and midpoint.
 
 #### s28 · A zero becomes a wave
 **Final time:** 28:09.509–29:28.699 · **Duration:** 79.190s · **Audio source:** 24:16.716–25:27.154
 **Components:** `complex_vector`, `zero_wave`, `projection_wave`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/), [B2](https://dlmf.nist.gov/25.4).
+
+**Discovery question:** How can a complex zero turn into real oscillation?
+
+**Continuity:** `single_zero_token` → `zero_wave_bank`.
+
+**Choreography (final-video times):**
+
+- 28:09.509–28:25.023 · ch04_p035–ch04_p036: Reuse complex power geometry with x^ρ; set u=log x, rotating arrow with γu and amplitude x^β, then divide by ρ and apply minus sign.
+- 28:25.273–28:55.427 · ch04_p037–ch04_p038: Mirror conjugate arrows and project onto real axis; imaginary terms cancel, cosine amplitude and phase appear; plot first three pair contributions.
+- 28:55.677–29:19.697 · ch04_p039–ch04_p041: Stack curves with synchronized x/u cursor, add values vertically, leave baseline separate and keep imperfect spectrum analogy small.
+
+**Visual QA:** Actual −2Re(x^ρ/ρ); frequency γ in log x, amplitude 2x^β/|ρ| and phase arg ρ.
 
 **ch04_p035 · 28:09.509–28:21.173**
 > A zero rho has a real part beta and an imaginary part gamma. Raising x to rho gives x raised to beta, multiplied by e to the power i gamma times the logarithm of x.
@@ -1073,13 +1404,25 @@ Visual: Show a small clearly labelled audio-spectrum analogy diagram without pla
 
 Visual: Remove analogy, explicitly label log coordinate, changing amplitudes and symmetric limit.
 
-**Visual-only pause:** 29:19.947–29:28.699 (8.752s). Replay conjugate-pair cancellation and overlay three real corrections.
+**Visual-only pause:** 29:19.947–29:28.699 (8.752s). undefined
 
 **Acceptance check:** Compute −2Re(x^ρ/ρ) independently and compare to real cosine form.
 
 #### s29 · The mathematical climax: reconstructing primes
 **Final time:** 29:28.699–30:44.730 · **Duration:** 76.031s · **Audio source:** 25:27.154–26:25.682
 **Components:** `explicit_formula`, `prime_power_staircase`, `residual_plot`. **Source anchors:** [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** Can zeros alone supply the missing oscillatory detail?
+
+**Continuity:** `zero_wave_bank` → `reconstruction_and_line`.
+
+**Choreography (final-video times):**
+
+- 29:28.699–30:05.083 · ch04_p042: Begin with ψ₀ reference and baseline on same axes x=2…60; on narrated cues add 1,5,20 precomputed pairs, keep N and reference fixed. Reveal error inset at overshoot cue, no flattering axis rescale.
+- 30:05.333–30:23.775 · ch04_p043–ch04_p044: Use same cursor to inspect jump and non-jump; mark midpoint at x=8 and limit statement only after finite experiment.
+- 30:24.025–30:26.977 · ch04_p045: Match selected zero dot back to line and show β projection; retain reconstruction inset.
+
+**Visual QA:** Independent sieve reference, deterministic zeros, no false smoothing or monotonic convergence.
 
 **ch04_p042 · 29:28.699–30:05.083**
 > Now for the experiment promised at the beginning. On one side is our independently computed prime-power staircase. On the other side, start with the smooth leading term and the small correction terms. Add the first conjugate pair of zeros. The curve oscillates, but many details are missing. Try five pairs, then twenty. Watch for the places where the rises and plateaus become recognisable. With more pairs, the reconstruction can reveal finer features. Near a jump, it may overshoot. There is no guarantee of monotonic improvement at every point.
@@ -1103,13 +1446,25 @@ Visual: Write limit relation with midpoint at jumps; mark a midpoint at x=8 sepa
 
 Visual: Hold side-by-side zeros and staircase, then zoom into β coordinate for why 1/2 matters.
 
-**Visual-only pause:** 30:27.227–30:44.730 (17.503s). Run the silent hero comparison with N=1,5,20,50 using precomputed data; end with exact and approximate overlay.
+**Visual-only pause:** 30:27.227–30:44.730 (17.503s). undefined
 
 **Acceptance check:** Use independent ψ₀ reference; inspect overshoot; never assert monotone convergence.
 
 #### s30 · Why the real part controls growth
 **Final time:** 30:44.730–32:06.418 · **Duration:** 81.688s · **Audio source:** 26:25.682–27:36.868
 **Components:** `zero_wave`, `growth_envelope`, `error_band`, `equation_morph`. **Source anchors:** [B4](https://dlmf.nist.gov/25.16), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** What would change if a zero had larger real part?
+
+**Continuity:** `reconstruction_and_line` → `error_bound_frame`.
+
+**Choreography (final-video times):**
+
+- 30:44.730–31:17.044 · ch04_p046–ch04_p047: Keep fixed γ, compare growth-only x^1/2 and hypothetical x^0.8 on equal axes; coral hypothetical. At x=10^6 show 1000 vs 63095.7, not actual errors.
+- 31:17.294–31:26.006 · ch04_p048: Zoom from one wave to many; show sum estimation is a separate task.
+- 31:26.256–31:55.666 · ch04_p049–ch04_p050: Recall π−li residual; overlay symbolic ±C√x log x band with x0 label, distinguish theorem from illustration.
+
+**Visual QA:** β=0.8 hypothetical; growth factor not actual error; Big O quantifiers.
 
 **ch04_p046 · 30:44.730–31:04.578**
 > Focus on one fixed pair of zeros. If its real part is one half, the growth factor in its oscillation is the square root of x. Imagine, purely hypothetically, another zero with real part point eight. Its contribution would grow with x to the power point eight, faster than the square-root scale.
@@ -1138,13 +1493,24 @@ Visual: Display RH iff π(x)−li(x)=O(√x log x), x→∞, with a labelled ill
 
 Visual: Explain Big O using symbolic C and x₀, inequality abs(E(x))≤C√x log x for x≥x₀; don't imply actual error always attains bound.
 
-**Visual-only pause:** 31:55.916–32:06.418 (10.502s). Hold the two growth envelopes and factor comparison at a million.
+**Visual-only pause:** 31:55.916–32:06.418 (10.502s). undefined
 
 **Acceptance check:** Verify growth factors and distinguish individual wave estimates from whole sum.
 
 #### s31 · A numerical bound and the complete bridge
 **Final time:** 32:06.418–33:37.806 · **Duration:** 91.388s · **Audio source:** 27:36.868–28:56.004
 **Components:** `error_band`, `prime_count`, `equation_morph`, `recap_path`. **Source anchors:** [B7](https://doi.org/10.1090/S0025-5718-1976-0457374-X), [B13](https://dlmf.nist.gov/27.12), [B4](https://dlmf.nist.gov/25.16), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** How large is error at concrete scale?
+
+**Continuity:** `error_bound_frame` → `bridge_and_history`.
+
+**Choreography (final-video times):**
+
+- 32:06.418–32:51.428 · ch04_p051–ch04_p052: Fix x=10^6, mark π=78498, li≈78627.55 and signed gap; compare absolute error with Schoenfeld bound in same units, threshold x≥2657.
+- 32:51.678–33:24.554 · ch04_p053–ch04_p055: Keep ψ bound distinct; arrange prime row→Euler factors→zero line→wave reconstruction in connected chain; retain line for history.
+
+**Visual QA:** Compute conventional li, discrepancy and constant; no next-prime guarantee or bound attainment.
 
 **ch04_p051 · 32:06.418–32:42.778**
 > Put a number on this. At one million the true prime count is seventy-eight thousand, four hundred and ninety-eight. The conventional logarithmic integral is about seventy-eight thousand, six hundred and twenty-eight, so the actual discrepancy is about one hundred and thirty. Schoenfeld's explicit RH-dependent inequality gives an upper bound of about five hundred and fifty here. The number we observe is comfortably inside the bound. One example does not prove a universal inequality. What is remarkable is the guarantee, assuming RH, that the bound holds at every sufficiently large x.
@@ -1173,7 +1539,7 @@ Visual: Freeze critical line paired with bound, let viewer read exact equivalenc
 
 Visual: Historical wording: generations could not rule out exceptions; end on dated timeline rather than saying RH remains unproved today.
 
-**Visual-only pause:** 33:25.554–33:37.806 (12.252s). Hold the prime-count example and bound, then display full conceptual bridge.
+**Visual-only pause:** 33:25.554–33:37.806 (12.252s). undefined
 
 **Acceptance check:** Verify conventional li and Schoenfeld threshold/constant; compare rounded values consistently.
 
@@ -1183,6 +1549,17 @@ Visual: Historical wording: generations could not rule out exceptions; end on da
 #### s32 · From 1859 to partial progress
 **Final time:** 33:37.806–34:38.825 · **Duration:** 61.019s · **Audio source:** 28:56.004–29:54.398
 **Components:** `timeline`, `critical_strip`, `proportion_card`. **Source anchors:** [A1](https://www.claymath.org/collections/riemanns-1859-manuscript/), [A6](https://www.gutenberg.org/files/71655/71655-h/71655-h.htm), [H1](https://mathworld.wolfram.com/RiemannHypothesis.html), [B3](https://dlmf.nist.gov/25.10), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/).
+
+**Discovery question:** How did partial progress differ from universal statement?
+
+**Continuity:** `bridge_and_history` → `historical_evidence_line`.
+
+**Choreography (final-video times):**
+
+- 33:37.806–34:08.330 · ch05_p001–ch05_p003: Keep strip as anchor; add dated 1859,1896,1900 timeline, mark Re(s)=1 separately for PNT.
+- 34:08.580–34:35.950 · ch05_p004–ch05_p005: At Hardy use schematic unbounded markers labeled infinitely many, not all; Selberg lower-bound fraction diagram beside line.
+
+**Visual QA:** 1896 concerns zero-free boundary, not RH; abstract count diagram not actual samples.
 
 **ch05_p001 · 33:37.806–33:44.022**
 > Riemann did not live to see the conjecture he proposed become one of the central problems of mathematics.
@@ -1209,13 +1586,24 @@ Visual: Add 1914 Hardy: infinitely many on line; schematic dots distinguish infi
 
 Visual: Add Selberg positive proportion, 1989 Conrey ≥40% lower bound; label historical lower bounds, never total exact proportion.
 
-**Visual-only pause:** 34:36.200–34:38.825 (2.625s). Keep the historical milestones together in a dated strip.
+**Visual-only pause:** 34:36.200–34:38.825 (2.625s). undefined
 
 **Acceptance check:** Dates and lower bounds tied to registered source IDs; historical subset schematic only.
 
 #### s33 · Evidence is not universal proof
 **Final time:** 34:38.825–35:43.730 · **Duration:** 64.905s · **Audio source:** 29:54.398–30:55.802
 **Components:** `critical_strip`, `finite_region`, `proportion_card`. **Source anchors:** [C2](https://doi.org/10.1112/blms.12460), [B3](https://dlmf.nist.gov/25.10).
+
+**Discovery question:** Why can enormous finite verification fail to settle infinite claim?
+
+**Continuity:** `historical_evidence_line` → `finite_vs_universal`.
+
+**Choreography (final-video times):**
+
+- 34:38.825–35:14.149 · ch05_p006–ch05_p008: Reuse strip and scale break, shade certified |t|≤3×10^12, distinguish height from number; show only a few computed points.
+- 35:14.399–35:39.979 · ch05_p009–ch05_p011: Extend unknown region beyond break; illustrate sparse exception family using squares among integers, not zero positions; end universal quantifier.
+
+**Visual QA:** Height and scale break labeled; no fabricated counterexamples or unverified zeros.
 
 **ch05_p006 · 34:38.825–34:47.153**
 > Computers offered another way to explore the question. Researchers could rigorously investigate larger and larger finite regions.
@@ -1249,13 +1637,24 @@ Visual: Show hypothetical sparse exceptions using schematic integer sequence and
 
 Visual: Contrast finite numerical certificate and a universal statement; no claim computation can prove all zeros by brute force.
 
-**Visual-only pause:** 35:40.229–35:43.730 (3.501s). Extend the finite verification window into schematic untested space; no fake zeros.
+**Visual-only pause:** 35:40.229–35:43.730 (3.501s). undefined
 
 **Acceptance check:** Finite height is not a count; schematic points beyond region are not actual zeros.
 
 #### s34 · A million dollars and the 2026 buildup
 **Final time:** 35:43.730–36:44.895 · **Duration:** 61.165s · **Audio source:** 30:55.802–31:53.466
 **Components:** `timeline`, `source_card`, `proportion_card`. **Source anchors:** [H2](https://www.claymath.org/millennium-problems/), [A3](https://www.claymath.org/millennium-problems/rules/), [C4](https://arxiv.org/abs/2608.13637), [C5](https://arxiv.org/abs/2609.02882).
+
+**Discovery question:** What would count as winning the prize?
+
+**Continuity:** `finite_vs_universal` → `proof_announcement_date`.
+
+**Choreography (final-video times):**
+
+- 35:43.730–36:15.982 · ch05_p012–ch05_p014: Turn universal proof goal into dated prize-rule card; distinguish eligibility, waiting and acceptance from cash amount.
+- 36:16.232–36:41.144 · ch05_p015: Return to lower-bound proportion graphic, update 2026 preprint with date and preprint label; separate bound from exact fraction.
+
+**Visual QA:** Lower bound not exact percentage; current prize rules/status recheck before release.
 
 **ch05_p012 · 35:43.730–35:53.906**
 > In 2000, the Clay Mathematics Institute announced seven Millennium Prize Problems. It allocated one million US dollars to the resolution of each.
@@ -1279,13 +1678,24 @@ Visual: Timeline advances to 2026, date text only.
 
 Visual: Display Aug Alpöge–Furman preprint >2/3 simple and on line, Sep Lamzouri alternative proof; mark preprint and lower bound rather than full proof.
 
-**Visual-only pause:** 36:41.394–36:44.895 (3.501s). Hold the three prize evaluation gates; no automatic-award claim.
+**Visual-only pause:** 36:41.394–36:44.895 (3.501s). undefined
 
 **Acceptance check:** Prize eligibility and dated preprints separate; source cards read correctly.
 
 #### s35 · The formal proof announcement
 **Final time:** 36:44.895–37:41.066 · **Duration:** 56.171s · **Audio source:** 31:53.466–32:47.012
 **Components:** `timeline`, `source_card`, `proof_graph`. **Source anchors:** [D1](https://alpo.ge/remark.pdf), [D3](https://math.mit.edu/~drew/grh/), [D2](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+
+**Discovery question:** What distinguishes a formal proof from checking examples?
+
+**Continuity:** `proof_announcement_date` → `proof_check_pipeline`.
+
+**Choreography (final-video times):**
+
+- 36:44.895–37:07.849 · ch05_p016–ch05_p017: Keep line and date cursor; show actual announcement attribution and independently sourced record counts only as spoken.
+- 37:08.099–37:38.191 · ch05_p018–ch05_p020: Contrast finite verification loop with generic statement→definitions→lemmas→kernel-check diagram, labeled not actual proof graph.
+
+**Visual QA:** No fake log or claim about unexamined proof mechanism.
 
 **ch05_p016 · 36:44.895–36:56.151**
 > On November twentieth, Alpöge announced something far more ambitious: a proof found with Anthropic's Claude, expressed in the formal language of the Lean theorem prover.
@@ -1314,13 +1724,24 @@ Visual: Animate illustrative definitions→lemmas→kernel→statement, labelled
 
 Visual: Compare finite zero calculation with universal logical deductions; keep both panels visible.
 
-**Visual-only pause:** 37:38.441–37:41.066 (2.625s). Hold dated announcement and labelled proof-check schematic.
+**Visual-only pause:** 37:38.441–37:41.066 (2.625s). undefined
 
 **Acceptance check:** Check announcement date and source counts against original and MIT; schematic proof graph not source code.
 
 #### s36 · What independent checking means
 **Final time:** 37:41.066–39:05.175 · **Duration:** 84.109s · **Audio source:** 32:47.012–34:07.620
 **Components:** `proof_graph`, `source_card`, `timeline`. **Source anchors:** [D2](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/), [D3](https://math.mit.edu/~drew/grh/), [D4](https://math.mit.edu/~drew/shortgrh/), [D5](https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/), [D6](https://terrytao.wordpress.com/2026/11/24/g-r-h-polymath/).
+
+**Discovery question:** What does independent checking establish, and what remains to understand?
+
+**Continuity:** `proof_check_pipeline` → `certification_and_exposition`.
+
+**Choreography (final-video times):**
+
+- 37:41.066–38:16.716 · ch05_p021–ch05_p022: Use generic pipeline and four checkpoints, attach joint verification source and MIT check at dates; keep RH and Dirichlet GRH scope distinct.
+- 38:16.966–39:01.424 · ch05_p023–ch05_p024: Put shorter version alongside original, then compare checker acceptance with human explanation using wave reconstruction as example of explanation, not proof.
+
+**Visual QA:** Verified scope only; no fabricated dependencies or award.
 
 **ch05_p021 · 37:41.066–37:52.898**
 > Of course, that creates some essential questions. Was the theorem written down correctly? Did the development actually prove it? Were extra assumptions slipped in? Could the result be checked independently?
@@ -1344,13 +1765,24 @@ Visual: Nov 25 shorter version and collaborative exposition; show archive-size c
 
 Visual: Split formal proof accepted by checker versus human-readable explanation; illustrate concepts, not invented technical proof steps. Hold open question of understanding.
 
-**Visual-only pause:** 39:01.674–39:05.175 (3.501s). Keep proof certification and human-readable exposition in distinct panels.
+**Visual-only pause:** 39:01.674–39:05.175 (3.501s). undefined
 
 **Acceptance check:** Use official certification and independently checked records; scope Dirichlet only.
 
 #### s37 · Clay's status and the road ahead
 **Final time:** 39:05.175–39:59.842 · **Duration:** 54.667s · **Audio source:** 34:07.620–34:58.786
 **Components:** `timeline`, `source_card`, `chapter_card`. **Source anchors:** [A4](https://www.claymath.org/news/millennium-prize-problems-update/), [A2](https://www.claymath.org/millennium/riemann-hypothesis/), [A3](https://www.claymath.org/millennium-problems/rules/), [D2](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+
+**Discovery question:** Can mathematical verification and administrative prize status differ?
+
+**Continuity:** `certification_and_exposition` → `two_statuses_and_bridge`.
+
+**Choreography (final-video times):**
+
+- 39:05.175–39:35.545 · ch05_p025–ch05_p026: Carry two panels from s36; add Clay dated statement and Active status as separate item.
+- 39:35.795–39:55.341 · ch05_p027–ch05_p028: Remove administrative panels and keep mathematical bridge; use prime row as entry to consequences.
+
+**Visual QA:** Recheck date-sensitive statements before publication; no prize prediction.
 
 **ch05_p025 · 39:05.175–39:18.495**
 > On December fourth, the Clay Mathematics Institute acknowledged the significance of the formally verified proof and reiterated the importance of mathematical understanding and its established evaluation process.
@@ -1374,7 +1806,7 @@ Visual: Fade out a hypothetical award symbol crossed through with neutral Not an
 
 Visual: Timeline transforms into the mathematical connection chain for chapter VI.
 
-**Visual-only pause:** 39:56.341–39:59.842 (3.501s). Hold separate date-stamped CMI and formal-proof statuses.
+**Visual-only pause:** 39:56.341–39:59.842 (3.501s). undefined
 
 **Acceptance check:** Recheck official CMI status before publication; don't imply an award.
 
@@ -1384,6 +1816,17 @@ Visual: Timeline transforms into the mathematical connection chain for chapter V
 #### s38 · What RH does and does not give us
 **Final time:** 39:59.842–40:58.941 · **Duration:** 59.099s · **Audio source:** 34:58.786–35:52.634
 **Components:** `recap_path`, `error_band`, `number_line`. **Source anchors:** [B4](https://dlmf.nist.gov/25.16), [A2](https://www.claymath.org/millennium/riemann-hypothesis/), [D3](https://math.mit.edu/~drew/grh/), [D4](https://math.mit.edu/~drew/shortgrh/).
+
+**Discovery question:** What can RH tell us about primes, and what can it not tell us?
+
+**Continuity:** `two_statuses_and_bridge` → `arithmetic_divisors_12`.
+
+**Choreography (final-video times):**
+
+- 39:59.842–40:31.926 · ch06_p001–ch06_p003: Reuse residual band and number line, compare count bound to next-prime location; twin primes, Goldbach and crypto as qualified text.
+- 40:32.176–40:53.440 · ch06_p004: Separate odd prime tiles by residue 1 or 3 mod 4, exclude 2; introduce related Dirichlet L-functions, return to 12 tile.
+
+**Visual QA:** RH not GRH, no exact prime locations; correct residue classification.
 
 **ch06_p001 · 39:59.842–40:13.354**
 > The Riemann Hypothesis is not a formula for the exact location of the next prime. Its consequence for the prime count is a restriction on fluctuations around a smooth approximation. The irregularities remain.
@@ -1405,13 +1848,23 @@ Visual: Transition to the shared mathematical language of functions, primes and 
 
 Visual: Group odd primes by residues 1 and 3 mod 4, omit 2 explicitly as exception; show χ₄(n) with 0 for even, ±1 for odd, L(s,χ)=∑χ(n)n⁻ˢ; note Dirichlet GRH proof scope.
 
-**Visual-only pause:** 40:53.690–40:58.941 (5.251s). Let the limitation cards resolve into the mod-4 split.
+**Visual-only pause:** 40:53.690–40:58.941 (5.251s). undefined
 
 **Acceptance check:** No unsupported claim about twin primes, Goldbach or RSA; mod-4 character values correct.
 
 #### s39 · An elementary inequality equivalent to RH
 **Final time:** 40:58.941–41:54.621 · **Duration:** 55.680s · **Audio source:** 35:52.634–36:37.812
 **Components:** `factor_tree`, `series_tiles`, `equation_morph`. **Source anchors:** [B8](https://arxiv.org/abs/math/0008177).
+
+**Discovery question:** Could familiar arithmetic encode the same universal statement?
+
+**Continuity:** `arithmetic_divisors_12` → `inequality_and_zero_line`.
+
+**Choreography (final-video times):**
+
+- 40:58.941–41:43.869 · ch06_p005: Build factor pairs (1,12),(2,6),(3,4); collect six divisor tiles and sum 28. Build harmonic row independently, reveal H12 and computed RHS on cue. Compare 28≤28.32; expand n=12 to ∀n≥1 and pair with critical line.
+
+**Visual QA:** Accurate RHS, universal equivalence and n=1 equality.
 
 **ch06_p005 · 40:58.941–41:43.869**
 > There is one more surprise. Take twelve. Its positive divisors are one, two, three, four, six and twelve. Add them: twenty-eight. Now add the reciprocals of the integers from one to twelve. This is the twelfth harmonic number, about three point one zero three. Jeffrey Lagarias found a criterion comparing the divisor sum with the harmonic number plus its exponential multiplied by its natural logarithm. For twelve the right-hand side is about 28 point 3. Twenty-eight is smaller. If the inequality holds for every positive integer, it is equivalent to RH. An inequality involving familiar arithmetic has the same logical content as the location of infinitely many complex zeros.
@@ -1420,13 +1873,24 @@ Visual: Build divisors 1,2,3,4,6,12 and σ(12)=28. Then H₁₂=∑ₖ₌₁¹²
 
 Word cues: `41:02.266` “positive divisors” → divisor grid; `41:07.679` “twenty-eight” → divisor sum; `41:13.303` “harmonic number” → H12; `41:26.153` “right-hand side” → inequality comparison; `41:32.479` “every positive integer” → universal equivalence.
 
-**Visual-only pause:** 41:44.119–41:54.621 (10.502s). Hold the Lagarias inequality and n=12 example for independent reading.
+**Visual-only pause:** 41:44.119–41:54.621 (10.502s). undefined
 
 **Acceptance check:** Check H12 and RHS with actual computation; universal quantifier and equality at n=1.
 
 #### s40 · Beyond the critical line
 **Final time:** 41:54.621–42:45.801 · **Duration:** 51.180s · **Audio source:** 36:37.812–37:22.866
 **Components:** `spacing_plot`, `source_card`, `critical_strip`. **Source anchors:** [B9](https://www.jstor.org/stable/2007890), [A2](https://www.claymath.org/millennium/riemann-hypothesis/), [B3](https://dlmf.nist.gov/25.10).
+
+**Discovery question:** Does horizontal coordinate explain entire zero pattern?
+
+**Continuity:** `inequality_and_zero_line` → `unresolved_zero_gaps`.
+
+**Choreography (final-video times):**
+
+- 41:54.621–42:14.589 · ch06_p006: Measure gaps between actual adjacent ordinates, unfold into spacing marks with explicit normalization, compare separately labeled seeded GUE sample; finite-field analogues distinct.
+- 42:14.839–42:39.425 · ch06_p007–ch06_p008: Return to dots and bracket heights, gaps and multiplicities as unresolved questions; shift focus to first wave pair.
+
+**Visual QA:** Normalized spacings; GUE illustrative, no all-simple assertion.
 
 **ch06_p006 · 41:54.621–42:14.589**
 > In the twentieth century, researchers discovered that the statistical spacings between zeta zeros resemble the eigenvalue spacings of particular random matrices, objects that also arise in mathematical physics. Finite-field analogues of RH were established through deep results in algebraic geometry.
@@ -1443,13 +1907,25 @@ Visual: Use critical line with sample dots; show separate questions on heights, 
 
 Visual: Keep future questions visible, then shrink to background as story returns to beginning.
 
-**Visual-only pause:** 42:39.675–42:45.801 (6.126s). Keep the unresolved questions visible beside the line.
+**Visual-only pause:** 42:39.675–42:45.801 (6.126s). undefined
 
 **Acceptance check:** Normalize spacings and label illustrative sample; no false exact distribution equivalence.
 
 #### s41 · Full-circle finale
 **Final time:** 42:45.801–44:00.000 · **Duration:** 74.199s · **Audio source:** 37:22.866–38:30.064
 **Components:** `recap_path`, `integer_grid`, `explicit_formula`, `critical_strip`, `title_card`. **Source anchors:** [B1](https://dlmf.nist.gov/25.2), [B3](https://dlmf.nist.gov/25.10), [B6](https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/), [D2](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/).
+
+**Discovery question:** Can we now read the opening picture differently?
+
+**Continuity:** `unresolved_zero_gaps` → `end_credits`.
+
+**Choreography (final-video times):**
+
+- 42:45.801–42:57.571 · ch06_p009–ch06_p010: Start from line and wave inset, restore opening framing and prime row; classify same first five integers.
+- 42:57.821–43:19.167 · ch06_p011–ch06_p012: Compress established factor selector, ζ planes, computed zeros and reconstruction with same visual vocabulary.
+- 43:19.417–43:52.999 · ch06_p013–ch06_p016: Move from integer row to matched weighted staircase; bring back line and waves, resolve into one composition, end with title and credits.
+
+**Visual QA:** Same independent data and finite-N label as opening/climax; original identity.
 
 **ch06_p009 · 42:45.801–42:48.081**
 > Now return to where we began.
@@ -1491,7 +1967,7 @@ Visual: Reveal central connection, not a new factual claim; use title typography
 
 Visual: Close with same gold prime row, violet zero line and cyan baseline; let end hold resolve, then source/credits card with links in video description.
 
-**Visual-only pause:** 43:52.999–44:00.000 (7.001s). Settle the recurring prime–zero–wave motif; reserve last seconds for readable source and credits card.
+**Visual-only pause:** 43:52.999–44:00.000 (7.001s). undefined
 
 **Acceptance check:** Reuse numerical reconstruction with same conventions; credits and status date readable.
 
@@ -1560,9 +2036,9 @@ These are proposed component IDs, not claims that classes already exist. Impleme
 - Error bounds: conventional li(x), prime count, Schoenfeld constant and threshold; compare |π−li|, not the signed error, for the explicit inequality. The n=12 Lagarias RHS is approximately 28.321837 (not 28.33).
 - Formal-proof visuals: use dated original source IDs D1–D6 and A2–A4. No simulated machine-output screenshot presented as authentic. No claim to explain the new proof's actual mechanism unless separately researched.
 
-## 6. Proposed repository integration
+## 6. Repository integration
 
-Replace only `videos/001_riemann_hypothesis/storyboard.yaml` after review; save this document as `videos/001_riemann_hypothesis/storyboard.md`. Install the companion `pipeline/validate_storyboard.py` module and add its invocation to the existing QA workflow after integration. Do not change `script.md`, generated audio, or `video.yaml` yet. The YAML `estimated_seconds` fields are rounded scene-boundary differences for compatibility with the current `validate_content.py`; the precise values are `duration_seconds` and video/audio intervals.
+The narration-aligned storyboard, choreography and visual direction are tracked in Git. The companion `pipeline/validate_storyboard.py` module checks timing and choreography; `pipeline.validate_all` includes this stage for aligned storyboards. Do not change `script.md`, generated audio, or `video.yaml` yet. The YAML `estimated_seconds` fields are rounded scene-boundary differences for compatibility with the current `validate_content.py`; the precise values are `duration_seconds` and video/audio intervals.
 
 Run from repository root after placement:
 ```bash
@@ -1602,4 +2078,4 @@ Primary project materials: `audio/timestamps.json` (uploaded timing manifest, sc
 - [H2](https://www.claymath.org/millennium-problems/)
 - [H3](https://mathshistory.st-andrews.ac.uk/Extras/Ulam_spiral/)
 
-**Limitations:** no rendering, audio playback or formal proof audit was performed for this storyboard. The current CMI update was verified via the indexed official extract; the direct page open was unavailable. The planned pauses and dark visual identity are editorial choices for approval. The repository has not been changed by this draft.
+**Limitations:** no rendering, audio playback or formal proof audit was performed for this storyboard. The current CMI update was verified via the indexed official extract; the direct page open was unavailable. The planned pauses and dark visual identity are editorial choices for approval. This revision changes planning files and validators only; no scene implementation or render has been performed.
