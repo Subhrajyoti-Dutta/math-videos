@@ -462,8 +462,10 @@ class CriticalLine(ConnectedBeat):
         self.move(c,1.0,FadeOut(second),FadeIn(values),until="d15:shot:2")
         formula=values
         self.review_motion(c,"trivial_zeros",start)
-        self.remove(*[m for m in self.mobjects if isinstance(m,Dot) and m is not origin and
-                          np.allclose(m.get_center(),origin.get_center(),atol=1e-8))])
+        coincident = [m for m in self.mobjects
+                      if isinstance(m, Dot) and m is not origin
+                      and np.allclose(m.get_center(), origin.get_center(), atol=1e-8)]
+        self.remove(*coincident)
         self.shot(c,"d15",2)
         stripplane,strip,edges,line,marks,heights=zero_overview(self.arrays)
         newtitle=heading("The Critical Strip")

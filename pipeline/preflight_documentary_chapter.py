@@ -44,7 +44,17 @@ def synthetic_samples(beats,spec,*,chapter=1):
             "trailing_inserted_seconds":max(0,frames/SAMPLE_RATE-actual[-1]["start"]-actual[-1]["duration"])}}
 
 
+def check_scene_syntax(root):
+    """Compile documentary sources without importing Manim or writing bytecode."""
+    sources=sorted((root/"scenes/documentary").rglob("*.py"))
+    if not sources:
+        raise ValueError("Missing documentary scene sources")
+    for path in sources:
+        compile(path.read_bytes(),str(path),"exec")
+
+
 def run(root,workers=2,resolution=270,*,chapter=1):
+    check_scene_syntax(root)
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
     validate(root)
     beats={b["id"]:b for p in sorted((root/"editions/documentary/chapters").glob("ch*.json"))

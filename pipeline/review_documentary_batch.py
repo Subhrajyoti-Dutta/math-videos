@@ -3,6 +3,9 @@ import argparse
 import subprocess
 import sys
 
+from pipeline.project import project_dir
+from pipeline.preflight_documentary_chapter import check_scene_syntax
+
 
 def command(module,video_id,chapter,workers,resolution=None,*,reuse=False):
     args=[sys.executable,"-m",module,video_id,"--chapter",str(chapter)]
@@ -16,6 +19,8 @@ def command(module,video_id,chapter,workers,resolution=None,*,reuse=False):
 
 
 def run(video_id,workers=None,*,preflight_only=False,refresh_chapter_three=False):
+    # Reject syntax errors before rendering even the first chapter.
+    check_scene_syntax(project_dir(video_id))
     # All offline gates must pass before any measured audio/render work.
     for chapter in (1,2,3):
         subprocess.run(command("pipeline.preflight_documentary_chapter",video_id,chapter,workers,270),check=True)

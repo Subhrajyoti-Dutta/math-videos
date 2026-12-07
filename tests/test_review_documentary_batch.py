@@ -32,3 +32,17 @@ def test_refresh_only_chapter_three(monkeypatch):
     run("001",2,refresh_chapter_three=True)
     assert all("--reuse-audio" in a for a in calls[3:5])
     assert "--reuse-audio" not in calls[5]
+
+
+def test_scene_syntax_gate_rejects_bad_source_before_render(tmp_path,monkeypatch):
+    from pipeline import review_documentary_batch as batch
+    folder=tmp_path/"scenes/documentary"
+    folder.mkdir(parents=True)
+    (folder/"chapter_one.py").write_text("x = 1\n")
+    (folder/"chapter_three.py").write_text("x = [1)]\n")
+    monkeypatch.setattr(batch,"project_dir",lambda _:tmp_path)
+    calls=[]
+    monkeypatch.setattr(subprocess,"run",lambda args,check:calls.append(args))
+    with pytest.raises(SyntaxError,match="closing parenthesis"):
+        batch.run("001")
+    assert calls==[]
