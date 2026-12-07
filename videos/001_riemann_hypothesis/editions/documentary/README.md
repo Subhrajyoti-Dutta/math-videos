@@ -26,3 +26,8 @@ This is a full original narrative restart, following the owner's decision that t
 Validate the editorial package with `python -m pipeline.validate_documentary 001`. Do not use the legacy or compact narration command for this edition. New TTS inputs, exact measured cue timing, audio bundle paths and Manim implementations are intentionally not activated. The old renders, audio and mathematical data remain available.
 
 Next gate: review script and storyboard. After editorial approval, generate a small representative voice audition and animatic (opening and Euler-product bridge), not a full narration regeneration. Update the isolated pipeline only after approval. Recheck d23 source status before recording and publication.
+
+
+### Isolated documentary listening audition
+
+After the owner's successful editorial validator output, prepare only d01, d07 and the connected d09–d10 bridge with `python -m pipeline.audition_documentary 001`. Uses the approved Andrew settings and an independent ignored `audio/documentary_auditions/` cache, preserves the exact canonical spoken text, splits only at authored sentence-end observation holds or beat boundaries, and produces natural (no added silence) and planned-pause versions from identical provider PCM. Listen to natural first; planned silent holds are placeholders for missing visual demonstrations. This is not full script approval, music scoring, animatic or measured production alignment. No previous audio is overwritten; do not generate full documentary narration until the owner approves the narrative and sample listening. Existing automatic logging applies.
