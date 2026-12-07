@@ -58,7 +58,7 @@ class PrimeSpiral(CompactPrototype):
         spacing=5.8/side
         image.set_width(5.8).move_to(SPIRAL_CENTER)
         c.play_until(self.phase(1,1,"end"),FadeIn(image),
-            *[Transform(t,integer_tile(n,spacing*.86).move_to(pos(n,spacing))) for n,t in enumerate(tiles,1)])
+            *[t.animate.scale_to_fit_width(spacing*.86).move_to(pos(n,spacing)) for n,t in enumerate(tiles,1)])
         self.remove(*tiles)
         c.wait_until(self.phase(1,2,"start"))
         c.wait_until(self.phase(1,2,"end"))

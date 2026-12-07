@@ -21,6 +21,12 @@ class SceneClock:
         if float(config.frame_rate)!=schedule.fps or not config.disable_caching:
             raise ValueError("Scheduled scene requires the selected fps and disabled Manim partial caching")
         self._assert_actual()
+        self._progress(0,"ready")
+
+    def _progress(self,end,phase):
+        # Machine-readable progress; parent reports verified completed frames,
+        # not guessed estimates from per-animation percentages.
+        print(f"FRAME_PROGRESS {self.cursor} {end} {self.schedule.frames} {phase}",flush=True)
 
     def _assert_actual(self):
         actual=float(self.scene.time)*self.schedule.fps
@@ -45,10 +51,12 @@ class SceneClock:
         # Cairo 0.20 uses floor for frozen waits, arange for moving frames.
         # Choose a duration strictly inside the interval yielding n frames.
         seconds=(n+.125 if static else max(1,n-.125))/self.schedule.fps
+        self._progress(end,kind)
         action(seconds)
         self.cursor=end
         self._assert_actual()
         self.actions.append({"kind":kind,"start":start,"end":end})
+        self._progress(end,"completed")
 
     def wait_until(self,target):
         end=self._target(target)

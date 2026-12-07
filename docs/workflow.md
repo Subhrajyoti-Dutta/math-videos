@@ -204,3 +204,7 @@ The owner requires two videos and one channel-logo Subscribe element. The select
 ## First connected compact prototype
 
 Run `python -m pipeline.preview_compact 001` to build s01/s02 from the validated compact bundle. Defaults to preview resolution and FPS, two independent render jobs bounded by configured workers; `--final` uses configured final profile but is still a review candidate. The legacy render manifest remains untouched. Validate math cache, measured schedule, exact clip frame counts, paired anchor state and decoded boundary frames; join only if those checks pass. Audio uses exact scene PCM plus sample padding and a single uninterrupted licensed music excerpt. No narration regeneration. Review actual video, source-linked content and PNGs before scaling. See the compact prototype manifest for scene sources.
+
+## Live parallel render progress
+
+The render monitor prints a labelled update per worker every three seconds, including completed scene frames where available, current Manim animation count, elapsed time, PID, and no-output heartbeat. A silent heartbeat does not prove active computation. Renderer errors include the last diagnostic lines and retain complete per-scene logs. Connected previews stop remaining workers on a required render failure; Ctrl+C cancels the worker process groups. No timing or frame validation is relaxed.

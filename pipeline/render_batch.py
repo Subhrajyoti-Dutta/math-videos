@@ -7,6 +7,7 @@ import json
 import subprocess
 import tempfile
 import time
+import threading
 
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render import render, positive_int
@@ -48,21 +49,33 @@ def probe_profile(video, profile):
     validate_timing(video, profile)
 
 
-def execute_jobs(scene_ids, workers, job):
+def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False):
     """Orchestrate independent subprocess jobs; return results in requested order."""
     positive_int(workers, "workers")
     results = {}
+    if fail_fast and cancel_event is None:
+        raise ValueError("Fail-fast requires a shared cancellation event")
     with ThreadPoolExecutor(max_workers=min(workers, len(scene_ids))) as pool:
         pending = {pool.submit(job, sid): sid for sid in scene_ids}
-        for future in as_completed(pending):
-            sid = pending[future]
-            try:
-                results[sid] = {"scene": sid, "ok": True, **future.result()}
-            except Exception as exc:
-                results[sid] = {"scene": sid, "ok": False, "error": str(exc)}
-            print(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}", flush=True)
-            if not results[sid]["ok"]:
-                print(results[sid]["error"], flush=True)
+        try:
+            for future in as_completed(pending):
+                sid = pending[future]
+                try:
+                    results[sid] = {"scene": sid, "ok": True, **future.result()}
+                except Exception as exc:
+                    results[sid] = {"scene": sid, "ok": False, "error": str(exc)}
+                print(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}", flush=True)
+                if not results[sid]["ok"]:
+                    print(results[sid]["error"], flush=True)
+                    if fail_fast and not cancel_event.is_set():
+                        print("Connected preview cannot be assembled; cancelling remaining render jobs.",flush=True)
+                        cancel_event.set()
+        except KeyboardInterrupt:
+            if cancel_event is not None:
+                cancel_event.set()
+            for future in pending:
+                future.cancel()
+            raise
     return [results[sid] for sid in scene_ids]
 
 
@@ -78,18 +91,20 @@ def render_batch(video_id, *, requested=None, preview=False, resolution=None, fp
     out = Path(tempfile.mkdtemp(prefix="batch-", dir=parent))
     print(f"{len(chosen)} scenes | up to {min(workers, len(chosen))} parallel Manim processes | {profile.tag}", flush=True)
 
+    cancel_event=threading.Event()
+
     def job(sid):
         started = time.monotonic()
         log = out / (sid + ".log")
         try:
-            video = render(video_id, sid, preview, profile=profile, threads=threads, log_path=log)
+            video = render(video_id, sid, preview, profile=profile, threads=threads, log_path=log, cancel_event=cancel_event)
             probe_profile(video, profile)
         except Exception as exc:
             raise RuntimeError(f"{exc}; log: {log}") from exc
         return {"video": str(video), "log": str(log),
                 "elapsed_seconds": round(time.monotonic()-started, 3)}
 
-    results = execute_jobs(chosen, workers, job)
+    results = execute_jobs(chosen, workers, job,cancel_event=cancel_event)
     report = {"video_id": video_id, "profile": profile.tag, "preview": preview,
               "workers": workers, "threads_per_worker": threads,
               "checked_at": datetime.now(timezone.utc).isoformat(),

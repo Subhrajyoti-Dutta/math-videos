@@ -12,12 +12,14 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import threading
 import numpy as np
 from PIL import Image
 from pipeline.project import ROOT,project_dir,read_yaml
 from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
+from pipeline.render_progress import run_logged
 from pipeline.normalize_render import normalize_video,probe,inspect
 from pipeline.timing_plan import verify_report
 from pipeline.validate_transition import compare_states,edge_frames,difference,verify_metrics
@@ -33,7 +35,7 @@ def sha(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads):
+def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,cancel_event):
     folder.mkdir(parents=True,exist_ok=True)
     file=(root/source["file"]).resolve()
     if not file.is_relative_to(root.resolve()) or not file.is_file():
@@ -46,11 +48,11 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads):
     for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","BLIS_NUM_THREADS"):
         env[name]=str(threads)
     log=folder/"render.log"
-    with output_lock(folder),log.open("w") as stream:
+    with output_lock(folder):
         try:
-            subprocess.run([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),*profile.manim_args(),
+            run_logged([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),*profile.manim_args(),
                 "--disable_caching","--media_dir",str(folder),str(file),source["class"]],
-                cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
+                cwd=ROOT,env=env,log_path=log,label=scene_id,total_frames=schedule.frames,cancel_event=cancel_event)
             clip=locate_video(folder,source["class"])
             normalize_video(clip,profile)
             verify_report(schedule,json.loads((folder/"timing_report.json").read_text()))
@@ -110,11 +112,13 @@ def main():
     rendering=read_yaml(ROOT/"config/rendering.yaml")
     workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
     threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
+    print("Checking compact narration and measured alignment...",flush=True)
     bundle=latest(root,edition="compact")
     data=validate_bundle(root,bundle,edition="compact")
     board,trans,schedules,alignment=build(read_yaml(root/"storyboard.yaml"),json.loads((root/"transitions.json").read_text()),
         json.loads((edition/"pacing_plan.json").read_text()),json.loads((edition/"word_cues.json").read_text()),
         data,sha(bundle/"timestamps.json"))
+    print("Preparing or validating cached numerical data...",flush=True)
     _,math_manifest,_=prepare(root)
     selected=spec["sequence"]
     if selected!=["s01","s02"]:
@@ -125,13 +129,21 @@ def main():
     plan_path=out/"compact_plan.json"
     write_json(plan_path,{"board":board,"transitions":trans,"alignment":alignment})
     schedule={s.scene_id:s for s in schedules[profile.fps]}
-    results=execute_jobs(selected,workers,lambda sid:render_one(root,spec["scenes"][sid],sid,profile,out/sid,plan_path,schedule[sid],threads))
+    print(f"Rendering {len(selected)} connected scenes with up to {min(workers,len(selected))} workers | {profile.tag}",flush=True)
+    print(f"Review folder: {out}",flush=True)
+    for sid in selected:
+        print(f"  {sid}: {schedule[sid].frames} frames ({schedule[sid].frames/profile.fps:.2f}s)",flush=True)
+    cancel_event=threading.Event()
+    results=execute_jobs(selected,workers,lambda sid:render_one(root,spec["scenes"][sid],sid,profile,out/sid,plan_path,schedule[sid],threads,cancel_event),
+                         cancel_event=cancel_event,fail_fast=True)
     write_json(out/"render_results.json",results)
     if not all(r["ok"] for r in results):
         raise ValueError(f"Prototype render failed: {out/'render_results.json'}")
     clips=[Path(r["video"]) for r in results]
+    print("Checking anchor states and decoded boundary pixels...",flush=True)
     metrics=boundary(*clips,out/"s01",out/"s02",profile,out)
     total=sum(schedule[s].frames for s in selected)
+    print("Joining verified clips...",flush=True)
     silent=concat_clips(clips,out,profile,total)
     voices=[];groups=[];cursor=0
     for s in board["scenes"][:2]:
@@ -148,13 +160,15 @@ def main():
     CACHE.mkdir(parents=True,exist_ok=True)
     with output_lock(CACHE):
         music_path,rights=acquire(track)
+    print("Mixing continuous music and exact narration samples...",flush=True)
     music=decode_track(music_path,len(voice))
     mixed,mix=mix_music(voice,music,groups,read_yaml(ROOT/"config/pacing.yaml")["music"])
     write_pcm(out/"voice.wav",voice)
     write_pcm(out/"mix.wav",mixed)
     mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
     mux(silent,out/"mix.wav",out/"02_with_music.mp4")
-    # Inspect representative actual decoded frames, saved for human review.
+    print("Extracting representative review frames...",flush=True)
+    # Extract representative actual decoded frames, saved for human review.
     for i,fraction in enumerate((.025,.10,.18,.30,.48,.60,.78,.92)):
         frame=min(total-1,int(total*fraction))
         subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",str(silent),

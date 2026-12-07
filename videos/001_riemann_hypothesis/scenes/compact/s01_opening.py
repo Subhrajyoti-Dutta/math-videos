@@ -96,13 +96,13 @@ class OpeningMystery(CompactPrototype):
         c.wait_until(self.phase(2,2,"start"))
         c.wait_until(self.phase(2,2,"end"))
         c.wait_until(self.cue(6))
-        history=place_in_box(label("1859  •  More than 150 years",size="caption"),(.50,.055),(.68,.06))
+        history=place_in_box(label("1859  •  More than 150 years",size="caption"),(.50,.085),(.68,.06))
         self.brief_play(c,.6,FadeIn(history),until=self.cue(7))
         c.wait_until(self.cue(7))
-        heading=self.title("The Riemann Hypothesis",(.50,.13),(.82,.09))
+        heading=self.title("The Riemann Hypothesis",(.50,.165),(.82,.09))
         # Dated claim review remains a publication gate; don't add unverified
         # claims beyond the inherited compact script.
-        status=place_in_box(label("Million-dollar problem  •  November 2026 announcement",role="muted",size="caption"),(.5,.23),(.86,.06))
+        status=place_in_box(label("Million-dollar problem  •  November 2026 announcement",role="muted",size="caption"),(.5,.255),(.86,.06))
         self.brief_play(c,1.0,FadeOut(question),FadeIn(heading),FadeIn(status),until="transition_start")
         c.wait_until("transition_start")
         target=prime_row()

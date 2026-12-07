@@ -8,6 +8,7 @@ from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 from shared.core.theme import project_theme_path, load_theme
 from pipeline.normalize_render import normalize_video
+from pipeline.render_progress import run_logged
 
 
 @contextmanager
@@ -31,7 +32,7 @@ def positive_int(value, name):
 
 
 def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
-           profile=None, threads=None, log_path=None):
+           profile=None, threads=None, log_path=None, cancel_event=None):
     root = project_dir(video_id)
     manifest = read_yaml(root / "video.yaml")
     scenes = manifest["scenes"]
@@ -74,8 +75,7 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
         if log_path is None:
             subprocess.run(cmd, cwd=ROOT, env=env, check=True)
         else:
-            with log_path.open("w", encoding="utf-8") as log:
-                subprocess.run(cmd, cwd=ROOT, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
+            run_logged(cmd,cwd=ROOT,env=env,log_path=log_path,label=scene_id,cancel_event=cancel_event)
         video = locate_video(out, scene["class"])
         normalize_video(video, profile)
         if scene.get('timed'):
