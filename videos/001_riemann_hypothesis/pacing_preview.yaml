@@ -1,0 +1,26 @@
+# Exact first three narration paragraphs; split only at editorial thought boundaries.
+# gap_after is a minimum word-to-word gap, not blindly added silence.
+chapter: ch01
+paragraphs: [1, 2, 3]
+groups:
+  - text: "Look at these waves."
+    gap_after: explanation
+    visual_intent: Let the viewer observe the separate waves.
+  - text: "Individually, they don't look particularly remarkable."
+    gap_after: ordinary
+    visual_intent: Keep the component waves visible.
+  - text: "But watch what happens when we combine them."
+    gap_after: reveal
+    visual_intent: Combine waves while the viewer watches.
+  - text: "A staircase begins to emerge. Its jumps mark prime numbers and their powers."
+    gap_after: explanation
+    visual_intent: Hold the independent weighted staircase comparison.
+  - text: "Each wave comes from a zero of a function defined on the complex plane."
+    gap_after: concept
+    visual_intent: Link one wave to one numerical zero pair.
+  - text: "What could a wave possibly have to do with the number thirteen?"
+    gap_after: question
+    visual_intent: Emphasize the prime-power jump at thirteen.
+  - text: "And why does the number one half matter so much?"
+    gap_after: question
+    visual_intent: Leave a brief open question before continuing.

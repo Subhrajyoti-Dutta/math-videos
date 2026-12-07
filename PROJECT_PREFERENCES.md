@@ -1,0 +1,40 @@
+# Owner preferences | Math Videos
+
+This file is the durable, model-independent production brief. Read it alongside AGENTS.md before changing the project. It records the owner's preferences from the mathematics-video discussions up to 2026-12-07. Update it when the owner approves or changes a preference. Do not silently promote a proposal to an approved requirement. Keep unrelated personal information out of this repository.
+
+## Confirmed creative preferences
+
+- Create original, highly engaging, rigorous mathematical explanations, inspired by Grant Sanderson / 3Blue1Brown's discovery-led teaching. The objective is the quality of the explanation and its audiovisual rhythm, not copying his voice, branding, music, characters or assets.
+- Explain the motivation, history, excitement, importance and recent developments of a mathematical subject when relevant. Research thoroughly with claim-level sources, verify mathematics independently, and distinguish proof, numerical evidence, conjectures, hypothetical cases and illustrative graphics.
+- Prefer showing a concrete example, posing a question, letting the viewer predict, then visually revealing the relationship before formal notation. Give concepts time to sink in.
+- Exceptional animations and meaningful, impressive transitions are a priority. The owner particularly likes objects evolving into objects in the next scene, rather than disconnected slides or repeated fade-outs. Preserve mathematical meaning, camera position, colors and recurring objects across boundaries. Design original visuals.
+- Use small, natural thinking pauses between sentences or thought groups, not long arbitrary gaps. Allow longer holds only when the viewer genuinely needs to observe a mathematical demonstration. Narration, visuals and background music should support one another.
+- Background music is important: use tasteful instrumental accompaniment that supports curiosity and emotional progression without competing with mathematical explanations. Select licensed/original tracks, never copy another creator's soundtrack without appropriate permission. Music should not mask narration.
+- Narrator: the owner auditioned and liked sample 08_andrew_thoughtful_slower. Desired impression: a calm, wise, thoughtful male teacher, roughly mid-30s in perceived maturity; natural conversational delivery, not a radio announcer or an imitation of Grant. Pitch -5 Hz, rate -8%, volume +0%. Use the exact Andrew voice ShortName from the successful local audition report (AndrewNeural or AndrewMultilingualNeural). Do not silently swap variants. Female Ava was the previous production voice, not the new approved preference.
+- A standard outro must be the same animation and narration in every video, with a topic-specific seamless transition into it. Invite viewers to explore another video. Design around YouTube Studio's actual end-screen template/placement restrictions; confirm permitted positions and sizes using Studio before approving the layout. Reserve unobstructed click regions and add actual interactive elements in Studio, not fake baked-in buttons.
+- For the first Riemann Hypothesis video, aim for a substantial, captivating 30–45 minute explanation with no more than six chapters (current draft: six, 44 minutes). The owner has requested improved pacing before final production; do not rush a concept to meet an arbitrary duration. Changes to total runtime need explicit review, especially the new outro.
+- Prioritize visual and mathematical quality, not merely generating many animations quickly. Work step by step, with a review gate before scaling to the whole video.
+
+## Confirmed technical and workflow preferences
+
+- Use Python/Manim Community and reusable components rather than repeating the expensive iterative Remotion workflow. Prefer scalable, maintainable scene modules over needless complexity. Mathematical videos are primarily purposeful 2D mathematical motion; use 3D when it explains something better, not as decoration.
+- Final default: 4K UHD 3840×2160 at 60 fps. Resolution and fps are configurable in config/rendering.yaml, with fixed logical 16:9 coordinates. Changing resolution must not require scene edits. Independent lower-resolution previews for fast review.
+- Eight parallel independent Manim rendering processes by default; configurable workers, separate caches/output and logs. Preserve deterministic boundaries and actual frame counts, independent of render order.
+- Use Fedora, the existing Python 3.14 environment and .venv locally. Do not ask the owner to install or maintain multiple Python versions. CI can have a separate supported Python environment. No needless reinstallations or regenerations.
+- Organize a single Git repository with shared reusable infrastructure and independent folders for each video. Keep scripts, research, sources, storyboards, configuration, narration plans and validation modules version-controlled. Keep large audio, video, caches and temporary QA outputs local.
+- Research and agree on the outline before writing the full script. Generate narration and measured word timestamps before implementing production scenes; never invent timestamps. Re-align every affected visual cue and transition when changing voice or pacing.
+- All repeatable checks must exist as runnable files or modules, not ad hoc pasted Python snippets. Use regression tests, local JSON reports, representative frame inspection, actual paired-scene playback and audiovisual checks. Do not call a stage complete on structural checks alone.
+- Reuse caches and regenerate only affected assets. Inspect existing files before modifying them; commit coherent changes and verify the actual results. Keep the owner informed of blockers, assumptions and pending checks. Provide short reproducible terminal commands.
+- Use straightforward professional English, clear structure, no unnecessary emojis or hype. Provide reliable sources and direct references for research claims. Distinguish design proposals from completed work.
+
+## Current design defaults / proposals (not all owner-approved)
+
+- Existing Riemann video theme: dark slate, gold arithmetic, cyan real/analytic trend, lavender zeros/imaginary and coral hypothetical cases. DejaVu Sans and MathTex, fixed safe margins. Original channel identity is still subject to visual approval.
+- Proposed recurring phrase: "Stay curious." Proposed outro narration: "If this video made you a little more curious about mathematics, there's plenty more to explore. Check out one of these videos, and until next time, stay curious." Exact script, duration, logo, animation, music and Studio template still need owner approval.
+- Pacing defaults are audition targets, not a universal rule: ordinary sentence gaps about 0.35s, explanation/reveal about 0.65–1.2s, question about 0.95s; longer visual holds only by editorial intent. Count natural synthesized pauses before adding silence. Preserve phrasing; don't split mechanically at every period.
+- Musical direction proposal: subtle piano/ambient textures, quiet under narration, slightly more audible in meaningful pauses, smooth changes and no distracting lyrics. Actual music selection and mix are not approved.
+- Current 44-minute storyboard is aligned to the original Ava narration. Retain the six-chapter narrative and mathematical material; new Andrew audio and redistributed pauses will require a new measured alignment, revised storyboard/transition schedules and a fresh approval gate.
+
+## Portability
+
+AGENTS.md contains enforceable engineering rules. CLAUDE.md points to this brief and the same rules. docs/PROJECT_HANDOFF.md records the latest production stage and next steps. Configuration is authoritative for runtime values; this brief records the owner's intent and decisions. On a new assistant/session, read these files rather than relying on chat memory. If the owner changes a preference, update this file and the affected configuration or handoff in the same commit, and explicitly flag any resulting invalidated assets.

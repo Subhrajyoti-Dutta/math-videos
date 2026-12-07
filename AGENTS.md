@@ -3,12 +3,16 @@
 ## Objective
 Create clear, intuitive, original mathematics videos efficiently. Use Manim Community, Python and reusable components. Do not copy another creator's exact branding.
 
+## Persistent preferences and handoff
+- Read PROJECT_PREFERENCES.md and docs/PROJECT_HANDOFF.md at the start of a new session. Keep the owner's approved preferences current in version control; distinguish confirmed choices from proposals. CLAUDE.md uses the same brief. Do not begin timed production scenes using the old Ava alignment while the Andrew pacing review is pending.
+
 ## Mandatory rules
 - Read the project's video.yaml, research, sources, script and storyboard before editing.
 - Verify every mathematical assertion and numerical visualization against reliable sources or reproducible calculations. Record claim-level source references. Distinguish theorem, conjecture, numerical evidence and illustration.
 - Keep mathematical calculations independent of animation code. Use shared components and central theme; generalize only proven reusable patterns.
 - Each scene has a stable ID, one independently renderable scene class and a corresponding storyboard entry. Keep narration, visual beats and timing explicit.
 - Use cumulative absolute frame rounding and ScheduledMathScene for aligned production scenes. Bind actual word cues by stable segment/index IDs, reject overruns and missed required cues, and validate encoded frame counts. Disable Manim partial caching for timed scenes until a cache can preserve verified frame counts. Narration stays separate until synchronized preview or assembly.
+- Treat narration pauses as editorial thought-group decisions: preserve speech, count existing natural word gaps before adding silence, and recalculate word/sample alignment after insertions. Prefer short purposeful pauses and music that supports the explanation without masking speech. Keep voice auditions and pacing prototypes separate from production audio. Record rights/source for music and verify before release.
 - Do not invent audio timestamps. Use actual alignment after narration is generated; provisional durations must be marked estimates.
 - Prefer discovery-led visual teaching: motivate with a question, show a concrete example and let viewers predict, reveal the mathematical relationship through continuous transformations, then introduce notation and rigorous conditions. Preserve recurring mathematical objects and matching scene-boundary compositions. Use original branding; treat other creators as teaching references, not templates to copy.
 - For aligned videos, design meaningful object-to-object transitions at scene boundaries with shared deterministic anchor compositions and explicit motion windows. Render adjacent scene pairs, check last/first frames and review motion in playback. Never claim rendered continuity from a planning validator alone. Avoid gratuitous effects; semantic match cuts must not imply false mathematical equivalence.

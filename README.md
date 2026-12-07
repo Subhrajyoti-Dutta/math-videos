@@ -4,7 +4,7 @@ A Manim Community production workspace for intuitive mathematical explanations.
 
 ## Quick start
 
-1. Read [AGENTS.md](AGENTS.md) and [docs/workflow.md](docs/workflow.md).
+1. Read [PROJECT_PREFERENCES.md](PROJECT_PREFERENCES.md), [AGENTS.md](AGENTS.md), [project handoff](docs/PROJECT_HANDOFF.md) and [docs/workflow.md](docs/workflow.md). Claude uses the same preferences through [CLAUDE.md](CLAUDE.md).
 2. Install Python 3.11+, Manim's system dependencies, FFmpeg and a LaTeX distribution.
 3. From the repository root:
 
@@ -148,3 +148,22 @@ python -m pipeline.timing_plan 001 --scene qa05 --check-source --audio-preview
 ```
 
 QA05 is a 13.1s diagnostic excerpt of S12, using three existing narration cues, not final S12. The optional audio-preview operation validates the original timestamps and muxes the corresponding source PCM slice into a separate video without re-encoding its video stream. It preserves source samples and pads only where needed; refuses truncation. CI has no private narration, so tests the silent diagnostic at 30 and 60fps. Audio alignment and artistic quality need actual playback. Full narration assembly and all production scenes remain later work.
+
+## Persistent owner preferences and pacing prototype
+
+Read PROJECT_PREFERENCES.md, AGENTS.md, CLAUDE.md and docs/PROJECT_HANDOFF.md when resuming from another assistant. Keep the brief and handoff current. The selected narrator preference is sample 08 Andrew (-5Hz, -8%); production narration.yaml is deliberately unchanged pending pacing approval and full retiming.
+
+```sh
+python -m pipeline.preview_pacing 001
+vlc videos/001_riemann_hypothesis/audio/pacing_preview/latest.m3u
+```
+
+The preview resolves the exact Andrew voice from the successful local sample 08 audition report; if that report was overwritten, pass --voice with the actual ShortName you heard, never guess. It synthesizes the first three paragraphs as seven intentional thought groups, reuses the same decoded PCM for both versions, measures estimated natural gaps using TTS word boundaries and adds only the required extra silence. The proposed targets live in config/pacing.yaml, and group choices in video-specific pacing_preview.yaml. Output contains comparison and paced WAVs, measured shifted word timings and local report. This is diagnostic, not full production alignment.
+
+To hear music, use a local licensed/original instrumental track at least as long as the preview:
+
+```sh
+python -m pipeline.preview_pacing 001 --music /path/to/track.mp3 --music-rights "Source and permission/attribution details"
+```
+
+The optional mix preserves speech duration and uses speech-relative RMS gain, smooth ducking, fades and peak headroom. It is an initial audition mix, not mastered loudness; music rights are recorded from the operator, not independently verified. No track is included or selected. Source narration and storyboard are untouched. Full script pacing, Andrew regeneration, retiming, production animations and reusable outro remain gated on approval.

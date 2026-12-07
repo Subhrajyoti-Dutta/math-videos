@@ -137,3 +137,22 @@ QA05 is a 13.1s diagnostic excerpt of S12, using three existing narration cues, 
 Run `python -m pipeline.audition_voices 001` to generate the identical audition passage for each candidate in config/voice_auditions.yaml. The command queries Edge TTS's live catalogue, uses the listed fallback when necessary, caches samples independently, and writes audio/auditions/playlist.m3u, MP3s, sample.txt and report.json. Open the playlist with VLC. Voice identity and pitch/rate settings are reported explicitly; unavailable voices are not silently substituted outside the declared fallback list. This does not change config/narration.yaml, production narration or timestamps. Select a permanent voice before realigning the storyboard. Check publishing usage rights before release.
 
 Outro design requirement: the reusable outro must match actual permitted YouTube Studio end-screen placements (use its templates, snap grid and preview). Reserve the last 5–20 seconds for the overlay and unobstructed click regions; no baked-in thumbnails pretending to be clickable. Verify layout in Studio before committing fixed element positions. A video-specific bridge lands on the same universal branding anchor, followed by reusable outro animation and separately cached narration. The duration and fixed placement remain unapproved; do not extend the main timeline silently. Official reference: https://support.google.com/youtube/answer/6388789
+
+## Persistent owner preferences and pacing prototype
+
+Read PROJECT_PREFERENCES.md, AGENTS.md, CLAUDE.md and docs/PROJECT_HANDOFF.md when resuming from another assistant. Keep the brief and handoff current. The selected narrator preference is sample 08 Andrew (-5Hz, -8%); production narration.yaml is deliberately unchanged pending pacing approval and full retiming.
+
+```sh
+python -m pipeline.preview_pacing 001
+vlc videos/001_riemann_hypothesis/audio/pacing_preview/latest.m3u
+```
+
+The preview resolves the exact Andrew voice from the successful local sample 08 audition report; if that report was overwritten, pass --voice with the actual ShortName you heard, never guess. It synthesizes the first three paragraphs as seven intentional thought groups, reuses the same decoded PCM for both versions, measures estimated natural gaps using TTS word boundaries and adds only the required extra silence. The proposed targets live in config/pacing.yaml, and group choices in video-specific pacing_preview.yaml. Output contains comparison and paced WAVs, measured shifted word timings and local report. This is diagnostic, not full production alignment.
+
+To hear music, use a local licensed/original instrumental track at least as long as the preview:
+
+```sh
+python -m pipeline.preview_pacing 001 --music /path/to/track.mp3 --music-rights "Source and permission/attribution details"
+```
+
+The optional mix preserves speech duration and uses speech-relative RMS gain, smooth ducking, fades and peak headroom. It is an initial audition mix, not mastered loudness; music rights are recorded from the operator, not independently verified. No track is included or selected. Source narration and storyboard are untouched. Full script pacing, Andrew regeneration, retiming, production animations and reusable outro remain gated on approval.
