@@ -5,11 +5,11 @@ pitch: "-5Hz"
 rate: "-8%"
 volume: "+0%"
 minimum_gaps_seconds:
-  ordinary: 0.35
-  explanation: 0.65
-  reveal: 1.20
-  question: 0.95
-  concept: 0.80
+  ordinary: 0.60
+  explanation: 1.00
+  reveal: 1.80
+  question: 1.40
+  concept: 1.20
 comparison_gap_seconds: 0.15
 music:
   speech_relative_db: -24
