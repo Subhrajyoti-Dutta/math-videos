@@ -41,3 +41,7 @@ candidates:
     voices: [en-US-AvaNeural]
     pitch: "+10Hz"
     rate: "+0%"
+  - id: 08_andrew_thoughtful_slower
+    voices: [en-US-AndrewNeural, en-US-AndrewMultilingualNeural]
+    pitch: "-5Hz"
+    rate: "-8%"
