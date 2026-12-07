@@ -120,7 +120,7 @@ Legacy IDs: ch02_p020, ch02_p021, ch02_p022, ch02_p023, ch02_p024.
 
 **Required on screen:** Exponent tuples for 12 (2,1,0) and 30 (1,1,1); product of n⁻ˢ terms gives (product n)⁻ˢ; finite-row demonstration, infinite identity only after convergence.
 
-**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
+**Narrated:** Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Choose four from the two row and three from the three row. Use one elsewhere. Now try thirty. Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
 
 ## s13 — Euler's bridge
 
@@ -250,7 +250,7 @@ Legacy IDs: ch04_p021, ch04_p022, ch04_p023, ch04_p024, ch04_p025, ch04_p026, ch
 
 **Required on screen:** −ζ′(s)/ζ(s)=∑p ln p/(p^s−1)=∑n Λ(n)n⁻ˢ, Re(s)>1. Log derivative ζ′/ζ; each p^k weighted ln p; local multiplicity shown.
 
-**Narrated:** Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. Focus on one prime's contribution: log p divided by p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
+**Narrated:** Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. One prime contributes log p divided by the quantity p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
 
 ## s26 — The filter and moving contour
 
@@ -280,7 +280,7 @@ Legacy IDs: ch04_p035, ch04_p036, ch04_p037, ch04_p038, ch04_p039, ch04_p040, ch
 
 **Required on screen:** x^ρ=x^βe^{iγln x}; correction −2 Re(x^ρ/ρ)=−2x^β/|ρ| cos(γln x−argρ); envelope 2x^β/|ρ|. First three actual wave curves; log-coordinate label.
 
-**Narrated:** Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit.
+**Narrated:** Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound, these waves combine different frequencies and amplitudes. The infinite sum has a precise limit.
 
 ## s29 — The mathematical climax: reconstructing primes
 

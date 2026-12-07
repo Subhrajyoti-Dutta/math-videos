@@ -30,3 +30,6 @@ videos/*/publishing/thumbnail.png
 
 # Local validation reports and extracted QA frames
 videos/*/qa/generated/
+
+# Repository-local disposable exports and temporary review archives
+/.tmp/

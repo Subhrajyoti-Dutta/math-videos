@@ -1,8 +1,8 @@
 # The Hidden Pattern Behind Prime Numbers — compact edition
 
-**Production candidate, editorial pass 6: intuitive spoken narrative, delivery revision 1** | Research cutoff inherited: 2026-12-07
+**Production candidate, editorial pass 6: intuitive spoken narrative, delivery revision 2** | Research cutoff inherited: 2026-12-07
 
-Owner's target: 20–25 minutes including the shared outro. 2,961 spoken words. Six chapters. The full 5,854-word script and its measured 45:42 Andrew timeline remain a separate reference; no previous audio or timestamps are overwritten. Exact runtime requires new synthesis and retiming. Keep required on-screen information visible for reading; it is not optional decoration. Dates in the script are inherited claims, not a fresh source audit.
+Owner's target: 20–25 minutes including the shared outro. 2,958 spoken words. Six chapters. The full 5,854-word script and its measured 45:42 Andrew timeline remain a separate reference; no previous audio or timestamps are overwritten. Exact runtime requires new synthesis and retiming. Keep required on-screen information visible for reading; it is not optional decoration. Dates in the script are inherited claims, not a fresh source audit.
 
 Only narration markers are spoken. Scene-level paragraphs correspond to compact IDs; legacy paragraph and scene mapping lives in pacing_plan.json. Do not mix compact and legacy alignments.
 
@@ -32,7 +32,7 @@ We have not explained the irregularity. We have only hidden it by zooming out. S
 
 ## II. Discovering the hidden mathematical bridge
 
-Chapter ID: `ch02` | 379 spoken words
+Chapter ID: `ch02` | 381 spoken words
 
 <!-- narration:start -->
 Imagine walking halfway to a wall and repeatedly halving the remaining distance. Does taking infinitely many steps mean travelling infinitely far? The total approaches the original distance. But try one plus a half plus a third and so on. The terms shrink. Is that enough? Group one third with one quarter, then the next four terms, then the next eight. Each block contributes at least a half. Infinitely many such blocks give an unbounded total. Shrinking terms alone are not enough.
@@ -41,7 +41,7 @@ Square the denominators. Euler solved the Basel problem: the sum equals pi squar
 
 Look just at powers of two, including one. Raise each to negative s. Each term is the previous one multiplied by two to negative s. Can we replace this entire row with a single expression? Multiply the row by its ratio and subtract. Only the first term survives. For a ratio of magnitude less than one, the infinite series is one over one minus the ratio. Here the ratio is two to negative s. Repeat for three and five, then seven and every other prime.
 
-Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Four from the two row, three from the three row, and one elsewhere. Now try thirty. Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
+Now multiply the rows, choosing one term from each. The zeroth power is one, so we don't need that prime. Here's a little puzzle. Which choices create twelve to negative s? Choose four from the two row and three from the three row. Use one elsewhere. Now try thirty. Two times three times five. Remember our factor trees for sixty? Their matching leaves tell us why this works. Unique factorisation guarantees exactly one choice for every integer.
 
 That is the surprise. This sum over every positive integer equals this product over primes. Euler's product formula. The condition matters: real part of s greater than one. Absolute convergence justifies rearrangement there. Outside it we cannot simply reuse either expression. We have encoded the primes in a function. How could a function of complex numbers return that information?
 <!-- narration:end -->
@@ -74,7 +74,7 @@ The functional equation links s and one minus s. The completed function xi satis
 
 ## IV. The secret encoded in the zeros
 
-Chapter ID: `ch04` | 839 spoken words
+Chapter ID: `ch04` | 834 spoken words
 
 <!-- narration:start -->
 A complex zero is an input where both output coordinates vanish. Zeta's trivial zeros, at negative even integers, follow from the functional equation. Its other zeros live elsewhere.
@@ -83,13 +83,13 @@ Every nontrivial zero lies strictly between real part zero and one. There are in
 
 Return to our prime staircase and change its rule. At two add the natural logarithm of two. Add it again at four and eight. Add log three at three and nine. Add log five at five and twenty-five. What about six? Nothing. It is not a power of a single prime. These are von Mangoldt weights; their cumulative sum is Chebyshev's psi function. Its large-scale trend is simply x. Why this strange weighting?
 
-Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. Focus on one prime's contribution: log p divided by p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
+Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. One prime contributes log p divided by the quantity p to s minus one. Expand it geometrically. Look at those coefficients. Exactly the weights we just invented! Summing over primes gives the von Mangoldt coefficients. Meanwhile, dividing by zeta creates singularities at its zeros. Arithmetic and zeros meet in the same expression.
 
 We want to count the weights up to x, not sum them all. Imagine a filter. Indices smaller than x pass. Larger ones do not. Equality gets half weight. Complex integration implements that filter. Multiply our negative logarithmic derivative by x to s over s. Start the integration path to the right of one, then move it left. Watch the singularities it crosses. Each crossed singularity contributes a residue. The pole gives x; nontrivial zeros give corrections; trivial zeros and another residue give smaller terms. This is a proof sketch; the infinite limits require justification.
 
 Here's what comes out. Start with x, the smooth trend. The sum subtracts a correction for each nontrivial zero: x raised to rho, divided by rho. The two remaining terms come from the other residues. Sum symmetrically in zero height, counting multiplicity. Remember the filter's half weight at equality? At a jump, which value should the formula return? The midpoint. The locations of the zeros encode the weighted staircase. To see why those corrections look like waves, focus on one pair.
 
-Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit.
+Write rho as beta plus i gamma. The power x to rho splits into x to beta and e to i gamma log x. Recognise that rotating exponential? Now pair a zero above the real axis with its conjugate below. Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound, these waves combine different frequencies and amplitudes. The infinite sum has a precise limit.
 
 Now we can repeat the experiment from the beginning. On one side is the staircase calculated directly from prime powers. On the other, start with the leading trend and both small corrections. Add one conjugate pair. A wave, but not much of the staircase. Try five pairs. Now twenty. The rises and plateaus become recognisable. More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. Look: we have not used the prime powers to compute the oscillating curve. The two sides are independent. In the symmetric infinite limit, with the midpoint convention, they agree exactly. That answers our opening question about thirteen. But why does one half matter?
 

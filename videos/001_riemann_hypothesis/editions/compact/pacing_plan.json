@@ -600,7 +600,7 @@
           }
         },
         {
-          "text": "Four from the two row, three from the three row, and one elsewhere. Now try thirty.",
+          "text": "Choose four from the two row and three from the three row. Use one elsewhere. Now try thirty.",
           "gap_after": "question",
           "during_speech": "Reveal 4,3,1 during first sentence; reset at second question.",
           "visual_intent": "Hold unselected rows for thirty",
@@ -1200,7 +1200,7 @@
       ],
       "groups": [
         {
-          "text": "Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. Focus on one prime's contribution: log p divided by p to s minus one. Expand it geometrically.",
+          "text": "Recall Euler's product. Logarithms turn products into sums. Differentiate and change the sign. This gives negative zeta prime over zeta, the negative logarithmic derivative. One prime contributes log p divided by the quantity p to s minus one. Expand it geometrically.",
           "gap_after": "reveal",
           "during_speech": "Show logarithm, differentiation and sign change on separate aligned lines, then isolate one prime contribution. Keep logarithmic derivative definition visible.",
           "visual_intent": "Expand the factor and align powers p,p²,p³ with equal log p weights; Compare with weighted staircase",
@@ -1397,7 +1397,7 @@
           }
         },
         {
-          "text": "Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit.",
+          "text": "Their imaginary parts cancel, leaving a real oscillation. Gamma controls frequency when we use log x; beta controls growth. Like sound, these waves combine different frequencies and amplitudes. The infinite sum has a precise limit.",
           "gap_after": "explanation",
           "during_speech": "Show computed wave curves and labeled growth envelopes.",
           "visual_intent": "Keep the current relationship visible while the thought settles."
@@ -1979,15 +1979,15 @@
     }
   ],
   "summary": {
-    "words": 2961,
+    "words": 2958,
     "groups": 85,
     "scenes": 41,
     "legacy_paragraphs": 206,
     "visual_holds": 44,
     "minimum_gap_seconds": 189.6,
     "legacy_transition_seconds": 130.326,
-    "estimated_speech_seconds": 1151.87,
-    "conservative_runtime_estimate_seconds": 1497.343,
+    "estimated_speech_seconds": 1150.703,
+    "conservative_runtime_estimate_seconds": 1496.176,
     "chapter_summary": [
       {
         "id": "ch01",
@@ -1998,7 +1998,7 @@
       {
         "id": "ch02",
         "scenes": 5,
-        "words": 379,
+        "words": 381,
         "gap_seconds": 27.3
       },
       {
@@ -2010,7 +2010,7 @@
       {
         "id": "ch04",
         "scenes": 10,
-        "words": 839,
+        "words": 834,
         "gap_seconds": 63.6
       },
       {
@@ -2029,6 +2029,6 @@
   },
   "editorial_revision": 6,
   "editorial_policy": "Original discovery-led teaching. Concrete examples and meaningful questions motivate formalism. Distinguish animation during speech from post-group visual phases. Minimum gaps include natural synthesized gaps. All mandatory visual information remains binding; measured timing pending. Final spoken-language pass: preserve conceptual dependencies, explain the meaning of readable equations rather than mechanically reciting symbols, and protect all substantive mathematical conditions and observation time.",
-  "delivery_revision": 1,
-  "delivery_review": "Targeted intra-group prosody wording review based on archived Andrew metadata; acoustic approval pending."
+  "delivery_revision": 2,
+  "delivery_review": "Three targeted refinements after verifying 27 WAV clips and 34 waveform gap measurements in revision 1. Acoustic listening approval remains pending."
 }

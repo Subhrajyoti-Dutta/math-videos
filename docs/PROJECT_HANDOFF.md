@@ -67,3 +67,17 @@ Owner's Computer Modern preview review-ca0gs5el passed locally (s01 37s, s02 41s
 ## Narration delivery revision 1 (2026-12-07)
 
 Owner requested a full-track review of awkward intra-sentence gaps before regenerating. Archived compact Andrew metadata covered all 85 groups, 2,920 provider words and 2,835 within-group intervals; 29 exceeded 400 ms, including normal sentence pauses. Targeted wording edits focus on lists, abbreviated counts and formula phrasing, without altering the voice, speech rate, planned holds, scene IDs or semantic cue phrases. Provider timings are estimates; actual acoustic naturalness has not been verified. New audio and timing must be generated and rechecked locally; keep previous bundles. No paid provider switch or automatic speech editing. See editions/compact/delivery_review.md in video 001. Dated proof and prize claims remain inherited and require separate verification.
+
+
+## Repository-local storage (owner requirement, 2026-12-07)
+
+Keep every project-specific output, including temporary exports, upload ZIPs, reports, media and scratch work, inside the math-videos repository checkout. Never direct project outputs to ~/Downloads, ~/Desktop or other external user folders. Use the existing ignored audio/, previews/, renders/, .cache/ and qa/generated/ locations for their intended purposes; use root .tmp/ for disposable archives and scratch files. Create it with mkdir -p .tmp when necessary. The root /.tmp/ is Git-ignored; never commit its contents. Do not move or delete existing user files without permission.
+
+
+## Delivery revision 2 — verified uploaded audit (2026-12-07)
+
+Owner's revision 1 local run: narration 1342.878s; aligned runtime 1498.767s including proposed outro, 44 full holds, 179 grounded cues, 40 handoffs. Uploaded review-qpdh2gzk archive: timing SHA-256 and all 27 exported clip PCM checksums match; independently recalculated all 34 flagged quiet intervals with 10ms RMS windows at -45dBFS, all match. 26 clause, 3 unknown (date tokens at sentence boundaries), 5 unpunctuated candidates. 20 had >=0.3s contiguous quiet; many are legitimate rhetorical pauses. Revised opening's prime-to-and gap 231ms, quiet 151ms; retain. Three targeted candidates below; do not mechanically remove silence or claim listening approval. Dated research untouched. Original and revision 1 remain preserved. Re-run compact synthesis/validation/alignment and audit; only changed groups need cache misses. Runtime headroom in revision 1 was 1.233s; new runtime must be measured, not inferred. No other scene, hold, cue, voice, or rate changes.
+
+- ch02_p004_g02: Before: Four from the two row, three from the three row, and one elsewhere. After: Choose four from the two row and three from the three row. Use one elsewhere.
+- ch04_p004_g01: Before: Focus on one prime's contribution: log p divided by p to s minus one. After: One prime contributes log p divided by the quantity p to s minus one.
+- ch04_p007_g02: Before: Like sound built from component frequencies, these waves add, although their amplitudes vary and the infinite sum has a precise limit. After: Like sound, these waves combine different frequencies and amplitudes. The infinite sum has a precise limit.

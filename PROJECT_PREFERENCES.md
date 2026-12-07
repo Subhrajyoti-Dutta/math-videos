@@ -66,3 +66,8 @@ AGENTS.md contains enforceable engineering rules. CLAUDE.md points to this brief
 ## Narration delivery revision 1 (2026-12-07)
 
 Owner requested a full-track review of awkward intra-sentence gaps before regenerating. Archived compact Andrew metadata covered all 85 groups, 2,920 provider words and 2,835 within-group intervals; 29 exceeded 400 ms, including normal sentence pauses. Targeted wording edits focus on lists, abbreviated counts and formula phrasing, without altering the voice, speech rate, planned holds, scene IDs or semantic cue phrases. Provider timings are estimates; actual acoustic naturalness has not been verified. New audio and timing must be generated and rechecked locally; keep previous bundles. No paid provider switch or automatic speech editing. See editions/compact/delivery_review.md in video 001. Dated proof and prize claims remain inherited and require separate verification.
+
+
+## Repository-local storage (owner requirement, 2026-12-07)
+
+Keep every project-specific output, including temporary exports, upload ZIPs, reports, media and scratch work, inside the math-videos repository checkout. Never direct project outputs to ~/Downloads, ~/Desktop or other external user folders. Use the existing ignored audio/, previews/, renders/, .cache/ and qa/generated/ locations for their intended purposes; use root .tmp/ for disposable archives and scratch files. Create it with mkdir -p .tmp when necessary. The root /.tmp/ is Git-ignored; never commit its contents. Do not move or delete existing user files without permission.
