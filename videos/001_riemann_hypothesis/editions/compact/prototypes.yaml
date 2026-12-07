@@ -1,0 +1,12 @@
+schema: 1
+status: review_candidate
+sequence: [s01, s02]
+music_track: cylinder_01
+music_status: proposed
+scenes:
+  s01:
+    file: scenes/compact/s01_opening.py
+    class: OpeningMystery
+  s02:
+    file: scenes/compact/s02_spiral.py
+    class: PrimeSpiral

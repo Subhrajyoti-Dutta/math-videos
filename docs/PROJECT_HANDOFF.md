@@ -28,3 +28,7 @@ The owner has requested a 20–25 minute cut without loss of substantive informa
 ## Verification
 
 Run the repository's saved validators, not temporary pasted scripts. See docs/workflow.md for commands. Check actual GitHub CI rather than assuming it passed. Track unresolved failures and decisions here as implementation advances.
+
+## Connected opening prototype (compact)
+
+Owner approved Option C and the rotating triangle-like outro motif, reiterated that dynamically morphing mathematical objects between scenes is a firm preference. Saved in PROJECT_PREFERENCES.md and AGENTS.md. Outro v2 CI 47841903088 passed; real Studio calibration remains pending. First prototype s01–s02 now uses actual compact timing, numerical zero-pair data, integer-row shared anchor, Ulam spiral and factor seed exit. Run python -m pipeline.preview_compact 001. This is separate from the legacy render path; no production activation. It prepares/reuses math cache, validates PCM, renders independently with configured workers, checks all timed events, actual packet counts, matching anchor states and decoded boundary pixels, concatenates clips and mixes one continuous proposed Cylinder One excerpt over both. Review 02_with_music.mp4, voice-only comparison, representative frames and report.json in previews/compact_prototypes/review-*. Source publication review, actual visual/audio QA and other prototype scenes remain outstanding. No full soundtrack or final visuals approved.

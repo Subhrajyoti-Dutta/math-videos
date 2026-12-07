@@ -200,3 +200,7 @@ Use `python -m pipeline.preview_outro 001`, then `python -m pipeline.validate_al
 ## Outro v2 placement calibration
 
 The owner requires two videos and one channel-logo Subscribe element. The selected candidate places two stacked videos on the right and avatar on the left, leaving a small header above. Use the clean 18-second render for final assembly. Upload only the separate 30-second `03_studio_test_ONLY.mp4` as an unlisted test, set three real elements from 17s to the end and check the actual Studio snap grid and preview. `studio_layout_guide.svg` is a provisional reference, not a verified template or video layer. Preserve the existing outro entry anchor; the settled header changes to v2. Reuse unchanged cached speech; no main narration or timeline changes.
+
+## First connected compact prototype
+
+Run `python -m pipeline.preview_compact 001` to build s01/s02 from the validated compact bundle. Defaults to preview resolution and FPS, two independent render jobs bounded by configured workers; `--final` uses configured final profile but is still a review candidate. The legacy render manifest remains untouched. Validate math cache, measured schedule, exact clip frame counts, paired anchor state and decoded boundary frames; join only if those checks pass. Audio uses exact scene PCM plus sample padding and a single uninterrupted licensed music excerpt. No narration regeneration. Review actual video, source-linked content and PNGs before scaling. See the compact prototype manifest for scene sources.

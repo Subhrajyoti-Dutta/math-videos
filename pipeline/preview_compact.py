@@ -1,0 +1,177 @@
+"""Render connected compact candidates in independent Manim subprocesses.
+
+Build from validated local Andrew data, never from tracked legacy timings.
+No publication or full production activation. Audio is assembled once over
+the connected sequence so music does not restart at a scene boundary.
+"""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import numpy as np
+from PIL import Image
+from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
+from pipeline.render import output_lock,positive_int
+from pipeline.render_batch import execute_jobs
+from pipeline.normalize_render import normalize_video,probe,inspect
+from pipeline.timing_plan import verify_report
+from pipeline.validate_transition import compare_states,edge_frames,difference,verify_metrics
+from pipeline.math_data import prepare
+from pipeline.generate_paced_narration import latest,validate_bundle
+from pipeline.align_compact import build
+from pipeline.audition_music import LIBRARY,CACHE,acquire,excerpt,decode_track,write_pcm
+from shared.narration.pacing import mix_music
+from shared.narration.cache import SAMPLE_RATE,write_json
+
+
+def sha(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads):
+    folder.mkdir(parents=True,exist_ok=True)
+    file=(root/source["file"]).resolve()
+    if not file.is_relative_to(root.resolve()) or not file.is_file():
+        raise ValueError("Invalid prototype scene file")
+    env=os.environ.copy()
+    env.update(PYTHONPATH=str(file.parent)+os.pathsep+str(ROOT)+os.pathsep+env.get("PYTHONPATH",""),
+               MATH_VIDEO_THEME=str(root/read_yaml(root/"video.yaml")["theme_file"]),
+               MATH_VIDEO_RENDER_DIR=str(folder),MATH_VIDEO_PROJECT_DIR=str(root),
+               MATH_VIDEO_SCENE_ID=scene_id,MATH_VIDEO_COMPACT_PLAN=str(plan_path))
+    for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","BLIS_NUM_THREADS"):
+        env[name]=str(threads)
+    log=folder/"render.log"
+    with output_lock(folder),log.open("w") as stream:
+        try:
+            subprocess.run([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),*profile.manim_args(),
+                "--disable_caching","--media_dir",str(folder),str(file),source["class"]],
+                cwd=ROOT,env=env,stdout=stream,stderr=subprocess.STDOUT,check=True)
+            clip=locate_video(folder,source["class"])
+            normalize_video(clip,profile)
+            verify_report(schedule,json.loads((folder/"timing_report.json").read_text()))
+            info=probe(clip)
+            inspect(info,profile,exact=True)
+            if len(info["packets"])!=schedule.frames:
+                raise ValueError("Encoded frame count mismatch")
+        except Exception as exc:
+            raise RuntimeError(f"{exc}; see {log}") from exc
+    return {"video":str(clip),"frames":schedule.frames,"log":str(log)}
+
+
+def boundary(a,b,af,bf,profile,out):
+    compare_states(json.loads((af/"exit_anchor.json").read_text()),json.loads((bf/"entry_anchor.json").read_text()),profile)
+    left,right=edge_frames(a,profile,last=True),edge_frames(b,profile)
+    metrics={"boundary":difference(left[-1],right[0]),"outgoing_settle":difference(left[0],left[-1]),"incoming_settle":difference(right[0],right[-1])}
+    for key,frames in (("out",left),("in",right)):
+        for i,frame in enumerate(frames):
+            Image.fromarray(frame).save(out/f"boundary_{key}_{i+1}.png")
+    write_json(out/"boundary_metrics.json",metrics)
+    for result in metrics.values():
+        verify_metrics(result)
+    return metrics
+
+
+def concat_clips(clips,out,profile,expected):
+    listing=out/"concat.txt"
+    # All generated filenames are local; escape concat demuxer quoting.
+    listing.write_text("\n".join("file '"+str(p.resolve()).replace("'","'\\''")+"'" for p in clips)+"\n")
+    target=out/"connected_silent.mp4"
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-f","concat","-safe","0","-i",str(listing),"-c","copy",str(target)],check=True)
+    normalize_video(target,profile)
+    data=probe(target)
+    inspect(data,profile,exact=True)
+    if len(data["packets"])!=expected:
+        raise ValueError("Connected clip frame count mismatch")
+    return target
+
+
+def mux(clip,audio,target):
+    subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(clip),"-i",str(audio),
+        "-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",str(target)],check=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("video_id")
+    parser.add_argument("--final",action="store_true",help="Render prototype in configured final profile, still a candidate")
+    parser.add_argument("--workers",type=int)
+    add_profile_arguments(parser)
+    args=parser.parse_args()
+    root=project_dir(args.video_id);edition=root/"editions/compact"
+    spec=read_yaml(edition/"prototypes.yaml")
+    profile=load_profile(not args.final,args.resolution,args.fps)
+    if profile.renderer!="cairo" or profile.fps not in (30,60):
+        raise ValueError("Compact prototype requires Cairo at 30 or 60fps")
+    rendering=read_yaml(ROOT/"config/rendering.yaml")
+    workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
+    threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
+    bundle=latest(root,edition="compact")
+    data=validate_bundle(root,bundle,edition="compact")
+    board,trans,schedules,alignment=build(read_yaml(root/"storyboard.yaml"),json.loads((root/"transitions.json").read_text()),
+        json.loads((edition/"pacing_plan.json").read_text()),json.loads((edition/"word_cues.json").read_text()),
+        data,sha(bundle/"timestamps.json"))
+    _,math_manifest,_=prepare(root)
+    selected=spec["sequence"]
+    if selected!=["s01","s02"]:
+        raise ValueError("This review is the first connected pair")
+    parent=root/"previews"/"compact_prototypes"
+    parent.mkdir(parents=True,exist_ok=True)
+    out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+    plan_path=out/"compact_plan.json"
+    write_json(plan_path,{"board":board,"transitions":trans,"alignment":alignment})
+    schedule={s.scene_id:s for s in schedules[profile.fps]}
+    results=execute_jobs(selected,workers,lambda sid:render_one(root,spec["scenes"][sid],sid,profile,out/sid,plan_path,schedule[sid],threads))
+    write_json(out/"render_results.json",results)
+    if not all(r["ok"] for r in results):
+        raise ValueError(f"Prototype render failed: {out/'render_results.json'}")
+    clips=[Path(r["video"]) for r in results]
+    metrics=boundary(*clips,out/"s01",out/"s02",profile,out)
+    total=sum(schedule[s].frames for s in selected)
+    silent=concat_clips(clips,out,profile,total)
+    voices=[];groups=[];cursor=0
+    for s in board["scenes"][:2]:
+        voice,gs=excerpt(bundle/"narration_full.wav",s)
+        voices.append(voice)
+        for g in gs:
+            groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
+        cursor+=len(voice)
+    voice=np.concatenate(voices)
+    if len(voice)*profile.fps!=total*SAMPLE_RATE:
+        raise ValueError("PCM and video grids disagree")
+    lib=json.loads(LIBRARY.read_text())
+    track=next(t for t in lib["tracks"] if t["id"]==spec["music_track"])
+    CACHE.mkdir(parents=True,exist_ok=True)
+    with output_lock(CACHE):
+        music_path,rights=acquire(track)
+    music=decode_track(music_path,len(voice))
+    mixed,mix=mix_music(voice,music,groups,read_yaml(ROOT/"config/pacing.yaml")["music"])
+    write_pcm(out/"voice.wav",voice)
+    write_pcm(out/"mix.wav",mixed)
+    mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
+    mux(silent,out/"mix.wav",out/"02_with_music.mp4")
+    # Inspect representative actual decoded frames, saved for human review.
+    for i,fraction in enumerate((.025,.10,.18,.30,.48,.60,.78,.92)):
+        frame=min(total-1,int(total*fraction))
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",str(silent),
+            "-frames:v","1",str(out/f"frame_{i+1:02d}.png")],check=True)
+    report={"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
+        "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
+        "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
+        "credits":f"{track['title']} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpt, fades and volume adjustments.",
+        "files":{name:sha(out/name) for name in ("connected_silent.mp4","01_voice_only.mp4","02_with_music.mp4","voice.wav","mix.wav")},
+        "limitations":"Structural, numerical, frame and boundary checks only. Human visual/audio playback, information coverage, dated source review and full production approval outstanding."}
+    write_json(out/"report.json",report)
+    write_json(parent/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
+    print(f"Connected prototype PASS: {total} frames, {len(voice)} samples, {total/profile.fps:.3f}s")
+    print(f"Review with music: {out/'02_with_music.mp4'}")
+    print(f"Review report: {out/'report.json'}")
+    print(report["limitations"])
+
+
+if __name__=="__main__":
+    main()
