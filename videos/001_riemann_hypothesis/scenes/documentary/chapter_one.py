@@ -11,7 +11,7 @@ from shared.components.factor_tree import factor_layout,tree_group,TREES,ALIGNED
 from chapter_one_layout import density_diagram
 from chapter_one_layout import (text_at,eq_at,heading,caption,graph,integer_strip,
     factor_multiset,number_line,prime_number_line,count_parts,plot_group,
-    count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset,count_view,zoom_count_curve)
+    count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset,count_view,update_count_view,count_project,residual_guides)
 
 
 class ChapterBeat(DocumentaryPrototype):
@@ -261,17 +261,20 @@ class InfinitePrimes(ChapterBeat):
 
 
 class CountingPrimes(ChapterBeat):
-    def zoom(self,c,parts,plot,target,*,until,window,seconds=2.0,extra=()):
+    def zoom(self,c,parts,plot,target,*,until,window,seconds=2.0,extra=(),markers=()):
         start=c.cursor
         finish=min(c.schedule.event(until).frame if isinstance(until,str) else until,
                    start+round(seconds*c.schedule.fps))
         if finish<=start:
             raise ValueError(f"No zoom time: {window}")
-        # Keep curve identity on screen. Only axes/labels update to the new
-        # units; no full-graph crossfade is used.
-        c.play_until(finish,UpdateFromAlphaFunc(parts["gold"],
-            lambda mob,alpha:zoom_count_curve(self.arrays,parts,target,alpha,mob)),
-            Transform(parts["labels"],target["labels"]),*extra)
+        # The complete graph and any selected points are updated by one
+        # callback. Numeric tick values are computed from the live viewport.
+        # No independent point FadeOut or unrelated label Transform.
+        if markers:
+            self.remove(*[dot for _,dot in markers])
+            plot.add(*[dot for _,dot in markers])
+        c.play_until(finish,UpdateFromAlphaFunc(plot,
+            lambda mob,alpha:update_count_view(self.arrays,parts,target,alpha,markers)),*extra)
         self.review_motion(c,window,start)
         self.remove(plot)
         new_plot=plot_group(target)
@@ -287,15 +290,16 @@ class CountingPrimes(ChapterBeat):
         self.shot(c,"d04",1)
         parts=count_parts(self.arrays,10)
         ax=parts["axes"]
+        point=lambda x,y:count_project(parts["view"],x,y)
         # The same x-axis is the walking ruler and the finished graph.
         # Mark the actual prime positions before making any steps.
-        ticks=VGroup(*[Line(ax.c2p(n,0)+UP*.065,ax.c2p(n,0)+DOWN*.065,
+        ticks=VGroup(*[Line(point(n,0)+UP*.065,point(n,0)+DOWN*.065,
                             color=th["axes"],stroke_width=1.5) for n in range(11)])
         numbers=VGroup(*[label(n,size="caption",role="prime_arithmetic" if n in (2,3,5,7) else "muted")
-                         .next_to(ax.c2p(n,0),DOWN,buff=.16) for n in range(11)])
-        prime_dots=VGroup(*[Dot(ax.c2p(n,0),radius=.065,color=gold) for n in (2,3,5,7)])
+                         .next_to(point(n,0),DOWN,buff=.16) for n in range(11)])
+        prime_dots=VGroup(*[Dot(point(n,0),radius=.065,color=gold) for n in (2,3,5,7)])
         from manim import Circle
-        cursor=Circle(radius=.13,color=cyan,stroke_width=3).move_to(ax.c2p(0,0))
+        cursor=Circle(radius=.13,color=cyan,stroke_width=3).move_to(point(0,0))
         counter=text_at("0 primes",.5,.22,.60,.075,role="prime_arithmetic",size="title")
         self.move(c,1.1,FadeOut(start["line"]),FadeIn(ax.x_axis),FadeIn(ticks),FadeIn(numbers),
                   FadeIn(prime_dots),FadeIn(cursor),FadeIn(counter),until="d04:extra:increment",
@@ -308,9 +312,9 @@ class CountingPrimes(ChapterBeat):
         # Make each horizontal and vertical step with the counter itself.
         # At 10 there is no jump, so retain the count of four.
         for i,n in enumerate((2,3,5,7,10)):
-            target=cursor.copy().move_to(ax.c2p(n,0))
+            target=cursor.copy().move_to(point(n,0))
             boundary=begin+round((end-begin)*(i+1)/5)
-            horizontal=Line(ax.c2p(old_n,i),ax.c2p(n,i),color=gold,stroke_width=3)
+            horizontal=Line(point(old_n,i),point(n,i),color=gold,stroke_width=3)
             segments.append(horizontal)
             if n==10:
                 c.play_until(boundary,Transform(cursor,target),Create(horizontal))
@@ -320,8 +324,8 @@ class CountingPrimes(ChapterBeat):
                     raise ValueError("Insufficient frames for a visible count increment")
                 c.play_until(travel_end,Transform(cursor,target),Create(horizontal),
                              *([FadeIn(ax.y_axis)] if i==0 else []))
-                vertical=Line(ax.c2p(n,i),ax.c2p(n,i+1),color=gold,stroke_width=3)
-                dot=Dot(ax.c2p(n,i+1),radius=.067,color=gold)
+                vertical=Line(point(n,i),point(n,i+1),color=gold,stroke_width=3)
+                dot=Dot(count_project(parts["view"],n,i+1),radius=.067,color=gold)
                 segments.append(vertical);jump_dots.append(dot)
                 new_counter=text_at(f"{i+1} prime" if i==0 else f"{i+1} primes",.5,.22,.60,.075,
                                     role="prime_arithmetic",size="title")
@@ -341,6 +345,9 @@ class CountingPrimes(ChapterBeat):
         self.remove(ax,parts["labels"],parts["curves"])
         plot=plot_group(parts)
         self.add(plot)
+        # Reproject the settled jump endpoints before the first graph zoom.
+        for n,dot in zip((2,3,5,7),jump_dots):
+            dot.move_to(count_project(parts["view"],n,int(np.searchsorted(self.arrays["primes"],n,side="right"))))
         ends=jump_dots
         self.check_layout(c,"first_staircase",title=new_title,plot=VGroup(plot,*ends))
         self.extra(c,"d04","ten")
@@ -350,7 +357,7 @@ class CountingPrimes(ChapterBeat):
         next_parts=count_parts(self.arrays,100);next_plot=plot_group(next_parts)
         next_caption=caption("At 100, exactly 25 primes",role="prime_arithmetic")
         plot=self.zoom(c,parts,plot,next_parts,until="d04:extra:thousand",window="scale_to_hundred",
-                       seconds=1.8,extra=(*[FadeOut(m) for m in ends],FadeOut(count_label),FadeIn(next_caption)))
+                       seconds=1.8,markers=tuple(zip((2,3,5,7),ends)),extra=(FadeOut(count_label),FadeIn(next_caption)))
         parts,count_label=next_parts,next_caption
         self.extra(c,"d04","thousand")
         next_parts=count_parts(self.arrays,1000);next_plot=plot_group(next_parts)
@@ -534,7 +541,7 @@ class MissingInformation(ChapterBeat):
         middle=start+(finish-start)//2
         c.play_until(middle,Transform(plot,small),FadeIn(inset))
         lines=VGroup(*[Line(parts["axes"].c2p(x[i],li[i]),parts["axes"].c2p(x[i],y[i]),
-                            color=purple,stroke_width=4) for i in ix])
+                            color=gold,stroke_width=2.3) for i in ix])
         # These lines are intentionally tiny on the overview. The labelled
         # inset shows the very same difference at a legible vertical scale.
         c.play_until(finish,LaggedStart(*[Create(m) for m in lines],lag_ratio=.12))
@@ -542,14 +549,13 @@ class MissingInformation(ChapterBeat):
         self.check_layout(c,"magnified_difference",title=title,formula=formula,
                           overview=VGroup(plot,lines),inset=inset,caption=note)
         self.extra(c,"d05","transfer")
-        r=residual_parts(self.arrays,wide=True)
+        r=residual_parts(self.arrays)
         rplot=VGroup(r["axes"],r["labels"])
-        endpoints=VGroup(*[Line(r["axes"].c2p(x[i],0),r["axes"].c2p(x[i],y[i]-li[i]),
-                                color=purple,stroke_width=4) for i in ix])
+        endpoints=residual_guides(r["axes"],x,y-li,ix)
         residual_title=heading("The leftover information")
-        residual_caption=caption("Same x coordinates; signed differences relative to zero")
+        residual_caption=caption("Purple: residual   |   Gold dashes: measured differences")
         self.move(c,1.4,FadeOut(title),FadeIn(residual_title),FadeOut(plot),FadeIn(rplot),
-                  Transform(lines,endpoints),FadeOut(inset),FadeOut(note),FadeIn(residual_caption),
+                  FadeOut(lines),FadeIn(endpoints),FadeOut(inset),FadeOut(note),FadeIn(residual_caption),
                   until="d05:shot:3",window="transfer_to_zero_baseline")
         self.shot(c,"d05",3)
         self.move(c,1.0,Create(r["curve"]),until="d05:hold:3:start",window="reveal_residual_trace")
@@ -557,12 +563,13 @@ class MissingInformation(ChapterBeat):
         c.wait_until("d05:hold:3:start")
         end=c.schedule.event("d05:hold:3:end").frame
         begin=c.cursor
-        close=residual_parts(self.arrays);close_plot=residual_group(close)
-        # The horizontal scale is unchanged. The actual residual values are
-        # reprojected to a larger vertical scale, not replaced by fake waves.
-        c.play_until(begin+round((end-begin)*.44),Transform(rplot,close_plot),FadeOut(lines))
-        self.review_motion(c,"magnify_actual_residual",begin)
-        self.check_layout(c,"magnified_residual",title=residual_title,formula=formula,plot=rplot,caption=residual_caption)
+        # Keep the same +/- bound from the first frame. Fade only the gold
+        # measurement aids; the purple residual and both axes stay fixed.
+        c.play_until(begin+max(1,round((end-begin)*.32)),FadeOut(endpoints))
+        self.review_motion(c,"settle_actual_residual",begin)
+        clean_caption=caption("Signed prime-count differences relative to zero")
+        self.move(c,.6,Transform(residual_caption,clean_caption),until="d05:hold:3:end")
+        self.check_layout(c,"fixed_scale_residual",title=residual_title,formula=formula,plot=rplot,caption=residual_caption)
         c.wait_until("d05:hold:3:end")
         self.extra(c,"d05","irregular")
         self.shot(c,"d05",4)

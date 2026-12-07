@@ -1,7 +1,7 @@
 """Stable, independently constructible Chapter 1 visual compositions."""
 import math
 import numpy as np
-from manim import VGroup,Line,Dot,VMobject,Rectangle,UP,DOWN,LEFT
+from manim import Axes,VGroup,Line,Dot,VMobject,Rectangle,DashedLine,UP,DOWN,LEFT,RIGHT
 from shared.core.anchors import Anchor
 from shared.core.layout import normalized_point,place_in_box
 from shared.core.theme import load_theme
@@ -77,6 +77,8 @@ def prime_number_line(arrays):
 
 def count_parts(arrays,limit,*,overlay=False,trend=False):
     """Fixed x mapping; exact staircases through 1000, sampled above that."""
+    if not overlay and not trend:
+        return count_view(arrays,0,limit)
     th=load_theme();primes=np.asarray(arrays["primes"])
     count=int(np.searchsorted(primes,limit,side="right"))
     if limit<=1000:
@@ -116,10 +118,12 @@ def count_and_estimate(arrays):
         "legend":caption("Gold: sampled prime count    |    Cyan: integral estimate from 2")})
 
 
-def residual_parts(arrays,*,wide=False):
+def residual_parts(arrays):
     th=load_theme();x=np.asarray(arrays["prime_x"])
     y=np.asarray(arrays["prime_pi"])-np.asarray(arrays["li_from_two"])
-    bound=math.ceil(max(1.,float(np.max(np.abs(y))))*1.15)*(2 if wide else 1)
+    # Fixed symmetric scale for the entire residual demonstration. Derive
+    # it from the real data, rather than clipping to a hard-coded range.
+    bound=math.ceil(max(1.,float(np.max(np.abs(y))))*1.15)
     ax=plot_axes(x_range=[0,1_000_000,200_000],y_range=[-bound,bound,bound],
                  x_length=10.4,y_length=3.35).move_to(normalized_point(.53,.535))
     labs=VGroup(label("0",size="caption",role="muted").next_to(ax.c2p(0,0),LEFT,buff=.12),
@@ -224,60 +228,137 @@ def count_window(primes,lo,hi):
     return xx,yy
 
 
-def count_view(arrays,lo,hi):
-    """Local window: the same pi(x), with absolute count labels, not reset to 0."""
-    th=load_theme();primes=np.asarray(arrays["primes"])
-    x,y=count_window(primes,lo,hi)
-    bottom=int(y[0])-2;top=int(y[-1])+2
-    ax=plot_axes(x_range=[lo,hi,(hi-lo)/5],y_range=[bottom,top,(top-bottom)/4],
-                 x_length=10.4,y_length=3.35)
-    ax.shift(np.asarray(normalized_point(.53,.535))+np.array([-5.2,-1.675,0])-ax.c2p(lo,bottom))
-    labels=VGroup(VGroup(label(f"{lo:,}",size="caption",role="muted").next_to(ax.c2p(lo,bottom),DOWN,buff=.12),
-                         label(f"{hi:,}",size="caption",role="muted").next_to(ax.c2p(hi,bottom),DOWN,buff=.12)),
-                  VGroup(label(f"{bottom:,}",size="caption",role="muted").next_to(ax.c2p(lo,bottom),LEFT,buff=.12),
-                         label(f"{top:,}",size="caption",role="prime_arithmetic").next_to(ax.c2p(lo,top),LEFT,buff=.12)))
-    gold=graph(ax,x,y,th["prime_arithmetic"],3)
-    return {"axes":ax,"labels":labels,"curves":VGroup(gold),"gold":gold,"view":(lo,hi,bottom,top)}
+def count_bounds(primes,lo,hi):
+    left,right=map(int,np.searchsorted(primes,[lo,hi],side="right"))
+    if lo==0:
+        return (lo,hi,0,math.ceil(max(1,right)*1.13))
+    return (lo,hi,left-2,right+2)
 
 
-def zoom_count_curve(arrays,source,target,alpha,mob):
-    """A continuous viewport change: reproject numerical counts every frame.
-
-    The interval widths interpolate geometrically, not via a path morph or a
-    crossfade. Tick labels are handled independently by the scene.
-    """
-    if alpha<=0:
-        return mob
-    if alpha>=1:
-        return mob.become(target["gold"].copy())
-    a,b,c,d=source["view"];A,B,C,D=target["view"]
+def count_zoom_bounds(primes,source,target,alpha):
+    """One numerical viewport for the graph, marks, and both axes."""
+    if not 0<=alpha<=1:
+        raise ValueError("Zoom fraction outside [0,1]")
+    if alpha==0:
+        return source
+    if alpha==1:
+        return target
+    a,b,c,d=source;A,B,C,D=target
     width=(b-a)*((B-A)/(b-a))**alpha
-    height=(d-c)*((D-C)/(d-c))**alpha
-    # Interpolate centers relative to the endpoint widths. For a fixed left
-    # edge (0 to 10 -> 0 to 100), the left edge stays exactly fixed.
-    lo=(1-alpha)*a+alpha*A
-    bottom=(1-alpha)*c+alpha*C
-    if a!=A:
-        ratio=(width-(b-a))/((B-A)-(b-a)) if (B-A)!=(b-a) else alpha
-        lo=a+(A-a)*ratio
-    if c!=C:
-        ratio=(height-(d-c))/((D-C)-(d-c)) if (D-C)!=(d-c) else alpha
-        bottom=c+(C-c)*ratio
-    hi=lo+width;top=bottom+height
-    primes=np.asarray(arrays["primes"])
-    xx,yy=count_window(primes,lo,hi)
+    ratio=(width-(b-a))/((B-A)-(b-a)) if (B-A)!=(b-a) else alpha
+    lo=a+(A-a)*ratio
+    hi=lo+width
     ca,cb=np.searchsorted(primes,[a,b],side="right")
     cA,cB=np.searchsorted(primes,[A,B],side="right")
-    span=max(1,int(yy[-1]-yy[0]))
-    # Interpolate padding relative to the actual count range in view. This
-    # keeps every visible point mathematically correct, without clipping.
+    left,right=np.searchsorted(primes,[lo,hi],side="right")
+    span=max(1,int(right-left))
     lower=(1-alpha)*(ca-c)/max(1,cb-ca)+alpha*(cA-C)/max(1,cB-cA)
     upper=(1-alpha)*(d-cb)/max(1,cb-ca)+alpha*(D-cB)/max(1,cB-cA)
-    bottom=yy[0]-max(0,lower)*span
-    top=yy[-1]+max(0,upper)*span
-    height=max(1,top-bottom)
-    base=source["axes"].c2p(a,c)
-    dx=source["axes"].c2p(b,c)-base
-    dy=source["axes"].c2p(a,d)-base
-    pts=base+((xx-lo)/width)[:,None]*dx+((yy-bottom)/height)[:,None]*dy
-    return mob.set_points_as_corners(pts)
+    bottom=left-max(0,lower)*span
+    top=right+max(0,upper)*span
+    return (lo,hi,bottom,max(bottom+1,top))
+
+
+def count_project(view,x,y):
+    """Affine projection into the shared plot rectangle, for every element."""
+    lo,hi,bottom,top=view
+    x,y=np.broadcast_arrays(np.asarray(x,dtype=float),np.asarray(y,dtype=float))
+    origin=np.asarray(normalized_point(.53,.535))+np.array([-5.2,-1.675,0.])
+    return origin+((x-lo)/(hi-lo))[...,None]*np.array([10.4,0.,0.])+((y-bottom)/(top-bottom))[...,None]*np.array([0.,3.35,0.])
+
+
+def count_ticks(lo,hi):
+    """Nice integer tick values in the *current* range, never stale labels."""
+    ideal=(hi-lo)/4
+    power=10**math.floor(math.log10(max(1.,ideal)))
+    step=max(1,int(next(k*power for k in (1,2,5,10) if k*power>=ideal)))
+    first=math.ceil(lo/step-1e-10)*step
+    last=math.floor(hi/step+1e-10)*step
+    values=list(range(first,last+1,step))
+    return values
+
+
+def count_glyphs():
+    # Build ten Computer Modern glyphs once per scene; updating tick labels
+    # never compiles a fresh LaTeX string on every animation frame.
+    return {ch:label(ch,size="caption",role="muted") for ch in "0123456789,-"}
+
+
+def count_tick_label(value,glyphs):
+    chars=[glyphs[ch].copy() for ch in f"{int(value):,}"]
+    # Arrange along the same baseline, keeping the labels in the original font.
+    group=VGroup(*chars).arrange(RIGHT,buff=.012,aligned_edge=DOWN)
+    for ch,m in zip(f"{int(value):,}",chars):
+        if ch==",":
+            m.shift(DOWN*.04)
+    return group
+
+
+def count_axis_marks(view,glyphs):
+    th=load_theme()
+    lo,hi,bottom,top=view
+    marks=VGroup()
+    for x in count_ticks(lo,hi):
+        pt=count_project(view,x,bottom)
+        marks.add(Line(pt+UP*.065,pt+DOWN*.065,color=th["axes"],stroke_width=1.6),
+                  count_tick_label(x,glyphs).next_to(pt,DOWN,buff=.14))
+    for y in count_ticks(bottom,top):
+        pt=count_project(view,lo,y)
+        marks.add(Line(pt+LEFT*.065,pt+RIGHT*.065,color=th["axes"],stroke_width=1.6),
+                  count_tick_label(y,glyphs).next_to(pt,LEFT,buff=.14))
+    return marks
+
+
+def count_view(arrays,lo,hi):
+    """Exact staircase at small scales; sampled counts at larger scales.
+
+    The axes and the curve share an explicit affine coordinate rectangle.
+    """
+    th=load_theme();primes=np.asarray(arrays["primes"])
+    view=count_bounds(primes,lo,hi)
+    _,_,bottom,top=view
+    ax=Axes(x_range=[lo,hi,max(1,(hi-lo)/5)],y_range=[bottom,top,max(1,(top-bottom)/4)],
+            x_length=10.4,y_length=3.35,tips=False,
+            axis_config={"color":th["axes"],"stroke_width":th["stroke_width"],
+                         "include_numbers":False,"include_ticks":False})
+    ax.shift(count_project(view,lo,bottom)-ax.c2p(lo,bottom))
+    if not np.allclose(ax.c2p(hi,top),count_project(view,hi,top),atol=1e-7):
+        raise ValueError("Count axes do not match the data viewport")
+    glyphs=count_glyphs()
+    labels=count_axis_marks(view,glyphs)
+    x,y=count_window(primes,lo,hi)
+    gold=VMobject(stroke_color=th["prime_arithmetic"],stroke_width=3).set_points_as_corners(count_project(view,x,y))
+    return {"axes":ax,"labels":labels,"curves":VGroup(gold),"gold":gold,
+            "view":view,"glyphs":glyphs,"count":int(y[-1])}
+
+
+def update_count_view(arrays,source,target,alpha,markers=()):
+    """Update curve, axes ticks/labels and selected markers atomically.
+
+    Static axis lines define the screen rectangle; their scale and ticks
+    visibly change throughout the zoom. Markers always use the exact same
+    projection as the curve and disappear before it becomes sampled.
+    """
+    primes=np.asarray(arrays["primes"])
+    view=count_zoom_bounds(primes,source["view"],target["view"],alpha)
+    lo,hi,bottom,top=view
+    x,y=count_window(primes,lo,hi)
+    source["gold"].set_points_as_corners(count_project(view,x,y))
+    source["labels"].become(count_axis_marks(view,source["glyphs"]))
+    for n,dot in markers:
+        count=int(np.searchsorted(primes,n,side="right"))
+        point=count_project(view,n,count)
+        # At small scales the vertical step at n is part of the exact path.
+        # Fade out before sampling could hide it, not independently of zoom.
+        visible=lo<=n<=hi and bottom<=count<=top and hi-lo<=1500
+        opacity=max(0.,1.-alpha*2) if visible else 0.
+        dot.move_to(point).set_opacity(opacity)
+    return view
+
+
+def residual_guides(ax,x,delta,indices):
+    """Dashed measurement guides, visually distinct from the solid trace."""
+    th=load_theme()
+    return VGroup(*[DashedLine(ax.c2p(x[i],0),ax.c2p(x[i],delta[i]),
+                               color=th["prime_arithmetic"],stroke_width=2.3,dash_length=.085)
+                    .set_stroke(opacity=.72).set_z_index(-1) for i in indices])

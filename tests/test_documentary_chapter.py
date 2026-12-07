@@ -86,3 +86,51 @@ def test_exact_local_count_preserves_absolute_counts(monkeypatch):
     assert len(vertical)==y[-1]-y[0]
     assert np.all(np.diff(y)[vertical]==1)
     assert np.all(np.isin(x[vertical],primes))
+
+
+def test_count_zoom_ticks_and_points_share_one_viewport(monkeypatch):
+    import numpy as np
+    from shared.mathematics.number_theory import primes_up_to
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import count_bounds,count_zoom_bounds,count_project,count_window,count_ticks
+    primes=np.asarray(primes_up_to(1_000_000))
+    views=[count_bounds(primes,lo,hi) for lo,hi in
+           ((0,10),(0,100),(0,1000),(0,1_000_000),(499950,500050),(0,1_000_000))]
+    for a,b in zip(views,views[1:]):
+        for alpha in np.linspace(0,1,31):
+            view=count_zoom_bounds(primes,a,b,float(alpha))
+            lo,hi,bottom,top=view
+            x,y=count_window(primes,lo,hi)
+            xy=count_project(view,x,y)
+            assert np.isfinite(xy).all()
+            assert np.all(y>=bottom-1e-8) and np.all(y<=top+1e-8)
+            assert np.all(np.diff(x)>=0)
+            for x_tick in count_ticks(lo,hi):
+                assert lo-1e-8<=x_tick<=hi+1e-8
+                assert np.isclose(count_project(view,x_tick,bottom)[1],xy[0,1]-(y[0]-bottom)/(top-bottom)*3.35)
+            if hi-lo<=1500:
+                for n in (2,3,5,7):
+                    if lo<n<=hi:
+                        value=np.searchsorted(primes,n,side="right")
+                        assert np.any(np.linalg.norm(xy-count_project(view,n,value),axis=1)<1e-8)
+        assert count_zoom_bounds(primes,a,b,0)==a
+        assert count_zoom_bounds(primes,a,b,1)==b
+
+
+def test_residual_has_one_bound_and_distinct_guides(monkeypatch):
+    import numpy as np
+    from shared.core.theme import load_theme
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_one_layout import residual_parts,residual_guides
+    arrays={"prime_x":np.array([2.,500000.,1000000.]),
+            "prime_pi":np.array([1.,41538.,78498.]),
+            "li_from_two":np.array([0.,41610.,78626.])}
+    parts=residual_parts(arrays)
+    delta=arrays["prime_pi"]-arrays["li_from_two"]
+    assert parts["bound"]==148
+    guides=residual_guides(parts["axes"],arrays["prime_x"],delta,[1,2])
+    assert len(guides)==2
+    assert guides[0].get_stroke_color()!=parts["curve"].get_stroke_color()

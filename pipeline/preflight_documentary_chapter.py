@@ -78,7 +78,7 @@ def run(root,workers=2,resolution=270):
                     "d03":{"one_left_over","five_consecutive_integers"},
                     "d04":{"count_each_prime_once","scale_to_hundred","scale_to_thousand","scale_to_million",
                            "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
-                    "d05":{"signed_vertical_differences","transfer_to_zero_baseline","magnify_actual_residual"}}
+                    "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:
