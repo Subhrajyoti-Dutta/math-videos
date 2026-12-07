@@ -315,20 +315,20 @@ Highlight Re(s)>1 input region; preserve paired input/output dots, fading finite
 
 **Viewer question:** How can we see all inputs at once?
 **Entry:** `zeta_input_output` | **Exit:** `partial_zeta_map`
-**Narration:** 212 words | **Designed observation holds:** 10s (provisional)
+**Narration:** 263 words | **Designed observation holds:** 10s (provisional)
 
 **1. Cue: “drawing a grid”**
-Introduce input/output panels with equal-unit axes, distinct from one another. Mark corresponding points. Use original grid color coding for constant real/imaginary coordinates, not decorative gradients.
+Introduce open coordinate fields with faint gray background guides, uniform major and minor colored lines, and corresponding points. No enclosing outline.
 
 **2. Cue: “consider the function that squares”**
 Compute z² for sample points 2,i, exp(iπ/4); animate those first, then all grid lines sampled densely; handle crossing at 0 as critical point.
 
 **3. Cue: “Look at what happens to the entire grid.”**
-Play exact square-map deformation and pause; repeat one marked line if necessary.
+Transport corresponding sampled square-map paths; keep fine paths thinner than major curves. Settle the image before changing function.
 **Observation:** 5s after “Look at what happens to the entire grid.”.
 
 **4. Cue: “same kind of picture for zeta”**
-Re-use input/output panel geometry. Sample only Re(s)>1, exclude pole and clip offscreen portions rather than connect across discontinuities. Compute ζ at every sample; interpolate paths only with numerical validation.
+Use a larger input domain strictly to the right of one, uniform minor grid lines, true sampled zeta images, a centered output viewport, and pole exclusion. Show individual major lines then the richer field; retain straight neutral output guides.
 
 **5. Cue: “some of the curves seem to stop”**
 Highlight selected horizontal input paths and their output arcs ending at original convergence boundary; hold mystery.
@@ -340,7 +340,7 @@ Highlight selected horizontal input paths and their output arcs ending at origin
 
 **Viewer question:** How can a function continue where its sum fails?
 **Entry:** `partial_zeta_map` | **Exit:** `continued_zeta_map`
-**Narration:** 269 words | **Designed observation holds:** 10s (provisional)
+**Narration:** 452 words | **Designed observation holds:** 10s (provisional)
 
 **1. Cue: “cannot simply put a smaller real part”**
 Return to harmonic sum and input boundary. Mark divergence of original series, not absence of extended values.
@@ -353,11 +353,11 @@ Use geometric series from d10, show graph of 1/(1−r) in valid domain. Extend f
 Use local square grid intersection under z² away from zero, show equal tangents at crossing. Distinguish local angles from global curves; at derivative zero caveat appears on screen.
 
 **4. Cue: “On a connected domain”**
-Return to zeta grid; animate actual continuation over sampled paths away from pole. Use clear input domain expansion and output map, no invented lines. State uniqueness as theorem, not proved by angle illustration.
+Restore the original right-half-plane zeta grid after the local angle demonstration. State uniqueness as a theorem; do not extend the grid before explaining the functional equation.
 **Observation:** 6s after “On a connected domain, two analytic extensions that agree with the same original function cannot differ.”.
 
 **5. Cue: “apart from a pole at one.”**
-Show excluded pole at 1 on input plane. Briefly show ζ(−1)=−1/12 and ζ(−2)=0 as continuation values only, not ordinary sums. Keep ζ=0 output origin highlighted.
+Retain the pole marker; reveal the complete zeta functional equation in a spacious formula stage. Highlight gamma, sine and reflected input; show -2 maps to 3 under s -> 1-s, then reveal actual additional grid lines and the value zeta(-1)=-1/12.
 
 **Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
 
@@ -365,10 +365,10 @@ Show excluded pole at 1 on input plane. Briefly show ζ(−1)=−1/12 and ζ(−
 
 **Viewer question:** What exactly is the Riemann hypothesis?
 **Entry:** `continued_zeta_map` | **Exit:** `critical_line_and_pair`
-**Narration:** 255 words | **Designed observation holds:** 9s (provisional)
+**Narration:** 352 words | **Designed observation holds:** 9s (provisional)
 
 **1. Cue: “For which inputs does the zeta function give zero?”**
-Retain input/output planes; highlight output origin; send sampled input points −2,−4 to origin using true continuation values. Zero is input with zero output.
+Highlight output origin. Recall the sine factor of the functional equation; substitute -2 and -4 explicitly, establish the other factors are finite and nonzero, and transfer genuine zero inputs to the origin. Do not generalize to zero or positive even integers.
 
 **2. Cue: “the vertical strip between real part zero and real part one”**
 Show shaded open strip 0<Re(s)<1 and true zeros ±14.134725,±21.022040,±25.010858 with equal-unit scaling or clearly labeled compressed overview.

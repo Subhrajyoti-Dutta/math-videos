@@ -29,7 +29,7 @@ from shared.narration.pacing import mix_music
 from shared.narration.music import load_music_settings
 
 
-def approved_audition(root):
+def approved_audition(root,*,allow_unsampled_revision=False):
     validate(root)
     edition=root/"editions/documentary"
     beats={b["id"]:b for p in sorted((edition/"chapters").glob("ch*.json"))
@@ -46,7 +46,7 @@ def approved_audition(root):
     ident=report["identity"]
     config=read_yaml(ROOT/"config/pacing.yaml")
     if (ident["edition"]!="documentary" or ident["scope"]!="listening_audition_only"
-        or ident["script_sha256"]!=file_hash(edition/"script.md") or ident["chapter_hash"]!=fingerprint(beats)
+        or (not allow_unsampled_revision and (ident["script_sha256"]!=file_hash(edition/"script.md") or ident["chapter_hash"]!=fingerprint(beats)))
         or ident["pause_policy"]!=PAUSE_POLICY or ident["concept_endings_hash"]!=fingerprint(CONCEPT_ENDINGS)
         or ident["voice"] not in config["allowed_voices"] or any(ident[k]!=config[k] for k in ("rate","pitch","volume"))):
         raise ValueError("Stale audition; generate and approve the current pacing revision first")

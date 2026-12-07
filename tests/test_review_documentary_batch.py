@@ -24,3 +24,11 @@ def test_failed_preflight_stops_batch(monkeypatch):
     with pytest.raises(subprocess.CalledProcessError):
         run("001")
     assert len(calls)==2
+
+
+def test_refresh_only_chapter_three(monkeypatch):
+    calls=[]
+    monkeypatch.setattr(subprocess,"run",lambda args,check:calls.append(args))
+    run("001",2,refresh_chapter_three=True)
+    assert all("--reuse-audio" in a for a in calls[3:5])
+    assert "--reuse-audio" not in calls[5]

@@ -58,7 +58,7 @@ class ArithmeticIngredients(ChapterBeat):
         chosen=[originals[n-1] for n in (2,3,5)]
         dest=[tile(n,role="prime_arithmetic",width=1.0,height=1.0)
               .move_to(normalized_point(x,.36)) for n,x in zip((2,3,5),(.25,.50,.75))]
-        name=heading("The ingredients of multiplication")
+        name=heading("Prime Factorization")
         self.move(c,1.5,FadeOut(title),FadeIn(name),
                   *[FadeOut(m) for m in originals if all(m is not obj for obj in chosen)],
                   *[Transform(m,t) for m,t in zip(chosen,dest)],
@@ -153,13 +153,13 @@ class InfinitePrimes(ChapterBeat):
         th=self.theme;gold=th["prime_arithmetic"]
         state=self.begin(c,factor_multiset())
         self.first(c,"d03:extra:question")
-        question=heading("Could there be a last prime?")
+        question=heading("Infinitely Many Primes")
         self.move(c,1.0,FadeOut(state["title"]),FadeIn(question),until="d03:extra:assumption",window="ask_about_last_prime")
         self.extra(c,"d03","assumption")
         factors=list(state["factors"])
         self.remove(state["factors"]);self.add(*factors)
         selected=[factors[i] for i in (0,2,3)]
-        title=heading("Suppose this is every prime")
+        title=heading("Infinitely Many Primes")
         targets=[tile(n,role="prime_arithmetic",width=.92,height=.92).move_to(normalized_point(x,.36))
                  for n,x in zip((2,3,5),(.24,.38,.52))]
         dots=eq_at(r"\cdots",.65,.36,.10,.08)
@@ -174,7 +174,7 @@ class InfinitePrimes(ChapterBeat):
         plus=eq_at(r"N=P+1",.5,.79,.8,.12)
         self.move(c,.9,FadeIn(plus),until="d03:extra:divides",window="one_more_than_product")
         self.extra(c,"d03","divides")
-        example_title=heading("Dividing by 3: what is left?")
+        example_title=heading("Infinitely Many Primes")
         example=eq_at(r"30=3\times10",.5,.245,.82,.13)
         # A labelled number line near the product, not unexplained dot groups.
         # All equally spaced marks are literal integers; multiples of 3 are gold.
@@ -202,7 +202,7 @@ class InfinitePrimes(ChapterBeat):
                           number_line=VGroup(block_group,extra),result=result,general=general,caption=multiples)
         self.hold(c,"d03",2)
         self.extra(c,"d03","factor")
-        proof=heading("The list was not complete")
+        proof=heading("Infinitely Many Primes")
         conclusion=text_at("Every listed prime leaves remainder 1.",.5,.43,.85,.13,size="title")
         note=text_at("N need not itself be prime. A prime divisor is missing from the list.",.5,.68,.86,.10)
         self.fade_to(c,[example_title,example,block_group,extra,result,general,multiples],[proof,conclusion,note],
@@ -285,7 +285,7 @@ class CountingPrimes(ChapterBeat):
         th=self.theme;gold=th["prime_arithmetic"];cyan=th["analytic_trend_real"]
         start=self.begin(c,prime_number_line(self.arrays))
         self.first(c,"d04:extra:intro")
-        title=heading("Instead of predicting, count")
+        title=heading("Counting Primes")
         self.move(c,.85,FadeOut(start["title"]),FadeIn(title),until="d04:shot:1")
         self.shot(c,"d04",1)
         parts=count_parts(self.arrays,10)
@@ -336,7 +336,7 @@ class CountingPrimes(ChapterBeat):
         self.extra(c,"d04","stairs")
         # Consolidate exactly coincident step geometry. Keep the four jump
         # endpoints, and let the narrator name the discovered staircase.
-        new_title=heading("One step for each prime")
+        new_title=heading("Counting Primes")
         self.move(c,.8,FadeOut(title),FadeIn(new_title),FadeOut(cursor),FadeOut(prime_dots),
                   FadeOut(ticks),FadeOut(numbers),FadeOut(counter),FadeIn(parts["labels"]),
                   until="d04:extra:ten",window="primes_become_staircase")
@@ -388,7 +388,7 @@ class CountingPrimes(ChapterBeat):
                        seconds=budget*.25/c.schedule.fps,extra=(FadeOut(zoom_note),FadeIn(cap)))
         c.wait_until("d04:hold:2:end")
         self.shot(c,"d04",3)
-        density_title=heading("Primes become less common")
+        density_title=heading("The Density of Primes")
         windows=[(1,100),(1001,1100),(100001,100100)]
         primes=np.asarray(self.arrays["primes"])
         rows=[]
@@ -433,7 +433,7 @@ class CountingPrimes(ChapterBeat):
         self.check_layout(c,"density_curve",**density)
         self.extra(c,"d04","trend")
         trend=count_parts(self.arrays,1_000_000,trend=True)
-        trend_title=heading("An estimate from the average density")
+        trend_title=heading("The Density of Primes")
         trend_formula=plot_formula(r"\pi(x)\approx \frac{x}{\ln x}",w=.85,h=.10)
         trend_plot=plot_group(trend)
         trend_cap=caption("Gold: sampled count    |    Cyan: x / ln x")
@@ -514,7 +514,7 @@ class MissingInformation(ChapterBeat):
         state=self.begin(c,count_and_estimate(self.arrays))
         self.first(c,"d05:extra:intro")
         self.shot(c,"d05",1)
-        relative=heading("A small relative error can still matter")
+        relative=heading("The Prime Counting Error")
         self.move(c,.9,FadeOut(state["title"]),FadeIn(relative),until="d05:extra:distance")
         self.extra(c,"d05","distance")
         example=eq_at(r"\frac{100}{1,000,000}=0.01\%",.5,.45,.82,.16)
@@ -525,7 +525,7 @@ class MissingInformation(ChapterBeat):
         self.check_layout(c,"relative_error",title=relative,equation=example,explanation=explanation,caption=illustrative)
         self.extra(c,"d05","subtract")
         parts=count_parts(self.arrays,1_000_000,overlay=True);plot=plot_group(parts)
-        title=heading("Subtract the smooth estimate")
+        title=heading("The Prime Counting Error")
         formula=plot_formula(r"\pi(x)-L_2(x)",w=.85,h=.10)
         note=caption("Gold: sampled count    |    Cyan: integral estimate from 2")
         self.fade_to(c,[relative,example,explanation,illustrative],[title,formula,plot,note],
@@ -560,7 +560,7 @@ class MissingInformation(ChapterBeat):
         r=residual_parts(self.arrays)
         rplot=VGroup(r["axes"],r["labels"])
         endpoints=residual_guides(r["axes"],x,y-li,ix)
-        residual_title=heading("The leftover information")
+        residual_title=heading("The Prime Counting Error")
         residual_caption=caption("Purple: residual   |   Gold dashes: measured differences")
         # Keep the coordinate stage moving into the residual view.
         # The old count curves are retired; a signed residual is a different

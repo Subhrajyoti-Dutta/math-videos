@@ -220,7 +220,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.shot(c,bid,1)
         if connected:
             c.wait_until(max(c.cursor,3))
-        title=section_heading("Build sixty")
+        title=section_heading("Prime Factorization")
         fact=eq_at(r"60=2\times2\times3\times5",.5,.33,.79,.15)
         factors=VGroup(*[tile(n,role="prime_arithmetic",width=1.05,height=1.05).move_to(normalized_point(.29+i*.14,.55))
                           for i,n in enumerate((2,2,3,5))])
@@ -229,7 +229,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.check_layout(c,"sixty",title=title,equation=fact,factors=factors)
         self.extra(c,bid,"choices")
         grid=Powers()
-        grid_title=section_heading("One row for each prime")
+        grid_title=section_heading("Prime Factorization and Infinite Products")
         note=text_at("Choose exactly one entry from each row",.5,.922,.88,.045,size="caption",role="muted")
         self.move(c,.8,FadeOut(title),FadeOut(fact),FadeOut(factors),FadeIn(grid_title),FadeIn(grid.headers),
                   until="d09:shot:2")
@@ -243,7 +243,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.move(c,1.5,FadeIn(grid.rows[5]),FadeIn(grid.rows[7]),FadeIn(note),until="d09:extra:twelve")
         self.check_layout(c,"integer_rows",title=grid_title,grid=grid.region(),note=note)
         self.extra(c,bid,"twelve")
-        target=section_heading("Can you make 12?")
+        target=section_heading("Prime Factorization and Infinite Products")
         self.move(c,.6,FadeOut(grid_title),FadeIn(target),until="d09:shot:3")
         self.shot(c,bid,3)
         self.hold(c,bid,3)
@@ -257,7 +257,7 @@ class DocumentaryEuler(DocumentaryPrototype):
                   until="d09:extra:thirty",window="build_twelve")
         self.check_layout(c,"twelve",title=target,grid=VGroup(grid.region(),marks),product=product,note=note)
         self.extra(c,bid,"thirty")
-        target30=section_heading("What about 30?")
+        target30=section_heading("Prime Factorization and Infinite Products")
         self.move(c,.6,FadeOut(target),FadeIn(target30),FadeOut(marks),FadeOut(product),
                   until="d09:hold:4:start")
         self.hold(c,bid,4)
@@ -268,7 +268,7 @@ class DocumentaryEuler(DocumentaryPrototype):
                   TransformFromCopy(VGroup(grid.cells[2,1],grid.cells[3,1],grid.cells[5,1],grid.cells[7,0]),product),
                   until="d09:extra:unique",window="build_thirty")
         self.extra(c,bid,"unique")
-        unique=section_heading("One choice for each integer")
+        unique=section_heading("Prime Factorization and Infinite Products")
         marks60=grid.marks((2,1,1,0),gold)
         product60=eq_at(r"4\times3\times5\times1=60",.5,.79,.85,.11)
         self.move(c,1.3,FadeOut(target30),FadeIn(unique),Transform(marks,marks60),Transform(product,product60),
@@ -287,7 +287,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.extra(c,"d10","enter")
         self.move(c,.5,FadeOut(finite),FadeOut(finite_note),until="d10:shot:1")
         self.shot(c,"d10",1)
-        powers_title=section_heading("Turn each choice into a reciprocal power")
+        powers_title=section_heading("Euler's Product Formula")
         self.move(c,2.0,FadeOut(unique),FadeIn(powers_title),*grid.reciprocal_transforms(),
                   until="d10:extra:brackets",window="integer_to_reciprocal")
         self.check_layout(c,"reciprocal_rows",title=powers_title,grid=grid.region())
@@ -298,7 +298,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         # A genuine 3 by 3 distributive expansion. Highlight one factor pair
         # at a time; the products are calculated from the displayed choices.
         mh,ms,mc=integer_matrix(True)
-        matrix_title=section_heading("Multiply every choice by every choice")
+        matrix_title=section_heading("Euler's Product Formula")
         bracket_top=eq_at(r"(1+2^{-s}+4^{-s})(1+3^{-s}+9^{-s})",.5,.19,.85,.095)
         finite_caption=text_at("Finite expansion of two truncated rows",.5,.885,.86,.065,role="muted",size="caption")
         self.move(c,1.0,FadeOut(powers_title),FadeIn(matrix_title),
@@ -331,7 +331,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         self.check_layout(c,"thirty_reciprocal",title=matrix_title,brackets=bracket,
                           matrix=VGroup(mh,ms,*mc.values(),newfocus,five,five_label),equation=eq30,note=finite_caption)
         self.shot(c,"d10",4)
-        all_title=section_heading("Every integer appears exactly once")
+        all_title=section_heading("Euler's Product Formula")
         sumline=eq_at(r"1+2^{-s}+3^{-s}+4^{-s}+5^{-s}+\cdots",.5,.79,.86,.11)
         self.move(c,1.7,FadeOut(matrix_title),FadeIn(all_title),FadeOut(bracket),
                   FadeOut(mh),FadeOut(ms),*[FadeOut(m) for m in mc.values()],FadeOut(eq30),FadeOut(finite_caption),
@@ -340,7 +340,7 @@ class DocumentaryEuler(DocumentaryPrototype):
                   until="d10:shot:5",window="return_to_prime_rows")
         self.check_layout(c,"all_integer_terms",title=all_title,rows=grid.region(),sum=sumline)
         self.shot(c,"d10",5)
-        geometric_title=section_heading("An infinite row becomes one fraction")
+        geometric_title=section_heading("Euler's Product Formula")
         # Equal powers occupy exactly the same columns; the shifted row has
         # an empty first column. Cancellation is a visible operation.
         powers=("1","r","r^2","r^3",r"\cdots")
@@ -374,7 +374,7 @@ class DocumentaryEuler(DocumentaryPrototype):
         factors=VGroup(subtract,*other_fractions)
         self.hold(c,"d10",5)
         self.shot(c,"d10",6)
-        final_title=section_heading("Euler's product formula")
+        final_title=section_heading("Euler's Product Formula")
         lhs=eq_at(r"\zeta(s)=\sum_{n=1}^{\infty} n^{-s}",.5,.34,.86,.14)
         rhs=eq_at(r"=\prod_{p}\frac{1}{1-p^{-s}}",.5,.57,.86,.18)
         domain=eq_at(r"\operatorname{Re}(s)>1",.5,.82,.68,.10)

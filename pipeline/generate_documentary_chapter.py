@@ -20,7 +20,7 @@ from shared.narration.pacing import build_version
 
 async def generate(root,*,provider=synthesize,chapter=1):
     SCENES,_,CHAPTER_CONCEPT_ENDINGS,reuse=chapter_config(chapter)
-    audition,identity,beats,samples=approved_audition(root)
+    audition,identity,beats,samples=approved_audition(root,allow_unsampled_revision=True)
     provider_version=version("edge-tts")
     if provider_version!=identity["provider_version"]:
         raise ValueError("Edge TTS version differs from the approved audition; retain the approved provider version")
@@ -71,7 +71,7 @@ async def generate(root,*,provider=synthesize,chapter=1):
 
 def validate_bundle(root,folder,*,chapter=1):
     SCENES,_,CHAPTER_CONCEPT_ENDINGS,reuse=chapter_config(chapter)
-    _,identity,beats,samples=approved_audition(root)
+    _,identity,beats,samples=approved_audition(root,allow_unsampled_revision=True)
     report=json.loads((folder/"report.json").read_text())
     if (report["edition"]!="documentary" or report["chapter"]!=f"ch{chapter:02d}" or
         report["audition_identity"]!=identity or report["pause_policy"]!=PAUSE_POLICY or

@@ -87,7 +87,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     if chapter==2:
         review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","build_thirty","integer_examples","expand_nine_products","expand_all_primes","cancel_matching_powers","contract_rows","reveal_euler_identity"}}
     if chapter==3:
-        review_windows={"d11":{"rotate_unit","rectangular_coordinates","multiplication_setup","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","continue_grid"},"d15":{"critical_strip","reveal_zeros","critical_line"}}
+        review_windows={"d11":{"rotate_unit","rectangular_coordinates","multiplication_setup","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","functional_equation","reflect_input","continue_grid"},"d15":{"trivial_zeros","critical_strip","reveal_zeros","critical_line"}}
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:

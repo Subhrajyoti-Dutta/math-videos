@@ -62,7 +62,8 @@ class Plane:
                 continue
             p=self.project(x+1j*yy)
             tick=Line(p+UP*.055,p+DOWN*.055,color=th["axes"],stroke_width=1.5)
-            name=label(f"{x:g}",size="caption",role="muted").scale(.8).next_to(p,DOWN,buff=.09)
+            name=label(f"{x:g}",size="caption",role="text").scale(.86).next_to(p,DOWN,buff=.09)
+            name.set_z_index(2)
             self.real_axis.add(tick,name);self.x_labels[x]=name
         for y in yticks:
             if y==0 or not y0<=y<=y1:
@@ -71,11 +72,12 @@ class Plane:
             tick=Line(p+LEFT*.055,p+RIGHT*.055,color=th["axes"],stroke_width=1.5)
             if complex_ticks:
                 # The coefficient and i form one mathematical label.
-                name=math_label(f"{y:g}i",color=th["muted"],
-                                font_size=.8*th["caption_font_size"])
+                name=math_label(f"{y:g}i",color=th["text"],
+                                font_size=.86*th["caption_font_size"])
             else:
                 name=label(f"{y:g}",size="caption",role="muted").scale(.8)
             name.next_to(p,LEFT,buff=.09)
+            name.set_z_index(2)
             self.imag_axis.add(tick,name);self.y_labels[y]=name
         if axis_names:
             self.real_axis.add(math_label(r"\mathrm{Re}",font_size=th["body_font_size"])
@@ -123,8 +125,8 @@ class Plane:
 
 def rotation_plane():
     """Persistent widescreen Argand stage, including the 3+4i example."""
-    return Plane((.5,.59),(-8.5,8.5),(-3.5,4.5),width=10.4,height=4.55,
-                 xticks=(-8,-6,-4,-2,2,4,6,8),yticks=(-3,-2,-1,1,2,3,4),
+    return Plane((.5,.58),(-8.5,8.5),(-4.5,4.5),width=10.4,height=4.65,
+                 xticks=(-8,-6,-4,-2,2,4,6,8),yticks=(-4,-3,-2,-1,1,2,3,4),
                  grid=True,axis_names=True)
 
 
@@ -135,9 +137,9 @@ def single_plane():
 def complex_plane():
     p=rotation_plane()
     arrow=p.arrow(2j)
-    return Anchor("complex_plane",{"title":heading("Lengths multiply; angles add"),
+    return Anchor("complex_plane",{"title":heading("Complex Multiplication"),
         "formula":plot_formula(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",w=.85,h=.11),
-        "plot":VGroup(p.axes,arrow),"caption":caption("The product is 2i.")})
+        "plot":VGroup(p.axes,arrow)})
 
 
 def arrow_planes():
@@ -173,18 +175,18 @@ def partial_objects(t,n=32):
 
 def zeta_input_output():
     a=partial_objects(4.)
-    return Anchor("zeta_input_output",{"title":heading("One input, one complex output"),
+    return Anchor("zeta_input_output",{"title":heading("The Zeta Function in the Complex Plane"),
         "formula":plot_formula(r"s=2+4i,\quad \zeta(s)=\sum_{n=1}^{\infty} n^{-s}",w=.85,h=.105),
         "plot":VGroup(a["planes"],a["names"],a["input"],a["arrows"],a["tail"],a["finite"],a["actual"]),
-        "caption":caption("Cyan: 32-term path. Gold ring: true zeta value. Tail error at most 1/32.")})
+        "caption":caption("32 terms; gold ring marks true zeta; error at most 1/32.")})
 
 
 def map_planes(kind):
     if kind=="square":
-        return (Plane((.26,.585),(-2.2,2.2),(-2.2,2.2),height=4.25,xticks=(-2,-1,1,2),yticks=(-2,-1,1,2)),
-                Plane((.73,.585),(-4.5,4.5),(-4.5,4.5),height=4.25,xticks=(-4,-2,2,4),yticks=(-4,-2,2,4)))
-    return (Plane((.26,.585),(-2.5,3.5),(-3.,3.),width=5.5,height=4.25,xticks=(-2,-1,1,2,3),yticks=(-3,-2,-1,1,2,3)),
-            Plane((.73,.585),(-1.,5.5),(-3.,3.),width=5.6,height=4.25,xticks=(1,2,3,4,5),yticks=(-3,-2,-1,1,2,3)))
+        return (Plane((.26,.585),(-2.2,2.2),(-2.2,2.2),height=4.25,xticks=(-2,-1,1,2),yticks=(-2,-1,1,2),grid=True),
+                Plane((.73,.585),(-5.4,5.4),(-4.8,4.8),width=5.5,height=4.25,xticks=(-4,-2,2,4),yticks=(-4,-2,2,4),grid=True))
+    return (Plane((.26,.585),(-3.2,4.2),(-4.2,4.2),width=5.5,height=4.25,xticks=(-3,-2,-1,1,2,3,4),yticks=(-4,-2,2,4),grid=True),
+            Plane((.73,.585),(-3.2,5.2),(-4.2,4.2),width=5.6,height=4.25,xticks=(-3,-2,-1,1,2,3,4,5),yticks=(-4,-2,2,4),grid=True))
 
 
 def visible_indices(z,w,q,pole_radius=0.):
@@ -224,21 +226,17 @@ def split_visible(z,w,q,pole_radius=0.):
 def map_data(kind):
     """Return actual sampled input and output grid lines; no hand drawn curves."""
     if kind=="square":
-        horizontal=[np.linspace(-1.5,1.5,81)+1j*y for y in (-1.5,-1.,-.5,0,.5,1.,1.5)]
-        vertical=[x+1j*np.linspace(-1.5,1.5,81) for x in (-1.5,-1.,-.5,0,.5,1.,1.5)]
+        horizontal=[np.linspace(-2.2,2.2,181)+1j*y for y in np.arange(-2,2.01,.25)]
+        vertical=[x+1j*np.linspace(-2.2,2.2,181) for x in np.arange(-2,2.01,.25)]
         return [(z,z*z,i<len(horizontal)) for i,z in enumerate(horizontal+vertical)]
     if kind not in ("partial","continued"):
         raise ValueError("Unknown map type")
     if kind=="partial":
-        # The dashed line at 1 is the domain boundary, not a series
-        # evaluation. Uniform half-unit spacing extends to the viewport.
-        horizontal=[np.linspace(1.001,3.5,161)+1j*y for y in np.arange(-3,3.01,.5)]
-        vertical=[x+1j*np.linspace(-3.,3.,241) for x in np.arange(1.5,3.51,.5)]
+        horizontal=[np.linspace(1.001,4.2,181)+1j*y for y in np.arange(-4,4.01,.25)]
+        vertical=[x+1j*np.linspace(-4.2,4.2,241) for x in np.arange(1.25,4.01,.25)]
     else:
-        # Keep the original right-half-plane paths and extend horizontally
-        # on the other side. Do not join across the pole.
-        horizontal=[np.linspace(-2.5,1.001,181)+1j*y for y in np.arange(-3,3.01,.5)]
-        vertical=[x+1j*np.linspace(-3.,3.,241) for x in np.arange(-2.5,1.01,.5)]
+        horizontal=[np.linspace(-3.2,1.001,181)+1j*y for y in np.arange(-4,4.01,.25)]
+        vertical=[x+1j*np.linspace(-4.2,4.2,241) for x in np.arange(-3,1.01,.25)]
     result=[]
     for i,z in enumerate(horizontal+vertical):
         w=np.asarray([complex(np.nan,np.nan) if abs(a-1)<=.17 else zeta_value(complex(a)) for a in z])
@@ -246,17 +244,28 @@ def map_data(kind):
     return result
 
 
+def grid_style(z,horizontal):
+    coordinate=z[0].imag if horizontal else z[0].real
+    major=abs(coordinate-round(coordinate))<1e-8
+    color=load_theme()["zeros_imaginary" if horizontal else "analytic_trend_real"]
+    return color,1.9 if major else .85, .92 if major else .43
+
+
+def styled_trace(plane,z,color,width,opacity):
+    return plane.trace(z,color,width).set_stroke(opacity=opacity)
+
+
 def map_groups(kind):
     p,q=map_planes("square" if kind=="square" else "zeta")
     th=load_theme()
     inputs=VGroup();outputs=VGroup()
     for z,w,horizontal in map_data(kind):
-        color=th["zeros_imaginary"] if horizontal else th["analytic_trend_real"]
-        # Also omit the excluded pole from the INPUT path, not only output.
+        color,width,opacity=grid_style(z,horizontal)
+        # Input paths extend to viewport boundaries; no outer rectangle.
         for segment in split_visible(z,z,p,0 if kind=="square" else .17):
-            inputs.add(p.trace(segment,color,1.9))
+            inputs.add(styled_trace(p,segment,color,width,opacity))
         for segment in split_visible(z,w,q,0 if kind=="square" else .17):
-            outputs.add(q.trace(segment,color,2.1))
+            outputs.add(styled_trace(q,segment,color,width,opacity))
     return p,q,inputs,outputs
 
 
@@ -268,9 +277,9 @@ def mapping_pairs(kind,p,q):
     """
     th=load_theme();pairs=[]
     for z,w,horizontal in map_data(kind):
-        color=th["zeros_imaginary"] if horizontal else th["analytic_trend_real"]
+        color,width,opacity=grid_style(z,horizontal)
         for ix in visible_indices(z,w,q,0 if kind=="square" else .17):
-            pairs.append((p.trace(z[ix],color,1.9),q.trace(w[ix],color,2.1),horizontal))
+            pairs.append((styled_trace(p,z[ix],color,width,opacity),styled_trace(q,w[ix],color,width,opacity),horizontal))
     return pairs
 
 
@@ -285,10 +294,10 @@ def zeta_map(continued=False):
                 fill_color=th["background"],fill_opacity=1).move_to(p.project(1)).set_z_index(4)
     if continued:
         names=panel_names("Extended input plane","Output zeta(s)")
-        note=caption("Computed continuation; pole excluded. Off-screen output segments are clipped.")
+        note=caption("Pole excluded; curves clipped to view.")
     else:
         names=panel_names("Inputs to the right of 1","Output zeta(s)")
-        note=caption("Grid approaches Re(s)=1 from the right; pole excluded. Outputs clipped to view.")
+        note=caption("Re(s)>1; pole excluded; curves clipped to view.")
     return Anchor("continued_zeta_map" if continued else "partial_zeta_map",
         {"title":heading("Beyond the original series" if continued else "A grid transformed by zeta"),
          "formula":plot_formula(r"s\mapsto\zeta(s)",w=.85,h=.10),
@@ -329,4 +338,4 @@ def critical_line_and_pair(arrays):
         "formula":plot_formula(r"\rho=\frac12\pm 14.134725\ldots i",w=.86,h=.10),
         "left":VGroup(strip,p.axes,edges,line,marks,heights),
         "right":VGroup(ax,wave),
-        "caption":caption("One conjugate pair and its actual wave contribution; different axis scales on the left.")})
+        "caption":caption("Different axis scales on the left.")})

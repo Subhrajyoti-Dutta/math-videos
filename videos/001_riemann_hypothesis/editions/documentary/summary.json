@@ -5,7 +5,7 @@
     40,
     45
   ],
-  "words": 5902,
+  "words": 6233,
   "beats": 25,
   "shot_cues": 127,
   "observation_holds": 49,
@@ -28,7 +28,7 @@
     {
       "id": "ch03",
       "title": "A function that leaves the number line",
-      "words": 1176,
+      "words": 1507,
       "holds": 47,
       "beats": 5
     },

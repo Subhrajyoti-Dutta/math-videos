@@ -38,17 +38,15 @@ class ComplexNumbers(ConnectedBeat):
         p=rotation_plane()
         axis=p.real_axis
         arrow=p.arrow(2,color=cyan)
-        new=heading("The real number line")
-        cap=caption("Right is positive. Left is negative.")
-        self.fade_to(c,[title,paper,euler,note],[new,axis,arrow,cap],
+        new=heading("The Complex Plane")
+        self.fade_to(c,[title,paper,euler,note],[new,axis,arrow],
                      until="d11:shot:2",window="real_direction")
         self.shot(c,"d11",2)
         vertical=p.imag_axis
         grid=p.grid
-        newtitle=heading("A second, perpendicular direction")
+        newtitle=new
         unit=p.arrow(1,color=cyan)
-        self.move(c,1.1,Transform(arrow,unit),FadeOut(new),FadeIn(newtitle),
-                  Create(vertical),FadeIn(grid),FadeOut(cap),
+        self.move(c,1.1,Transform(arrow,unit),Create(vertical),FadeIn(grid),
                   until="d11:extra:i_squared",window="grow_complex_axes")
         self.extra(c,"d11","i_squared")
         begin=c.cursor;end=c.schedule.event("d11:shot:3").frame
@@ -83,7 +81,7 @@ class ComplexNumbers(ConnectedBeat):
                   until="d11:extra:coordinates",window="quarter_turn")
         self.extra(c,"d11","coordinates")
         big=p;point=3+4j
-        ztitle=heading("Two ways to describe the same number")
+        ztitle=newtitle
         zformula=plot_formula(r"z=3+4i",w=.85,h=.11)
         zarrow=big.arrow(point,color=cyan)
         hx=DashedLine(big.project(0),big.project(3),color=gold,stroke_width=2)
@@ -92,41 +90,39 @@ class ComplexNumbers(ConnectedBeat):
         ylab=label("4",role="zeros_imaginary",size="caption").next_to(vy,RIGHT,buff=.08)
         begin=c.cursor;end=c.schedule.event("d11:shot:4").frame
         mid=begin+max(1,round((end-begin)*.48))
-        c.play_until(mid,FadeOut(newtitle),FadeIn(ztitle),FadeOut(identity),FadeIn(zformula),
+        c.play_until(mid,FadeOut(identity),FadeIn(zformula),
                      Transform(arrow,zarrow))
         c.play_until(end,Create(hx),Create(vy),FadeIn(xlab),FadeIn(ylab))
         zarrow=arrow
         self.review_motion(c,"rectangular_coordinates",begin)
         self.shot(c,"d11",4)
         polar=plot_formula(r"|z|=\sqrt{3^2+4^2}=5,\quad \theta=\arctan(4/3)",w=.85,h=.11)
-        polar_note=caption("Length and direction encode the same point as its two coordinates.")
-        self.move(c,1.25,FadeOut(zformula),FadeIn(polar),FadeIn(polar_note),until="d11:shot:5",
+        self.move(c,1.25,FadeOut(zformula),FadeIn(polar),until="d11:shot:5",
                   window="polar_coordinates")
         zformula=polar
         self.check_layout(c,"rectangular_and_polar",title=ztitle,formula=zformula,
-                          plot=VGroup(big.axes,zarrow,hx,vy,xlab,ylab),caption=polar_note)
+                          plot=VGroup(big.axes,zarrow,hx,vy,xlab,ylab))
         self.shot(c,"d11",5)
         q=p
         first=2*cmath.exp(1j*math.pi/6)
         second=cmath.exp(1j*math.pi/3)
         b=q.arrow(second,color=purple)
-        mul=heading("Lengths multiply; angles add")
+        mul=heading("Complex Multiplication")
         start_formula=plot_formula(r"2e^{i30^\circ}\cdot e^{i60^\circ}",w=.85,h=.11)
         # Set up during the spoken explanation, not in the short pause.
         self.move(c,1.1,FadeOut(ztitle),FadeIn(mul),FadeOut(zformula),FadeIn(start_formula),
                   Transform(zarrow,q.arrow(first,color=cyan)),FadeIn(b),
-                  *[FadeOut(m) for m in (hx,vy,xlab,ylab,polar_note)],
+                  *[FadeOut(m) for m in (hx,vy,xlab,ylab)],
                   until="d11:hold:5:start",window="multiplication_setup")
         c.wait_until("d11:hold:5:start")
         end=c.schedule.event("d11:hold:5:end").frame;begin=c.cursor
         product=plot_formula(r"2\cdot1=2,\quad30^\circ+60^\circ=90^\circ",w=.85,h=.11)
-        final_note=caption("The product is 2i.")
         stop=begin+max(1,round((end-begin)*.52))
         c.play_until(stop,Rotate(zarrow,angle=math.pi/3,about_point=q.project(0)),
-                     FadeOut(b),FadeOut(start_formula),FadeIn(product),FadeIn(final_note))
+                     FadeOut(b),FadeOut(start_formula),FadeIn(product))
         self.review_motion(c,"multiply_angles",begin)
         target=complex_plane()
-        self.check_layout(c,"complex_plane_exit",title=mul,formula=product,plot=VGroup(grid,axis,vertical,zarrow),caption=final_note)
+        self.check_layout(c,"complex_plane_exit",title=mul,formula=product,plot=VGroup(grid,axis,vertical,zarrow))
         c.wait_until("d11:hold:5:end")
         # Leave the settled result visible throughout the final spoken
         # sentence. The exit anchor is the same grid, formula and arrow.
@@ -143,28 +139,26 @@ class TurningArrows(ConnectedBeat):
         q=Plane((.73,.585),(-.5,.5),(-.5,.5),height=4.25,xticks=(-.25,.25),yticks=(-.25,.25))
         names=panel_names("Input s","Second term")
         input_dot=p.dot(2+1j,purple)
-        title=heading("What does a complex exponent do?")
+        title=heading("Complex Exponents")
         formula=plot_formula(r"s=2+i,\quad 2^{-s}=2^{-2-i}",w=.85,h=.105)
         arrow=q.arrow(.25,color=cyan)
-        note=caption("First use the real exponent to determine the length.")
-        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,input_dot,arrow,note],
+        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,input_dot,arrow],
                      until="d12:extra:real",window="complex_input")
         self.extra(c,"d12","real")
         f=plot_formula(r"|2^{-2-i}|=2^{-2}=\frac14",w=.85,h=.105)
         self.move(c,.9,Transform(formula,f),until="d12:extra:rotation")
         self.extra(c,"d12","rotation")
         rotation=plot_formula(r"2^{-2-i}=\frac14e^{-i\ln2}",w=.85,h=.105)
-        angle_note=caption("Clockwise rotation by ln 2 radians; the length stays one quarter.")
         self.move(c,1.5,Rotate(arrow,angle=-math.log(2),about_point=q.project(0)),
-                  Transform(formula,rotation),Transform(note,angle_note),until="d12:shot:2",
+                  Transform(formula,rotation),until="d12:shot:2",
                   window="complex_exponent_rotation")
         self.check_layout(c,"second_term",title=title,formula=formula,
-                          plot=VGroup(p.axes,q.axes,names,input_dot,arrow),caption=note)
+                          plot=VGroup(p.axes,q.axes,names,input_dot,arrow))
         self.shot(c,"d12",2)
         general=plot_formula(r"n^{-s}=n^{-\sigma}e^{-it\ln n},\qquad s=\sigma+it",w=.85,h=.105)
         other=q.arrow(3**(-2)*cmath.exp(-1j*math.log(3)),color=purple)
         other_note=caption("Cyan: n=2. Purple: n=3. Both lengths remain fixed when t changes.")
-        self.move(c,1.1,Transform(formula,general),FadeIn(other),Transform(note,other_note),
+        self.move(c,1.1,Transform(formula,general),FadeIn(other),FadeIn(other_note),
                   until="d12:extra:changing")
         self.extra(c,"d12","changing")
         begin=c.cursor;end=c.schedule.event("d12:extra:rates").frame
@@ -183,11 +177,11 @@ class TurningArrows(ConnectedBeat):
         c.wait_until("d12:hold:3:start")
         end=c.schedule.event("d12:hold:3:end").frame;begin=c.cursor
         a=partial_objects(0.);pp,qq=arrow_planes()
-        newtitle=heading("Add the arrows head to tail")
+        newtitle=heading("The Zeta Function in the Complex Plane")
         newformula=plot_formula(r"\zeta(2+it)=\sum_{n=1}^{\infty}n^{-2-it}",w=.85,h=.105)
         newnote=caption("The first 32 terms, with sigma fixed at 2; the gold ring marks the true sum.")
         c.play_until(begin+round((end-begin)*.28),
-                     *[FadeOut(m) for m in (title,formula,p.axes,q.axes,names,moving,note)],
+                     *[FadeOut(m) for m in (title,formula,p.axes,q.axes,names,moving,other_note)],
                      FadeIn(newtitle),FadeIn(newformula),FadeIn(a["planes"]),FadeIn(a["names"]),FadeIn(a["input"]),FadeIn(newnote))
         c.play_until(begin+round((end-begin)*.84),
                      LaggedStart(*[Create(m) for m in a["arrows"]],Create(a["tail"]),lag_ratio=.12),
@@ -196,8 +190,7 @@ class TurningArrows(ConnectedBeat):
                           plot=VGroup(*a.values()),caption=newnote)
         c.wait_until("d12:hold:3:end")
         self.extra(c,"d12","zero")
-        basel_note=caption("At t=0 every arrow points right, approaching pi squared over six.")
-        self.move(c,.8,Transform(newnote,basel_note),until="d12:shot:4")
+        # Keep the meaningful finite-sum qualification stable while t varies.
         self.shot(c,"d12",4)
         c.wait_until("d12:hold:4:start")
         end=c.schedule.event("d12:hold:4:end").frame;begin=c.cursor
@@ -214,15 +207,12 @@ class TurningArrows(ConnectedBeat):
                 a["finite"].move_to(qq.project(values[-1]))
                 a["actual"].move_to(qq.project(zeta_value(z)))
             return UpdateFromAlphaFunc(moving,update)
-        n1=caption("t moves from 0 to 1: the arrow lengths do not change.")
-        c.play_until(begin+round((end-begin)*.38),animate_t(0,1),Transform(newnote,n1))
-        n2=caption("t moves from 1 to 2: the endpoint changes again.")
-        c.play_until(begin+round((end-begin)*.84),animate_t(1,2),Transform(newnote,n2))
+        c.play_until(begin+round((end-begin)*.38),animate_t(0,1))
+        c.play_until(begin+round((end-begin)*.84),animate_t(1,2))
         c.wait_until("d12:hold:4:end")
         # Continue moving while the narrator describes the curling path;
         # use the spoken interval rather than rushing all examples in silence.
-        n4=caption("t moves from 2 to 4: same lengths, different directions.")
-        self.move(c,3.2,animate_t(2,4),Transform(newnote,n4),until="d12:extra:endpoint")
+        self.move(c,4.0,animate_t(2,4),until="d12:extra:endpoint")
         self.review_motion(c,"partial_sum_motion",begin)
         self.extra(c,"d12","endpoint")
         target=zeta_input_output()
@@ -246,11 +236,10 @@ class FunctionMaps(ConnectedBeat):
         state=self.begin(c,zeta_input_output())
         self.first(c,"d13:shot:1")
         p,q,grid,out=map_groups("square")
-        title=heading("A grid of inputs, a grid of outputs")
+        title=heading("Complex Functions")
         formula=plot_formula(r"z\mapsto z^2",w=.85,h=.105)
         names=panel_names()
-        note=caption("Each output point has two coordinates, just like its input.")
-        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,grid,note],
+        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,grid],
                      until="d13:shot:2",window="input_grid")
         self.shot(c,"d13",2)
         self.extra(c,"d13","example_two")
@@ -272,14 +261,16 @@ class FunctionMaps(ConnectedBeat):
         self.shot(c,"d13",3)
         c.wait_until("d13:hold:3:start")
         end=c.schedule.event("d13:hold:3:end").frame;begin=c.cursor
-        if len(grid)!=len(out):
-            raise ValueError("Square grid correspondence lost")
-        c.play_until(begin+round((end-begin)*.58),
+        pairs=mapping_pairs("square",p,q)
+        next_formula=plot_formula(r"z\mapsto z^2",w=.85,h=.105)
+        c.play_until(begin+round((end-begin)*.72),
                      *[FadeOut(m) for m in (source,target,i0,i1,a,b)],
-                     Transform(formula,plot_formula(r"z\mapsto z^2",w=.85,h=.105)),
-                     LaggedStart(*[TransformFromCopy(g,h) for g,h in zip(grid,out)],lag_ratio=.08))
+                     FadeOut(formula),FadeIn(next_formula),
+                     LaggedStart(*[TransformFromCopy(g,h) for g,h,_ in pairs],lag_ratio=.035))
+        formula=next_formula
+        self.remove(*[h for _,h,_ in pairs]);self.add(out)
         self.review_motion(c,"square_grid",begin)
-        self.check_layout(c,"square_map",title=title,formula=formula,plot=VGroup(p.axes,q.axes,names,grid,out),caption=note)
+        self.check_layout(c,"square_map",title=title,formula=formula,plot=VGroup(p.axes,q.axes,names,grid,out))
         c.wait_until("d13:hold:3:end")
         self.shot(c,"d13",4)
         pp,qq,inputs,outputs=map_groups("partial")
@@ -288,7 +279,7 @@ class FunctionMaps(ConnectedBeat):
         # The right-hand region and pole are explicitly marked on the input
         # plane. No straight path across the excluded pole is constructed.
         boundary=target.objects["plot"][4];pole=target.objects["plot"][5];names2=target.objects["plot"][6]
-        self.fade_to(c,[title,formula,p.axes,q.axes,names,grid,out,note],
+        self.fade_to(c,[title,formula,p.axes,q.axes,names,grid,out],
                      [newtitle,newformula,pp.axes,qq.axes,inputs,boundary,pole,names2,newnote],
                      until="d13:extra:actual",window="zeta_input_domain")
         self.extra(c,"d13","actual")
@@ -297,15 +288,18 @@ class FunctionMaps(ConnectedBeat):
         horizontal=[(a,b) for a,b,h in pairs if h]
         if not vertical or not horizontal:
             raise ValueError("Missing corresponding grid families")
+        # Show a clearly visible major curve first, then the minor family.
+        vertical.sort(key=lambda pair:pair[0].get_stroke_width(),reverse=True)
+        horizontal.sort(key=lambda pair:pair[0].get_stroke_width(),reverse=True)
         ordered=[vertical[0],horizontal[0],*vertical[1:],*horizontal[1:]]
         start=c.cursor;end=c.schedule.event("d13:shot:5").frame
-        finish=min(end,start+round(8.0*c.schedule.fps))
+        finish=min(end,start+round(14.0*c.schedule.fps))
         if finish-start<6:
             raise ValueError("Insufficient grid mapping budget")
         first=start+round((finish-start)*.20);second=start+round((finish-start)*.40)
         c.play_until(first,TransformFromCopy(*ordered[0]))
         c.play_until(second,TransformFromCopy(*ordered[1]))
-        c.play_until(finish,LaggedStart(*[TransformFromCopy(a,b) for a,b in ordered[2:]],lag_ratio=.10))
+        c.play_until(finish,LaggedStart(*[TransformFromCopy(a,b) for a,b in ordered[2:]],lag_ratio=.025))
         self.review_motion(c,"zeta_grid",start)
         # Consolidate only after the actual source-to-image paths are settled.
         self.remove(*[b for _,b in ordered]);self.add(outputs)
@@ -320,7 +314,7 @@ class AnalyticContinuation(ConnectedBeat):
         th=self.theme;cyan=th["analytic_trend_real"];purple=th["zeros_imaginary"];gold=th["prime_arithmetic"]
         state=self.begin(c,zeta_map())
         self.first(c,"d14:shot:1")
-        title=heading("The original sum stops working at one")
+        title=heading("Analytic Continuation")
         formula=eq_at(r"\sum_{n=1}^{\infty}\frac1n=1+\frac12+\frac13+\frac14+\cdots",.5,.43,.86,.15)
         note=caption("The ordinary harmonic sum diverges.")
         self.fade_to(c,list(state.values()),[title,formula,note],
@@ -328,7 +322,7 @@ class AnalyticContinuation(ConnectedBeat):
         self.shot(c,"d14",2)
         c.wait_until("d14:hold:2:start")
         end=c.schedule.event("d14:hold:2:end").frame
-        example=heading("A simpler infinite sum")
+        example=heading("Analytic Continuation")
         series=eq_at(r"1+r+r^2+r^3+\cdots",.5,.44,.85,.16)
         self.move(c,1.1,FadeOut(title),FadeIn(example),Transform(formula,series),FadeOut(note),
                   until="d14:hold:2:end",window="geometric_example")
@@ -380,7 +374,7 @@ class AnalyticContinuation(ConnectedBeat):
             return plane.trace([center+e,center+e+1j*e,center+1j*e],gold,2)
         input_cross.add(square_corner(pp,z,1,.075))
         tangents.add(square_corner(qq,w,unit,.15))
-        localtitle=heading("Tiny angles survive the transformation")
+        localtitle=heading("Analytic Continuation")
         localformula=plot_formula(r"f(z)=z^2,\quad f'(z)=2z\ne0",w=.85,h=.105)
         localnote=caption("Magnified neighborhoods: the local tangents stay perpendicular when the derivative is nonzero.")
         names=panel_names()
@@ -393,34 +387,49 @@ class AnalyticContinuation(ConnectedBeat):
         c.wait_until("d14:hold:4:start")
         end=c.schedule.event("d14:hold:4:end").frame;begin=c.cursor
         old=zeta_map();target=zeta_map(True)
-        p0,q0,ins,outs=map_groups("partial")
-        _,_,more_in,more_out=map_groups("continued")
-        plot=old.objects["plot"]
-        c.play_until(begin+round((end-begin)*.32),
+        c.play_until(begin+round((end-begin)*.55),
                      *[FadeOut(m) for m in (localtitle,localformula,names,input_cross,output_cross,tangents,localnote)],
                      *[FadeIn(m) for m in old.objects.values()])
-        c.play_until(begin+round((end-begin)*.76),
-                     LaggedStart(*[Create(m) for m in more_in],lag_ratio=.05),
-                     LaggedStart(*[Create(m) for m in more_out],lag_ratio=.05),
-                     Transform(old.objects["title"],target.objects["title"]),
-                     Transform(old.objects["caption"],target.objects["caption"]),
-                     Transform(plot[6],target.objects["plot"][6]))
-        self.review_motion(c,"continue_grid",begin)
-        self.check_layout(c,"continued_zeta_grid",**target.objects)
-        install_anchor(self,target)
         c.wait_until("d14:hold:4:end")
         self.shot(c,"d14",5)
-        vals=plot_formula(r"\zeta(-1)=-\frac1{12},\qquad\zeta(-2)=0",w=.85,h=.105)
-        note=caption("Values of the continued function, not values of the original infinite sum.")
-        self.move(c,1.15,Transform(target.objects["formula"],vals),Transform(target.objects["caption"],note),
-                  window="continued_negative_values")
-        self.check_layout(c,"continued_negative_values",**target.objects)
-        remain=c.schedule.frames-3-c.cursor
-        if remain>=6:
-            c.wait_until(c.cursor+round(remain*.55))
-            final=zeta_map(True)
-            self.move(c,.8,Transform(target.objects["formula"],final.objects["formula"]),
-                      Transform(target.objects["caption"],final.objects["caption"]))
+        self.extra(c,"d14","functional")
+        hero=heading("The Functional Equation")
+        identity=eq_at(r"\zeta(s)=2^s\pi^{s-1}\sin\left(\frac{\pi s}{2}\right)\Gamma(1-s)\zeta(1-s)",.5,.34,.90,.16)
+        self.fade_to(c,list(old.objects.values()),[hero,identity],
+                     until="d14:extra:gamma",seconds=1.6,window="functional_equation")
+        self.extra(c,"d14","gamma")
+        gamma=eq_at(r"\Gamma(n)=(n-1)!,\quad n=1,2,\ldots",.5,.55,.75,.10)
+        sine=eq_at(r"\sin\left(\frac{\pi s}{2}\right)",.5,.70,.65,.10)
+        self.move(c,1.2,FadeIn(gamma),FadeIn(sine),until="d14:extra:negative_two")
+        self.extra(c,"d14","negative_two")
+        reflection=eq_at(r"s=-2,\qquad 1-s=3",.5,.55,.82,.13)
+        domain=eq_at(r"\operatorname{Re}(s)<0\ \Longrightarrow\ \operatorname{Re}(1-s)>1",.5,.70,.87,.10)
+        self.move(c,1.4,FadeOut(gamma),FadeOut(sine),FadeIn(reflection),FadeIn(domain),
+                  until="d14:extra:extend_grid",window="reflect_input")
+        self.check_layout(c,"functional_equation",title=hero,formula=identity,reflection=reflection,domain=domain)
+        self.extra(c,"d14","extend_grid")
+        # Restore the original grid and extend only the additional domain.
+        # All paths are calculated and retain corresponding parameters.
+        p0,q0,_,_=map_groups("partial")
+        _,_,more_in,more_out=map_groups("continued")
+        cend=c.schedule.frames-3
+        begin=c.cursor
+        mid=begin+round((cend-begin)*.20)
+        finish=begin+round((cend-begin)*.67)
+        c.play_until(mid,*[FadeOut(m) for m in (hero,identity,reflection,domain)],
+                     *[FadeIn(m) for m in old.objects.values()])
+        pairs=mapping_pairs("continued",p0,q0)
+        c.play_until(finish,LaggedStart(*[Create(m) for m in more_in],lag_ratio=.025),
+                     LaggedStart(*[TransformFromCopy(g,h) for g,h,_ in pairs],lag_ratio=.025))
+        self.review_motion(c,"continue_grid",begin)
+        self.remove(*[h for _,h,_ in pairs]);self.add(more_out)
+        install_anchor(self,target)
+        self.check_layout(c,"continued_zeta_grid",**target.objects)
+        # Retain the previous negative-value example as a continued value.
+        vals=plot_formula(r"\zeta(-1)=-\frac1{12}",w=.85,h=.10)
+        self.move(c,.9,FadeOut(target.objects["formula"]),FadeIn(vals))
+        c.wait_until(max(c.cursor,cend-round(1.0*c.schedule.fps)))
+        self.move(c,.8,FadeOut(vals),FadeIn(target.objects["formula"]))
         self.settle(c,zeta_map(True))
 
 
@@ -433,35 +442,38 @@ class CriticalLine(ConnectedBeat):
         q=Plane((.73,.55),(-1.6,1.6),(-1.6,1.6),height=3.35,xticks=(-1,1),yticks=(-1,1))
         names=panel_names("Input s","Output zeta(s)")
         origin=q.dot(0,gold,.09)
-        title=heading("Which inputs map to zero?")
+        title=heading("Trivial Zeros")
         formula=plot_formula(r"\zeta(s)=0",w=.85,h=.105)
-        note=caption("Zero is an output value. We are searching for its inputs.")
-        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,origin,note],
+        self.fade_to(c,list(state.values()),[title,formula,p.axes,q.axes,names,origin],
                      until="d15:extra:trivial",window="search_for_zero")
         self.extra(c,"d15","trivial")
         a=p.dot(-2,purple);b=p.dot(-4,purple)
-        values=plot_formula(r"\zeta(-2)=0,\qquad\zeta(-4)=0",w=.85,h=.105)
-        newnote=caption("Negative even integers: the trivial zeros of the continued function.")
-        start=c.cursor;end=c.schedule.event("d15:shot:2").frame
-        stop=min(end-1,start+round(.9*c.schedule.fps))
-        c.play_until(stop,FadeIn(a),FadeIn(b),Transform(formula,values),Transform(note,newnote))
-        temp=origin.copy()
-        finish=min(end,stop+round(1.2*c.schedule.fps))
-        c.play_until(finish,TransformFromCopy(a,temp),TransformFromCopy(b,origin.copy()))
+        self.extra(c,"d15","sine")
+        start=c.cursor
+        first=plot_formula(r"\sin(-\pi)=0\quad(s=-2)",w=.85,h=.105)
+        self.move(c,1.1,FadeOut(formula),FadeIn(first),FadeIn(a),TransformFromCopy(a,origin.copy()),
+                  until="d15:extra:minus_four")
+        self.extra(c,"d15","minus_four")
+        second=plot_formula(r"\sin(-2\pi)=0\quad(s=-4)",w=.85,h=.105)
+        self.move(c,1.1,FadeOut(first),FadeIn(second),FadeIn(b),TransformFromCopy(b,origin.copy()),
+                  until="d15:extra:other_factors")
+        self.extra(c,"d15","other_factors")
+        values=plot_formula(r"\zeta(-2)=\zeta(-4)=\zeta(-6)=\cdots=0",w=.85,h=.105)
+        self.move(c,1.0,FadeOut(second),FadeIn(values),until="d15:shot:2")
+        formula=values
         self.review_motion(c,"trivial_zeros",start)
-        # Consolidate the coincident output markers into the one true zero.
-        self.remove(*[m for m in self.mobjects if m is temp or (isinstance(m,Dot) and m is not origin and
+        self.remove(*[m for m in self.mobjects if isinstance(m,Dot) and m is not origin and
                           np.allclose(m.get_center(),origin.get_center(),atol=1e-8))])
         self.shot(c,"d15",2)
         stripplane,strip,edges,line,marks,heights=zero_overview(self.arrays)
-        newtitle=heading("The critical strip")
+        newtitle=heading("The Critical Strip")
         stripformula=plot_formula(r"0<\operatorname{Re}(s)<1",w=.85,h=.105)
-        stripnote=caption("Nontrivial zeros lie inside this strip. Different real and imaginary axis scales.")
+        stripnote=caption("Different real and imaginary axis scales.")
         # Move the existing input coordinate stage into the expanded
         # critical strip; retain the identity of the input axes.
         self.move(c,2.8,Transform(p.axes,stripplane.axes),FadeOut(q.axes),FadeOut(names),
                   FadeOut(origin),FadeOut(a),FadeOut(b),FadeOut(title),FadeIn(newtitle),
-                  FadeOut(formula),FadeIn(stripformula),FadeOut(note),FadeIn(stripnote),
+                  FadeOut(formula),FadeIn(stripformula),FadeIn(stripnote),
                   FadeIn(strip),Create(edges),until="d15:extra:first",window="critical_strip")
         self.remove(p.axes);self.add(stripplane.axes)
         self.extra(c,"d15","first")
@@ -491,9 +503,9 @@ class CriticalLine(ConnectedBeat):
         self.move(c,1.0,FadeIn(hypothetical),Transform(stripnote,hnote),
                   until="d15:extra:statement",window="symmetry_is_not_enough")
         self.extra(c,"d15","statement")
-        rh=heading("The Riemann hypothesis")
+        rh=heading("The Riemann Hypothesis")
         self.move(c,1.0,FadeOut(hypothetical),Transform(newtitle,rh),
-                  Transform(stripnote,caption("Every nontrivial zero, not merely the examples shown.")),
+                  Transform(stripnote,caption("Different real and imaginary axis scales.")),
                   until="d15:shot:5")
         self.shot(c,"d15",5)
         statement=plot_formula(r"\zeta(\rho)=0,\quad 0<\operatorname{Re}(\rho)<1\quad\Longrightarrow\quad\operatorname{Re}(\rho)=\frac12",w=.89,h=.105)

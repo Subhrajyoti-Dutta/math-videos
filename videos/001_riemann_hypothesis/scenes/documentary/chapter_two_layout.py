@@ -39,7 +39,7 @@ def term_bars(exponent,*,y=.62):
 
 
 def harmonic_terms():
-    return Anchor("harmonic_terms",{"title":heading("Adding reciprocal lengths"),
+    return Anchor("harmonic_terms",{"title":heading("The Harmonic Series"),
         "terms":fraction_row(),
         "bars":term_bars(1),
         "caption":caption("Each term shrinks, but the infinite sum grows without bound")})
@@ -68,7 +68,7 @@ def real_plot(exponent=4.):
 
 
 def zeta_real_curve():
-    return Anchor("zeta_real_curve",{"title":heading("One function, many infinite sums"),
+    return Anchor("zeta_real_curve",{"title":heading("The Zeta Function"),
         "formula":plot_formula(r"\zeta(s)=\sum_{n=1}^{\infty}\frac{1}{n^s},\quad s>1",w=.85,h=.11),
         "plot":real_plot(4.)["plot"],
         "caption":caption("At s = 4, the sum is approximately 1.0823")})
@@ -82,7 +82,7 @@ def zeta_terms_and_primes():
 
 
 def euler_boundary():
-    return Anchor("zeta_product_boundary",{"title":heading("Euler's product formula"),
+    return Anchor("zeta_product_boundary",{"title":heading("Euler's Product Formula"),
         "left":text_at("All positive integers",.5,.225,.8,.045,role="muted",size="caption"),
         "lhs":eq_at(r"\zeta(s)=\sum_{n=1}^{\infty} n^{-s}",.5,.34,.86,.14),
         "rhs":eq_at(r"=\prod_{p}\frac{1}{1-p^{-s}}",.5,.57,.86,.18),

@@ -36,15 +36,29 @@ def plot_formula(tex,*,w=.85,h=.11):
     return eq_at(tex,.5,PLOT_FORMULA_Y,w,min(h,PLOT_FORMULA_MAX_HEIGHT))
 
 
+def title_case(text):
+    """Conventional English Title Case for visible prose section labels."""
+    import re
+    text=re.sub(r"\s*[:;—]\s*"," ",text).strip()
+    small={"a","an","and","as","at","but","by","for","in","of","on","or","the","to","with"}
+    words=text.split()
+    return " ".join(w if w.isupper() or len(w)==1 and w.islower() and i>0 else
+                    w.lower() if i not in (0,len(words)-1) and w.lower() in small else
+                    w[0].upper()+w[1:] for i,w in enumerate(words))
+
+
 def heading(text):
-    item=text_at(text,.5,.080,.86,.047,size="body")
+    item=text_at(title_case(text),.5,.080,.86,.047,size="body")
     item.scale(.88)
     item.shift(RIGHT*(normalized_point(.065,.080)[0]-item.get_left()[0]))
     return item
 
 
 def caption(text,role="muted"):
-    return text_at(text,.5,.922,.88,.045,size="caption",role=role)
+    """Concise single-line bottom-left qualification, not a mandatory region."""
+    item=text_at(" ".join(text.split()),.5,.930,.86,.030,size="caption",role=role)
+    item.shift(RIGHT*(normalized_point(.065,.930)[0]-item.get_left()[0]))
+    return item
 
 
 def graph(ax,x,y,color,width=2.8):
@@ -67,7 +81,7 @@ def integer_strip():
 def factor_multiset():
     factors=VGroup(*[tile(n,role="prime_arithmetic",width=1.0,height=1.0)
                       .move_to(normalized_point(.29+i*.14,.48)) for i,n in enumerate((2,2,3,5))])
-    return Anchor("factor_multiset",{"title":heading("Prime ingredients of 60"),"factors":factors,
+    return Anchor("factor_multiset",{"title":heading("Prime Factorization"),"factors":factors,
         "product":eq_at(r"60=2^2\times3\times5",.5,.70,.8,.13)})
 
 
@@ -133,7 +147,7 @@ def plot_group(parts):
 
 def count_and_estimate(arrays):
     parts=count_parts(arrays,1_000_000,overlay=True)
-    return Anchor("count_and_estimate",{"title":heading("Counting primes"),
+    return Anchor("count_and_estimate",{"title":heading("Counting Primes"),
         "formula":plot_formula(r"L_2(x)=\int_2^x\frac{dt}{\ln t}",w=.85,h=.10),
         "plot":plot_group(parts),
         "legend":caption("Gold: sampled prime count    |    Cyan: integral estimate from 2")})
@@ -232,7 +246,7 @@ def difference_inset(x,count,estimate):
 def chapter_card(number,title):
     """Reusable understated chapter title; no opening logo or extra intro."""
     return VGroup(text_at(f"Chapter {number}",.5,.40,.82,.10,role="prime_arithmetic",size="title"),
-                  text_at(title,.5,.56,.84,.13,size="title"))
+                  text_at(title_case(title),.5,.56,.84,.13,size="title"))
 
 
 def count_window(primes,lo,hi):

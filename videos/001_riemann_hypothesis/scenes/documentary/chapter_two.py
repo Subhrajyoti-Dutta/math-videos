@@ -42,7 +42,7 @@ class InfiniteSums(ConnectedBeat):
         c.wait_until(end-round(.6*c.schedule.fps))
         c.play_until("revision:card:end",FadeOut(card))
         self.shot(c,"d06",1)
-        title=heading("One metre from a wall")
+        title=heading("Infinite Series")
         a=np.array(normalized_point(.12,.52));b=np.array(normalized_point(.88,.52))
         point=lambda x:a+(b-a)*x
         ruler=Line(a,b,color=th["axes"],stroke_width=3)
@@ -86,14 +86,14 @@ class InfiniteSums(ConnectedBeat):
         self.check_layout(c,"geometric_limit",title=title,diagram=VGroup(ruler,wall,person,zero,one,segments,labels,rem,rem_label),formula=identity)
         c.wait_until("d06:hold:2:end")
         self.extra(c,"d06","shrink")
-        contrast=heading("Do shrinking terms always have a finite sum?")
+        contrast=heading("Infinite Series")
         self.move(c,.8,FadeOut(title),FadeIn(contrast),until="d06:shot:3")
         self.shot(c,"d06",3)
         hr=harmonic_terms()
         self.fade_to(c,[contrast,ruler,wall,person,zero,one,segments,labels,rem,rem_label,identity],
                      [hr.objects["title"],hr.objects["terms"],hr.objects["bars"]],until="d06:extra:groups",window="harmonic_terms")
         self.extra(c,"d06","groups")
-        group_title=heading("Group the terms into blocks")
+        group_title=heading("The Harmonic Series")
         # Every bar is drawn to the same numerical length scale. The block
         # widths are sums of exact reciprocals; lower-bound strips are 1/2.
         rows=[];block_labels=[];bounds=[]
@@ -126,12 +126,12 @@ class InfiniteSums(ConnectedBeat):
         continuation=text_at("Each new block adds at least one half.",.5,.79,.82,.065,role="prime_arithmetic")
         self.move(c,1.0,FadeIn(continuation),until="d06:extra:diverge")
         self.extra(c,"d06","diverge")
-        new=heading("A lower bound that grows without limit")
+        new=heading("The Harmonic Series")
         inequality=eq_at(r"1+\frac12+\frac12+\frac12+\cdots\longrightarrow\infty",.5,.47,.83,.15)
         self.fade_to(c,[group_title,*rows,*block_labels,*bounds,note,continuation],
                      [new,inequality],until="d06:shot:5",window="unbounded_sum")
         self.shot(c,"d06",5)
-        compare=heading("Two very different infinite sums")
+        compare=heading("Infinite Series")
         left=text_at("Geometric",.27,.30,.40,.085,size="title",role="analytic_trend_real")
         right=text_at("Harmonic",.73,.30,.40,.085,size="title",role="prime_arithmetic")
         lsum=eq_at(r"\frac12+\frac14+\frac18+\cdots",.27,.48,.42,.12)
@@ -158,7 +158,7 @@ class BaselToZeta(ConnectedBeat):
         th=self.theme;cyan=th["analytic_trend_real"];gold=th["prime_arithmetic"]
         state=self.begin(c,harmonic_terms())
         self.first(c,"d07:shot:1")
-        title=heading("Square each denominator")
+        title=heading("The Basel Problem")
         terms=state["terms"];bars=state["bars"];note=state["caption"]
         self.move(c,2.1,FadeOut(state["title"]),FadeIn(title),FadeOut(note),
                   Transform(terms,fraction_row(2)),Transform(bars,term_bars(2)),
@@ -188,12 +188,12 @@ class BaselToZeta(ConnectedBeat):
         circle_note=caption("A circle constant appears in a sum of reciprocal squares.")
         self.move(c,1.0,Transform(cap,circle_note),until="d07:extra:basel")
         self.extra(c,"d07","basel")
-        new=heading("The Basel problem")
+        new=heading("The Basel Problem")
         result=eq_at(r"1+\frac1{2^2}+\frac1{3^2}+\cdots=\frac{\pi^2}{6}",.5,.46,.88,.17)
         self.fade_to(c,[title,ax,line,trace,dots,limit_label,cap],[new,result],
                      until="d07:extra:variable",window="basel_identity")
         self.extra(c,"d07","variable")
-        family=heading("What if the exponent were a variable?")
+        family=heading("The Zeta Function")
         explicit=eq_at(r"1+\frac1{2^s}+\frac1{3^s}+\frac1{4^s}+\cdots",.5,.46,.88,.17)
         self.move(c,1.0,FadeOut(new),FadeIn(family),until="d07:shot:3")
         self.shot(c,"d07",3)
@@ -256,13 +256,13 @@ class ConvergenceBoundary(ConnectedBeat):
         self.extra(c,"d08","smaller")
         note=travel(6.,1.2,"d08:shot:2","approach_one",note)
         self.shot(c,"d08",2)
-        new=heading("At s = 1, the harmonic series returns")
+        new=heading("Convergence")
         harmonic=eq_at(r"1+\frac12+\frac13+\frac14+\cdots\longrightarrow\infty",.5,.46,.88,.15)
         warning=caption("The original sum does not have a finite value at s = 1.",role="prime_arithmetic")
         self.fade_to(c,[state["title"],state["formula"],state["plot"],note],[new,harmonic,warning],
                      until="d08:extra:line",window="harmonic_boundary")
         self.extra(c,"d08","line")
-        region_title=heading("Where the original series converges")
+        region_title=heading("Convergence")
         origin=np.array(normalized_point(.14,.55));end=np.array(normalized_point(.86,.55))
         p=lambda s:origin+(end-origin)*((s+1)/6)
         axis=Line(origin,end,color=th["axes"],stroke_width=3)
