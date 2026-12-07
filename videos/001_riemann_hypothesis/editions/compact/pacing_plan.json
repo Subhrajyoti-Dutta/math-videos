@@ -1,0 +1,1575 @@
+{
+  "schema": 1,
+  "edition": "compact",
+  "status": "editorial_candidate",
+  "source_revision": "18ac562bbd6c42e70c5d3a5919dd95036643f59d",
+  "target_minutes": [
+    20,
+    25
+  ],
+  "includes_outro_in_target": true,
+  "proposed_outro_seconds": 18,
+  "legacy_reference": {
+    "words": 5854,
+    "measured_narration_seconds": 2604.127,
+    "inserted_silence_seconds": 326.839,
+    "measured_runtime_excluding_outro_seconds": 2742
+  },
+  "segments": [
+    {
+      "scene_id": "s01",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p001",
+      "title": "'Cold open: the hidden staircase'",
+      "legacy_paragraph_ids": [
+        "ch01_p001",
+        "ch01_p002",
+        "ch01_p003",
+        "ch01_p004",
+        "ch01_p005"
+      ],
+      "groups": [
+        {
+          "text": "Look at these waves. What happens when we combine them?",
+          "gap_after": "reveal",
+          "visual_intent": "Combine actual conjugate-pair corrections with baseline; compare labeled finite reconstruction and exact staircase.",
+          "visual_hold": {
+            "reason": "Combine actual conjugate-pair corrections with baseline; compare labeled finite reconstruction and exact staircase.",
+            "phases": [
+              {
+                "action": "Combine actual conjugate-pair corrections with baseline; compare labeled finite reconstruction and exact staircase.",
+                "seconds": 5
+              }
+            ]
+          }
+        },
+        {
+          "text": "A staircase emerges, approximately. The exact jumps mark prime numbers and their powers; each wave comes from conjugate zeros of a complex function. Why thirteen? Why one half? This is the Riemann Hypothesis, with its million-dollar prize and a remarkable formal-proof announcement in November 2026. Let's rewind.",
+          "gap_after": "question",
+          "visual_intent": "Pin 13 and half, then return to integers.",
+          "visual_hold": {
+            "reason": "Pin 13 and half, then return to integers.",
+            "phases": [
+              {
+                "action": "Pin 13 and half, then return to integers.",
+                "seconds": 2.5
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Show separate real pair contributions, then baseline plus 20 pairs; exact ψ₀ separately labeled. More than 150 years since 1859; prize is not yet awarded in the recorded cutoff."
+      ]
+    },
+    {
+      "scene_id": "s02",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p002",
+      "title": "The pattern of primes",
+      "legacy_paragraph_ids": [
+        "ch01_p006",
+        "ch01_p007",
+        "ch01_p008",
+        "ch01_p009",
+        "ch01_p010"
+      ],
+      "groups": [
+        {
+          "text": "A prime is an integer greater than one divisible only by one and itself. Two lights up, three lights up, four disappears, five lights up. Arrange the integers in a spiral and highlight primes.",
+          "gap_after": "reveal",
+          "visual_intent": "Grow the Ulam spiral.",
+          "visual_hold": {
+            "reason": "Grow the Ulam spiral.",
+            "phases": [
+              {
+                "action": "Grow the Ulam spiral.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "These striking diagonals are produced by an exact rule, not chance. Can we explain them?",
+          "gap_after": "question",
+          "visual_intent": "Let the pattern settle."
+        }
+      ],
+      "required_on_screen_information": [
+        "1 is neither prime nor composite; 4=2×2. Ulam spiral, crowded and empty regions, true integer coordinates."
+      ]
+    },
+    {
+      "scene_id": "s03",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p003",
+      "title": "The atoms of multiplication",
+      "legacy_paragraph_ids": [
+        "ch01_p011",
+        "ch01_p012",
+        "ch01_p013",
+        "ch01_p014"
+      ],
+      "groups": [
+        {
+          "text": "Factor sixty in two ways. Start with four times fifteen, or six times ten. Follow both trees until every factor is prime.",
+          "gap_after": "reveal",
+          "visual_intent": "Build and align both trees.",
+          "visual_hold": {
+            "reason": "Build and align both trees.",
+            "phases": [
+              {
+                "action": "Build and align both trees.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "Two, two, three and five. Every integer greater than one has a unique prime factorisation, apart from order. This is the fundamental theorem of arithmetic: primes are the building blocks of multiplication.",
+          "gap_after": "explanation",
+          "visual_intent": "Hold matched leaves."
+        }
+      ],
+      "required_on_screen_information": [
+        "Show 4×15→(2×2)(3×5), 6×10→(2×3)(2×5); 60=2²×3×5."
+      ]
+    },
+    {
+      "scene_id": "s04",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p004",
+      "title": "Euclid and the infinite supply",
+      "legacy_paragraph_ids": [
+        "ch01_p015",
+        "ch01_p016",
+        "ch01_p017",
+        "ch01_p018",
+        "ch01_p019"
+      ],
+      "groups": [
+        {
+          "text": "Could there be a largest prime? Euclid says imagine our list is complete. Multiply every prime on it and add one.",
+          "gap_after": "question",
+          "visual_intent": "Construct N and invite prediction.",
+          "visual_hold": {
+            "reason": "Construct N and invite prediction.",
+            "phases": [
+              {
+                "action": "Construct N and invite prediction.",
+                "seconds": 2.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "Division by any listed prime leaves remainder one. Yet the new integer has a prime divisor, so one must be missing from the list. There are infinitely many primes.",
+          "gap_after": "explanation",
+          "visual_intent": "Show divisor q outside list."
+        }
+      ],
+      "required_on_screen_information": [
+        "N=∏p+1; N mod p=1 for every listed p; N need not be prime."
+      ]
+    },
+    {
+      "scene_id": "s05",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p005",
+      "title": "How large can a prime gap be?",
+      "legacy_paragraph_ids": [
+        "ch01_p020",
+        "ch01_p021",
+        "ch01_p022",
+        "ch01_p023",
+        "ch01_p024"
+      ],
+      "groups": [
+        {
+          "text": "Eleven and thirteen are two apart; twenty-three and twenty-nine are six apart. How large can a prime gap get? Six factorial is seven hundred and twenty. Add two through six.",
+          "gap_after": "question",
+          "visual_intent": "Place the five consecutive composites.",
+          "visual_hold": {
+            "reason": "Place the five consecutive composites.",
+            "phases": [
+              {
+                "action": "Place the five consecutive composites.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Each result is divisible by the number we added. A larger factorial creates a longer stretch of composites. So infinitely many primes coexist with arbitrarily large gaps.",
+          "gap_after": "explanation",
+          "visual_intent": "Connect each offset to its divisor."
+        }
+      ],
+      "required_on_screen_information": [
+        "Show 6!=1×2×3×4×5×6=720; 722÷2, 723÷3, 724÷4, 725÷5, 726÷6; general n!+k, 2≤k≤n. Endpoints not assumed prime."
+      ]
+    },
+    {
+      "scene_id": "s06",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p006",
+      "title": "The prime-counting staircase",
+      "legacy_paragraph_ids": [
+        "ch01_p025",
+        "ch01_p026",
+        "ch01_p027",
+        "ch01_p028"
+      ],
+      "groups": [
+        {
+          "text": "Instead of asking where the next prime is, count how many we have passed. The prime-counting function, pi of x, rises by one at every prime.",
+          "gap_after": "reveal",
+          "visual_intent": "Build the true staircase from markers.",
+          "visual_hold": {
+            "reason": "Build the true staircase from markers.",
+            "phases": [
+              {
+                "action": "Build the true staircase from markers.",
+                "seconds": 2.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "Zoom out. At a million there are seventy-eight thousand, four hundred and ninety-eight primes. From far away this staircase looks remarkably smooth.",
+          "gap_after": "reveal",
+          "visual_intent": "Zoom through exact counts.",
+          "visual_hold": {
+            "reason": "Zoom through exact counts.",
+            "phases": [
+              {
+                "action": "Zoom through exact counts.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "π(x)=#{p≤x}; π(10)=4, π(100)=25, π(1000)=168, π(10⁶)=78,498. Right-continuous graph."
+      ]
+    },
+    {
+      "scene_id": "s07",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p007",
+      "title": "Gauss, the trend and logarithmic integral",
+      "legacy_paragraph_ids": [
+        "ch01_p029",
+        "ch01_p030",
+        "ch01_p031",
+        "ch01_p032"
+      ],
+      "groups": [
+        {
+          "text": "Around the end of the eighteenth century, Gauss noticed an average prime density near one over log x. In 1896, Hadamard and de la Vallée Poussin proved the prime number theorem: pi of x divided by x over log x tends to one. Relative error shrinks; absolute error need not.",
+          "gap_after": "explanation",
+          "visual_intent": "Show density windows and ratio."
+        },
+        {
+          "text": "Accumulating the changing density gives the logarithmic integral. Watch the curves come together.",
+          "gap_after": "reveal",
+          "visual_intent": "Accumulate area, overlay estimate and actual staircase.",
+          "visual_hold": {
+            "reason": "Accumulate area, overlay estimate and actual staircase.",
+            "phases": [
+              {
+                "action": "Accumulate area, overlay estimate and actual staircase.",
+                "seconds": 3
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Density heuristic 1/ln x; Li₂(x)=∫₂ˣdt/ln t; π(x)∼x/ln x. Later distinguish conventional li(x)=Ei(ln x), offset li(2)."
+      ]
+    },
+    {
+      "scene_id": "s08",
+      "chapter_id": "ch01",
+      "segment_id": "ch01_p008",
+      "title": "The information left behind",
+      "legacy_paragraph_ids": [
+        "ch01_p033",
+        "ch01_p034",
+        "ch01_p035",
+        "ch01_p036"
+      ],
+      "groups": [
+        {
+          "text": "Now subtract the smooth estimate from the exact staircase.",
+          "gap_after": "reveal",
+          "visual_intent": "Move signed differences into residual plot.",
+          "visual_hold": {
+            "reason": "Move signed differences into residual plot.",
+            "phases": [
+              {
+                "action": "Move signed differences into residual plot.",
+                "seconds": 3.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "The irregularities return: rises and falls, neither constant nor simply periodic. Where is the information the smooth curve lost?",
+          "gap_after": "question",
+          "visual_intent": "Hold residual."
+        }
+      ],
+      "required_on_screen_information": [
+        "Use same x values and Li₂ convention; labeled signed residual, zero baseline."
+      ]
+    },
+    {
+      "scene_id": "s09",
+      "chapter_id": "ch02",
+      "segment_id": "ch02_p001",
+      "title": "When infinitely many terms converge",
+      "legacy_paragraph_ids": [
+        "ch02_p001",
+        "ch02_p002",
+        "ch02_p003",
+        "ch02_p004",
+        "ch02_p005",
+        "ch02_p006"
+      ],
+      "groups": [
+        {
+          "text": "The answer begins with infinite sums. Walk halfway to a wall, then halfway again, and again. Infinitely many steps can have a finite total.",
+          "gap_after": "reveal",
+          "visual_intent": "Show halving distances.",
+          "visual_hold": {
+            "reason": "Show halving distances.",
+            "phases": [
+              {
+                "action": "Show halving distances.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "But the harmonic series, one plus a half plus a third and so on, diverges. Group two terms, then four, then eight. Each block contributes at least a half. Shrinking terms alone are not enough.",
+          "gap_after": "explanation",
+          "visual_intent": "Align dyadic blocks and half-unit lower bounds.",
+          "visual_hold": {
+            "reason": "Align dyadic blocks and half-unit lower bounds.",
+            "phases": [
+              {
+                "action": "Align dyadic blocks and half-unit lower bounds.",
+                "seconds": 3
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "1/2+1/4+…=1. Harmonic blocks (1/3+1/4)>1/2, terms 1/5…1/8≥1/2, etc. Infinite blocks imply divergence."
+      ]
+    },
+    {
+      "scene_id": "s10",
+      "chapter_id": "ch02",
+      "segment_id": "ch02_p002",
+      "title": "Euler's Basel problem and zeta",
+      "legacy_paragraph_ids": [
+        "ch02_p007",
+        "ch02_p008",
+        "ch02_p009",
+        "ch02_p010",
+        "ch02_p011",
+        "ch02_p012",
+        "ch02_p013"
+      ],
+      "groups": [
+        {
+          "text": "Square the denominators. Euler solved the Basel problem: the sum equals pi squared over six. Circles, hiding in reciprocal squares! Vary the exponent and we obtain the zeta function.",
+          "gap_after": "concept",
+          "visual_intent": "Show exact Basel identity."
+        },
+        {
+          "text": "As the exponent grows, zeta approaches one; towards one, it blows up into the harmonic series. Where are the primes?",
+          "gap_after": "question",
+          "visual_intent": "Trace the real curve."
+        }
+      ],
+      "required_on_screen_information": [
+        "ζ(s)=∑n⁻ˢ for real s>1; first terms 1+1/4+1/9+1/16; ζ(2)≈1.645, ζ(3)≈1.202, ζ(4)≈1.0823. Basel illustration not a proof."
+      ]
+    },
+    {
+      "scene_id": "s11",
+      "chapter_id": "ch02",
+      "segment_id": "ch02_p003",
+      "title": "One geometric series per prime",
+      "legacy_paragraph_ids": [
+        "ch02_p014",
+        "ch02_p015",
+        "ch02_p016",
+        "ch02_p017",
+        "ch02_p018",
+        "ch02_p019"
+      ],
+      "groups": [
+        {
+          "text": "Start with powers of two, including one. Raise them all to negative s. This is a geometric series with ratio two to negative s. Multiply by that ratio and subtract.",
+          "gap_after": "reveal",
+          "visual_intent": "Align and cancel geometric terms.",
+          "visual_hold": {
+            "reason": "Align and cancel geometric terms.",
+            "phases": [
+              {
+                "action": "Align and cancel geometric terms.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Everything but the first term cancels, leaving one over one minus two to negative s. Repeat for three, five, seven and every prime.",
+          "gap_after": "explanation",
+          "visual_intent": "Construct prime-specific factors."
+        }
+      ],
+      "required_on_screen_information": [
+        "1,2,4,8,16,…; ∑r^k=1/(1−r) for |r|<1; r=p⁻ˢ. Show cancellation and domain."
+      ]
+    },
+    {
+      "scene_id": "s12",
+      "chapter_id": "ch02",
+      "segment_id": "ch02_p004",
+      "title": "Build every integer exactly once",
+      "legacy_paragraph_ids": [
+        "ch02_p020",
+        "ch02_p021",
+        "ch02_p022",
+        "ch02_p023",
+        "ch02_p024"
+      ],
+      "groups": [
+        {
+          "text": "Multiply those series. Choose one power from each prime row, including the zeroth power when we don't need that prime. Which choices create twelve to negative s?",
+          "gap_after": "question",
+          "visual_intent": "Show unselected rows; give viewer prediction time.",
+          "visual_hold": {
+            "reason": "Show unselected rows; give viewer prediction time.",
+            "phases": [
+              {
+                "action": "Show unselected rows; give viewer prediction time.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "Four from the two row, three from the three row, one elsewhere. Now try thirty.",
+          "gap_after": "question",
+          "visual_intent": "Show 12; clear selection and allow prediction.",
+          "visual_hold": {
+            "reason": "Show 12; clear selection and allow prediction.",
+            "phases": [
+              {
+                "action": "Show 12; clear selection and allow prediction.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Two, three and five. Unique factorisation guarantees one choice for every integer, exactly once.",
+          "gap_after": "reveal",
+          "visual_intent": "Reveal 30 and unique tuple.",
+          "visual_hold": {
+            "reason": "Reveal 30 and unique tuple.",
+            "phases": [
+              {
+                "action": "Reveal 30 and unique tuple.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Exponent tuples for 12 (2,1,0) and 30 (1,1,1); product of n⁻ˢ terms gives (product n)⁻ˢ; finite-row demonstration, infinite identity only after convergence."
+      ]
+    },
+    {
+      "scene_id": "s13",
+      "chapter_id": "ch02",
+      "segment_id": "ch02_p005",
+      "title": "Euler's bridge",
+      "legacy_paragraph_ids": [
+        "ch02_p025",
+        "ch02_p026",
+        "ch02_p027",
+        "ch02_p028",
+        "ch02_p029",
+        "ch02_p030",
+        "ch02_p031",
+        "ch02_p032"
+      ],
+      "groups": [
+        {
+          "text": "Euler's product formula! A sum over all positive integers equals a product over primes. This is valid when the real part of s exceeds one, where absolute convergence justifies rearrangement. Differentiating this bridge will later return us to prime counting.",
+          "gap_after": "explanation",
+          "visual_intent": "Morph rows into full identity and domain.",
+          "visual_hold": {
+            "reason": "Morph rows into full identity and domain.",
+            "phases": [
+              {
+                "action": "Morph rows into full identity and domain.",
+                "seconds": 2.5
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "ζ(s)=∑n≥1 n⁻ˢ=∏p(1−p⁻ˢ)⁻¹, Re(s)>1; for real s, s>1. Not valid outside original convergence region."
+      ]
+    },
+    {
+      "scene_id": "s14",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p001",
+      "title": "Riemann and the impossible square",
+      "legacy_paragraph_ids": [
+        "ch03_p001",
+        "ch03_p002",
+        "ch03_p003",
+        "ch03_p004"
+      ],
+      "groups": [
+        {
+          "text": "In November 1859, Riemann's six-page manuscript took Euler's bridge into the complex plane. On a real number line, squaring never gives a negative result. Introduce i, whose square is negative one.",
+          "gap_after": "concept",
+          "visual_intent": "Move from real axis into complex plane."
+        }
+      ],
+      "required_on_screen_information": [
+        "Paper title and year; real scaling by 2, reflection by −1. Original source A1; use licensed manuscript or typeset title."
+      ]
+    },
+    {
+      "scene_id": "s15",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p002",
+      "title": "Multiplication becomes geometry",
+      "legacy_paragraph_ids": [
+        "ch03_p005",
+        "ch03_p006",
+        "ch03_p007",
+        "ch03_p008",
+        "ch03_p009"
+      ],
+      "groups": [
+        {
+          "text": "Put i one unit up. A complex number a plus i b has horizontal coordinate a and vertical coordinate b. Multiplying by i rotates it ninety degrees; twice gives negative one.",
+          "gap_after": "reveal",
+          "visual_intent": "Rotate through two quarter-turns.",
+          "visual_hold": {
+            "reason": "Rotate through two quarter-turns.",
+            "phases": [
+              {
+                "action": "Rotate through two quarter-turns.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Describe a point instead by length and angle. Multiplication multiplies lengths and adds angles.",
+          "gap_after": "explanation",
+          "visual_intent": "Show polar multiplication.",
+          "visual_hold": {
+            "reason": "Show polar multiplication.",
+            "phases": [
+              {
+                "action": "Show polar multiplication.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "1,i,−1,−i cardinal positions, equal-unit axes; polar coordinates for nonzero numbers, r₁r₂ and θ₁+θ₂."
+      ]
+    },
+    {
+      "scene_id": "s16",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p003",
+      "title": "Euler's rotating arrow",
+      "legacy_paragraph_ids": [
+        "ch03_p010",
+        "ch03_p011",
+        "ch03_p012",
+        "ch03_p013"
+      ],
+      "groups": [
+        {
+          "text": "Euler's formula says e to i theta equals cosine theta plus i sine theta. Watch a unit arrow rotate.",
+          "gap_after": "reveal",
+          "visual_intent": "Complete a rotation with linked projections.",
+          "visual_hold": {
+            "reason": "Complete a rotation with linked projections.",
+            "phases": [
+              {
+                "action": "Complete a rotation with linked projections.",
+                "seconds": 5
+              }
+            ]
+          }
+        },
+        {
+          "text": "Its horizontal projection traces cosine, its vertical projection sine. An exponential describes both waves.",
+          "gap_after": "explanation",
+          "visual_intent": "Hold linked curves."
+        }
+      ],
+      "required_on_screen_information": [
+        "e^{iθ}=cosθ+i sinθ; unit circle θ, horizontal/vertical traces."
+      ]
+    },
+    {
+      "scene_id": "s17",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p004",
+      "title": "'Complex powers: length and angle'",
+      "legacy_paragraph_ids": [
+        "ch03_p014",
+        "ch03_p015",
+        "ch03_p016",
+        "ch03_p017"
+      ],
+      "groups": [
+        {
+          "text": "Let s equal sigma plus i t. Each reciprocal power separates into a length, n to negative sigma, and a rotation, e to negative i t log n.",
+          "gap_after": "concept",
+          "visual_intent": "Split magnitude and phase."
+        },
+        {
+          "text": "At sigma two, the n equals two arrow has length a quarter. Change t from zero to pi over twice log two.",
+          "gap_after": "reveal",
+          "visual_intent": "Rotate to −i/4 with unchanged length.",
+          "visual_hold": {
+            "reason": "Rotate to −i/4 with unchanged length.",
+            "phases": [
+              {
+                "action": "Rotate to −i/4 with unchanged length.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "It turns clockwise ninety degrees. Other terms turn at different rates because their logarithms differ.",
+          "gap_after": "explanation",
+          "visual_intent": "Compare actual arrows."
+        }
+      ],
+      "required_on_screen_information": [
+        "n⁻ˢ=exp(−s ln n)=n⁻σexp(−it ln n). At t=0 all arrows point right; sum at σ=2 is Basel value."
+      ]
+    },
+    {
+      "scene_id": "s18",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p005",
+      "title": "From a complex sum to a map",
+      "legacy_paragraph_ids": [
+        "ch03_p018",
+        "ch03_p019",
+        "ch03_p020",
+        "ch03_p021",
+        "ch03_p022",
+        "ch03_p023"
+      ],
+      "groups": [
+        {
+          "text": "Add these arrows head to tail.",
+          "gap_after": "reveal",
+          "visual_intent": "Build a finite partial-sum path and compare independent ζ.",
+          "visual_hold": {
+            "reason": "Build a finite partial-sum path and compare independent ζ.",
+            "phases": [
+              {
+                "action": "Build a finite partial-sum path and compare independent ζ.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "A point in the input plane now maps to a point in the output plane. A zero maps to the origin. But the series and Euler product only work to the right of real part one, where zeta never vanishes. Riemann looked beyond.",
+          "gap_after": "concept",
+          "visual_intent": "Trace checked input/output path."
+        }
+      ],
+      "required_on_screen_information": [
+        "Finite N labeled; partial sum convergence only Re(s)>1. Euler product proves nonvanishing there; independently evaluated output."
+      ]
+    },
+    {
+      "scene_id": "s19",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p006",
+      "title": "Analytic continuation without cheating",
+      "legacy_paragraph_ids": [
+        "ch03_p024",
+        "ch03_p025",
+        "ch03_p026",
+        "ch03_p027",
+        "ch03_p028",
+        "ch03_p029"
+      ],
+      "groups": [
+        {
+          "text": "How can a function outlive its series? One plus z plus z squared and so on equals one over one minus z inside the unit disk. At z equals two, the fraction gives negative one.",
+          "gap_after": "question",
+          "visual_intent": "Compare rational value to growing partial sums.",
+          "visual_hold": {
+            "reason": "Compare rational value to growing partial sums.",
+            "phases": [
+              {
+                "action": "Compare rational value to growing partial sums.",
+                "seconds": 2
+              }
+            ]
+          }
+        },
+        {
+          "text": "The series diverges. We have extended the function, not summed a divergent series. The identity theorem makes such analytic continuation unique on a common connected domain.",
+          "gap_after": "explanation",
+          "visual_intent": "Keep expression and domain distinct."
+        }
+      ],
+      "required_on_screen_information": [
+        "|z|<1 equality; rational expression defined for z≠1; z=2 partial sums 1,3,7,15,…; identity theorem requires agreement on open set."
+      ]
+    },
+    {
+      "scene_id": "s20",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p007",
+      "title": "The alternating route beyond one",
+      "legacy_paragraph_ids": [
+        "ch03_p030",
+        "ch03_p031",
+        "ch03_p032",
+        "ch03_p033"
+      ],
+      "groups": [
+        {
+          "text": "Alternate the signs in zeta's original series. Pairing terms extends convergence to real part greater than zero. In their shared region this eta function equals zeta times one minus two to the power one minus s. Divide where that factor is nonzero. Further continuation reaches the whole complex plane except a simple pole at one, not a zero.",
+          "gap_after": "explanation",
+          "visual_intent": "Flip signs, show η identity and pole.",
+          "visual_hold": {
+            "reason": "Flip signs, show η identity and pole.",
+            "phases": [
+              {
+                "action": "Flip signs, show η identity and pole.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "η(s)=∑(−1)^{n−1}n⁻ˢ; Re(s)>0, identity initially Re(s)>1. Removable factor zeros are not new zeta poles; magnitude diverges near s=1."
+      ]
+    },
+    {
+      "scene_id": "s21",
+      "chapter_id": "ch03",
+      "segment_id": "ch03_p008",
+      "title": "A mirror that does not force alignment",
+      "legacy_paragraph_ids": [
+        "ch03_p034",
+        "ch03_p035",
+        "ch03_p036",
+        "ch03_p037",
+        "ch03_p038",
+        "ch03_p039"
+      ],
+      "groups": [
+        {
+          "text": "The functional equation links s and one minus s. The completed function xi satisfies xi of s equals xi of one minus s. With conjugation, zeros reflect across the real axis and the line one half.",
+          "gap_after": "reveal",
+          "visual_intent": "Reflect a hypothetical off-line quartet.",
+          "visual_hold": {
+            "reason": "Reflect a hypothetical off-line quartet.",
+            "phases": [
+              {
+                "action": "Reflect a hypothetical off-line quartet.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Symmetry alone does not force a point onto the mirror.",
+          "gap_after": "explanation",
+          "visual_intent": "Hold mirrored quartet."
+        }
+      ],
+      "required_on_screen_information": [
+        "Extra factors in functional equation; ξ(s)=ξ(1−s), conjugation symmetry; hypothetical quartet clearly distinct from real zeros."
+      ]
+    },
+    {
+      "scene_id": "s22",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p001",
+      "title": "What is a complex zero?",
+      "legacy_paragraph_ids": [
+        "ch04_p001",
+        "ch04_p002",
+        "ch04_p003",
+        "ch04_p004"
+      ],
+      "groups": [
+        {
+          "text": "A complex zero is an input where both output coordinates vanish. Zeta's trivial zeros, at negative even integers, follow from the functional equation. Its other zeros live elsewhere.",
+          "gap_after": "concept",
+          "visual_intent": "Morph real crossing into complex output origin."
+        }
+      ],
+      "required_on_screen_information": [
+        "Example f(x)=x−2; trivial zeros −2,−4,−6,−8,…; pole distinct."
+      ]
+    },
+    {
+      "scene_id": "s23",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p002",
+      "title": "The critical line",
+      "legacy_paragraph_ids": [
+        "ch04_p005",
+        "ch04_p006",
+        "ch04_p007",
+        "ch04_p008",
+        "ch04_p009",
+        "ch04_p010",
+        "ch04_p011",
+        "ch04_p012",
+        "ch04_p013"
+      ],
+      "groups": [
+        {
+          "text": "Every nontrivial zero lies strictly between real part zero and one. There are infinitely many. Look at the first three.",
+          "gap_after": "reveal",
+          "visual_intent": "Reveal actual first three ordinates.",
+          "visual_hold": {
+            "reason": "Reveal actual first three ordinates.",
+            "phases": [
+              {
+                "action": "Reveal actual first three ordinates.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Different heights, same real part: one half. The Riemann Hypothesis says every nontrivial zero lies on this critical line. A single exception, with reflected partners, would disprove it. Why should one half govern primes?",
+          "gap_after": "question",
+          "visual_intent": "Draw critical line and distinguish finite evidence."
+        }
+      ],
+      "required_on_screen_information": [
+        "ρ≈1/2+14.1347i, 1/2+21.0220i, 1/2+25.0109i; strict critical strip, universal quantifier."
+      ]
+    },
+    {
+      "scene_id": "s24",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p003",
+      "title": "The weighted prime-power staircase",
+      "legacy_paragraph_ids": [
+        "ch04_p014",
+        "ch04_p015",
+        "ch04_p016",
+        "ch04_p017",
+        "ch04_p018",
+        "ch04_p019",
+        "ch04_p020"
+      ],
+      "groups": [
+        {
+          "text": "Return to our staircase, but weight prime powers by the logarithm of their prime. Two, four and eight get equal jumps, log two. Six gets nothing because it has two different prime factors.",
+          "gap_after": "reveal",
+          "visual_intent": "Build weighted jumps and contrast six.",
+          "visual_hold": {
+            "reason": "Build weighted jumps and contrast six.",
+            "phases": [
+              {
+                "action": "Build weighted jumps and contrast six.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "These are von Mangoldt weights. Their cumulative sum is Chebyshev's psi function, whose large-scale trend is simply x. Why this strange weighting?",
+          "gap_after": "question",
+          "visual_intent": "Overlay y=x."
+        }
+      ],
+      "required_on_screen_information": [
+        "Λ(p^k)=ln p, otherwise 0; k≥1. 3,9→ln3; 5,25→ln5. ψ(x)=∑n≤xΛ(n)∼x by PNT. Distinguish units from π."
+      ]
+    },
+    {
+      "scene_id": "s25",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p004",
+      "title": "The logarithmic derivative",
+      "legacy_paragraph_ids": [
+        "ch04_p021",
+        "ch04_p022",
+        "ch04_p023",
+        "ch04_p024",
+        "ch04_p025",
+        "ch04_p026",
+        "ch04_p027"
+      ],
+      "groups": [
+        {
+          "text": "Differentiate the logarithm of Euler's product. Products become sums. With a minus sign, a prime's contribution is log p over p to s minus one. Expand geometrically.",
+          "gap_after": "reveal",
+          "visual_intent": "Transform product, differentiate, expand coefficient row.",
+          "visual_hold": {
+            "reason": "Transform product, differentiate, expand coefficient row.",
+            "phases": [
+              {
+                "action": "Transform product, differentiate, expand coefficient row.",
+                "seconds": 3.5
+              }
+            ]
+          }
+        },
+        {
+          "text": "The coefficients are exactly our prime-power weights. On the other side, negative zeta prime over zeta has singularities at its zeros. Arithmetic and zeros meet in one expression.",
+          "gap_after": "explanation",
+          "visual_intent": "Link weights and singularities."
+        }
+      ],
+      "required_on_screen_information": [
+        "−ζ′(s)/ζ(s)=∑p ln p/(p^s−1)=∑n Λ(n)n⁻ˢ, Re(s)>1. Log derivative ζ′/ζ; each p^k weighted ln p; local multiplicity shown."
+      ]
+    },
+    {
+      "scene_id": "s26",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p005",
+      "title": "The filter and moving contour",
+      "legacy_paragraph_ids": [
+        "ch04_p028",
+        "ch04_p029",
+        "ch04_p030"
+      ],
+      "groups": [
+        {
+          "text": "To turn that series into a cumulative count, imagine a filter that includes indices below x, excludes those above it, and gives half weight at equality. Complex integration implements the filter. Start to the right of one and move the contour left.",
+          "gap_after": "reveal",
+          "visual_intent": "Move finite contour and collect residue tokens.",
+          "visual_hold": {
+            "reason": "Move finite contour and collect residue tokens.",
+            "phases": [
+              {
+                "action": "Move finite contour and collect residue tokens.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "Each crossed singularity contributes a residue. The pole gives x, nontrivial zeros give corrections, and trivial zeros plus another residue give smaller terms. This is a proof sketch; the infinite limits require justification.",
+          "gap_after": "explanation",
+          "visual_intent": "Label residue families."
+        }
+      ],
+      "required_on_screen_information": [
+        "Perron integrand (−ζ′/ζ)x^s/s; c>1; x/n>1 passes, <1 excludes, =1 half. Orientation, finite contour, signs and limit caveat."
+      ]
+    },
+    {
+      "scene_id": "s27",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p006",
+      "title": "The explicit formula, term by term",
+      "legacy_paragraph_ids": [
+        "ch04_p031",
+        "ch04_p032",
+        "ch04_p033",
+        "ch04_p034"
+      ],
+      "groups": [
+        {
+          "text": "Here is the explicit formula. Begin with x. Subtract the zero contributions, x to rho divided by rho. Include the two smaller corrections.",
+          "gap_after": "reveal",
+          "visual_intent": "Build equation term by term and connect colors.",
+          "visual_hold": {
+            "reason": "Build equation term by term and connect colors.",
+            "phases": [
+              {
+                "action": "Build equation term by term and connect colors.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "Sum symmetrically in zero height, counting multiplicity. At each jump the exact result is the midpoint. The locations of the zeros encode the weighted staircase.",
+          "gap_after": "explanation",
+          "visual_intent": "Show midpoint on independent staircase.",
+          "visual_hold": {
+            "reason": "Show midpoint on independent staircase.",
+            "phases": [
+              {
+                "action": "Show midpoint on independent staircase.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Full readable formula ψ₀(x)=x−lim[T→∞]∑_{|Imρ|≤T}x^ρ/ρ−ln(2π)−½ln(1−x⁻²), x>1; heights avoid ordinates. Each term color-coded; neither correction omitted."
+      ]
+    },
+    {
+      "scene_id": "s28",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p007",
+      "title": "A zero becomes a wave",
+      "legacy_paragraph_ids": [
+        "ch04_p035",
+        "ch04_p036",
+        "ch04_p037",
+        "ch04_p038",
+        "ch04_p039",
+        "ch04_p040",
+        "ch04_p041"
+      ],
+      "groups": [
+        {
+          "text": "Write rho as beta plus i gamma. The power x to rho separates into x to beta and a rotating exponential. Combine conjugate zeros.",
+          "gap_after": "reveal",
+          "visual_intent": "Cancel imaginary components geometrically.",
+          "visual_hold": {
+            "reason": "Cancel imaginary components geometrically.",
+            "phases": [
+              {
+                "action": "Cancel imaginary components geometrically.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Their imaginary parts cancel. Gamma controls frequency in log x; beta controls growth. Like sound built from component frequencies, these waves add, although their amplitudes vary and their sum requires a precise limit.",
+          "gap_after": "explanation",
+          "visual_intent": "Show separate computed waves."
+        }
+      ],
+      "required_on_screen_information": [
+        "x^ρ=x^βe^{iγln x}; correction −2 Re(x^ρ/ρ)=−2x^β/|ρ| cos(γln x−argρ); envelope 2x^β/|ρ|. First three actual wave curves; log-coordinate label."
+      ]
+    },
+    {
+      "scene_id": "s29",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p008",
+      "title": "'The mathematical climax: reconstructing primes'",
+      "legacy_paragraph_ids": [
+        "ch04_p042",
+        "ch04_p043",
+        "ch04_p044",
+        "ch04_p045"
+      ],
+      "groups": [
+        {
+          "text": "Now the experiment. Here is the staircase calculated directly from prime powers. Here is the leading trend with both small corrections. Add one conjugate pair.",
+          "gap_after": "reveal",
+          "visual_intent": "Add first computed pair and compare.",
+          "visual_hold": {
+            "reason": "Add first computed pair and compare.",
+            "phases": [
+              {
+                "action": "Add first computed pair and compare.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Five pairs.",
+          "gap_after": "reveal",
+          "visual_intent": "Add pairs 2–5 and let details emerge.",
+          "visual_hold": {
+            "reason": "Add pairs 2–5 and let details emerge.",
+            "phases": [
+              {
+                "action": "Add pairs 2–5 and let details emerge.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Twenty.",
+          "gap_after": "reveal",
+          "visual_intent": "Add pairs to twenty, magnify a jump and compare plateau and overshoot.",
+          "visual_hold": {
+            "reason": "Add pairs to twenty, magnify a jump and compare plateau and overshoot.",
+            "phases": [
+              {
+                "action": "Add pairs to twenty, magnify a jump and compare plateau and overshoot.",
+                "seconds": 10
+              }
+            ]
+          }
+        },
+        {
+          "text": "More zeros reveal finer structure, with possible overshoot and no guaranteed pointwise improvement. These are independent descriptions; in the symmetric infinite limit, with the midpoint convention, they agree exactly.",
+          "gap_after": "explanation",
+          "visual_intent": "Show fifty pairs and label finite approximation.",
+          "visual_hold": {
+            "reason": "Show fifty pairs and label finite approximation.",
+            "phases": [
+              {
+                "action": "Show fifty pairs and label finite approximation.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Same x=2…60 axes; exact ψ/ψ₀ independently computed; baseline x−ln(2π)−½ln(1−x⁻²); N=1,5,20,50 pairs. No finite exact claim."
+      ]
+    },
+    {
+      "scene_id": "s30",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p009",
+      "title": "Why the real part controls growth",
+      "legacy_paragraph_ids": [
+        "ch04_p046",
+        "ch04_p047",
+        "ch04_p048",
+        "ch04_p049",
+        "ch04_p050"
+      ],
+      "groups": [
+        {
+          "text": "Now one half matters. A fixed critical-line pair grows with square root x. Imagine a hypothetical zero at real part point eight. Its growth factor is x to point eight.",
+          "gap_after": "reveal",
+          "visual_intent": "Compare common-scale growth and sweep to one million.",
+          "visual_hold": {
+            "reason": "Compare common-scale growth and sweep to one million.",
+            "phases": [
+              {
+                "action": "Compare common-scale growth and sweep to one million.",
+                "seconds": 4
+              }
+            ]
+          }
+        },
+        {
+          "text": "At a million, a thousand versus about sixty-three thousand. Controlling the entire zero sum is subtler. But RH is equivalent to the prime-count error being big O of square root x times log x: an upper growth bound, not an exact error.",
+          "gap_after": "explanation",
+          "visual_intent": "Link comparison to qualified theorem."
+        }
+      ],
+      "required_on_screen_information": [
+        "x^0.5=1000, x^0.8≈63095.7 at 10⁶ before coefficients; hypothetical off-line β=.8 not observed. |π(x)−li(x)|≤C√x ln x for sufficiently large x iff RH."
+      ]
+    },
+    {
+      "scene_id": "s31",
+      "chapter_id": "ch04",
+      "segment_id": "ch04_p010",
+      "title": "A numerical bound and the complete bridge",
+      "legacy_paragraph_ids": [
+        "ch04_p051",
+        "ch04_p052",
+        "ch04_p053",
+        "ch04_p054",
+        "ch04_p055"
+      ],
+      "groups": [
+        {
+          "text": "At a million the exact count is 78,498; the conventional logarithmic integral is about 78,628. The discrepancy is about 130. Schoenfeld's RH-dependent bound is about 550. One example proves nothing universal; the remarkable part is the guarantee at every sufficiently large x.",
+          "gap_after": "explanation",
+          "visual_intent": "Show exact values and common-scale bound.",
+          "visual_hold": {
+            "reason": "Show exact values and common-scale bound.",
+            "phases": [
+              {
+                "action": "Show exact values and common-scale bound.",
+                "seconds": 2
+              }
+            ]
+          }
+        },
+        {
+          "text": "The weighted staircase likewise has error big O of square root x times log squared x. The geometry of zeros controls arithmetic fluctuations.",
+          "gap_after": "explanation",
+          "visual_intent": "Recap bridge."
+        }
+      ],
+      "required_on_screen_information": [
+        "Exact li(10⁶)≈78627.549159; |error|≈129.549159; bound √x ln x/(8π)≈549.701699 for x≥2657 under RH. Distinguish li from Li₂ by li(2). ψ(x)−x=O(√x ln²x)."
+      ]
+    },
+    {
+      "scene_id": "s32",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p001",
+      "title": "From 1859 to partial progress",
+      "legacy_paragraph_ids": [
+        "ch05_p001",
+        "ch05_p002",
+        "ch05_p003",
+        "ch05_p004",
+        "ch05_p005"
+      ],
+      "groups": [
+        {
+          "text": "For generations this universal statement resisted proof. The 1896 prime number theorem ruled out zeros at real part one. Hilbert listed RH in his eighth problem in 1900. Hardy proved infinitely many zeros lie on the critical line in 1914; Selberg proved a positive proportion, and Conrey reached forty percent in 1989.",
+          "gap_after": "ordinary",
+          "visual_intent": "Advance compact source-linked timeline."
+        }
+      ],
+      "required_on_screen_information": [
+        "1859 paper; Riemann died 1866; 1896 independent PNT proofs; Hardy infinite ≠ all; Selberg positive proportion; Conrey at least 40%."
+      ]
+    },
+    {
+      "scene_id": "s33",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p002",
+      "title": "Evidence is not universal proof",
+      "legacy_paragraph_ids": [
+        "ch05_p006",
+        "ch05_p007",
+        "ch05_p008",
+        "ch05_p009",
+        "ch05_p010",
+        "ch05_p011"
+      ],
+      "groups": [
+        {
+          "text": "Platt and Trudgian rigorously verified RH through imaginary height three trillion, published in 2021. That's a height, not a count: roughly ten trillion zeros. Yet infinitely many lie beyond. Even a proportion tending to one could hide sparse exceptions.",
+          "gap_after": "reveal",
+          "visual_intent": "Extend finite region then show hypothetical sparse exceptions.",
+          "visual_hold": {
+            "reason": "Extend finite region then show hypothetical sparse exceptions.",
+            "phases": [
+              {
+                "action": "Extend finite region then show hypothetical sparse exceptions.",
+                "seconds": 3
+              }
+            ]
+          }
+        },
+        {
+          "text": "Evidence is not universal proof.",
+          "gap_after": "explanation",
+          "visual_intent": "Hold finite-versus-universal comparison."
+        }
+      ],
+      "required_on_screen_information": [
+        "Rigorous numerical coverage and rounding control; hypothetical exceptions separately labeled. No invented measured zeros above verified region."
+      ]
+    },
+    {
+      "scene_id": "s34",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p003",
+      "title": "A million dollars and the 2026 buildup",
+      "legacy_paragraph_ids": [
+        "ch05_p012",
+        "ch05_p013",
+        "ch05_p014",
+        "ch05_p015"
+      ],
+      "groups": [
+        {
+          "text": "In 2000, Clay announced seven million-dollar problems. An award requires a qualifying publication, at least two years, and broad mathematical acceptance. In 2026, August and September preprints reported more than two thirds of zeros simple and on the line. Still not every zero.",
+          "gap_after": "ordinary",
+          "visual_intent": "Show prize rules and dated progress cards."
+        }
+      ],
+      "required_on_screen_information": [
+        "Complete resolution required; $1M per problem; August Alpöge and Furman, AI assistance; September Lamzouri alternative proof; simple means multiplicity one. Preprints, no prize payout."
+      ]
+    },
+    {
+      "scene_id": "s35",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p004",
+      "title": "The formal proof announcement",
+      "legacy_paragraph_ids": [
+        "ch05_p016",
+        "ch05_p017",
+        "ch05_p018",
+        "ch05_p019",
+        "ch05_p020"
+      ],
+      "groups": [
+        {
+          "text": "On November twentieth, 2026, Levent Alpöge announced a proof with Anthropic's Claude, expressed in Lean. MIT's Andrew Sutherland recorded over 175,000 files and roughly 17 million lines. A formal proof checks deductions from precise definitions and accepted assumptions, not a list of computed zeros.",
+          "gap_after": "concept",
+          "visual_intent": "Show attributed announcement and generic proof-checking diagram."
+        }
+      ],
+      "required_on_screen_information": [
+        "Dated counts from independent records; formal proof verifies universal statement; generic graph is not actual dependency graph."
+      ]
+    },
+    {
+      "scene_id": "s36",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p005",
+      "title": "What independent checking means",
+      "legacy_paragraph_ids": [
+        "ch05_p021",
+        "ch05_p022",
+        "ch05_p023",
+        "ch05_p024"
+      ],
+      "groups": [
+        {
+          "text": "Was the statement correct, and were the assumptions and deductions independently checked? On November twenty-first, the Lean FRO and Mathlib Initiative certified the formal statement and proof. MIT recorded builds and independent kernel checks. A shorter version followed on November twenty-fifth, also checked.",
+          "gap_after": "ordinary",
+          "visual_intent": "Show dated certification and verification cards."
+        },
+        {
+          "text": "But proving something and understanding why are different achievements. Researchers are working to explain the ideas.",
+          "gap_after": "question",
+          "visual_intent": "Distinguish verification and conceptual understanding."
+        }
+      ],
+      "required_on_screen_information": [
+        "Correct statement, proof build, assumptions, independent implementations; Dirichlet GRH also established in recorded proof; human-readable exposition incomplete. No invented proof explanation."
+      ]
+    },
+    {
+      "scene_id": "s37",
+      "chapter_id": "ch05",
+      "segment_id": "ch05_p006",
+      "title": "Clay's status and the road ahead",
+      "legacy_paragraph_ids": [
+        "ch05_p025",
+        "ch05_p026",
+        "ch05_p027",
+        "ch05_p028"
+      ],
+      "groups": [
+        {
+          "text": "The December fourth Clay update acknowledged the development and emphasised understanding and evaluation. As of December seventh, 2026, its page still listed RH as active and no award had been verified. Formal certification and prize adjudication are different. The mathematics matters far beyond a prize.",
+          "gap_after": "ordinary",
+          "visual_intent": "Show dated institutional status, without payout imagery."
+        }
+      ],
+      "required_on_screen_information": [
+        "A4 direct access unresolved in existing recording review; reverify before recording/release; A2 active as of cutoff; do not infer award date or recipient."
+      ]
+    },
+    {
+      "scene_id": "s38",
+      "chapter_id": "ch06",
+      "segment_id": "ch06_p001",
+      "title": "What RH does and does not give us",
+      "legacy_paragraph_ids": [
+        "ch06_p001",
+        "ch06_p002",
+        "ch06_p003",
+        "ch06_p004"
+      ],
+      "groups": [
+        {
+          "text": "RH controls fluctuations, not the next prime. It does not settle twin primes or Goldbach, nor break RSA by itself. Odd primes have remainder one or three modulo four; Dirichlet L-functions encode such arithmetic distinctions. Their critical-line hypothesis is included in the recorded formal verification, not every broader L-function family.",
+          "gap_after": "explanation",
+          "visual_intent": "Compare limits and mod-four rows."
+        }
+      ],
+      "required_on_screen_information": [
+        "RH alone gives no efficient general factorisation algorithm; mod-4 character weights; Dirichlet scope explicit."
+      ]
+    },
+    {
+      "scene_id": "s39",
+      "chapter_id": "ch06",
+      "segment_id": "ch06_p002",
+      "title": "An elementary inequality equivalent to RH",
+      "legacy_paragraph_ids": [
+        "ch06_p005"
+      ],
+      "groups": [
+        {
+          "text": "One last surprise. Add the positive divisors of twelve.",
+          "gap_after": "question",
+          "visual_intent": "Reveal divisor pairs and sum.",
+          "visual_hold": {
+            "reason": "Reveal divisor pairs and sum.",
+            "phases": [
+              {
+                "action": "Reveal divisor pairs and sum.",
+                "seconds": 2
+              }
+            ]
+          }
+        },
+        {
+          "text": "Twenty-eight. Now sum the reciprocals from one to twelve, giving the harmonic number. Lagarias compares the divisor sum with H plus e to H times log H. Here, twenty-eight is below 28.32. If this inequality holds for every positive integer, it is equivalent to RH.",
+          "gap_after": "explanation",
+          "visual_intent": "Build harmonic value and show readable universal inequality.",
+          "visual_hold": {
+            "reason": "Build harmonic value and show readable universal inequality.",
+            "phases": [
+              {
+                "action": "Build harmonic value and show readable universal inequality.",
+                "seconds": 3
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Divisors 1,2,3,4,6,12; σ(12)=28; H₁₂≈3.103211; RHS≈28.321837; σ(n)≤H_n+e^{H_n}ln H_n ∀n≥1; n=1 equality; one example not proof."
+      ]
+    },
+    {
+      "scene_id": "s40",
+      "chapter_id": "ch06",
+      "segment_id": "ch06_p003",
+      "title": "Beyond the critical line",
+      "legacy_paragraph_ids": [
+        "ch06_p006",
+        "ch06_p007",
+        "ch06_p008"
+      ],
+      "groups": [
+        {
+          "text": "Zero spacings resemble eigenvalue spacings of certain random matrices in mathematical physics. Finite-field analogues were proved using algebraic geometry. RH does not specify the zeros' heights or multiplicities. Are all simple? What are their exact spacing laws and deeper spectral structures? Proof opens new questions.",
+          "gap_after": "question",
+          "visual_intent": "Show labeled illustrative spacing comparison."
+        }
+      ],
+      "required_on_screen_information": [
+        "Twentieth-century connections; normalized gaps vs seeded random-matrix sample, analogy not exact law or proof; finite-field results distinct."
+      ]
+    },
+    {
+      "scene_id": "s41",
+      "chapter_id": "ch06",
+      "segment_id": "ch06_p004",
+      "title": "Full-circle finale",
+      "legacy_paragraph_ids": [
+        "ch06_p009",
+        "ch06_p010",
+        "ch06_p011",
+        "ch06_p012",
+        "ch06_p013",
+        "ch06_p014",
+        "ch06_p015",
+        "ch06_p016"
+      ],
+      "groups": [
+        {
+          "text": "Return to our integers. Primes become factors in Euler's product. The function enters the complex plane, and its zeros become waves. Combine them.",
+          "gap_after": "reveal",
+          "visual_intent": "Recall identical numerical reconstruction, then settle finale.",
+          "visual_hold": {
+            "reason": "Recall identical numerical reconstruction, then settle finale.",
+            "phases": [
+              {
+                "action": "Recall identical numerical reconstruction, then settle finale.",
+                "seconds": 5
+              }
+            ]
+          }
+        },
+        {
+          "text": "The staircase returns. From integers to waves, from arithmetic to complex geometry, the primes never changed. What changed was how we saw them.",
+          "gap_after": "reveal",
+          "visual_intent": "Hold conclusion before topic-specific bridge to shared outro.",
+          "visual_hold": {
+            "reason": "Hold conclusion before topic-specific bridge to shared outro.",
+            "phases": [
+              {
+                "action": "Hold conclusion before topic-specific bridge to shared outro.",
+                "seconds": 2
+              }
+            ]
+          }
+        }
+      ],
+      "required_on_screen_information": [
+        "Opening motifs recur with same math and conventions. Finite reconstruction label; topic-specific transition to separate fixed outro, estimated 18s inclusive of end-screen layout review."
+      ]
+    }
+  ],
+  "summary": {
+    "words": 2099,
+    "groups": 76,
+    "scenes": 41,
+    "legacy_paragraphs": 206,
+    "visual_holds": 43,
+    "minimum_gap_seconds": 173.4,
+    "legacy_transition_seconds": 130.326,
+    "estimated_speech_seconds": 816.54,
+    "conservative_runtime_estimate_seconds": 1145.813,
+    "chapter_summary": [
+      {
+        "id": "ch01",
+        "scenes": 8,
+        "words": 406,
+        "gap_seconds": 38.8
+      },
+      {
+        "id": "ch02",
+        "scenes": 5,
+        "words": 257,
+        "gap_seconds": 24.1
+      },
+      {
+        "id": "ch03",
+        "scenes": 8,
+        "words": 388,
+        "gap_seconds": 31.6
+      },
+      {
+        "id": "ch04",
+        "scenes": 10,
+        "words": 566,
+        "gap_seconds": 55.5
+      },
+      {
+        "id": "ch05",
+        "scenes": 6,
+        "words": 287,
+        "gap_seconds": 9
+      },
+      {
+        "id": "ch06",
+        "scenes": 4,
+        "words": 195,
+        "gap_seconds": 14.4
+      }
+    ]
+  }
+}

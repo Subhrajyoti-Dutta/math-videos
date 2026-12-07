@@ -2,6 +2,10 @@
 
 Updated: 2026-12-07. Read PROJECT_PREFERENCES.md and AGENTS.md first. Repository: Subhrajyoti-Dutta/math-videos, main. Local workspace: ~/Code/math-videos, Fedora, Python 3.14 .venv.
 
+## Current priority: compact first video
+
+The owner has requested a 20–25 minute cut without loss of substantive information. Use videos/001_riemann_hypothesis/editions/compact/ as the preferred next production candidate. Its script and separate pacing plan retain six chapters and 41 semantic scene IDs with all 206 legacy paragraphs mapped; required information ledger must be implemented visibly and legibly. The validated full Andrew bundle (review-92yz8dtd on the owner's machine) is 2604.127s audio with 326.839s inserted silence and 2742s final timeline excluding outro, 70 holds with no reported shortfalls; keep it intact. The compact edition is a separate editorial draft, not measured narration. Run python -m pipeline.validate_compact_edition 001. Next implement separate compact narration and measured retiming; do not activate the full edition. All earlier status and commands below refer to legacy full edition unless explicitly noted.
+
 ## State
 
 - Video 001 (Riemann Hypothesis) has research, sources, a six-chapter script, 41 planned production scenes, 206 narration beats, 87 word cues and 40 planned transitions. The tracked storyboard targets 2640s, from measured Ava narration 2310.064s plus visual holds 329.936s. Narration and timestamp files are local/ignored. Do not overwrite or pretend that these timestamps are Andrew's.

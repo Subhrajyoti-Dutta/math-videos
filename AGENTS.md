@@ -7,7 +7,7 @@ Create clear, intuitive, original mathematics videos efficiently. Use Manim Comm
 - Read PROJECT_PREFERENCES.md and docs/PROJECT_HANDOFF.md at the start of a new session. Keep the owner's approved preferences current in version control; distinguish confirmed choices from proposals. CLAUDE.md uses the same brief. Do not begin timed production scenes using the old Ava alignment while the Andrew pacing review is pending.
 
 ## Mandatory rules
-- Read the project's video.yaml, research, sources, script and storyboard before editing.
+- Read the project's video.yaml, research, sources, script and storyboard before editing. If preferred_next_edition is set, also read that edition's script, pacing plan and information ledger. Keep legacy and candidate audio/timing identities separate. For compact edits, preserve substantive information and visible reading time; do not treat paragraph coverage as proof of information equivalence.
 - Verify every mathematical assertion and numerical visualization against reliable sources or reproducible calculations. Record claim-level source references. Distinguish theorem, conjecture, numerical evidence and illustration.
 - Keep mathematical calculations independent of animation code. Use shared components and central theme; generalize only proven reusable patterns.
 - Each scene has a stable ID, one independently renderable scene class and a corresponding storyboard entry. Keep narration, visual beats and timing explicit.
