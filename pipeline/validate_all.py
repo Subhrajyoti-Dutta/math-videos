@@ -12,7 +12,7 @@ from shared.narration.cache import write_json
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration", "storyboard", "math"), default="all")
+    parser.add_argument("--stage", choices=("all", "environment", "project", "content", "tests", "render", "narration", "storyboard", "math", "timing"), default="all")
     parser.add_argument("--scene", default="s00")
     parser.add_argument("--render", action="store_true", help="Render selected scene before checking")
     parser.add_argument("--frames", action="store_true", help="Extract preview frames for manual QA")
@@ -40,6 +40,15 @@ def main():
         commands["storyboard"] = ["-m", "pipeline.validate_storyboard", args.video_id]
     if args.stage == "math" or (root / "data/computation.yaml").is_file():
         commands["math"] = ["-m", "pipeline.math_data", args.video_id, "--validate"]
+    if args.stage == "timing" or read_yaml(root / "storyboard.yaml").get("timing_status") == "narration_aligned":
+        cmd = ["-m", "pipeline.timing_plan", args.video_id]
+        if args.final:
+            cmd.append("--final")
+        if args.resolution is not None:
+            cmd += ["--resolution", str(args.resolution)]
+        if args.fps is not None:
+            cmd += ["--fps", str(args.fps)]
+        commands["timing"] = cmd
     results = []
     for stage, cmd in commands.items():
         if args.stage not in ("all", stage):

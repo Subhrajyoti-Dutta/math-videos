@@ -50,6 +50,8 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
     theme_path = project_theme_path(root, manifest)
     env.pop("MATH_VIDEO_THEME", None)
     env["MATH_VIDEO_RENDER_DIR"] = str(out)
+    env["MATH_VIDEO_PROJECT_DIR"] = str(root)
+    env["MATH_VIDEO_SCENE_ID"] = scene_id
     env["PYTHONPATH"] = str(source.parent) + os.pathsep + env["PYTHONPATH"]
     if theme_path is not None:
         load_theme(theme_path)
@@ -60,8 +62,11 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
             env[name] = str(threads)
     cmd = [sys.executable, "-m", "manim", "--config_file", str(ROOT / "manim.cfg"),
            *profile.manim_args(), "--media_dir", str(out), str(source), scene["class"]]
+    if scene.get("timed"):
+        cmd.insert(cmd.index("--media_dir"), "--disable_caching")
     print(f"Render profile: {profile.tag}", flush=True)
     with output_lock(out):
+        (out / 'timing_report.json').unlink(missing_ok=True)
         for edge in ('entry', 'exit'):
             (out / (edge + '_anchor.json')).unlink(missing_ok=True)
         if log_path is None:
@@ -71,6 +76,9 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
                 subprocess.run(cmd, cwd=ROOT, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
         video = locate_video(out, scene["class"])
         normalize_video(video, profile)
+        if scene.get('timed'):
+            from pipeline.timing_plan import verify_rendered
+            verify_rendered(root, scene_id, profile, preview)
     print(f"Rendered: {video}")
     return video
 

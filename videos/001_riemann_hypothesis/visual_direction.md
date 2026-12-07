@@ -39,3 +39,7 @@ The project's `theme.yaml` is the renderer's explicit palette override. `qa01` a
 ## Implemented transition foundation
 
 QA03→QA04 is a short independent diagnostic using the same prime-cursor anchor factory. It exercises semantic object transforms and settled-boundary pixel QA. The 40 production handoffs still require individual anchor factories and visual approval; no production scene timing is modified. See docs/workflow.md for commands.
+
+## Implemented timing foundation
+
+Use the tracked frame schedules and ScheduledMathScene for narration-aligned production scenes. QA05 tests actual Euler-product word cues at preview and 60fps, with optional local narrated playback. Keep every transition within the existing pause. No storyboard or narration changes.

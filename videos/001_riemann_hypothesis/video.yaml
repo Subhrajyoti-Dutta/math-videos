@@ -31,3 +31,13 @@ scenes:
     class: PrimeTransitionIn
     kind: diagnostic
     purpose: incoming transition calibration, not production
+  - id: qa05
+    file: scenes/qa05_timed_euler.py
+    class: TimedEulerDiagnostic
+    kind: diagnostic
+    purpose: narration-cue timing calibration, not production
+    timed: true
+    timing_excerpt:
+      scene: s12
+      start: 675.9
+      end: 689.0
