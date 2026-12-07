@@ -1,27 +1,12 @@
 """Keep the integer tiles and physically rearrange them into the Ulam spiral."""
 import numpy as np
-from manim import VGroup,ImageMobject,FadeIn,FadeOut,Transform,ReplacementTransform,LaggedStart
+from manim import VGroup,FadeIn,FadeOut,Transform,ReplacementTransform,LaggedStart
 from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import place_in_box
 from shared.components.visuals import label
+from shared.components.prime_field import prime_field
 from anchors import prime_row,factor_seed,integer_tile,SPIRAL_CENTER
-
-
-def spiral_pixels(xy,prime,side,background,gold,muted,cell=7):
-    """Deterministic raster of real integer coordinates; square-cell mask."""
-    def rgb(h):
-        return tuple(int(h[i:i+2],16) for i in (1,3,5))
-    pixels=np.empty((side*cell,side*cell,3),dtype=np.uint8)
-    pixels[:]=rgb(background)
-    half=side//2
-    for (x,y),p in zip(xy,prime):
-        u=(int(x)+half)*cell
-        v=(half-int(y))*cell
-        if not (0<=u<side*cell and 0<=v<side*cell):
-            raise ValueError("Spiral point outside raster")
-        pixels[v+1:v+cell-1,u+1:u+cell-1]=rgb(gold if p else muted)
-    return pixels
 
 
 class PrimeSpiral(CompactPrototype):
@@ -54,17 +39,26 @@ class PrimeSpiral(CompactPrototype):
         c.play_until(middle,LaggedStart(*[FadeIn(t) for t in extra],lag_ratio=.025))
         tiles.extend(extra)
         side=int(round(len(xy)**.5))
-        image=ImageMobject(spiral_pixels(xy,mask,side,th["background"],th["prime_arithmetic"],th["panel"]))
         spacing=5.8/side
-        image.set_width(5.8).move_to(SPIRAL_CENTER)
-        c.play_until(self.phase(1,1,"end"),FadeIn(image),
-            *[t.animate.scale_to_fit_width(spacing*.86).move_to(pos(n,spacing)) for n,t in enumerate(tiles,1)])
+        # The previous combined raster FadeIn + 81 independent tiny-text
+        # transforms stalled at this exact phase locally. Preserve the true
+        # positions with one group zoom, then reveal a merged vector field.
+        # No ImageMobject resampling or per-tile target construction.
+        group=VGroup(*tiles)
         self.remove(*tiles)
+        self.add(group)
+        finish=c.schedule.event(self.phase(1,1,"end")).frame
+        zoom_end=c.cursor+max(1,(finish-c.cursor)*2//3)
+        if zoom_end>=finish:
+            raise ValueError("Insufficient spiral zoom budget")
+        c.play_until(zoom_end,group.animate.scale(spacing/.59,about_point=SPIRAL_CENTER))
+        field=prime_field(xy,mask,SPIRAL_CENTER,spacing,th["prime_arithmetic"])
+        c.play_until(self.phase(1,1,"end"),FadeOut(group),FadeIn(field))
         c.wait_until(self.phase(1,2,"start"))
         c.wait_until(self.phase(1,2,"end"))
         c.wait_until(self.cue(3))
         c.wait_until(self.cue(4))
-        heading=place_in_box(label("The Ulam spiral",size="title"),(.5,.09),(.70,.10))
+        heading=place_in_box(label("The Ulam spiral",size="title"),(.5,.105),(.70,.10))
         desc=place_in_box(label("Gold = prime   •   1 to 10,201",role="muted",size="caption"),(.5,.91),(.66,.06))
         self.brief_play(c,.8,FadeIn(heading),FadeIn(desc),until="transition_start")
         # Highlight a real diagonal in the field, not a purported prime-only ray.
@@ -77,7 +71,7 @@ class PrimeSpiral(CompactPrototype):
         target=factor_seed()
         extracted={n:integer_tile(n,max(.045,spacing*.86)).move_to(pos(n,spacing)) for n in (60,2,3,5)}
         self.add(*extracted.values())
-        c.play_until("transition_motion_end",FadeOut(image),FadeOut(heading),FadeOut(desc),
+        c.play_until("transition_motion_end",FadeOut(field),FadeOut(heading),FadeOut(desc),
             *[ReplacementTransform(extracted[n],target.objects[f"integer_{n}"]) for n in (60,2,3,5)])
         settled=install_anchor(self,target)
         record_anchor(self,settled,"exit")

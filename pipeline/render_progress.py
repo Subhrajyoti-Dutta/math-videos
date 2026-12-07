@@ -204,8 +204,9 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
     tail=deque(maxlen=32)
     decoder=codecs.getincrementaldecoder("utf-8")(errors="replace")
     buffer=""
+    trace_notice=False
     def consume(chunk,final=False):
-        nonlocal buffer
+        nonlocal buffer,trace_notice
         buffer+=decoder.decode(chunk,final=final)
         lines=re.split(r"[\r\n]+",buffer)
         buffer=lines.pop()
@@ -215,6 +216,9 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
         for line in lines:
             if line.strip():
                 progress.feed(line)
+                if line.startswith("Timeout (") and not trace_notice:
+                    trace_notice=True
+                    say(f"{label}: stall stack snapshot captured in {log_path} (diagnostic, not a confirmed deadlock)")
                 if not TQDM.search(line):
                     tail.append(ANSI.sub("",line))
     with log_path.open("wb") as log,worker_bar(label,total_frames) as bar:

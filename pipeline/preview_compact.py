@@ -44,7 +44,8 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
     env.update(PYTHONPATH=str(file.parent)+os.pathsep+str(ROOT)+os.pathsep+env.get("PYTHONPATH",""),
                MATH_VIDEO_THEME=str(root/read_yaml(root/"video.yaml")["theme_file"]),
                MATH_VIDEO_RENDER_DIR=str(folder),MATH_VIDEO_PROJECT_DIR=str(root),
-               MATH_VIDEO_SCENE_ID=scene_id,MATH_VIDEO_COMPACT_PLAN=str(plan_path))
+               MATH_VIDEO_SCENE_ID=scene_id,MATH_VIDEO_COMPACT_PLAN=str(plan_path),
+               MATH_VIDEO_STALL_TRACE_SECONDS="45")
     for name in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS","BLIS_NUM_THREADS"):
         env[name]=str(threads)
     log=folder/"render.log"

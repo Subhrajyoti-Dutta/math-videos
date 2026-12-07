@@ -4,6 +4,7 @@ Timed scenes render without partial-movie caching, so renderer.time is an
 actual frame clock. The output packet count is checked independently.
 """
 import json
+import faulthandler
 import os
 from pathlib import Path
 
@@ -52,7 +53,16 @@ class SceneClock:
         # Choose a duration strictly inside the interval yielding n frames.
         seconds=(n+.125 if static else max(1,n-.125))/self.schedule.fps
         self._progress(end,kind)
-        action(seconds)
+        # A stall inside Cairo/Manim can leave the process alive without any
+        # tqdm updates. Capture the actual Python call stack in the worker log.
+        trace_after=float(os.environ.get("MATH_VIDEO_STALL_TRACE_SECONDS","0"))
+        if trace_after>0:
+            faulthandler.dump_traceback_later(trace_after,repeat=True)
+        try:
+            action(seconds)
+        finally:
+            if trace_after>0:
+                faulthandler.cancel_dump_traceback_later()
         self.cursor=end
         self._assert_actual()
         self.actions.append({"kind":kind,"start":start,"end":end})
