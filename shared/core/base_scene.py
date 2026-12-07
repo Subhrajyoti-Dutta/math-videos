@@ -1,15 +1,25 @@
-from manim import Scene, Text, UP
+from manim import Scene, MovingCameraScene
 from shared.core.theme import load_theme
+from shared.components.visuals import label, panel
 
-class MathScene(Scene):
-    """Common styling for independently rendered scenes."""
+
+class ThemeSceneMixin:
+    """Shared semantic styles for both fixed and moving cameras."""
     def setup(self):
         super().setup()
         self.theme = load_theme()
         self.camera.background_color = self.theme["background"]
 
     def heading(self, text):
-        return Text(text, font=self.theme["font"],
-                    color=self.theme["text"],
-                    font_size=self.theme["title_font_size"]).to_edge(
-                        UP, buff=self.theme["safe_margin"])
+        return panel(label(text, size="title"), (.5, .12), (.88, .14))
+
+    def subtitle(self, text):
+        return panel(label(text, role="muted", size="caption"), (.5, .89), (.88, .08))
+
+
+class MathScene(ThemeSceneMixin, Scene):
+    """Theme-aware independently renderable scene."""
+
+
+class MovingMathScene(ThemeSceneMixin, MovingCameraScene):
+    """Same theme with a movable camera for mathematical tracking and zooms."""

@@ -1,14 +1,39 @@
 import argparse
+import fcntl
+from contextlib import contextmanager
 import os
 import subprocess
 import sys
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
+from shared.core.theme import project_theme_path, load_theme
 
 
-def render(video_id, scene_id, preview=False, resolution=None, fps=None):
+@contextmanager
+def output_lock(folder):
+    # Fedora/Linux: release automatically if process exits; lock inode stays local.
+    with (folder / '.render.lock').open('a') as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as exc:
+            raise RuntimeError(f'Render already active for {folder}') from exc
+        try:
+            yield
+        finally:
+            fcntl.flock(lock, fcntl.LOCK_UN)
+
+
+def positive_int(value, name):
+    if type(value) is not int or value < 1:
+        raise ValueError(f'{name} must be a positive integer')
+    return value
+
+
+def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
+           profile=None, threads=None, log_path=None):
     root = project_dir(video_id)
-    scenes = read_yaml(root / "video.yaml")["scenes"]
+    manifest = read_yaml(root / "video.yaml")
+    scenes = manifest["scenes"]
     matches = [s for s in scenes if s["id"] == scene_id]
     if len(matches) != 1:
         raise ValueError(f"Scene {scene_id} is not registered as renderable")
@@ -16,16 +41,30 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None):
     source = (root / scene["file"]).resolve()
     if not source.is_relative_to(root.resolve()) or not source.is_file():
         raise ValueError("Invalid scene source")
-    profile = load_profile(preview, resolution, fps)
+    profile = profile or load_profile(preview, resolution, fps)
     out = profile.media_dir(root, scene_id, preview)
     out.mkdir(parents=True, exist_ok=True)
     env = os.environ.copy()
     env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
+    theme_path = project_theme_path(root, manifest)
+    env.pop("MATH_VIDEO_THEME", None)
+    if theme_path is not None:
+        load_theme(theme_path)
+        env["MATH_VIDEO_THEME"] = str(theme_path)
+    if threads is not None:
+        threads = positive_int(threads, "threads_per_worker")
+        for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS", "BLIS_NUM_THREADS"):
+            env[name] = str(threads)
     cmd = [sys.executable, "-m", "manim", "--config_file", str(ROOT / "manim.cfg"),
            *profile.manim_args(), "--media_dir", str(out), str(source), scene["class"]]
     print(f"Render profile: {profile.tag}", flush=True)
-    subprocess.run(cmd, cwd=ROOT, env=env, check=True)
-    video = locate_video(out, scene["class"])
+    with output_lock(out):
+        if log_path is None:
+            subprocess.run(cmd, cwd=ROOT, env=env, check=True)
+        else:
+            with log_path.open("w", encoding="utf-8") as log:
+                subprocess.run(cmd, cwd=ROOT, env=env, check=True, stdout=log, stderr=subprocess.STDOUT)
+        video = locate_video(out, scene["class"])
     print(f"Rendered: {video}")
     return video
 

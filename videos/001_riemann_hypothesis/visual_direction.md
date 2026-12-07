@@ -31,3 +31,7 @@ Mathematical sources remain the existing source register; the three 3Blue1Brown 
 ## Seamless transition contract (revision 3)
 
 [transitions.md](transitions.md) and [transitions.json](transitions.json) specify all 40 boundary compositions, motion windows and incoming continuations. These override prior boundary choreography where conflicting. Reserve motion inside existing pauses, construct one shared anchor factory per boundary, land before the cut and reconstruct the exact pose in the next scene. Treat semantic match cuts as analogies, never mathematical equivalences. Prototype paired scenes and inspect the splice, not just individual scenes. The shared anchor layouts are planned geometry targets, not rendered frame guarantees.
+
+## Implemented visual foundation
+
+The project's `theme.yaml` is the renderer's explicit palette override. `qa01` and `qa02` are diagnostic design-calibration scenes, not documentary scenes. Their rendered appearance must be approved before full scene development. Use the shared typography, tiles, axes, and normalized layout helpers. Parallel renders use the configured scene worker count, independent media caches and output locks; no shared mutable scene state.

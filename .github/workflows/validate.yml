@@ -27,6 +27,11 @@ jobs:
           python -m pipeline.validate
       - name: Render smoke-test preview
         run: python -m pipeline.render 001 --scene s00 --preview
+      - name: Render visual calibration pair in parallel
+        run: |
+          python -m pipeline.render_batch 001 --scenes qa01 qa02 --preview --workers 2
+          python -m pipeline.validate_render 001 --scene qa01
+          python -m pipeline.validate_render 001 --scene qa02
       - name: Validate video and extract representative frames
         run: |
           video=$(find videos/001_riemann_hypothesis/previews/s00 -name SmokeTest.mp4 -not -path '*/partial_movie_files/*' -print -quit)

@@ -5,3 +5,7 @@ fps: 60
 preview_resolution: 540
 preview_fps: 30
 renderer: cairo
+# Maximum concurrent independent Manim scene processes.
+workers: 8
+# Limit numerical-library threads per renderer (not a global process/thread cap).
+threads_per_worker: 1

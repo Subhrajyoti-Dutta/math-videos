@@ -83,3 +83,20 @@ python -m pipeline.validate_all 001 --stage render --scene s00 --final --render
 Per-invocation overrides do not edit the configuration. Both render and validation accept `--resolution` and `--fps`; pass matching overrides to validate an overridden profile. Output lives under `previews/<scene>/<width>x<height>_<fps>fps_<renderer>/` or `renders/<scene>/<profile>/`, with Manim's nested output structure. Older preview folders remain untouched; render the new profile once before validating it. Validators check exact ffprobe dimensions and frame rate, positive duration and decode integrity. Use the pipeline rather than direct Manim calls for the configured profile. No media or audio regeneration happens without an explicit request.
 
 Keep layout in the same logical frame (height 8, width 128/9), not physical pixels; use `shared.core.layout.normalized_point` and `place_in_box` for anchor placements. Compute animation durations in seconds; quantize only when assembling frames at the actual profile fps. Raster assets and final text readability still require visual review at the chosen resolution.
+
+## Shared visual design and parallel rendering
+
+Video 001 uses its tracked `theme.yaml` override (declared by `theme_file` in video.yaml). The global defaults remain reusable. All render subprocesses receive the selected theme path explicitly. Use `shared.components.visuals` for text, semantic equation coloring, tiles, axes and normalized panels; `MathScene` or `MovingMathScene` for matching theme and camera background. The project palette is taken directly from the storyboard. QA01 and QA02 are visual calibration scenes only; they are not final documentary content.
+
+Default parallelism is `workers: 8` in config/rendering.yaml. `threads_per_worker: 1` caps common numerical-library thread pools per batch renderer; it does not cap all encoder or system threads. The bounded queue launches one independent Manim subprocess per scene, isolates scene/profile media directories, and locks each destination against simultaneous writers. Batch reports and per-scene logs are stored in qa/generated/batch-*. A failed job is recorded and makes the batch command exit nonzero; other jobs finish. The batch validates exact encoded resolution/fps with ffprobe; use the existing render validator for full decode and frame extraction. No final video assembly or content-aware skip of already rendered scenes is implemented.
+
+```sh
+python -m pipeline.render_batch 001 --scenes qa01 qa02 --preview
+python -m pipeline.render_batch 001 --scenes qa01 qa02 --preview --workers 2
+python -m pipeline.validate_render 001 --scene qa01 --frames
+python -m pipeline.validate_render 001 --scene qa02 --frames
+# Once production scenes exist:
+python -m pipeline.render_batch 001 --all
+```
+
+`--all` selects registered production scenes only, never diagnostics or unimplemented storyboard IDs. Explicit `--scenes` also accepts diagnostics. `--workers`, `--resolution` and `--fps` override settings for a single batch; the config remains unchanged. Eight 4K60 renderers may require substantial RAM/CPU and disk space; benchmark on the target machine and reduce workers if necessary. Single-scene commands remain supported. Parallel execution currently targets Fedora/Linux (POSIX file locks). Before making more scenes, inspect both visual calibration clips at preview and target resolution.
