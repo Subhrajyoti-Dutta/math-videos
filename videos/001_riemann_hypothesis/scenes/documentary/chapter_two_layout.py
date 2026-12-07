@@ -3,7 +3,7 @@ from functools import lru_cache
 import math
 import mpmath as mp
 import numpy as np
-from manim import VGroup,Rectangle,Line,Dot,DOWN,LEFT
+from manim import VGroup,Rectangle,Line,Dot,UP,DOWN,LEFT
 from shared.core.anchors import Anchor
 from shared.core.layout import normalized_point
 from shared.core.theme import load_theme

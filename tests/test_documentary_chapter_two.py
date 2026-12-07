@@ -45,3 +45,24 @@ def test_reciprocal_blocks_and_real_zeta(monkeypatch):
     for lo,hi in ((3,4),(5,8),(9,16)):
         assert sum(1/n for n in range(lo,hi+1))>=.5
         assert (hi-lo+1)/hi==.5
+
+
+
+def test_chapter_two_anchor_factories_construct_and_validate(monkeypatch):
+    """Exercise all actual handoff compositions before long scene renders."""
+    from shared.core.anchors import state_digest
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_two_layout import harmonic_terms,zeta_real_curve,zeta_terms_and_primes,euler_boundary
+    for factory in (harmonic_terms,zeta_real_curve,zeta_terms_and_primes,euler_boundary):
+        anchor=factory()
+        check_regions(anchor.objects)
+        assert state_digest(anchor)==state_digest(factory())
+    from chapter_two_layout import real_plot
+    for s in (1.2,2.,3.,4.,6.):
+        parts=real_plot(s)
+        import mpmath as mp
+        assert np.allclose(parts["point"].get_center(),
+                           parts["axes"].c2p(s,float(mp.zeta(s))),atol=1e-8)
