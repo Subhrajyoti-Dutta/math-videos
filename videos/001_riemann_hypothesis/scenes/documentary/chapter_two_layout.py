@@ -58,8 +58,7 @@ def real_plot(exponent=4.):
     th=load_theme()
     ax=plot_axes(x_range=[1,6,1],y_range=[0,8,2],x_length=8.6,y_length=3.10,numbers=True)
     ax.move_to(normalized_point(.5,.57))
-    ax.add(label("s",size="caption",role="muted").next_to(ax.c2p(6,0),UP,buff=.12),
-           label("ζ(s)",size="caption",role="muted").next_to(ax.c2p(1,8),LEFT,buff=.16))
+    ax.add(label("s",size="caption",role="muted").next_to(ax.c2p(6,0),UP,buff=.12))
     s,z=real_data()
     curve=graph(ax,s,z,th["analytic_trend_real"],3)
     asym=Line(ax.c2p(1,0),ax.c2p(1,8),color=th["axes"],stroke_width=2)

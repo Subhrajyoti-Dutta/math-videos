@@ -237,9 +237,17 @@ class ConvergenceBoundary(ConnectedBeat):
                 index=np.searchsorted(ss,exponent)
                 x=np.insert(ss,index,exponent);y=np.insert(zz,index,value)
                 curve.become(graph(ax,x,y,cyan,3))
-                m.move_to(ax.c2p(exponent,value))
-            self.move(c,2.0,UpdateFromAlphaFunc(point,update),FadeOut(old_label),FadeIn(new),
-                      until=until,window=window)
+                point.move_to(ax.c2p(exponent,value))
+            # The entire graph family is a moving object; do not cache the
+            # curve as a static background while its highlighted point moves.
+            start=c.cursor
+            end=min(c.schedule.event(until).frame,start+round(2.6*c.schedule.fps))
+            if end-start<3:
+                raise ValueError("Insufficient time to show zeta movement and settled numerical value")
+            stop=start+max(1,round((end-start)*.78))
+            c.play_until(stop,UpdateFromAlphaFunc(state["plot"],update),FadeOut(old_label))
+            c.play_until(end,FadeIn(new))
+            self.review_motion(c,window,start)
             return new
         note=travel(4.,6.,"d08:extra:smaller","vary_exponent",state["caption"])
         self.extra(c,"d08","smaller")
