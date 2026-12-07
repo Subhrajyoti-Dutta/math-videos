@@ -4,7 +4,10 @@ working_title: The Hidden Pattern Behind Prime Numbers
 status: planning
 narration_migration: pending
 editorial_pacing_plan: pacing_plan.json
-preferred_next_edition: editions/compact
+preferred_next_edition: editions/documentary
+documentary_status: editorial_review
+documentary_target_minutes_including_outro: [40, 45]
+# Historical compact candidate; no longer the preferred production path.
 compact_target_minutes_including_outro: [20, 25]
 # Legacy full-edition runtime remains for compatibility with its validators.
 # Existing storyboard/audio alignment is Ava legacy until regenerated and retimed.

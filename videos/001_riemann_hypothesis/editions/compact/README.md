@@ -1,4 +1,6 @@
-# Compact edition (preferred next production candidate)
+# Compact edition (preserved previous candidate)
+
+**Editorial supersession, 2026-12-07:** Owner rejected compressed storytelling after reviewing the expanded render. Preserve this edition and its generated assets for reference; do not continue production here. See [documentary edition](../documentary/README.md).
 
 The owner requested 20–25 minutes including the shared outro, without losing substantive mathematical and historical information. Editorial pass 6 refines original discovery-led teaching and audiovisual rhythm. The longer 5,854-word script and validated 45:42 Andrew timeline remain unchanged.
 

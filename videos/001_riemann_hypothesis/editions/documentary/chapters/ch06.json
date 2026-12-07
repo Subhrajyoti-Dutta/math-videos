@@ -1,0 +1,82 @@
+{
+  "id": "ch06",
+  "title": "What the pattern means",
+  "beats": [
+    {
+      "id": "d24",
+      "title": "A different kind of prediction",
+      "question": "Why care about a bound on fluctuations?",
+      "narration": "Let's return to the kind of question we started with. Suppose you are trying to understand the primes. You might hope for a formula that simply tells you the next one. But what we have found is something different.\n\nThe prime number theorem tells us the broad shape of their distribution. The Riemann hypothesis tells us something much finer about the deviations from that shape. It constrains the magnitude of the irregularities without turning the primes into a repeating sequence.\n\nThat kind of information can be extraordinarily useful. Many questions in number theory concern not the exact position of one prime, but what we can guarantee about averages, errors and patterns over large ranges.\n\nAnd the connection goes beyond this one function. Mathematicians study families of related functions, including Dirichlet L-functions, that encode arithmetic information in more specialized ways. Their zeros lead to questions about primes in particular arithmetic progressions. The generalized Riemann hypothesis concerns the corresponding critical-line statements for those functions.\n\nThe larger idea is that we can investigate one mathematical world by translating its structure into another. Arithmetic becomes a question about functions. Functions become a question about geometry. Geometry becomes a question about oscillations. Each translation reveals something that was difficult to see in the previous picture.",
+      "shots": [
+        {
+          "cue": "You might hope for a formula",
+          "visual": "Show next-prime question over a small actual number line; fade question, reveal broader count curve. Do not promise exact prediction, cryptographic collapse or universal error bound.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The prime number theorem tells us",
+          "visual": "Show same actual count vs trend and separately ψ residual. Visual distinction relative trend vs stronger RH-type control; no arbitrary probability bands.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "including Dirichlet L-functions",
+          "visual": "Use example primes in residue classes 1 and 3 modulo 4 from sieve; group 2 separately. Label illustration only; do not claim all L-functions or all hypotheses proven.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Arithmetic becomes a question about functions.",
+          "visual": "Build a four-stage chain using earlier genuine visual tokens: prime tiles→Euler product→critical strip→actual zero waves. Each arrow recalls specific connection previously established.",
+          "hold_after_seconds": 4,
+          "pause_after": "Arithmetic becomes a question about functions."
+        }
+      ],
+      "exit": "four_worlds",
+      "entry": "understanding_question"
+    },
+    {
+      "id": "d25",
+      "title": "Return to the first image",
+      "question": "What did the waves reveal?",
+      "narration": "At the beginning, we saw a collection of waves that appeared to know where a staircase should jump. We can now read that picture.\n\nThe staircase is built out of primes and prime powers. Euler's product connects them to zeta. By examining that function in the complex plane, we find the zeros. Their positions determine the corrections which, when added in the right way, recover the staircase.\n\nThere was nothing visible in the definition of a prime that suggested a line halfway across a complex plane. And there was nothing in an ordinary picture of a wave that suggested the number thirteen. Yet the two pictures are part of the same mathematical structure.\n\nThat, to me, is what makes this story so extraordinary. We tend to think of numbers as the simplest things in mathematics. We learn to count long before we learn what a function is. But the longer we look at the whole numbers, the more we find they contain entire worlds that we could not have imagined from the rules of multiplication alone.\n\nThe next time you see a prime number, think about the other picture that we have found hiding behind it.",
+      "shots": [
+        {
+          "cue": "we saw a collection of waves",
+          "visual": "Return to exact first composition, with same range, colors, curves and actual pair counts. Reconstruct in reverse narrative order, starting with pair points and waves, then baseline and staircase.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "We can now read that picture.",
+          "visual": "Use four labels in sequence rather than overlaying all simultaneously; each returns to same graph geometry.",
+          "hold_after_seconds": 3,
+          "pause_after": "We can now read that picture."
+        },
+        {
+          "cue": "the number thirteen.",
+          "visual": "Zoom to true jump at 13; display exact prime-power weight ln13 and midpoint convention without another derivation. Then return to broad view.",
+          "hold_after_seconds": 4,
+          "pause_after": "the number thirteen."
+        },
+        {
+          "cue": "entire worlds",
+          "visual": "Let the staircase dissolve into the linked critical strip and actual waves, with no new notation. Allow music and image to settle.",
+          "hold_after_seconds": 5,
+          "pause_after": "entire worlds that we could not have imagined from the rules of multiplication alone."
+        },
+        {
+          "cue": "hiding behind it.",
+          "visual": "Fade analytic detail while retaining an original mathematical geometric motif; bridge to shared outro only after last thought. Keep outro separate; actual Studio placements not yet approved.",
+          "hold_after_seconds": 3,
+          "pause_after": "hiding behind it."
+        }
+      ],
+      "exit": "outro_bridge",
+      "entry": "four_worlds"
+    }
+  ],
+  "source_ids": [
+    "A2",
+    "B4",
+    "B6",
+    "D3"
+  ]
+}

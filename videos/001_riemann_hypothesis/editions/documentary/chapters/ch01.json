@@ -1,0 +1,197 @@
+{
+  "id": "ch01",
+  "title": "A pattern nobody put there",
+  "beats": [
+    {
+      "id": "d01",
+      "title": "A staircase from nowhere",
+      "question": "Why can continuous waves recover discrete arithmetic?",
+      "narration": "If you wanted to find prime numbers, the last place you might think to look is inside a collection of waves. Yet these waves know something about the number thirteen. On the other side of the screen is a staircase, with steps that occur at strangely irregular intervals. Suppose we add the waves together, one at a time, and put the result on top of an almost straight curve.\n\nWatch the little details that begin to appear.\n\nThe more waves we include, the more the curve starts to follow the steps. This is not a trick in which someone has drawn a staircase and then designed waves to fit it. Every wave here comes from a number calculated in an entirely different part of mathematics. And every jump in the staircase has something to do with prime numbers.\n\nHow could information about whole numbers be hidden inside something that looks so much like music? And what would happen if just one of these waves behaved a little differently from the others?\n\nThat question takes us into the story of the Riemann hypothesis, a question posed in eighteen fifty-nine that later became one of the million-dollar Millennium Prize Problems. By the end, I want you to understand not just what the hypothesis says, but why a mathematician would care so deeply about it. We have quite a journey to make, but we can begin with something almost everybody knows.",
+      "shots": [
+        {
+          "cue": "If you wanted to find prime numbers",
+          "visual": "Black-to-theme fade. Split frame: left three genuine conjugate-pair corrections computed from the existing explicit-formula evaluator, plotted against the same x range; right independently computed weighted prime-power staircase. Label 'three corrections' and 'exact weighted count' discreetly. Keep axes stable and do not yet label zeros or equations.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "one at a time",
+          "visual": "Move the left curves to a common plotting area; establish the actual baseline (including small terms), add 1, 5, then 20 conjugate pairs with real cumulative values. Do not normalize individual waves inconsistently. Separate the exact gold staircase from the cyan approximation.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Watch the little details that begin to appear.",
+          "visual": "Hold the true finite reconstruction with the independent staircase for comparison. Move attention to a real jump at 13; do not imply finite equality.",
+          "hold_after_seconds": 5,
+          "pause_after": "Watch the little details that begin to appear."
+        },
+        {
+          "cue": "what would happen if just one of these waves",
+          "visual": "Dim other waves, emphasize one computed pair; no hypothetical off-line curve yet. Introduce the title after the question, not before.",
+          "hold_after_seconds": 2,
+          "pause_after": "what would happen if just one of these waves behaved a little differently from the others?"
+        },
+        {
+          "cue": "we can begin with something almost everybody knows.",
+          "visual": "Let graph axes recede as the integer labels become a spacious 1–30 strip; carry gold prime highlights forward. Use a graceful fade where the diagram cannot meaningfully morph.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "integer_strip",
+      "entry": "opening_black"
+    },
+    {
+      "id": "d02",
+      "title": "The arithmetic ingredients",
+      "question": "What is special about primes?",
+      "narration": "Think of the numbers on this line as the ingredients in a rather unusual kitchen. If you have the number two, you can multiply it by itself to make four. If you have two and three, you can make six. But there is no way to make five by multiplying two smaller whole numbers greater than one. Five has to be supplied as an ingredient in its own right.\n\nWe call such numbers prime. The number one is not included in this definition. Multiplying by one changes nothing. If we called it prime, we could add any number of copies of one to a factorisation without changing the result.\n\nThere is a remarkable property hiding in this simple idea. Take the number sixty. Maybe you notice that it is four times fifteen. Someone else might notice that it is six times ten. If both of you keep breaking the factors apart until you cannot go any further, compare what is left.\n\nTwo copies of the number two, one three, and one five. The starting choices were different, but the final ingredients agree.\n\nThe fundamental theorem of arithmetic tells us this happens for every whole number greater than one. The order of the ingredients can change, but their multiplicities cannot. Keep that little picture of sixty in mind. We are going to need it when we discover how a function involving all the whole numbers can somehow contain exactly the information about primes.",
+      "shots": [
+        {
+          "cue": "Think of the numbers on this line",
+          "visual": "Retain integer strip. Separate 2 and 3 into gold tiles; animate copies combining into 4 and 6 with multiplication symbols. 5 remains isolated; 1 neutral, not prime.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Take the number sixty.",
+          "visual": "Re-use factor seed and the approved s03 two-tree geometry as a starting reference, but retime to this narration. Branch 60 to 4,15 and 6,10; delay leaves.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "compare what is left.",
+          "visual": "Reveal leaves 2,2,3,5 and 2,3,2,5; move corresponding leaves into aligned rows without passing through each other. Let viewers see the duplicate 2.",
+          "hold_after_seconds": 3,
+          "pause_after": "compare what is left."
+        },
+        {
+          "cue": "The fundamental theorem of arithmetic",
+          "visual": "Show 60=2²×3×5 beside the matched rows; add a short 'unique up to order' caption. Never imply example proves the theorem.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Keep that little picture of sixty in mind.",
+          "visual": "Collapse branches into the four factor tiles; retain as a recurring visual token.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "factor_multiset",
+      "entry": "integer_strip"
+    },
+    {
+      "id": "d03",
+      "title": "No last prime, no fixed spacing",
+      "question": "Can the list end or become regular?",
+      "narration": "You might wonder whether the universe of prime numbers eventually comes to an end. After all, primes become less common as numbers get larger. But imagine that you have found every prime there is. Multiply the entire list together. Now add one.\n\nEvery prime on your list divides the product perfectly, so dividing the new number by any one of them leaves a remainder of one. Yet the new number is greater than one, and it must have a prime factor. That factor cannot be any of the primes on your list. Your list was not complete after all. This is the idea behind Euclid's ancient proof that there are infinitely many primes.\n\nInfinity does not mean regular spacing. Look at eleven and thirteen, and then twenty-three and twenty-nine. The first gap is two, the second is six. In fact, you can make arbitrarily long stretches without any primes. For a small example, multiply all the integers from one to six. You get seven hundred and twenty. Add two to it, then three, then four, five and six. Each resulting number is divisible by the number you added. All five are composite. A larger factorial creates a longer stretch.\n\nSo we have an infinite supply of these essential ingredients, but no fixed maximum distance between successive ones. There is a tension here. How do you study a pattern that refuses to settle into a repeating rhythm?",
+      "shots": [
+        {
+          "cue": "Multiply the entire list together.",
+          "visual": "Explicitly merge duplicate 2 from factor multiset into a distinct hypothetical list p₁,…,pₖ; product P, then N=P+1. Use a small concrete illustration 2×3×5+1=31 without implying N always prime.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "leaves a remainder of one.",
+          "visual": "Show P as divisible equal blocks for one representative p, then one extra unit. Label general N mod p=1. Reveal unknown divisor q outside list; no assumed next prime.",
+          "hold_after_seconds": 2,
+          "pause_after": "leaves a remainder of one."
+        },
+        {
+          "cue": "Look at eleven and thirteen",
+          "visual": "Prime-marked number line 1–30; draw two distance brackets of lengths 2 and 6 on equal scale.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "You get seven hundred and twenty.",
+          "visual": "Build 6! as factors; offset tiles 722,…,726 align with divisors 2,…,6. Animate one division fully; remaining follow with exact quotients. Keep endpoints unspecified.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "There is a tension here.",
+          "visual": "Retract formulas, zoom out along actual primes; preserve gold markers.",
+          "hold_after_seconds": 3,
+          "pause_after": "There is a tension here."
+        }
+      ],
+      "exit": "prime_number_line",
+      "entry": "factor_multiset"
+    },
+    {
+      "id": "d04",
+      "title": "Order seen from far away",
+      "question": "What happens if we count instead of predict?",
+      "narration": "There is a different way to look at this, which is much more useful than trying to guess the next prime. Imagine walking along the number line with a little counter. Start at zero. Every time you pass a prime, increase the counter by one. If you draw the value of the counter as you go, it creates a staircase.\n\nAt ten, you have met four primes. At a hundred, twenty-five. And at a thousand, one hundred and sixty-eight. The mathematical name for this counter is pi of x, not to be confused with the constant from circles.\n\nNow keep exactly the same rule, and look as far as a million. We have seventy-eight thousand four hundred and ninety-eight primes. From this distance, all those little steps begin to look like a smooth curve.\n\nThis is where a remarkable discovery enters the story. Around the turn of the nineteenth century, Gauss studied the distribution of primes and recognized a slowly declining density. Near a large number x, the fraction of numbers that are prime behaves on average roughly like one divided by the natural logarithm of x.\n\nSo rather than predicting individual primes, we can estimate the count. One approximation is x divided by log x. A better approximation accumulates the changing density as we move along. Think of adding the area beneath a curve, from two up to x. Mathematicians call that the logarithmic integral. In eighteen ninety-six, the prime number theorem was proved: the first approximation becomes increasingly accurate relative to the actual count as x grows.",
+      "shots": [
+        {
+          "cue": "Start at zero.",
+          "visual": "Turn actual primes from number line into staircase jump markers. Cursor walks over 1–10, count increments at 2,3,5,7; display pi(x) only after action. Exact small staircase.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "At a hundred",
+          "visual": "Rescale axes continuously with true step data; display exact endpoint counts 25 and 168. At million use cached sampled pi, label sampling, preserve inset of real steps.",
+          "hold_after_seconds": 3,
+          "pause_after": "From this distance, all those little steps begin to look like a smooth curve."
+        },
+        {
+          "cue": "a slowly declining density",
+          "visual": "Show equal or explicitly labeled width number-line windows at increasing scales with measured prime fractions; then introduce smooth 1/ln x heuristic. Never assign probability to a fixed integer.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "adding the area beneath a curve",
+          "visual": "Show rectangles filling beneath 1/ln t from 2; increase subdivision then transfer area estimate to count plot with matching x coordinates. Label Li₂=integral from 2, not conventional li.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "the prime number theorem was proved",
+          "visual": "Show actual count and x/ln x with ratio →1 separately from Li₂; cite 1896 Hadamard and de la Vallée Poussin on screen. Hold comparison.",
+          "hold_after_seconds": 3,
+          "pause_after": "the prime number theorem was proved: the first approximation becomes increasingly accurate relative to the actual count as x grows."
+        }
+      ],
+      "exit": "count_and_estimate",
+      "entry": "prime_number_line"
+    },
+    {
+      "id": "d05",
+      "title": "The missing information",
+      "question": "Where did the individual irregularities go?",
+      "narration": "From far away, this picture seems to solve our problem. But the word relative is doing quite a bit of work. If I have a distance of a million metres and I make a mistake of a hundred metres, my relative mistake is tiny. That does not make the hundred metres disappear.\n\nLet's see what we have actually lost. Take the smooth estimate and subtract it from the real prime count. At each position, measure how far the gold staircase sits above or below the other curve. Then give these little distances a graph of their own.\n\nAll the roughness comes back. Notice that the fluctuations are not just a single repeating wave. There are rises and falls at many different scales. Our average law is useful, but it does not explain this leftover information.\n\nNow remember the first picture in the video. We started with waves and ended up with something related to a prime staircase. If we could find the right mathematical object, maybe we could go in the opposite direction: take the irregularity apart and understand what is contributing to it.\n\nAnd this is the strange part of the story. To get there, we will stop counting primes for a while. We will look at a sum involving every positive integer, and the mystery is going to reappear from somewhere we would not have expected.",
+      "shots": [
+        {
+          "cue": "the word relative",
+          "visual": "Hold two scales for the same numerical example, 100/1,000,000=0.01%; don't reuse this as actual prime error.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "measure how far the gold staircase sits above or below",
+          "visual": "On common x grid, draw a few real signed vertical differences π−Li₂; animate them to the new zero baseline in the same x positions. Calculate from cache, not conventional li residual.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "All the roughness comes back.",
+          "visual": "Magnify vertical scale only with labeled axes; reveal full sampled residual and hold.",
+          "hold_after_seconds": 5,
+          "pause_after": "All the roughness comes back."
+        },
+        {
+          "cue": "remember the first picture",
+          "visual": "Briefly recall actual wave reconstruction thumbnail with label 'weighted count'; do not equate residual of pi with psi. Then dissolve thumbnail.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "a sum involving every positive integer",
+          "visual": "A conceptual match cut: residual baseline becomes horizontal ruler with positive integer labels; explain change of subject through narration, not mathematical equality.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "integer_ruler",
+      "entry": "count_and_estimate"
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "A5",
+    "B4",
+    "B6",
+    "B13"
+  ]
+}

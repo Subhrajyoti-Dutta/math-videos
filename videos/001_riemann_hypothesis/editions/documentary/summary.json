@@ -1,0 +1,58 @@
+{
+  "edition": "documentary",
+  "status": "editorial_review",
+  "target_minutes": [
+    40,
+    45
+  ],
+  "words": 5902,
+  "beats": 25,
+  "shot_cues": 127,
+  "observation_holds": 49,
+  "observation_seconds": 206,
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "A pattern nobody put there",
+      "words": 1203,
+      "holds": 26,
+      "beats": 5
+    },
+    {
+      "id": "ch02",
+      "title": "The sum that contains every prime",
+      "words": 1224,
+      "holds": 38,
+      "beats": 5
+    },
+    {
+      "id": "ch03",
+      "title": "A function that leaves the number line",
+      "words": 1176,
+      "holds": 47,
+      "beats": 5
+    },
+    {
+      "id": "ch04",
+      "title": "The hidden rhythm",
+      "words": 1424,
+      "holds": 64,
+      "beats": 6
+    },
+    {
+      "id": "ch05",
+      "title": "A century and a half of obsession",
+      "words": 469,
+      "holds": 12,
+      "beats": 2
+    },
+    {
+      "id": "ch06",
+      "title": "What the pattern means",
+      "words": 406,
+      "holds": 19,
+      "beats": 2
+    }
+  ],
+  "notes": "Target flexible, not a duration cap. Estimate only; no new audio or frame schedules generated."
+}

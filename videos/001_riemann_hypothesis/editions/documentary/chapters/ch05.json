@@ -1,0 +1,84 @@
+{
+  "id": "ch05",
+  "title": "A century and a half of obsession",
+  "beats": [
+    {
+      "id": "d22",
+      "title": "Evidence is not a proof",
+      "question": "Why did so many convincing examples leave the problem open for generations?",
+      "narration": "Imagine being in Riemann's position. You have discovered that an apparently obscure function of complex numbers can tell you something precise about the distribution of primes. And you suspect that every nontrivial zero of this function has the same real part.\n\nChecking the first few zeros is one thing. Proving something about all of them is another.\n\nIn nineteen fourteen, G. H. Hardy established that infinitely many zeros lie on the critical line. That was a major advance, but there can be infinitely many points on the line and still be other points off it. Subsequent mathematicians proved that increasingly large proportions of the zeros lie on the line. Computers made it possible to test enormous finite ranges.\n\nA picture like this can be persuasive. Each new dot agrees with the pattern. But no matter how far a numerical test goes, there remains an infinite region that it has not examined.\n\nThat is part of the attraction of this problem. It is so easy to state once you know what zeta is, and the evidence fits together so beautifully, yet proving the universal statement has required ideas far beyond the original picture.\n\nIn two thousand, the Clay Mathematics Institute announced its seven Millennium Prize Problems. A million dollars was allocated to each of them. The prize made the challenge famous outside mathematical circles, but for mathematicians the real reward was always what the solution might teach them.",
+      "shots": [
+        {
+          "cue": "Checking the first few zeros",
+          "visual": "Reuse true first 50 cached zeros and current critical line. Camera extends upward; only actual data points rendered. Mark extent of numerical sample, no fictitious points.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "In nineteen fourteen",
+          "visual": "Use a simple time ribbon 1859→1914→2000, with labeled Hardy result. No random percentage statistics. The infinite on-line set and hypothetical finite/off-line exceptions are logically distinguished.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "there remains an infinite region",
+          "visual": "Zoom from finite plotted range to clearly symbolic continuation of strip. Hold empty unknown region; avoid implying no zeros there.",
+          "hold_after_seconds": 4,
+          "pause_after": "there remains an infinite region that it has not examined."
+        },
+        {
+          "cue": "A million dollars was allocated",
+          "visual": "Show original-styled seven tiles with $1m per problem, not cash payout graphic. Link back to RH tile; no unsupported current status claim.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "millennium_question",
+      "entry": "bounded_fluctuation"
+    },
+    {
+      "id": "d23",
+      "title": "When the nature of the challenge changed",
+      "question": "What does the 2026 announcement mean?",
+      "narration": "There is a particularly unusual chapter in this story as of December twenty twenty-six. On the twentieth of November, Levent Alpöge announced a proof of the Riemann hypothesis released in the Lean proof assistant. It was presented as a vast collection of formal mathematical statements and proofs rather than an ordinary paper.\n\nThe following day, the Lean FRO and Mathlib Initiative issued a joint statement expressing confidence in the correctness of the proof. They reported that the formal statement matched the established statement of the hypothesis, and that multiple independent proof checkers had accepted the proof.\n\nThink for a moment about the distinction. A numerical experiment checks a collection of particular cases. A formal proof checker examines whether the argument follows according to the rules of the mathematical system. That is a fundamentally different kind of evidence.\n\nOn the fourth of December, the Clay Mathematics Institute acknowledged the importance of the announcement and emphasized the task of developing rigorous human understanding of the argument. Its process for evaluating a Millennium Prize includes qualifying publication, a two-year interval after publication and general acceptance in mathematics.\n\nSo there is more to this story than a headline declaring that a problem has been solved. A formally checked result, a mathematical explanation people can understand, and an awarded prize are distinct things. The work of understanding why the result is true matters in its own right.",
+      "shots": [
+        {
+          "cue": "as of December twenty twenty-six",
+          "visual": "Clearly dated news insert, visually distinct from timeless mathematical chapters. Use attributed typeset statements, official URLs in credits; verify exact dates again before recording/publication.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The following day",
+          "visual": "Timeline 20 Nov release → 21 Nov joint statement. Show source title/date and four conceptually separate checks: statement, compilation, matching, proof checking. No invented code screenshots or assertion we replayed proof.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "A numerical experiment checks",
+          "visual": "Side-by-side: finite list of computed zeros vs dependency graph with rules and a checked theorem. Schematic, not a reconstruction of actual Lean proof.",
+          "hold_after_seconds": 4,
+          "pause_after": "That is a fundamentally different kind of evidence."
+        },
+        {
+          "cue": "On the fourth of December",
+          "visual": "Add Clay 4 Dec statement; separate three prize conditions, qualifying publication + ≥2 years + general acceptance. No award/payout animation or premature adjudication.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "A formally checked result",
+          "visual": "Three distinct labeled boxes: formal verification; human mathematical explanation; prize decision. Keep source date visible. Recheck current status before publication; replace this beat if it changes.",
+          "hold_after_seconds": 4,
+          "pause_after": "A formally checked result, a mathematical explanation people can understand, and an awarded prize are distinct things."
+        }
+      ],
+      "exit": "understanding_question",
+      "entry": "millennium_question"
+    }
+  ],
+  "source_ids": [
+    "A2",
+    "A3",
+    "A4",
+    "D2",
+    "D3",
+    "D5",
+    "H1",
+    "H2"
+  ]
+}

@@ -1,0 +1,20 @@
+# Documentary production brief
+
+**The audience:** mathematically curious adult who knows basic arithmetic and may not know calculus or complex analysis. The narrator is a guide, not an examiner. One core question per sequence. Technical depth is selectively concentrated in the mechanism that makes the final revelation worthwhile.
+
+**Visual rules:** reuse existing 16:9 canvas, Computer Modern, dark background, gold primes, cyan trend, purple complex zeros, restrained warning red. Prefer a single dominant diagram to competing headings/cards. An equation is an object built from visible operations, not a slide title. Maintain object identity, positions, color meaning and axis scale across examples. Retire extraneous labels before introducing new ones. Slow motion is useful only when it reveals a relationship. Cut only for a genuine change of mathematical viewpoint; explain the conceptual bridge in narration. Do not force meaningless morphs. Use calculated rather than decorative geometry, and never fabricate grid continuation, prime locations, or zeros. Keep music under speech and lift gently in meaningful pauses according to approved 125% policy; score the chapter arc separately after timing.
+
+**Narration rules:** avoid clipped definitions, a series of short statements with no reasoning, and saying symbols before their purpose is known. Keep longer connected sentences and return to earlier examples. When showing an equation, allow the viewer to parse one part at a time, explain why the operation matters, demonstrate, and only then generalize. Deliver the voiceover in coherent thought groups; use provider timestamps as estimates, verify waveform and actual listening. The opening and Euler bridge should be auditioned first. Do not treat speed reduction, more silence or more scenes as a substitute for explanation.
+
+**Mandatory editorial checkpoints:**
+- Opening: viewer can describe the mystery without knowing what a zero is.
+- Basel: viewer can see s=2 substituted into each denominator, understand why varying s defines a function, and distinguish s=1 divergence.
+- Euler product: viewer sees how expanding two ordinary brackets generates a concrete term before summation equals multiplication; 12 and 30 chosen from ordinary integer rows before exponent notation. Finite examples clearly marked.
+- Complex world: viewer sees length/rotation with fixed real part, then actual grid transformations and the need for continuation. Local conformal intuition not presented as a proof of uniqueness.
+- RH: critical line and zero-output distinction clear; numerical evidence vs universal claim distinct.
+- Payoff: prime-power weighting motivated from the product; same original wave reconstruction and exact staircase; midpoint convention explained; off-line example explicitly hypothetical, not a proof of the bound.
+- History and ending: time-sensitive sources dated, no premature prize outcome; ending resolves opening instead of adding new technical subjects.
+
+**Review gate:** before code, read each chapter aloud and walk the storyboard. Audit cue order, display conditions, silent observation placement, and reason for every concept. After approval, create an isolated new narration/timing implementation. Render high-impact opening and Euler-product examples, inspect actual decoded checkpoints AND moving video. Iterate before producing further chapter batches. No existing compact rendering is automatically considered suitable. Retain the previous code and data as assets, not an approved documentary.
+
+**Scope decisions:** keep Euclid, prime gaps, prime-counting trend, Basel, Euler product, complex exponents, continuation, zeros and the reconstruction, but move formal proofs of convergence, full functional equation derivation, detailed contour estimates, alternate RH equivalents and specific proportion records to supplementary research unless the owner later asks. This avoids distracting from the core narrative without concealing assumptions or incorrectly stating formulas.

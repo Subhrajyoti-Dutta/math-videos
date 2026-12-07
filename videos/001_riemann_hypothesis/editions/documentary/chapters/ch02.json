@@ -1,0 +1,205 @@
+{
+  "id": "ch02",
+  "title": "The sum that contains every prime",
+  "beats": [
+    {
+      "id": "d06",
+      "title": "Can infinity have a finite total?",
+      "question": "Why is adding forever not necessarily infinite?",
+      "narration": "Before we meet the function at the centre of this story, consider a very ordinary distance. Suppose you are standing one metre from a wall. Move halfway towards it. Then move halfway across the distance you still have left. And keep doing that.\n\nThe first movement takes you half a metre. The next takes a quarter, then an eighth. The individual distances get smaller. Notice that the total distance travelled never exceeds one metre, no matter how many moves we make. In the limit, the total is exactly one.\n\nThe interesting thing is that smaller and smaller terms are not enough to guarantee this. Take the sum of one, a half, a third, a quarter, and so on. If we group the terms from one third to one quarter, they add to more than a half. The next four terms also add to at least a half, because each is at least one eighth. Keep doubling the size of the groups. We can make infinitely many groups, each contributing at least a half.\n\nSo the sum grows without bound, even though its individual terms tend to zero. This is the harmonic series. The difference between these two pictures is going to matter a great deal: in one, the shrinking terms win; in the other, there are enough terms left to overwhelm the shrinking.",
+      "shots": [
+        {
+          "cue": "standing one metre from a wall",
+          "visual": "Use fixed ruler from 0 to 1 with wall at endpoint. Move cursor to 1/2,1/4 of remainder,1/8; draw length-proportional colored segments, retain labels only where readable.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "the total is exactly one.",
+          "visual": "Hold accumulated segments; add a tiny visible remainder and animate it tending toward zero. Reveal geometric identity after observation.",
+          "hold_after_seconds": 4,
+          "pause_after": "the total is exactly one."
+        },
+        {
+          "cue": "Take the sum of one, a half",
+          "visual": "Change denominators from powers of two to successive integers; use separate bar model, not reused geometric lengths.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The next four terms also add to at least a half",
+          "visual": "Three groups 3–4,5–8,9–16; represent widths as exact reciprocals; under each show lower-bound blocks 2×1/4,4×1/8,8×1/16. Same half-unit benchmark for each.",
+          "hold_after_seconds": 5,
+          "pause_after": "The next four terms also add to at least a half, because each is at least one eighth."
+        },
+        {
+          "cue": "The difference between these two pictures",
+          "visual": "Place convergent and divergent examples side-by-side, labels above. Return to harmonic terms, preserving first four symbolic fractions.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "harmonic_terms",
+      "entry": "integer_ruler"
+    },
+    {
+      "id": "d07",
+      "title": "An unexpected number from a simple sum",
+      "question": "What if we change the exponent?",
+      "narration": "There is a small change we could make to the harmonic series. Instead of dividing one by each number, divide one by that number squared. The first term stays one, but the second becomes a quarter, the third becomes a ninth, and the fourth becomes a sixteenth.\n\nThese lengths shrink quickly enough that their sum approaches a finite value. And the answer is not just any number. Euler found that the sum of all the reciprocal squares is pi squared divided by six. The constant associated with circles has appeared in a list of fractions that seems to have nothing to do with circles.\n\nThis was the famous Basel problem. We will not prove Euler's result here, but it gives us an idea of the surprising relationships that infinite sums can hide.\n\nNow rather than choosing an exponent once and for all, put a little variable in its place. Call it s. For each value of s, take one divided by one to that power, plus one divided by two to that power, and continue for every positive integer. Call the resulting function zeta of s.\n\nIf we put s equal to two, we recover the Basel problem we have just seen. If we change it to three, the denominators are cubes instead. The total is a little over one point two. At four, it is closer still to one. The function is really just a way of packaging all these different infinite sums into one object.",
+      "shots": [
+        {
+          "cue": "divide one by that number squared",
+          "visual": "Morph each denominator from n to n² with the numerator fixed; linked lengths change to 1/n², exact positions and scale. Do not reveal pi prematurely.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Euler found",
+          "visual": "Show partial sums 1, 1.25, 1.361…, then graph approaching π²/6. Hold real values and label 'Basel result, not a proof'.",
+          "hold_after_seconds": 4,
+          "pause_after": "Euler found that the sum of all the reciprocal squares is pi squared divided by six."
+        },
+        {
+          "cue": "Call it s.",
+          "visual": "Replace exponent 2 with s in same denominator positions. Introduce ζ(s) and sigma notation only after full expanded sum exists.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "If we put s equal to two",
+          "visual": "Move a numerical slider or marker s=2; specialize every denominator in place. Then s=3 and s=4 with correct term lengths and values (1.202056…,1.082323…).",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "packaging all these different infinite sums",
+          "visual": "Carry the common sum to top, draw real graph below with current input/output marker.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "zeta_real_curve",
+      "entry": "harmonic_terms"
+    },
+    {
+      "id": "d08",
+      "title": "Where the definition breaks",
+      "question": "What happens when the exponent gets smaller?",
+      "narration": "You can get quite a good feeling for this function by moving the exponent back and forth. As it becomes larger, almost everything after the first term gets extremely small, and the sum creeps towards one. If we go the other way, the terms shrink more slowly and the sum gets larger.\n\nAt s equal to one, we have exactly the harmonic series from a moment ago. We already know that it diverges. So the simple definition on the screen only gives us a finite sum when our real input is greater than one.\n\nFor now, imagine a line drawn on the number axis at one. On this side of the line, the sum is perfectly well behaved. At the line and on the other side, this way of defining the function stops working.\n\nThat seems like an ordinary limitation. But we will eventually discover that the function has a unique extension far beyond this boundary, and that this extension is the part of the story that Riemann was interested in. Don't worry about what that means just yet.\n\nWe still owe ourselves an explanation for why zeta has anything to do with prime numbers. All the terms on our screen seem to treat two, three, four, five and six in exactly the same way. Where could the primes be hidden?",
+      "shots": [
+        {
+          "cue": "moving the exponent back and forth",
+          "visual": "Animate actual ζ(s) point on real curve, recompute first terms and show finite truncations separately from true total.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "At s equal to one",
+          "visual": "Approach 1 from right with finite window/vertical asymptote; harmonic terms appear. Never draw ζ(1) as finite.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "On this side of the line",
+          "visual": "Mark s>1 region and open boundary at 1; retain simple real axis, no misleading extension on left.",
+          "hold_after_seconds": 3,
+          "pause_after": "On this side of the line, the sum is perfectly well behaved."
+        },
+        {
+          "cue": "Where could the primes be hidden?",
+          "visual": "Keep expanded sum and gold-highlight the prime bases, then remove highlights from composites only after establishing they remain in sum. Transition to prime ingredient tiles.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "zeta_terms_and_primes",
+      "entry": "zeta_real_curve"
+    },
+    {
+      "id": "d09",
+      "title": "A multiplication puzzle",
+      "question": "How do prime powers generate ordinary integers?",
+      "narration": "Go back to our picture of sixty. Two, three and five were enough to build that number, but we needed two copies of the two. Another number might need no copies of two at all, or three copies, or ten.\n\nImagine giving each prime a row of choices. The two row contains one, two, four, eight, and so on. The three row contains one, three, nine, twenty-seven, and so on. The one in each row is important: it means we can choose not to use that prime. Make similar rows for five, seven and all the other primes.\n\nNow choose one entry from every row, and multiply them. Let's try making twelve. Which entries would you pick?\n\nFour from the two row, three from the three row, and one from every other row. What if we wanted thirty? This time we pick two, three and five. The interesting thing is that there is exactly one such selection for any given positive integer. If we could make twelve with two different selections, that would contradict the unique prime factorisation we saw earlier.\n\nWe can make every positive integer in this way, including one, which comes from choosing one everywhere. The entire number system is being generated by a collection of rows, one row for each prime. That is the mechanism behind Euler's discovery.",
+      "shots": [
+        {
+          "cue": "Go back to our picture of sixty.",
+          "visual": "Reintroduce same 2,2,3,5 multiset and 60 label. Move two 2 tiles into 2² choice, 3 into 3¹, 5 into 5¹.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The two row contains one, two, four, eight",
+          "visual": "Build plain integer powers in separate colored/gold-labeled rows, no s yet. Show 2,3,5,7 rows and continuation arrows for others. Keep exponent headers 0,1,2,3.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Which entries would you pick?",
+          "visual": "Target 12 on top, no highlights or answer. All rows stay still.",
+          "hold_after_seconds": 5,
+          "pause_after": "Which entries would you pick?"
+        },
+        {
+          "cue": "Four from the two row",
+          "visual": "Select 4,3,1,1; copies move to product 4×3×1×1=12. Clear highlights. Ask 30, hold grid unselected.",
+          "hold_after_seconds": 3,
+          "pause_after": "What if we wanted thirty?"
+        },
+        {
+          "cue": "This time we pick two, three and five.",
+          "visual": "Select 2,3,5,1. Show 30 and return to 60 selection. Explain uniqueness with exponent vector, not claiming finite grid represents every integer.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The entire number system",
+          "visual": "Show a finite expansion of 2 and 3 rows generating distinct integers 1,2,3,4,6,9,12,18…; visibly label finite subset.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "prime_power_rows",
+      "entry": "zeta_terms_and_primes"
+    },
+    {
+      "id": "d10",
+      "title": "Euler's bridge",
+      "question": "Why does multiplying sums produce zeta?",
+      "narration": "There is a beautiful little trick here. Keep the two row and the three row, but change every entry into one over that entry to the power s. For example, four becomes one over four to the s. Three becomes one over three to the s.\n\nNow imagine adding the entries in each row, and multiplying those two sums. Remember how you expand two brackets in ordinary algebra? Every term in one bracket has to be multiplied by every term in the other. We can see that happen with just a few entries.\n\nFor instance, multiplying one over four to the s by one over three to the s gives one over twelve to the s. That is precisely the selection we made for twelve in the last picture. If we include the five row as well, we can make the term for thirty.\n\nNow let each row continue indefinitely, and include a row for every prime. Expanding this giant product generates one term for every positive integer, with no duplicates. On one side we have a sum over all integers. On the other we have a product of sums built from primes.\n\nThere is one more simplification. Each row is a geometric series, the same sort of series as our walk towards the wall. The two row has ratio two to the negative s. Its sum is one divided by one minus that ratio. The three row has the corresponding fraction for three, and so on. Each enormous row contracts to a single factor.\n\nThat is Euler's product formula. And this is our bridge: a function defined by adding over the integers is equally a function built by multiplying contributions from the primes. The equality is valid where the original series converges absolutely, for real s greater than one, or later, complex inputs whose real part is greater than one.",
+      "shots": [
+        {
+          "cue": "change every entry into one over that entry",
+          "visual": "Transform each plain integer tile into n⁻ˢ, initially show expanded 1/n^s under one tile. Keep row geometry.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Remember how you expand two brackets",
+          "visual": "Use a small 3×3 product grid for powers 1,2,4 and 1,3,9; one cell at a time inherits factors, then rearrange generated terms in increasing integer order. Label finite example; gaps from missing primes are visible.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "gives one over twelve to the s",
+          "visual": "Highlight 4⁻ˢ and 3⁻ˢ, move copies into 12⁻ˢ on sum row; visually show multiplication law. Add 5 row for 30. Hold the correspondence.",
+          "hold_after_seconds": 4,
+          "pause_after": "gives one over twelve to the s."
+        },
+        {
+          "cue": "Expanding this giant product",
+          "visual": "Increase displayed rows, continuation marks; emphasize one-to-one factorization. Keep partial expansion label until infinity justified.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Each row is a geometric series",
+          "visual": "Recall half-step ruler briefly, then align S and rS with matching powers, strike equal terms, derive S=1/(1−r) under |r|<1. Use 2⁻ˢ ratio then morph other prime rows into fractions.",
+          "hold_after_seconds": 5,
+          "pause_after": "Each enormous row contracts to a single factor."
+        },
+        {
+          "cue": "That is Euler's product formula.",
+          "visual": "Reveal ζ(s)=Σn⁻ˢ=Πₚ(1−p⁻ˢ)⁻¹ in two stages, retaining integer and prime labels. Display Re(s)>1 and hold legible equation.",
+          "hold_after_seconds": 5,
+          "pause_after": "That is Euler's product formula."
+        },
+        {
+          "cue": "this is our bridge",
+          "visual": "Keep product left/top as a persistent token; move attention to s and its real-axis boundary.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "zeta_product_boundary",
+      "entry": "prime_power_rows"
+    }
+  ],
+  "source_ids": [
+    "A5",
+    "B1",
+    "B6"
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "ch03",
+  "title": "A function that leaves the number line",
+  "beats": [
+    {
+      "id": "d11",
+      "title": "A new direction",
+      "question": "What does a complex input mean?",
+      "narration": "Euler's formula was already remarkable. But in eighteen fifty-nine, Bernhard Riemann took the same function and asked what would happen if its input were allowed to be a complex number.\n\nIf complex numbers are unfamiliar, there is a simple picture that will get us through most of what follows. Think about the usual number line. Moving right by two represents the number two; moving left represents a negative number. Now add a second direction, perpendicular to the first. Call one unit in that direction i. Its defining property is that multiplying i by itself gives negative one.\n\nThat sounds odd until you think about multiplication geometrically. Multiplying an arrow by two doubles its length. Multiplying by negative one turns it through half a revolution. Multiplying by i turns it through a quarter revolution. Do that twice, and you are pointing in the opposite direction.\n\nA complex number, then, is simply a point in this plane. We can describe it using its horizontal and vertical coordinates, or using the length and direction of an arrow from the origin. Both pictures describe exactly the same number.\n\nWhen we multiply complex numbers, their lengths multiply and their angles add. That's the only new piece of machinery we need for the moment.",
+      "shots": [
+        {
+          "cue": "Bernhard Riemann",
+          "visual": "Show typeset title of 1859 manuscript, with year and source credit; avoid fabricated photograph/manuscript. Dissolve Euler expression into a real input ruler.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Now add a second direction",
+          "visual": "Grow equal-unit axes at origin; move same unit arrow 1→i→−1 using two 90-degree rotations. Add i²=−1 after second rotation; do not imply i is ordinary negative real.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Multiplying an arrow by two",
+          "visual": "Use one arrow, double length then reset and rotate by −1 and i. Retain the origin and axis labels throughout.",
+          "hold_after_seconds": 3,
+          "pause_after": "Multiplying an arrow by two doubles its length."
+        },
+        {
+          "cue": "using the length and direction",
+          "visual": "Slide to example 3+4i, show 3,4 projection, length 5 and angle atan2(4,3); then fade projections, keep arrow.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "their lengths multiply and their angles add.",
+          "visual": "Show two arrows with lengths 2 and 1 and angles 30°,60°; multiply into length 2 at 90°, numerical validation. Allow motion to settle.",
+          "hold_after_seconds": 4,
+          "pause_after": "their lengths multiply and their angles add."
+        }
+      ],
+      "exit": "complex_plane",
+      "entry": "zeta_product_boundary"
+    },
+    {
+      "id": "d12",
+      "title": "A sum of turning arrows",
+      "question": "How can an exponent rotate a number?",
+      "narration": "We have been giving zeta real inputs like two. What if we give it two plus i? Consider just its second term, the reciprocal of two raised to that power.\n\nThe real part of the exponent gives us the familiar length of one quarter. The imaginary part contributes a rotation. More generally, if we write our input as sigma plus i times t, each term of the zeta sum has a length equal to one over n to the sigma, and a direction determined by negative t times the logarithm of n.\n\nThe point to notice is that changing t turns the arrows without changing their lengths. And different terms turn at different rates, because their logarithms are different.\n\nNow arrange all the terms end to end. When t is zero and sigma is two, they point to the right, and their accumulated length approaches the Basel value from earlier. Keep sigma fixed at two and slowly increase t.\n\nThe same collection of arrows begins to curl around in the complex plane. The endpoint moves, even though the total of their lengths has not changed. The endpoint we approach is the value of zeta for that complex input.\n\nThe reason the sum still works is that the lengths are summable whenever sigma is greater than one. So we have turned our real function into a complex one without changing the original rule.",
+      "shots": [
+        {
+          "cue": "two plus i",
+          "visual": "Keep complex axes; mark s=2+i in a distinct input inset. Expand (1/2)^(2+i)=(1/4)e^(−i ln2). Show arrow at length .25 and angle −ln2 radians, not 1 radian.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "if we write our input as sigma",
+          "visual": "Use a single formula with real part colored cyan and imaginary part purple; n=2 and n=3 arrows rotate under t slider while lengths stay fixed. Label n⁻ˢ=n⁻σe^(−it ln n).",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "arrange all the terms end to end",
+          "visual": "Draw exact partial-sum arrows for n=1…N with fixed sigma=2, t=0. Label finite N and true ζ endpoint separately; first arrow length 1.",
+          "hold_after_seconds": 3,
+          "pause_after": "arrange all the terms end to end."
+        },
+        {
+          "cue": "slowly increase t.",
+          "visual": "Animate t from 0 to 1 then 4, using calculated complex partial sums at every keyframe; same coordinate scale. Show true output dot and a tail bound or clearly labeled finite approximation. Let viewer watch movement without new text.",
+          "hold_after_seconds": 8,
+          "pause_after": "slowly increase t."
+        },
+        {
+          "cue": "whenever sigma is greater than one",
+          "visual": "Highlight Re(s)>1 input region; preserve paired input/output dots, fading finite arrows only after settled.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "zeta_input_output",
+      "entry": "complex_plane"
+    },
+    {
+      "id": "d13",
+      "title": "A picture of a function",
+      "question": "How can we see all inputs at once?",
+      "narration": "The trouble with a complex function is that it has two numbers coming in and two numbers going out. A normal graph is not enough to show all of that in the way we are used to.\n\nInstead, imagine drawing a grid on a piece of transparent material. Every crossing represents an input. Now let each point move to the position of its output. For a familiar example, consider the function that squares a complex number. The point two goes to four, while i goes to negative one. A point at a forty-five degree angle moves to a ninety degree angle. The lengths are squared and the directions are doubled.\n\nLook at what happens to the entire grid.\n\nWe can make the same kind of picture for zeta. Start with the portion of the input plane to the right of one, where the infinite sum makes sense. For each point, compute its actual zeta value and move it there.\n\nWhat is remarkable about the result is that this curved, intricate picture is generated by a single formula, not by drawing shapes by hand. And some of the curves seem to stop just because our original sum has a boundary, not because there is an obvious geometric reason for them to end there.",
+      "shots": [
+        {
+          "cue": "drawing a grid",
+          "visual": "Introduce input/output panels with equal-unit axes, distinct from one another. Mark corresponding points. Use original grid color coding for constant real/imaginary coordinates, not decorative gradients.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "consider the function that squares",
+          "visual": "Compute z² for sample points 2,i, exp(iπ/4); animate those first, then all grid lines sampled densely; handle crossing at 0 as critical point.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Look at what happens to the entire grid.",
+          "visual": "Play exact square-map deformation and pause; repeat one marked line if necessary.",
+          "hold_after_seconds": 5,
+          "pause_after": "Look at what happens to the entire grid."
+        },
+        {
+          "cue": "same kind of picture for zeta",
+          "visual": "Re-use input/output panel geometry. Sample only Re(s)>1, exclude pole and clip offscreen portions rather than connect across discontinuities. Compute ζ at every sample; interpolate paths only with numerical validation.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "some of the curves seem to stop",
+          "visual": "Highlight selected horizontal input paths and their output arcs ending at original convergence boundary; hold mystery.",
+          "hold_after_seconds": 5,
+          "pause_after": "some of the curves seem to stop just because our original sum has a boundary, not because there is an obvious geometric reason for them to end there."
+        }
+      ],
+      "exit": "partial_zeta_map",
+      "entry": "zeta_input_output"
+    },
+    {
+      "id": "d14",
+      "title": "Beyond the boundary",
+      "question": "How can a function continue where its sum fails?",
+      "narration": "Suppose we want to know what zeta does on the other side of that boundary. We cannot simply put a smaller real part into the same series and hope for the best. We already saw that at one, the harmonic series diverges.\n\nBut a formula and the function it describes are not always the same thing. Consider this little example. Add one, a number r, its square, its cube, and so on. When the magnitude of r is less than one, the result is one divided by one minus r. The fraction can also be evaluated at r equal to two, even though the original series cannot be added there.\n\nThat does not mean the sum of one, two, four, eight and so on is negative one in the ordinary sense. It means the expression that agrees with the sum on its original domain has an extension.\n\nComplex functions have an extraordinarily restrictive kind of smoothness. Away from points where the derivative vanishes, a complex differentiable map preserves tiny angles, even if it bends entire curves. You cannot just attach arbitrary curves to our grid and maintain that structure everywhere. On a connected domain, two analytic extensions that agree with the same original function cannot differ.\n\nFor zeta, mathematicians know that this continuation exists throughout the complex plane, apart from a pole at one. In particular, we can talk about its value at negative numbers without pretending that the original series converges there.\n\nWe have now reached an object that extends much further than Euler's original sum, but still carries the information about primes that we found inside it.",
+      "shots": [
+        {
+          "cue": "cannot simply put a smaller real part",
+          "visual": "Return to harmonic sum and input boundary. Mark divergence of original series, not absence of extended values.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Consider this little example.",
+          "visual": "Use geometric series from d10, show graph of 1/(1−r) in valid domain. Extend formula to r=2 on separate interval with r=1 excluded; display −1 as fraction value, crossed-out ordinary sum equality.",
+          "hold_after_seconds": 4,
+          "pause_after": "Consider this little example."
+        },
+        {
+          "cue": "preserves tiny angles",
+          "visual": "Use local square grid intersection under z² away from zero, show equal tangents at crossing. Distinguish local angles from global curves; at derivative zero caveat appears on screen.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "On a connected domain",
+          "visual": "Return to zeta grid; animate actual continuation over sampled paths away from pole. Use clear input domain expansion and output map, no invented lines. State uniqueness as theorem, not proved by angle illustration.",
+          "hold_after_seconds": 6,
+          "pause_after": "On a connected domain, two analytic extensions that agree with the same original function cannot differ."
+        },
+        {
+          "cue": "apart from a pole at one.",
+          "visual": "Show excluded pole at 1 on input plane. Briefly show ζ(−1)=−1/12 and ζ(−2)=0 as continuation values only, not ordinary sums. Keep ζ=0 output origin highlighted.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "continued_zeta_map",
+      "entry": "partial_zeta_map"
+    },
+    {
+      "id": "d15",
+      "title": "A line of zeros",
+      "question": "What exactly is the Riemann hypothesis?",
+      "narration": "Now we can finally ask the question that Riemann asked. For which inputs does the zeta function give zero?\n\nHere is the output origin, the number zero. We are searching for every point in the input plane that gets mapped onto it. Some of those points are the negative even integers. Mathematicians call these the trivial zeros, which tells you more about what mathematicians have learned to explain than about how obvious the answer looks.\n\nThe other zeros are the interesting ones. They all lie in the vertical strip between real part zero and real part one. In the upper half of the plane, the first is at a height of about fourteen point one three. The second is a little above twenty-one, and the third is about twenty-five. What is striking is that their horizontal coordinates agree.\n\nAll three have real part one half. There are infinitely many nontrivial zeros, and there is a symmetry about that middle line. But symmetry alone does not force the points to be on the line. A mirror can have matching points on either side.\n\nRiemann's hypothesis was that every single nontrivial zero lies on this line. We do not merely want many examples, or even billions of examples. The statement concerns the entire infinite set.\n\nIf you have followed the story this far, you can now read the statement of the hypothesis. But the really surprising part is still ahead. Why would placing these points on a vertical line tell us anything about the number of primes?",
+      "shots": [
+        {
+          "cue": "For which inputs does the zeta function give zero?",
+          "visual": "Retain input/output planes; highlight output origin; send sampled input points −2,−4 to origin using true continuation values. Zero is input with zero output.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "the vertical strip between real part zero and real part one",
+          "visual": "Show shaded open strip 0<Re(s)<1 and true zeros ±14.134725,±21.022040,±25.010858 with equal-unit scaling or clearly labeled compressed overview.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "their horizontal coordinates agree.",
+          "visual": "Move camera horizontally to show Re=1/2 precisely; draw dashed middle line after points. Pause.",
+          "hold_after_seconds": 4,
+          "pause_after": "their horizontal coordinates agree."
+        },
+        {
+          "cue": "A mirror can have matching points",
+          "visual": "Illustrative hypothetical pair off line and conjugates in warning color, label 'hypothetical, not observed zeros'; remove before statement.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "every single nontrivial zero",
+          "visual": "Display RH with universal quantifier and named critical line. Extend vertical axis with fade to show no finite endpoint, not fake zeros.",
+          "hold_after_seconds": 5,
+          "pause_after": "every single nontrivial zero lies on this line."
+        },
+        {
+          "cue": "Why would placing these points",
+          "visual": "Keep middle line and selected genuine conjugate pair. Bring back opening wave thumbnail in secondary region.",
+          "hold_after_seconds": 0
+        }
+      ],
+      "exit": "critical_line_and_pair",
+      "entry": "continued_zeta_map"
+    }
+  ],
+  "source_ids": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "B3",
+    "B6"
+  ]
+}
