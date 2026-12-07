@@ -156,3 +156,7 @@ python -m pipeline.preview_pacing 001 --music /path/to/track.mp3 --music-rights 
 ```
 
 The optional mix preserves speech duration and uses speech-relative RMS gain, smooth ducking, fades and peak headroom. It is an initial audition mix, not mastered loudness; music rights are recorded from the operator, not independently verified. No track is included or selected. Source narration and storyboard are untouched. Full script pacing, Andrew regeneration, retiming, production animations and reusable outro remain gated on approval.
+
+## Content-dependent visual holds
+
+The owner approves the baseline sentence gaps but wants pauses to follow the mathematics rather than a fixed cadence. A thought group may specify a `visual_hold` with a reason and sequential `phases` (action and planned seconds). The pause compiler chooses the greater of the approved baseline and the sum of those phase durations, then the audio builder subtracts estimated natural speech gaps before inserting silence. Concurrent actions should share a phase. Longer holds are flagged for playback review (default threshold 10s), not silently capped. The report includes the editorial budget and actual inserted silence. Current opening diagnostic budgets are estimates, not rendered animation durations. Production requires authoring scene-specific holds across all chapters, revising the visual budgets after playback and realigning affected timestamps. Voice pitch/rate and existing source audio stay unchanged.

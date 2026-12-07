@@ -74,3 +74,24 @@ def test_preview_preserves_production(tmp_path,monkeypatch):
     assert report["paced"]["frames"]>report["comparison"]["frames"]
     assert production.read_bytes()==b"untouched"
     assert (production.parent/"pacing_preview/latest.m3u").is_file()
+
+
+def test_dynamic_visual_budget():
+    from shared.narration.pacing import pause_plan
+    config=read_yaml(ROOT/"config/pacing.yaml")
+    result=pause_plan(load_groups(project_dir("001")),config)
+    assert result[0]["target_seconds"]==pytest.approx(2.5)
+    assert result[1]["target_seconds"]==pytest.approx(.6)
+    assert result[2]["target_seconds"]==pytest.approx(5.)
+    assert result[5]["target_seconds"]==pytest.approx(2.5)
+    group={"gap_after":"ordinary","visual_intent":"Compare",
+           "visual_hold":{"reason":"Observe a complete sweep","phases":[{"action":"Sweep","seconds":15.}]}}
+    long=pause_plan([group],config)[0]
+    assert long["target_seconds"]==15
+    assert long["review_required"]
+    a={"frames":SAMPLE_RATE,"words":[{"word":"A","start":.1,"duration":.7}]}
+    added,natural=gap_frames(a,a,long["target_seconds"])
+    assert added+natural==15*SAMPLE_RATE
+    group["visual_hold"]["phases"][0]["seconds"]=-1
+    with pytest.raises(ValueError):
+        pause_plan([group],config)

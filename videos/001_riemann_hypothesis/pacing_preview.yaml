@@ -1,17 +1,35 @@
 # Exact first three narration paragraphs; split only at editorial thought boundaries.
 # gap_after is a minimum word-to-word gap, not blindly added silence.
+# Optional visual_hold phases are sequential editorial estimates, not measured renders.
+# Total pause target = max(normal gap, sum of required visual phase durations).
 chapter: ch01
 paragraphs: [1, 2, 3]
 groups:
   - text: "Look at these waves."
     gap_after: explanation
     visual_intent: Let the viewer observe the separate waves.
+    visual_hold:
+      reason: The viewer must see the distinct oscillations before hearing an explanation.
+      phases:
+        - action: Let the three actual zero-pair curves move independently.
+          seconds: 1.8
+        - action: Hold the readable composition for observation.
+          seconds: 0.7
   - text: "Individually, they don't look particularly remarkable."
     gap_after: ordinary
     visual_intent: Keep the component waves visible.
   - text: "But watch what happens when we combine them."
     gap_after: reveal
     visual_intent: Combine waves while the viewer watches.
+    visual_hold:
+      reason: Show the mathematical reveal before describing the emerging staircase.
+      phases:
+        - action: Bring the three conjugate-pair contributions onto a common axis.
+          seconds: 1.2
+        - action: Add the corrections to the explicit-formula baseline and reveal the independently computed staircase.
+          seconds: 2.6
+        - action: Let the viewer compare finite reconstruction and exact staircase.
+          seconds: 1.2
   - text: "A staircase begins to emerge. Its jumps mark prime numbers and their powers."
     gap_after: explanation
     visual_intent: Hold the independent weighted staircase comparison.
@@ -21,6 +39,13 @@ groups:
   - text: "What could a wave possibly have to do with the number thirteen?"
     gap_after: question
     visual_intent: Emphasize the prime-power jump at thirteen.
+    visual_hold:
+      reason: A question should leave room for the viewer to anticipate the connection.
+      phases:
+        - action: Trace the x=13 marker to the weighted jump.
+          seconds: 1.0
+        - action: Keep the marker and comparison visible for thinking.
+          seconds: 1.5
   - text: "And why does the number one half matter so much?"
     gap_after: question
     visual_intent: Leave a brief open question before continuing.

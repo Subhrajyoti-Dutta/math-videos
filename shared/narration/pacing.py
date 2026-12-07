@@ -10,8 +10,46 @@ import numpy as np
 from shared.narration.cache import SAMPLE_RATE, frame_count, assemble, validate_words
 
 
+def pause_plan(groups, config):
+    """Compile editorial visual budgets into minimum word-gap targets.
+
+    Visual phases are sequential; overlapping actions belong in one phase.
+    Defaults are floors, not compulsory holds or a maximum duration.
+    Long holds are flagged for playback review rather than silently capped.
+    """
+    threshold = config["review_hold_above_seconds"]
+    if not math.isfinite(threshold) or threshold <= 0:
+        raise ValueError("Invalid long-hold review threshold")
+    result = []
+    for i, group in enumerate(groups, 1):
+        base = config["minimum_gaps_seconds"][group["gap_after"]]
+        if not math.isfinite(base) or base < 0:
+            raise ValueError("Invalid default gap")
+        hold = group.get("visual_hold")
+        phases = []
+        reason = group["visual_intent"]
+        if hold is not None:
+            reason = hold["reason"]
+            phases = hold["phases"]
+            if not isinstance(reason, str) or not reason.strip() or not phases:
+                raise ValueError("Visual hold requires purpose and phases")
+            for phase in phases:
+                seconds = phase["seconds"]
+                if (type(seconds) not in (int, float) or not math.isfinite(seconds)
+                        or seconds <= 0 or not isinstance(phase["action"], str)
+                        or not phase["action"].strip()):
+                    raise ValueError("Invalid visual hold phase")
+        visual = math.fsum(phase["seconds"] for phase in phases)
+        target = max(base, visual)
+        result.append({"group_id": i, "category": group["gap_after"],
+                       "default_seconds": base, "visual_budget_seconds": visual,
+                       "target_seconds": target, "reason": reason, "phases": phases,
+                       "review_required": target > threshold})
+    return result
+
+
 def gap_frames(previous, following, minimum_seconds):
-    if not math.isfinite(minimum_seconds) or not 0 <= minimum_seconds <= 10:
+    if not math.isfinite(minimum_seconds) or minimum_seconds < 0:
         raise ValueError("Invalid minimum word gap")
     tail = previous["frames"] - round(max(w["start"]+w["duration"] for w in previous["words"])*SAMPLE_RATE)
     lead = round(following["words"][0]["start"]*SAMPLE_RATE)
@@ -21,7 +59,7 @@ def gap_frames(previous, following, minimum_seconds):
 
 
 def build_version(groups, cached, targets, destination):
-    if len(groups) != len(cached) or not groups:
+    if len(groups) != len(cached) or not groups or len(targets) != len(groups):
         raise ValueError("Missing thought groups")
     parts, entries, cursor = [], [], 0
     for i, (group, item) in enumerate(zip(groups,cached)):

@@ -11,6 +11,8 @@ minimum_gaps_seconds:
   question: 1.40
   concept: 1.20
 comparison_gap_seconds: 0.15
+# Review threshold, not a duration cap.
+review_hold_above_seconds: 10.0
 music:
   speech_relative_db: -24
   pause_relative_db: -18

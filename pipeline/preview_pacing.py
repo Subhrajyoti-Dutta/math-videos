@@ -16,7 +16,7 @@ from pipeline.render import output_lock
 from shared.narration.cache import SAMPLE_RATE, cached_segment, write_json
 from shared.narration.edge_provider import synthesize
 from shared.narration.script_parser import parse_script
-from shared.narration.pacing import build_version, mix_music
+from shared.narration.pacing import build_version, mix_music, pause_plan
 
 
 def resolve_voice(root, config, override=None):
@@ -77,6 +77,7 @@ def add_music(folder,voice_path,music_path,rights,metadata,settings):
 async def generate_preview(root, config, settings, provider_version, *, voice=None,
                            music=None, rights=None, force=False, provider=synthesize):
     groups=load_groups(root)
+    editorial=pause_plan(groups,config)
     voice=resolve_voice(root,config,voice)
     chosen=dict(settings,voice=voice,pitch=config["pitch"],rate=config["rate"],volume=config["volume"])
     parent=root/"audio/pacing_preview"
@@ -89,12 +90,12 @@ async def generate_preview(root, config, settings, provider_version, *, voice=No
             cached.append((wav,saved))
             print(f"Thought group {len(cached)}/{len(groups)}: {'cached' if hit else 'generated'}",flush=True)
         plain=build_version(groups,cached,[config["comparison_gap_seconds"]]*len(groups),folder/"01_comparison.wav")
-        paced=build_version(groups,cached,[config["minimum_gaps_seconds"][g["gap_after"]] for g in groups],
+        paced=build_version(groups,cached,[p["target_seconds"] for p in editorial],
                             folder/"02_paced.wav")
         report={"status":"diagnostic_only","voice":voice,"pitch":chosen["pitch"],"rate":chosen["rate"],
                 "provider_version":provider_version,"sample_rate":SAMPLE_RATE,
                 "timing_source":"Edge TTS word boundaries plus PCM sample counts; not forced alignment",
-                "comparison":plain,"paced":paced,"music":None}
+                "comparison":plain,"paced":paced,"editorial_pause_plan":editorial,"music":None}
         playlist=["01_comparison.wav","02_paced.wav"]
         if music is not None:
             report["music"]=add_music(folder,folder/"02_paced.wav",Path(music),rights,paced,config["music"])
@@ -103,6 +104,11 @@ async def generate_preview(root, config, settings, provider_version, *, voice=No
         (folder/"playlist.m3u").write_text("#EXTM3U\n"+"\n".join(playlist)+"\n")
         # Stable locator for this review, not a production asset.
         (parent/"latest.m3u").write_text("#EXTM3U\n"+"\n".join(f"{folder.name}/{name}" for name in playlist)+"\n")
+    for pause in editorial:
+        if pause["visual_budget_seconds"]:
+            print(f"Group {pause['group_id']}: {pause['target_seconds']:.2f}s planned visual gap | {pause['reason']}")
+        if pause["review_required"]:
+            print("  Long hold: review actual animated playback before approval.")
     print(f"Comparison {plain['duration_seconds']:.2f}s; paced {paced['duration_seconds']:.2f}s")
     print(f"Voice {voice} | {chosen['pitch']} | {chosen['rate']}")
     print(f"Review: {parent/'latest.m3u'}")
