@@ -82,8 +82,11 @@ def boundary(a,b,af,bf,profile,out):
         for i,frame in enumerate(frames):
             Image.fromarray(frame).save(out/f"boundary_{key}_{i+1}.png")
     write_json(out/"boundary_metrics.json",metrics)
-    for result in metrics.values():
-        verify_metrics(result)
+    for name,result in metrics.items():
+        try:
+            verify_metrics(result)
+        except ValueError as exc:
+            raise ValueError(f"{af.name} -> {bf.name}: {name}: {exc}; frames and metrics: {out}") from exc
     return metrics
 
 

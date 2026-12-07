@@ -17,7 +17,7 @@ from pipeline.audition_documentary import groups_for
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.preview_compact import render_one,boundary
 from pipeline.render_batch import execute_jobs
-from pipeline.render_profiles import load_profile
+from pipeline.render_profiles import load_profile,locate_video
 from pipeline.math_data import prepare
 from pipeline.motion_review import contact_sheet
 from shared.narration.cache import SAMPLE_RATE,write_json
@@ -94,13 +94,56 @@ def run(root,workers=2,resolution=270):
     return out
 
 
+def inspect_existing(root,folder,resolution=270):
+    """Diagnose every boundary in an existing offline run; never rerender."""
+    parent=(root/"qa/generated").resolve()
+    folder=Path(folder).resolve()
+    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-"):
+        raise ValueError("Select an existing Chapter 1 offline preflight directory")
+    profile=load_profile(True,resolution,30)
+    stored=json.loads((folder/"render_results.json").read_text())
+    if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
+        raise ValueError("All five independent renders must have passed")
+    out=Path(tempfile.mkdtemp(prefix="boundary-diagnostics-",dir=folder))
+    records={}
+    for a,b in zip(SCENES,list(SCENES)[1:]):
+        name=f"{a}_{b}"
+        pair=out/f"boundary_{name}"
+        pair.mkdir()
+        record={"passed":False}
+        try:
+            left=locate_video(folder/a,SCENES[a]["class"])
+            right=locate_video(folder/b,SCENES[b]["class"])
+            record["metrics"]=boundary(left,right,folder/a,folder/b,profile,pair)
+            record["passed"]=True
+        except ValueError as exc:
+            record["error"]=str(exc)
+            path=pair/"boundary_metrics.json"
+            if path.exists():
+                record["metrics"]=json.loads(path.read_text())
+        records[name]=record
+        print(f"{a} -> {b}: {'PASS' if record['passed'] else 'FAIL'}")
+        for key,m in record.get("metrics",{}).items():
+            print(f"  {key}: mean={m['mean_absolute']:.6f}; fraction={m['fraction_pixels_gt_12']:.6f}")
+        if not record["passed"]:
+            print(f"  {record['error']}")
+    write_json(out/"report.json",{"source_folder":str(folder),"profile":profile.tag,"boundaries":records})
+    print(f"Boundary diagnostics: {out}")
+    print("Existing clips only; no rendering, narration synthesis, or relaxed thresholds.")
+    return all(r["passed"] for r in records.values())
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--resolution",type=int,default=270)
+    parser.add_argument("--inspect-existing",type=Path,help="Check all four boundaries in an existing preflight run without rendering")
     args=parser.parse_args()
-    run(project_dir(args.video_id),args.workers,args.resolution)
+    root=project_dir(args.video_id)
+    if args.inspect_existing is not None:
+        raise SystemExit(0 if inspect_existing(root,args.inspect_existing,args.resolution) else 1)
+    run(root,args.workers,args.resolution)
 
 
 if __name__=="__main__":
