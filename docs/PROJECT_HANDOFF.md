@@ -1,6 +1,6 @@
 # Project handoff
 
-Updated: 2026-12-07. Read PROJECT_PREFERENCES.md and AGENTS.md first. Repository: Subhrajyoti-Dutta/math-videos, main. Local workspace: ~/Code/math-videos, Fedora, Python 3.14 .venv.
+Updated: 2026-12-08. Read PROJECT_PREFERENCES.md and AGENTS.md first. Repository: Subhrajyoti-Dutta/math-videos, main. Local workspace: ~/Code/math-videos, Fedora, Python 3.14 .venv.
 
 ## Current priority: compact first video
 
@@ -221,3 +221,16 @@ Owner requested one coordinated refinement of all three implemented chapters, no
 ### Enlarged-plot formula clearance regression
 
 The first combined visual revision failed the local d04 density checkpoint (normalized gap .006875, required .008). GitHub CI also independently detected overlapping formula/plot regions in Chapters 2 and 3. Use the shared `plot_formula` lane at y=.18, maximum height=.11, for top-of-plot equations. Keep the larger plots, original text content, existing chapter anchors and strict layout validator. Test complete actual density/Riemann-sum stages, count viewports, Basel plot and critical strip before rendering; existing canonical anchor tests cover the other handoffs. This is a layout-only change and requires no new narration. A unit-test pass does not replace full preflight and rendered review.
+
+
+### Confirmed Owner Preference: Sparse Titles and Optional Footnotes (2026-12-08)
+
+This supersedes earlier guidance that implied a section heading or bottom caption should be present on every demonstration.
+
+- Titles are optional, not per-shot labels. Default to no title when the narration and visual already establish the subject. If a section title is useful, keep it stable across related demonstrations and change it only at a meaningful conceptual boundary. Do not remove and recreate the same title between shots or change it just because an equation, example, viewport or animation changes. Chapter cards remain part of the approved design.
+- All displayed prose titles and section headings use conventional English Title Case. Do not use semicolons, colons or em dashes in titles. Prefer a short natural phrase rather than multiple clauses. This punctuation policy applies to titles, not mathematical notation, spoken narration or necessary explanatory prose. Examples: "The Complex Plane", "Complex Multiplication", "The Zeta Function", "The Critical Strip".
+- Footnotes are optional and absent by default. Include one only when an essential mathematical qualification or clarification is not already adequately conveyed by the narration or visual itself. Do not repeat narration, describe obvious motion, add decorative explanations or fill an empty footer. If a qualification is necessary for an accurate interpretation, retain it in an appropriately legible form (for example unequal axis scales, finite approximation versus exact value, or pole exclusion when relevant).
+- When needed, a footnote is one concise line, small but legible, left-aligned near the bottom safe margin. Rewrite long footnotes instead of wrapping or shrinking them excessively. Leave the region empty otherwise; do not make a placeholder text object occupy the frame.
+- Apply these rules across existing documentary Chapters 1–3 during the coordinated revision and all subsequent chapters and videos. Shared layout and canonical anchor builders must support omitted titles and footnotes without dummy objects, weakened collision checks or broken handoffs. Review title persistence and footnote necessity as editorial checks, not just typography checks.
+
+Status: owner-confirmed creative policy, recorded in version control. Existing scene source, narration and rendered artifacts are unchanged by this documentation update; actual adoption and playback verification remain part of the upcoming coordinated revision.
