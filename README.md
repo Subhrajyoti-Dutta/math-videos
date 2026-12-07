@@ -110,3 +110,16 @@ python -m pipeline.normalize_render 001 --scenes qa01 qa02 --preview
 ```
 
 This works on the current selected profile. Use matching resolution/fps overrides if needed. No original narration or Manim partial caches are changed.
+
+## Deterministic transition engine
+
+`shared.core.anchors` defines fresh ordered semantic object compositions, camera poses, state digests and recorded entry/exit metadata. Use the same factory on both sides of a boundary, and `shared.animations.transitions.morph_to_anchor` to transform matching IDs (or explicitly split, merge, or fade objects). Unmapped or duplicate object identities are rejected. Install the canonical state after motion; record the actual settled entry/exit state, then wait using the storyboard budget. Diagnostic QA03→QA04 uses prime tiles moving to their true number-line locations, then builds an exact staircase. It is not production s05→s06. No live object or shared mutable state crosses subprocesses.
+
+```sh
+python -m pipeline.render_batch 001 --scenes qa03 qa04 --preview
+python -m pipeline.validate_transition 001 --from qa03 --to qa04
+```
+
+The validator compares saved state digests, exact profile and the last/first three decoded frames, using conservative pixel difference thresholds for codec noise. It saves six boundary PNGs and a JSON report locally. Add `--final` for final-profile comparison; use matching overrides. It tests a **settled** handoff, not arbitrary moving cuts, and cannot certify aesthetic quality. Review both clips in sequence. Production anchors still need explicit factories and rendered QA; all 40 plans remain plans.
+
+Manim container-duration metadata can differ from a valid packet grid by up to one frame. Repair permits that discrepancy only if all actual packet indices are contiguous and near the exact grid; after lossless remux every packet timestamp, payload and stream duration must be exact. QA02 uses frame-grid-friendly calibration durations. Failed batch jobs now print their actual error.

@@ -25,13 +25,18 @@ def test_frame_grid_and_failures():
     inspect(data, p)
     with pytest.raises(ValueError):
         inspect(data, p, exact=True)
+    container_drift = synthetic()
+    container_drift["streams"][0]["duration_ts"] -= 300
+    inspect(container_drift, p)
+    with pytest.raises(ValueError):
+        inspect(container_drift, p, exact=True)
     for mutate in (
         lambda d: d["packets"][1].update(pts=0),
         lambda d: d["packets"][1].update(pts=768),
         lambda d: d["packets"][1].update(dts=1024),
         lambda d: d["streams"][0].update(width=1920),
         lambda d: d["streams"].append({"codec_type": "audio"}),
-        lambda d: d["streams"][0].update(duration_ts=2048),
+        lambda d: d["streams"][0].update(duration_ts=2560),
     ):
         altered = deepcopy(synthetic())
         mutate(altered)

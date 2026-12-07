@@ -61,6 +61,8 @@ def execute_jobs(scene_ids, workers, job):
             except Exception as exc:
                 results[sid] = {"scene": sid, "ok": False, "error": str(exc)}
             print(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}", flush=True)
+            if not results[sid]["ok"]:
+                print(results[sid]["error"], flush=True)
     return [results[sid] for sid in scene_ids]
 
 

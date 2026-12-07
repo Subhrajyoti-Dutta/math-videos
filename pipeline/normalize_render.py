@@ -63,8 +63,13 @@ def inspect(data, profile, *, exact=False):
                 raise ValueError("Unexpected packet duration; refusing timing repair")
         elif exact:
             raise ValueError("Missing exact packet duration")
-    if abs(int(stream["duration_ts"])*scale - len(packets)) > tolerance:
-        raise ValueError("Unexpected total duration; refusing timing repair")
+    # MP4 container/edit-list duration may disagree with the actual contiguous
+    # packet grid by up to one frame. Only the pre-remux check permits this;
+    # repaired output must have exactly the packet-count duration.
+    duration_tolerance = Fraction(0) if exact else Fraction(1)
+    discrepancy = abs(int(stream["duration_ts"])*scale - len(packets))
+    if discrepancy > duration_tolerance:
+        raise ValueError(f"Unexpected total duration ({float(discrepancy):.6f} frames); refusing timing repair")
     if exact:
         profile.validate_stream(stream)
     return pts, dts

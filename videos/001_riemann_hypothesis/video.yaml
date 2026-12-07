@@ -20,3 +20,13 @@ scenes:
     class: GeometryDesign
     kind: diagnostic
     purpose: visual design calibration, not final content
+  - id: qa03
+    file: scenes/qa03_transition_out.py
+    class: PrimeTransitionOut
+    kind: diagnostic
+    purpose: outgoing transition calibration, not production
+  - id: qa04
+    file: scenes/qa04_transition_in.py
+    class: PrimeTransitionIn
+    kind: diagnostic
+    purpose: incoming transition calibration, not production

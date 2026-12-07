@@ -33,8 +33,8 @@ class GeometryDesign(MathScene):
         imag = panel(label("Vertical projection", role="zeros_imaginary", size="label"),
                      (.72, .67), (.44, .10))
         note = self.subtitle("One parameter. Two coordinates. A single moving point.")
-        self.play(FadeIn(heading), FadeIn(axes), FadeIn(circle), run_time=.75)
+        self.play(FadeIn(heading), FadeIn(axes), FadeIn(circle), run_time=.8)
         self.add(horizontal, vertical, arrow, dot)
-        self.play(FadeIn(formula), FadeIn(real), FadeIn(imag), FadeIn(note), run_time=.75)
+        self.play(FadeIn(formula), FadeIn(real), FadeIn(imag), FadeIn(note), run_time=.8)
         self.play(theta.animate.set_value(2*np.pi + .35), run_time=3, rate_func=linear)
-        self.wait(.75)
+        self.wait(.8)

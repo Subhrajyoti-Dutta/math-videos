@@ -32,6 +32,10 @@ jobs:
           python -m pipeline.render_batch 001 --scenes qa01 qa02 --preview --workers 2
           python -m pipeline.validate_render 001 --scene qa01
           python -m pipeline.validate_render 001 --scene qa02
+      - name: Render independent transition pair and compare boundaries
+        run: |
+          python -m pipeline.render_batch 001 --scenes qa03 qa04 --preview --workers 2
+          python -m pipeline.validate_transition 001 --from qa03 --to qa04
       - name: Validate video and extract representative frames
         run: |
           video=$(find videos/001_riemann_hypothesis/previews/s00 -name SmokeTest.mp4 -not -path '*/partial_movie_files/*' -print -quit)
@@ -41,7 +45,7 @@ jobs:
           cp "$video" preview-qa/SmokeTest.mp4
           ffmpeg -v error -y -i "$video" -vf fps=2 preview-qa/frame-%03d.png
           test -f preview-qa/frame-001.png
-          for item in qa01:ArithmeticDesign qa02:GeometryDesign; do
+          for item in qa01:ArithmeticDesign qa02:GeometryDesign qa03:PrimeTransitionOut qa04:PrimeTransitionIn; do
             id=${item%%:*}
             class=${item#*:}
             clip=$(find "videos/001_riemann_hypothesis/previews/$id" -name "$class.mp4" -not -path '*/partial_movie_files/*' -print -quit)
@@ -61,6 +65,8 @@ jobs:
         if: always()
         with:
           name: parallel-render-logs
-          path: videos/001_riemann_hypothesis/qa/generated/batch-*/
+          path: |
+            videos/001_riemann_hypothesis/qa/generated/batch-*/
+            videos/001_riemann_hypothesis/qa/generated/transition-*/
           if-no-files-found: ignore
           retention-days: 7

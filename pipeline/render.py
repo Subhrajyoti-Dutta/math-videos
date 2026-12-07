@@ -49,6 +49,8 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
     env["PYTHONPATH"] = str(ROOT) + os.pathsep + env.get("PYTHONPATH", "")
     theme_path = project_theme_path(root, manifest)
     env.pop("MATH_VIDEO_THEME", None)
+    env["MATH_VIDEO_RENDER_DIR"] = str(out)
+    env["PYTHONPATH"] = str(source.parent) + os.pathsep + env["PYTHONPATH"]
     if theme_path is not None:
         load_theme(theme_path)
         env["MATH_VIDEO_THEME"] = str(theme_path)
@@ -60,6 +62,8 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
            *profile.manim_args(), "--media_dir", str(out), str(source), scene["class"]]
     print(f"Render profile: {profile.tag}", flush=True)
     with output_lock(out):
+        for edge in ('entry', 'exit'):
+            (out / (edge + '_anchor.json')).unlink(missing_ok=True)
         if log_path is None:
             subprocess.run(cmd, cwd=ROOT, env=env, check=True)
         else:
