@@ -8,7 +8,7 @@ from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 from shared.core.theme import project_theme_path, load_theme
 from pipeline.normalize_render import normalize_video
-from pipeline.render_progress import run_logged
+from pipeline.render_progress import run_logged,say
 
 
 @contextmanager
@@ -67,7 +67,7 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
            *profile.manim_args(), "--media_dir", str(out), str(source), scene["class"]]
     if scene.get("timed"):
         cmd.insert(cmd.index("--media_dir"), "--disable_caching")
-    print(f"Render profile: {profile.tag}", flush=True)
+    say(f"{scene_id}: render profile {profile.tag}")
     with output_lock(out):
         (out / 'timing_report.json').unlink(missing_ok=True)
         for edge in ('entry', 'exit'):
@@ -81,7 +81,7 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
         if scene.get('timed'):
             from pipeline.timing_plan import verify_rendered
             verify_rendered(root, scene_id, profile, preview)
-    print(f"Rendered: {video}")
+    say(f"Rendered: {video}")
     return video
 
 

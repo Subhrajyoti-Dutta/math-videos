@@ -50,3 +50,45 @@ def test_fail_fast_signals_other_workers():
         raise RuntimeError("cancelled")
     rows=execute_jobs(["s01","s02"],2,job,cancel_event=stop,fail_fast=True)
     assert stop.is_set() and not any(r["ok"] for r in rows)
+
+
+def test_activity_distinguishes_progress_and_cpu(monkeypatch):
+    from pipeline import render_progress as rp
+    ticks=iter([10,12,12,12,20])
+    monkeypatch.setattr(rp,"cpu_ticks",lambda pid:next(ticks))
+    p=rp.Progress(100)
+    a=rp.Activity(123,0)
+    assert "CPU active" in a.observe(p,1)
+    assert "NO PROGRESS" in a.observe(p,32)
+    p.feed("FRAME_PROGRESS 10 20 100 play")
+    assert "NO PROGRESS" not in a.observe(p,33)
+    assert "CPU active" in a.observe(p,34)
+
+
+def test_fixed_worker_rows_are_reused(monkeypatch):
+    from pipeline import render_progress as rp
+    monkeypatch.setattr(rp,"interactive",lambda:True)
+    instances=[]
+    class FakeBar:
+        def __init__(self,**kw):
+            self.position=kw["position"]
+            self.closed=False
+            instances.append(self)
+        def close(self):
+            self.closed=True
+    monkeypatch.setattr(rp,"tqdm",FakeBar)
+    with rp.worker_bar("s01",10) as a:
+        with rp.worker_bar("s02",20) as b:
+            assert (a.position,b.position)==(0,1)
+        with rp.worker_bar("s03",30) as c:
+            assert c.position==1
+    assert all(x.closed for x in instances)
+    assert not rp.ACTIVE_POSITIONS
+
+
+def test_noninteractive_has_no_escape_sequences(tmp_path,capsys):
+    run_logged([sys.executable,"-c","print('FRAME_PROGRESS 10 10 10 completed')"],
+               cwd=tmp_path,env=os.environ,log_path=tmp_path/"ok.log",label="s01",total_frames=10)
+    captured=capsys.readouterr().out
+    assert "\x1b" not in captured
+    assert "render process finished" in captured

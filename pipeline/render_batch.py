@@ -12,6 +12,7 @@ import threading
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render import render, positive_int
 from pipeline.normalize_render import validate_timing
+from pipeline.render_progress import say
 from pipeline.render_profiles import add_profile_arguments, load_profile
 from shared.narration.cache import write_json
 
@@ -64,11 +65,11 @@ def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False)
                     results[sid] = {"scene": sid, "ok": True, **future.result()}
                 except Exception as exc:
                     results[sid] = {"scene": sid, "ok": False, "error": str(exc)}
-                print(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}", flush=True)
+                say(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}")
                 if not results[sid]["ok"]:
-                    print(results[sid]["error"], flush=True)
+                    say(results[sid]["error"])
                     if fail_fast and not cancel_event.is_set():
-                        print("Connected preview cannot be assembled; cancelling remaining render jobs.",flush=True)
+                        say("Connected preview cannot be assembled; cancelling remaining render jobs.")
                         cancel_event.set()
         except KeyboardInterrupt:
             if cancel_event is not None:

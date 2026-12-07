@@ -11,18 +11,117 @@ import re
 import selectors
 import signal
 import subprocess
+import sys
+from contextlib import contextmanager
+from pathlib import Path
+from tqdm import tqdm
 import threading
 import time
 
 FRAME = re.compile(r"FRAME_PROGRESS\s+(\d+)\s+(\d+)\s+(\d+)\s+(\S+)")
 TQDM = re.compile(r"(\d+)\s*/\s*(\d+)\s*\[")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
-OUTPUT_LOCK = threading.Lock()
+OUTPUT_LOCK = threading.RLock()
+ACTIVE_POSITIONS = set()
+
+
+def interactive(stream=None):
+    stream=sys.stdout if stream is None else stream
+    return stream.isatty() and os.environ.get("TERM","") not in ("dumb",)
 
 
 def say(message):
+    # tqdm.write clears/redraws active bars using the same output stream.
     with OUTPUT_LOCK:
-        print(message,flush=True)
+        if ACTIVE_POSITIONS:
+            tqdm.write(str(message),file=sys.stdout)
+            sys.stdout.flush()
+        else:
+            print(message,flush=True)
+
+
+@contextmanager
+def worker_bar(label,total):
+    """Reuse a free fixed row for each active worker; no child writes to the TTY."""
+    if not interactive():
+        yield None
+        return
+    with OUTPUT_LOCK:
+        position=next(i for i in range(len(ACTIVE_POSITIONS)+1) if i not in ACTIVE_POSITIONS)
+        ACTIVE_POSITIONS.add(position)
+        try:
+            bar=tqdm(total=total,desc=label,position=position,file=sys.stdout,
+                     leave=False,dynamic_ncols=True,mininterval=.1,unit="frame",
+                     bar_format="{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}] {postfix}" if total
+                     else "{desc}: [{elapsed}] {postfix}")
+        except BaseException:
+            ACTIVE_POSITIONS.remove(position)
+            raise
+    try:
+        yield bar
+    finally:
+        with OUTPUT_LOCK:
+            try:
+                bar.close()
+            finally:
+                ACTIVE_POSITIONS.remove(position)
+
+
+def cpu_ticks(pid):
+    """Linux process CPU ticks (including waited-for children); no psutil needed."""
+    try:
+        fields=Path(f"/proc/{pid}/stat").read_text().rsplit(")",1)[1].split()
+        # Fields begin with process state (field 3). utime/stime/cutime/cstime.
+        return sum(int(fields[i]) for i in (11,12,13,14))
+    except (OSError,ValueError,IndexError):
+        return None
+
+
+class Activity:
+    """Distinguish observed rendering progress from a merely surviving process."""
+    def __init__(self,pid,now):
+        self.pid=pid
+        self.last_ticks=cpu_ticks(pid)
+        self.last_progress=now
+        self.previous=None
+
+    def observe(self,progress,now):
+        ticks=cpu_ticks(self.pid)
+        busy=ticks is not None and self.last_ticks is not None and ticks>self.last_ticks
+        known=ticks is not None and self.last_ticks is not None
+        self.last_ticks=ticks
+        current=(progress.done,progress.end,progress.animation,progress.phase)
+        if current!=self.previous:
+            self.previous=current
+            self.last_progress=now
+        stalled=int(now-self.last_progress)
+        cpu="CPU active" if busy else ("no CPU tick increase" if known else "CPU unknown")
+        if stalled>=30:
+            return f"NO PROGRESS {stalled}s; {cpu}"
+        return f"{progress.phase}; {cpu}"
+
+
+def update_bar(bar,progress,status,label,pid,started,now):
+    if bar is None:
+        say(progress.format(label,pid,started,now)+" | "+status)
+        return
+    with OUTPUT_LOCK:
+        if progress.total is not None:
+            if bar.total is None:
+                bar.bar_format="{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}] {postfix}"
+            bar.total=progress.total
+            bar.n=progress.done
+        detail=status
+        if progress.animation:
+            a,b=progress.animation
+            detail+=f" | anim {a}/{b}"
+        detail+=f" | PID {pid}"
+        idle=int(now-progress.last_output)
+        if idle>=10:
+            detail+=f" | log idle {idle}s"
+        bar.set_postfix_str(detail,refresh=False)
+        bar.refresh()
+
 
 
 def elapsed_text(seconds):
@@ -90,11 +189,11 @@ def stop_group(process):
         process.wait()
 
 
-def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,interval=3):
+def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,interval=1):
     """Tee stdout/stderr (including carriage-return tqdm updates) to a local log.
 
-    Print per-scene progress at a bounded interval, even when the child is
-    silent. On nonzero exit, show the last diagnostic lines in the terminal.
+    Use one in-place tqdm row per active renderer in interactive terminals;
+    fall back to labelled lines for redirected output. On failure show error tail.
     """
     if interval<=0:
         raise ValueError("Progress interval must be positive")
@@ -118,11 +217,13 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
                 progress.feed(line)
                 if not TQDM.search(line):
                     tail.append(ANSI.sub("",line))
-    with log_path.open("wb") as log:
+    with log_path.open("wb") as log,worker_bar(label,total_frames) as bar:
         process=subprocess.Popen(cmd,cwd=cwd,env=dict(env,PYTHONUNBUFFERED="1"),
                                  stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                                  start_new_session=True)
         say(f"{label}: started | PID {process.pid} | log {log_path}")
+        activity=Activity(process.pid,started)
+        heartbeat=interval if bar is not None else max(interval,3)
         try:
             with selectors.DefaultSelector() as selector:
                 selector.register(process.stdout,selectors.EVENT_READ)
@@ -141,8 +242,9 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
                             eof=True
                             break
                     now=time.monotonic()
-                    if now-last_print>=interval:
-                        say(progress.format(label,process.pid,started,now))
+                    if now-last_print>=heartbeat:
+                        status=activity.observe(progress,now)
+                        update_bar(bar,progress,status,label,process.pid,started,now)
                         last_print=now
                 consume(b"",final=True)
             result=process.wait()

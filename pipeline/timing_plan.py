@@ -62,7 +62,8 @@ def verify_rendered(root, scene_id, profile, preview):
     inspect(data,profile,exact=True)
     if len(data["packets"])!=schedule.frames:
         raise ValueError(f"Encoded frame count mismatch: {len(data['packets'])} != {schedule.frames}")
-    print(f"Timing PASS: {scene_id}, {schedule.frames} frames, {len(report['marks'])} executed events, {profile.fps}fps")
+    from pipeline.render_progress import say
+    say(f"Timing PASS: {scene_id}, {schedule.frames} frames, {len(report['marks'])} executed events, {profile.fps}fps")
     return schedule,video
 
 
