@@ -25,10 +25,12 @@ CHAPTER_CUES = {
         "one": "The number one is not included",
         "left": "Maybe you notice that it is four times fifteen.",
         "right": "Someone else might notice that it is six times ten.",
+        "break": "If both of you keep breaking the factors apart",
         "match": "Two copies of the number two",
     },
     "d03": {
         "question": "You might wonder whether the universe",
+        "assumption": "But imagine that you have found every prime there is.",
         "plus": "Now add one.",
         "divides": "Every prime on your list divides the product perfectly",
         "factor": "Yet the new number is greater than one",
@@ -48,6 +50,7 @@ CHAPTER_CUES = {
         "million": "look as far as a million.",
         "density": "Near a large number x",
         "trend": "One approximation is x divided by log x.",
+        "better": "A better approximation accumulates the changing density",
         "integral": "Mathematicians call that the logarithmic integral.",
     },
     "d05": {

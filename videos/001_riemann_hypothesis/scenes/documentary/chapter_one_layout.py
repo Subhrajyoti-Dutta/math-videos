@@ -138,3 +138,65 @@ def integer_ruler(arrays):
     # The next chapter deals with all positive integers, so remove prime emphasis.
     ruler.set_color(load_theme()["text"])
     return Anchor("integer_ruler",{"title":heading("Every positive integer"),"ruler":ruler})
+
+
+def density_diagram(partitions=None):
+    """Same density plot geometry for all refinements.
+
+    Rectangles use a genuine left-endpoint Riemann sum on [2,100].
+    The value at x is not a probability assigned to a fixed integer.
+    """
+    th=load_theme()
+    x=np.linspace(2,100,180)
+    ax=plot_axes(x_range=[2,100,49],y_range=[0,1.6,.4],x_length=10.4,y_length=3.35)
+    ax.move_to(normalized_point(.53,.535))
+    labels=VGroup(label("2",size="caption",role="muted").next_to(ax.c2p(2,0),DOWN,buff=.12),
+                  label("100",size="caption",role="muted").next_to(ax.c2p(100,0),DOWN,buff=.12),
+                  label("1",size="caption",role="muted").next_to(ax.c2p(2,1),LEFT,buff=.12))
+    trace=graph(ax,x,1/np.log(x),th["analytic_trend_real"],3)
+    state={"title":heading("A changing prime density" if partitions is None else "Accumulate the changing density"),
+           "formula":eq_at(r"\frac{1}{\ln x}",.5,.22,.85,.10),
+           "plot":VGroup(ax,labels,trace),
+           "caption":caption("Average density heuristic, not a probability for a fixed integer" if partitions is None else
+                             "Refining the slices approximates the area under the curve")}
+    if partitions:
+        rects=[]
+        edges=np.linspace(2,100,partitions+1)
+        for a,b in zip(edges[:-1],edges[1:]):
+            lo=ax.c2p(a,0);hi=ax.c2p(b,1/math.log(a))
+            rect=Rectangle(width=hi[0]-lo[0],height=hi[1]-lo[1],
+                           fill_color=th["analytic_trend_real"],fill_opacity=.20,
+                           stroke_color=th["analytic_trend_real"],stroke_width=1)
+            rect.move_to((lo+hi)/2).set_z_index(-1)
+            rects.append(rect)
+        state["slices"]=VGroup(*rects)
+    return state
+
+
+def difference_inset(x,count,estimate):
+    """Magnify the vertical difference at one *actual* cached x value.
+
+    The small ruler has its own labelled scale. It is not a second count
+    curve, and the difference is never exaggerated on the overview.
+    """
+    th=load_theme()
+    if not all(math.isfinite(a) for a in (x,count,estimate)) or count==estimate:
+        raise ValueError("Expected a finite nonzero difference")
+    high=max(count,estimate);low=min(count,estimate)
+    span=high-low
+    y=lambda v: .66-.25*(v-low)/span
+    top=text_at("Magnified gap",.745,.31,.32,.06,size="body")
+    where=text_at(f"x = {x:,.0f}" if x.is_integer() else f"x ≈ {x:,.1f}",.745,.365,.32,.055,size="caption",role="muted")
+    # Both heights use one affine ruler, not two arbitrary label positions.
+    left=.655;right=.705
+    marks=[]
+    for value,role,name in ((count,"prime_arithmetic","Count"),(estimate,"analytic_trend_real","Estimate")):
+        yy=y(value)
+        a=np.array(normalized_point(left,yy));b=np.array(normalized_point(right,yy))
+        marks.extend([Line(a,b,color=th[role],stroke_width=4),
+                      text_at(f"{name}: {value:,.1f}",.805,yy,.245,.07,size="caption",role=role)])
+    ruler=Line(np.array(normalized_point(left,y(low))),np.array(normalized_point(left,y(high))),
+               color=th["zeros_imaginary"],stroke_width=5)
+    delta=text_at(f"Signed difference: {count-estimate:+.1f}",.76,.765,.32,.065,
+                  size="caption",role="zeros_imaginary")
+    return VGroup(top,where,ruler,*marks,delta)

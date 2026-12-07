@@ -8,10 +8,10 @@ from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import normalized_point,place_in_box
 from shared.components.visuals import tile,label
 from shared.components.factor_tree import factor_layout,tree_group,LEAF_ORDER
-from shared.components.compact_chapters import density_state
+from chapter_one_layout import density_diagram
 from chapter_one_layout import (text_at,eq_at,heading,caption,graph,integer_strip,
     factor_multiset,number_line,prime_number_line,count_parts,plot_group,
-    count_and_estimate,residual_parts,residual_group,integer_ruler)
+    count_and_estimate,residual_parts,residual_group,integer_ruler,difference_inset)
 
 
 class ChapterBeat(DocumentaryPrototype):
@@ -27,6 +27,17 @@ class ChapterBeat(DocumentaryPrototype):
     def first(self,c,key):
         c.wait_until(key)
         c.wait_until(max(c.cursor,3))
+
+    def two_stage(self,c,first,second,*,until,window,seconds=2.5):
+        """Reserve frames for both actions even on a short provider cue window."""
+        start=c.cursor
+        end=min(c.schedule.event(until).frame,start+max(2,round(seconds*c.schedule.fps)))
+        if end-start<2:
+            raise ValueError(f"Insufficient two-stage animation budget before {until}")
+        middle=start+max(1,(end-start)//2)
+        c.play_until(middle,*first)
+        c.play_until(end,*second)
+        self.review_motion(c,window,start)
 
     def fade_to(self,c,old,new,*,until,window,seconds=1.2):
         self.move(c,seconds,*[FadeOut(m) for m in old],*[FadeIn(m) for m in new],
@@ -64,7 +75,8 @@ class ArithmeticIngredients(ChapterBeat):
         self.extra(c,"d02","six")
         b3=tile(3,role="prime_arithmetic",width=.90,height=.90).move_to(b.get_center())
         answer6=tile(6,role="muted",width=.90,height=.90).move_to(answer.get_center())
-        self.move(c,1.1,Transform(b,b3),Transform(answer,answer6),until="d02:extra:five",window="multiply_two_and_three")
+        self.move(c,1.1,FadeOut(b),TransformFromCopy(chosen[1],b3),FadeOut(answer),FadeIn(answer6),until="d02:extra:five",window="multiply_two_and_three")
+        b,answer=b3,answer6
         self.extra(c,"d02","five")
         message=text_at("5 cannot be made from smaller integers greater than 1.",.5,.70,.86,.10)
         self.move(c,1.3,*[FadeOut(m) for m in (a,b,op,equals,answer)],
@@ -87,11 +99,15 @@ class ArithmeticIngredients(ChapterBeat):
                   until="d02:extra:right",window="first_factor_tree")
         self.extra(c,"d02","right")
         self.move(c,1.1,*[Create(e) for e in right["top_edges"]],*[FadeIn(m) for m in right["parents"]],
-                  until="d02:shot:3",window="second_factor_tree")
+                  until="d02:extra:break",window="second_factor_tree")
+        self.extra(c,"d02","break")
+        # Show the actual breakdown while the narrator explains it, not
+        # only after the viewer has been asked to compare the leaves.
+        self.move(c,2.1,LaggedStart(*[LaggedStart(*[Create(e) for e in t["leaf_edges"]],
+                          *[FadeIn(m) for m in t["leaves"]],lag_ratio=.08) for t in (left,right)],lag_ratio=.25),
+                  until="d02:shot:3",window="reveal_prime_leaves")
         self.shot(c,"d02",3)
-        self.move(c,1.0,*[Create(e) for t in (left,right) for e in t["leaf_edges"]],
-                  *[FadeIn(m) for t in (left,right) for m in t["leaves"]],FadeIn(lay["question"]),
-                  until="d02:hold:3:start",window="reveal_prime_leaves")
+        self.move(c,.65,FadeIn(lay["question"]),until="d02:hold:3:start")
         self.check_layout(c,"factor_trees",title=lay["title"],left=tree_group(left),right=tree_group(right),question=lay["question"])
         c.wait_until("d02:hold:3:start")
         end=c.schedule.event("d02:hold:3:end").frame
@@ -134,6 +150,9 @@ class InfinitePrimes(ChapterBeat):
         th=self.theme;gold=th["prime_arithmetic"]
         state=self.begin(c,factor_multiset())
         self.first(c,"d03:extra:question")
+        question=heading("Could there be a last prime?")
+        self.move(c,1.0,FadeOut(state["title"]),FadeIn(question),until="d03:extra:assumption",window="ask_about_last_prime")
+        self.extra(c,"d03","assumption")
         factors=list(state["factors"])
         self.remove(state["factors"]);self.add(*factors)
         selected=[factors[i] for i in (0,2,3)]
@@ -142,7 +161,7 @@ class InfinitePrimes(ChapterBeat):
                  for n,x in zip((2,3,5),(.24,.38,.52))]
         dots=eq_at(r"\cdots",.65,.36,.10,.08)
         last=eq_at(r"p_k",.78,.36,.12,.10)
-        self.move(c,1.5,FadeOut(state["title"]),FadeOut(state["product"]),FadeIn(title),FadeOut(factors[1]),
+        self.move(c,1.5,FadeOut(question),FadeOut(state["product"]),FadeIn(title),FadeOut(factors[1],shift=selected[0].get_center()-factors[1].get_center()),
                   *[Transform(m,t) for m,t in zip(selected,targets)],FadeIn(dots),FadeIn(last),
                   until="d03:shot:1",window="hypothetical_finite_list")
         self.shot(c,"d03",1)
@@ -209,9 +228,9 @@ class InfinitePrimes(ChapterBeat):
         xs=[.16+.17*i for i in range(5)]
         offsets=VGroup(*[eq_at(f"720+{k}",x,.44,.155,.09) for x,k in zip(xs,range(2,7))])
         numbers=VGroup(*[eq_at(str(720+k),x,.56,.15,.09) for x,k in zip(xs,range(2,7))])
-        self.move(c,1.6,LaggedStart(*[FadeIn(m) for m in offsets],lag_ratio=.15),
-                  *[TransformFromCopy(o,n) for o,n in zip(offsets,numbers)],
-                  until="d03:extra:divisible",window="five_consecutive_integers")
+        self.two_stage(c,[LaggedStart(*[FadeIn(m) for m in offsets],lag_ratio=.15)],
+                       [LaggedStart(*[TransformFromCopy(o,n) for o,n in zip(offsets,numbers)],lag_ratio=.12)],
+                       until="d03:extra:divisible",window="five_consecutive_integers",seconds=2.6)
         self.extra(c,"d03","divisible")
         divisors=VGroup(*[eq_at(rf"\div {k}={int((720+k)/k)}",x,.68,.15,.09)
                           for x,k in zip(xs,range(2,7))])
@@ -242,37 +261,63 @@ class CountingPrimes(ChapterBeat):
         title=heading("Instead of predicting, count")
         self.move(c,.85,FadeOut(start["title"]),FadeIn(title),until="d04:shot:1")
         self.shot(c,"d04",1)
-        ruler,marks,point=number_line(self.arrays,start=0,end=10,y=.51,x0=.13,x1=.87,all_labels=True)
-        cursor=Arrow(point(0)+UP*.65,point(0)+UP*.10,buff=0,color=cyan,stroke_width=3)
-        counter=text_at("0 primes",.5,.73,.60,.09,role="prime_arithmetic",size="title")
-        self.move(c,1.0,FadeOut(start["line"]),FadeIn(ruler),FadeIn(cursor),FadeIn(counter),
-                  until="d04:extra:increment",window="counting_ruler")
+        parts=count_parts(self.arrays,10)
+        ax=parts["axes"]
+        # The same x-axis is the walking ruler and the finished graph.
+        # Mark the actual prime positions before making any steps.
+        ticks=VGroup(*[Line(ax.c2p(n,0)+UP*.065,ax.c2p(n,0)+DOWN*.065,
+                            color=th["axes"],stroke_width=1.5) for n in range(11)])
+        numbers=VGroup(*[label(n,size="caption",role="prime_arithmetic" if n in (2,3,5,7) else "muted")
+                         .next_to(ax.c2p(n,0),DOWN,buff=.16) for n in range(11)])
+        prime_dots=VGroup(*[Dot(ax.c2p(n,0),radius=.065,color=gold) for n in (2,3,5,7)])
+        from manim import Circle
+        cursor=Circle(radius=.13,color=cyan,stroke_width=3).move_to(ax.c2p(0,0))
+        counter=text_at("0 primes",.5,.22,.60,.075,role="prime_arithmetic",size="title")
+        self.move(c,1.1,FadeOut(start["line"]),FadeIn(ax.x_axis),FadeIn(ticks),FadeIn(numbers),
+                  FadeIn(prime_dots),FadeIn(cursor),FadeIn(counter),until="d04:extra:increment",
+                  window="counting_ruler")
         self.extra(c,"d04","increment")
         end=c.schedule.event("d04:extra:stairs").frame
         begin=c.cursor
+        segments=[];jump_dots=[]
+        old_n=0
+        # Make each horizontal and vertical step with the counter itself.
+        # At 10 there is no jump, so retain the count of four.
         for i,n in enumerate((2,3,5,7,10)):
-            target=cursor.copy().move_to(point(n)+UP*.375)
-            new_counter=text_at(f"{min(i+1,4)} primes",.5,.73,.60,.09,role="prime_arithmetic",size="title")
+            target=cursor.copy().move_to(ax.c2p(n,0))
             boundary=begin+round((end-begin)*(i+1)/5)
+            horizontal=Line(ax.c2p(old_n,i),ax.c2p(n,i),color=gold,stroke_width=3)
+            segments.append(horizontal)
             if n==10:
-                c.play_until(boundary,Transform(cursor,target))
+                c.play_until(boundary,Transform(cursor,target),Create(horizontal))
             else:
-                travel_end=c.cursor+max(1,round((boundary-c.cursor)*.70))
+                travel_end=c.cursor+max(1,round((boundary-c.cursor)*.60))
                 if travel_end>=boundary:
                     raise ValueError("Insufficient frames for a visible count increment")
-                c.play_until(travel_end,Transform(cursor,target))
-                c.play_until(boundary,FadeOut(counter),FadeIn(new_counter))
+                c.play_until(travel_end,Transform(cursor,target),Create(horizontal),
+                             *([FadeIn(ax.y_axis)] if i==0 else []))
+                vertical=Line(ax.c2p(n,i),ax.c2p(n,i+1),color=gold,stroke_width=3)
+                dot=Dot(ax.c2p(n,i+1),radius=.067,color=gold)
+                segments.append(vertical);jump_dots.append(dot)
+                new_counter=text_at(f"{i+1} prime" if i==0 else f"{i+1} primes",.5,.22,.60,.075,
+                                    role="prime_arithmetic",size="title")
+                c.play_until(boundary,Create(vertical),FadeIn(dot),FadeOut(counter),FadeIn(new_counter))
                 counter=new_counter
+            old_n=n
         self.review_motion(c,"count_each_prime_once",begin)
         self.extra(c,"d04","stairs")
-        parts=count_parts(self.arrays,10)
-        plot=plot_group(parts)
+        # Consolidate exactly coincident step geometry. Keep the four jump
+        # endpoints, and let the narrator name the discovered staircase.
         new_title=heading("One step for each prime")
-        # The four actual prime markers become the right-limit jump endpoints.
-        ends=[Dot(parts["axes"].c2p(p,i+1),radius=.067,color=gold) for i,p in enumerate((2,3,5,7))]
-        self.move(c,1.1,FadeOut(title),FadeIn(new_title),FadeOut(cursor),FadeOut(counter),
-                  FadeOut(ruler),FadeIn(plot),*[TransformFromCopy(marks[p],d) for p,d in zip((2,3,5,7),ends)],
+        self.move(c,.8,FadeOut(title),FadeIn(new_title),FadeOut(cursor),FadeOut(prime_dots),
+                  FadeOut(ticks),FadeOut(numbers),FadeOut(counter),FadeIn(parts["labels"]),
                   until="d04:extra:ten",window="primes_become_staircase")
+        self.remove(ax.x_axis,ax.y_axis,*segments)
+        self.add(ax,parts["curves"])
+        self.remove(ax,parts["labels"],parts["curves"])
+        plot=plot_group(parts)
+        self.add(plot)
+        ends=jump_dots
         self.check_layout(c,"first_staircase",title=new_title,plot=VGroup(plot,*ends))
         self.extra(c,"d04","ten")
         count_label=caption("At 10, exactly 4 primes",role="prime_arithmetic")
@@ -326,9 +371,10 @@ class CountingPrimes(ChapterBeat):
                      until="d04:extra:density",window="measure_density")
         self.check_layout(c,"density_windows",title=density_title,windows=bars,caption=density_note)
         self.extra(c,"d04","density")
-        density,area=density_state()
+        density=density_diagram()
         self.fade_to(c,[density_title,bars,density_note],list(density.values()),until="d04:extra:trend",
                      window="density_to_curve")
+        self.check_layout(c,"density_curve",**density)
         self.extra(c,"d04","trend")
         trend=count_parts(self.arrays,1_000_000,trend=True)
         trend_title=heading("An estimate from the average density")
@@ -336,13 +382,25 @@ class CountingPrimes(ChapterBeat):
         trend_plot=plot_group(trend)
         trend_cap=caption("Gold: sampled count    |    Cyan: x / ln x")
         self.fade_to(c,list(density.values()),[trend_title,trend_formula,trend_plot,trend_cap],
-                     until="d04:shot:4",window="first_counting_estimate")
-        self.shot(c,"d04",4)
+                     until="d04:extra:better",window="first_counting_estimate")
+        self.extra(c,"d04","better")
+        area=density_diagram(0)
         self.fade_to(c,[trend_title,trend_formula,trend_plot,trend_cap],list(area.values()),
-                     until="d04:extra:integral",window="accumulate_density_slices")
+                     until="d04:shot:4",window="return_to_density")
+        self.shot(c,"d04",4)
+        # One fixed coordinate system, progressively finer rectangle
+        # partitions. All heights are evaluated at their own left endpoints.
+        coarse=density_diagram(4)
+        slices=coarse["slices"]
+        finer=density_diagram(16)
+        self.two_stage(c,[LaggedStart(*[FadeIn(rect) for rect in slices],lag_ratio=.15)],
+                       [FadeOut(slices),FadeIn(finer["slices"])],
+                       until="d04:extra:integral",window="accumulate_density_slices",seconds=2.4)
+        self.check_layout(c,"density_slices",title=area["title"],formula=area["formula"],
+                          plot=VGroup(area["plot"],finer["slices"]),caption=area["caption"])
         self.extra(c,"d04","integral")
         estimate=count_and_estimate(self.arrays)
-        self.fade_to(c,list(area.values()),list(estimate.objects.values()),until="d04:shot:5",
+        self.fade_to(c,[*area.values(),finer["slices"]],list(estimate.objects.values()),until="d04:shot:5",
                      window="integral_to_count_overlay")
         self.shot(c,"d04",5)
         # The theorem concerns x/ln x, not the integral's absolute error.
@@ -392,20 +450,40 @@ class MissingInformation(ChapterBeat):
         li=np.asarray(self.arrays["li_from_two"])
         ix=np.unique([int(np.argmin(abs(x-a))) for a in (100000,250000,400000,600000,800000,950000)])
         ix=[i for i in ix if abs(y[i]-li[i])>1e-8]
+        if not len(ix):
+            raise ValueError("No nonzero sampled prime-count differences")
+        focus=max(ix,key=lambda i:abs(y[i]-li[i]))
+        small=place_in_box(plot.copy(),(.325,.535),(.49,.49))
+        inset=difference_inset(float(x[focus]),float(y[focus]),float(li[focus]))
+        start=c.cursor
+        end=c.schedule.event("d05:extra:transfer").frame
+        # Reserve a second action before the cue, even for fast provider speech.
+        finish=min(end,start+round(2.6*c.schedule.fps))
+        if finish-start<2:
+            raise ValueError("No time to magnify the difference")
+        middle=start+(finish-start)//2
+        c.play_until(middle,Transform(plot,small),FadeIn(inset))
         lines=VGroup(*[Line(parts["axes"].c2p(x[i],li[i]),parts["axes"].c2p(x[i],y[i]),
-                            color=purple,stroke_width=5) for i in ix])
-        self.move(c,1.3,LaggedStart(*[Create(l) for l in lines],lag_ratio=.15),
-                  until="d05:extra:transfer",window="signed_vertical_differences")
+                            color=purple,stroke_width=4) for i in ix])
+        # These lines are intentionally tiny on the overview. The labelled
+        # inset shows the very same difference at a legible vertical scale.
+        c.play_until(finish,LaggedStart(*[Create(m) for m in lines],lag_ratio=.12))
+        self.review_motion(c,"signed_vertical_differences",start)
+        self.check_layout(c,"magnified_difference",title=title,formula=formula,
+                          overview=VGroup(plot,lines),inset=inset,caption=note)
         self.extra(c,"d05","transfer")
-        r=residual_parts(self.arrays,wide=True);rplot=residual_group(r)
+        r=residual_parts(self.arrays,wide=True)
+        rplot=VGroup(r["axes"],r["labels"])
         endpoints=VGroup(*[Line(r["axes"].c2p(x[i],0),r["axes"].c2p(x[i],y[i]-li[i]),
                                 color=purple,stroke_width=4) for i in ix])
         residual_title=heading("The leftover information")
         residual_caption=caption("Same x coordinates; signed differences relative to zero")
         self.move(c,1.4,FadeOut(title),FadeIn(residual_title),FadeOut(plot),FadeIn(rplot),
-                  Transform(lines,endpoints),FadeOut(note),FadeIn(residual_caption),
+                  Transform(lines,endpoints),FadeOut(inset),FadeOut(note),FadeIn(residual_caption),
                   until="d05:shot:3",window="transfer_to_zero_baseline")
         self.shot(c,"d05",3)
+        self.move(c,1.0,Create(r["curve"]),until="d05:hold:3:start",window="reveal_residual_trace")
+        self.remove(rplot,r["curve"]);rplot=residual_group(r);self.add(rplot)
         c.wait_until("d05:hold:3:start")
         end=c.schedule.event("d05:hold:3:end").frame
         begin=c.cursor
