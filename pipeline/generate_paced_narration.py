@@ -116,9 +116,9 @@ def pcm_digest(path):
 def validate_bundle(root,folder,cache_dir=None,*,edition="full"):
     data=json.loads((folder/"timestamps.json").read_text())
     ident=data["identity"]
-    plan,config,settings,expected=inputs(root,ident["voice"],ident["provider_version"],edition=edition)
     if data["scope"]!=edition:
         raise ValueError("Narration edition mismatch")
+    plan,config,settings,expected=inputs(root,ident["voice"],ident["provider_version"],edition=edition)
     if ident!=expected or ident["voice"] not in config["allowed_voices"]:
         raise ValueError("Stale paced narration identity")
     rows=group_rows(plan,config)
