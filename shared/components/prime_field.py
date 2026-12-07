@@ -29,3 +29,33 @@ def prime_field(xy,mask,center,spacing,color):
     field=VMobject(fill_color=color,fill_opacity=1,stroke_width=0)
     field.set_points(square_paths(xy[mask],center,spacing))
     return field
+
+
+def ulam_display(xy,mask,center):
+    """Build and preflight the complete labelled square spiral composition.
+
+    Reserve separate header, field and legend bands. Use the same cell spacing
+    for the numbered-tile zoom, the prime field and extracted integer positions.
+    """
+    from shared.components.visuals import label
+    from shared.core.theme import load_theme
+    from shared.core.layout import FRAME_HEIGHT,place_in_box
+    from shared.core.layout_audit import check_regions
+    theme=load_theme()
+    side=int(round(len(xy)**.5))
+    if side<3 or side%2!=1 or side*side!=len(xy):
+        raise ValueError("Expected complete odd square Ulam field")
+    center=np.asarray(center,dtype=float)
+    # Reserve y=.20–.86 for the diagram. A square must fit both halves
+    # about the actual spiral origin, with a small additional inset.
+    cy=.5-center[1]/FRAME_HEIGHT
+    span=min(5.2,2*FRAME_HEIGHT*min(cy-.20,.86-cy))
+    if span<=0:
+        raise ValueError("Spiral center outside field band")
+    spacing=span/side
+    field=prime_field(xy,mask,center,spacing,theme["prime_arithmetic"])
+    heading=place_in_box(label("The Ulam spiral",size="title"),(.5,.105),(.70,.10))
+    legend=place_in_box(label(f"Gold = prime   •   1 to {len(xy):,}",role="muted",size="caption"),(.5,.91),(.66,.06))
+    check_regions({"heading":heading,"field":field,"legend":legend},
+                  margin=theme["safe_margin_fraction"],gap=.018)
+    return field,heading,legend,spacing

@@ -5,7 +5,7 @@ from shared.core.compact_scene import CompactPrototype
 from shared.core.anchors import install_anchor,record_anchor
 from shared.core.layout import place_in_box
 from shared.components.visuals import label
-from shared.components.prime_field import prime_field
+from shared.components.prime_field import ulam_display
 from anchors import prime_row,factor_seed,integer_tile,SPIRAL_CENTER
 
 
@@ -15,6 +15,8 @@ class PrimeSpiral(CompactPrototype):
         row=install_anchor(self,prime_row())
         record_anchor(self,row,"entry")
         xy=self.arrays["spiral_xy"];mask=self.arrays["spiral_prime"]
+        # Preflight the actual finished composition before spending time rendering.
+        field,heading,desc,spacing=ulam_display(xy,mask,SPIRAL_CENTER)
         tiles=list(row.objects.values())
         c.wait_until(self.cue(1))
         # First 5 are retained as the same objects, not recreated in a new shot.
@@ -39,8 +41,6 @@ class PrimeSpiral(CompactPrototype):
         middle=c.cursor+(end-c.cursor)//2
         c.play_until(middle,LaggedStart(*[FadeIn(t) for t in extra],lag_ratio=.025))
         tiles.extend(extra)
-        side=int(round(len(xy)**.5))
-        spacing=5.8/side
         # The previous combined raster FadeIn + 81 independent tiny-text
         # transforms stalled at this exact phase locally. Preserve the true
         # positions with one group zoom, then reveal a merged vector field.
@@ -53,19 +53,17 @@ class PrimeSpiral(CompactPrototype):
         if zoom_end>=finish:
             raise ValueError("Insufficient spiral zoom budget")
         c.play_until(zoom_end,group.animate.scale(spacing/.59,about_point=SPIRAL_CENTER))
-        field=prime_field(xy,mask,SPIRAL_CENTER,spacing,th["prime_arithmetic"])
         c.play_until(self.phase(1,1,"end"),FadeOut(group),FadeIn(field))
         c.wait_until(self.phase(1,2,"start"))
         c.wait_until(self.phase(1,2,"end"))
         c.wait_until(self.cue(3))
         c.wait_until(self.cue(4))
-        heading=place_in_box(label("The Ulam spiral",size="title"),(.5,.105),(.70,.10))
-        desc=place_in_box(label("Gold = prime   •   1 to 10,201",role="muted",size="caption"),(.5,.91),(.66,.06))
         self.brief_play(c,.8,FadeIn(heading),FadeIn(desc),until="transition_start")
         self.check_layout(c,"spiral",heading=heading,field=field,legend=desc)
         # Highlight a real diagonal in the field, not a purported prime-only ray.
         from manim import Line
-        diagonal=Line(pos(1,spacing)+np.array([-2.7,-2.7,0]),pos(1,spacing)+np.array([2.7,2.7,0]),
+        radius=(int(round(len(xy)**.5))//2)*spacing
+        diagonal=Line(pos(1,spacing)+np.array([-radius,-radius,0]),pos(1,spacing)+np.array([radius,radius,0]),
                       color=th["analytic_trend_real"],stroke_width=2,stroke_opacity=.65)
         self.brief_play(c,1.2,FadeIn(diagonal),until="transition_start")
         self.brief_play(c,1.0,FadeOut(diagonal),until="transition_start")

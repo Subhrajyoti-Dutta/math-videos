@@ -27,7 +27,9 @@ def validate_regions(regions,*,margin=.05,gap=.008):
         horizontal=max(B[0]-A[2],A[0]-B[2])
         vertical=max(B[1]-A[3],A[1]-B[3])
         if max(horizontal,vertical)<gap-1e-8:
-            raise ValueError(f"Layout collision / insufficient spacing: {a} and {b}")
+            raise ValueError(f"Layout collision / insufficient spacing: {a} and {b}; "
+                             f"actual gap {max(horizontal,vertical):.4f}, required {gap:.4f}; "
+                             f"bounds {A} vs {B}")
     return regions
 
 
