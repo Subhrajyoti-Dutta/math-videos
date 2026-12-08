@@ -306,3 +306,7 @@ Owner requested approximately 20 minutes instead of V2's 24–28 minute estimate
 ### Chapter 4 V3 editorial revision
 
 Owner requested 2,500–2,800 spoken words. Preferred staged candidate is now `documentary/revisions/Chapter_04/V3/` (2727 words, 48 shots). V2 is historical. Preserve all mathematical derivations and visual bridges; no rendering until choreography and timing are synchronized.
+
+### Chapter 4 V4 pop-science revision
+
+Preferred editorial candidate is now `documentary/revisions/Chapter_04/V4/` (2522 words, 48 shots). Owner requested a more interesting pop-science narrative. Use discovery, prime-power echoes, a counting gate, residue extraction, rotating arrows and the opening reconstruction payoff; retain V2 mathematical comprehension gates and all derivations. V3 is historical. No active scene/audio changes yet.
