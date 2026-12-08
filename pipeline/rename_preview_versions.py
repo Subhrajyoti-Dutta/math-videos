@@ -13,6 +13,7 @@ import subprocess
 
 from pipeline.project import project_dir
 from pipeline.output_versions import is_version_name
+from pipeline.chapter_output_layout import chapter_report
 
 MEDIA_NAMES={
     "01_voice_only.mp4":"Narration_Only.mp4",
@@ -58,6 +59,8 @@ def plan(parent):
         return []
     legacy=[p for p in parent.iterdir() if p.is_dir() and not p.is_symlink()
             and p.name.startswith("review-") and is_version_name(p.name)]
+    if not legacy:
+        return []
     times={p:timestamp(p) for p in legacy}
     legacy.sort(key=lambda p:(times[p][0],p.name))
     occupied={p.name for p in parent.iterdir()}
@@ -67,7 +70,7 @@ def plan(parent):
         selected=pointer.get("folder")
         if not is_version_name(selected):
             raise ValueError(f"Unsafe latest pointer: {pointer_path}")
-        report=parent/selected/"report.json"
+        report=chapter_report(parent/selected)
         if "report_sha256" in pointer and digest(report.read_bytes())!=pointer["report_sha256"]:
             raise ValueError(f"Existing report checksum mismatch: {report}")
     rows=[]
@@ -139,7 +142,8 @@ def metadata_edits(old,new,files):
         # Only known application metadata, not media, logs or Manim internals.
         if path.name not in {"report.json","render_results.json","documentary_plan.json",
                               "timing_report.json","layout_report.json","boundary_metrics.json",
-                              "concat.txt","review.m3u","playlist.m3u"}:
+                              "concat.txt","review.m3u","playlist.m3u","Chapter_Report.json",
+                              "Timing_Plan.json","Render_Results.json","Clip_Sequence.txt"}:
             continue
         before=path.read_bytes()
         if path.suffix==".json":
@@ -207,7 +211,7 @@ def migrate(parent,*,apply=False):
             if pointer is not None and pointer.get("folder")==old.name:
                 pointer["folder"]=new.name
                 if "report_sha256" in pointer:
-                    pointer["report_sha256"]=digest((new/"report.json").read_bytes())
+                    pointer["report_sha256"]=digest(chapter_report(new).read_bytes())
         if pointer is not None:
             atomic_bytes(pointer_path,encode(pointer))
     except BaseException:

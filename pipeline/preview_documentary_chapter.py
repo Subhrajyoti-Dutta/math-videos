@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
 from pipeline.preview_paths import chapter_previews
+from pipeline.chapter_output_layout import (create_folders,scene_folder,timed_narration,
+    audio_folder,report_folder,boundary_folder)
 import threading
 import subprocess
 import numpy as np
@@ -57,38 +59,43 @@ def main():
     parent=chapter_previews(root,chapter)
     parent.mkdir(parents=True,exist_ok=True)
     out=new_version(parent)
+    create_folders(out)
+    scene_dirs={name:scene_folder(out,name,spec['class']) for name,spec in SCENES.items()}
+    timed_files={name:timed_narration(out,name,spec['class']) for name,spec in SCENES.items()}
+    audio_dir=audio_folder(out)
+    reports=report_folder(out)
     plans={};holds={};revised={}
     for name,spec in SCENES.items():
         source=audio["samples"][name]
-        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name.upper()}_Timed_Narration.wav",chapter=chapter)
+        revised[name]=revise_sample(name,source,bundle/source["file"],timed_files[name],chapter=chapter)
         plans[name],holds[name]=schedule_for(name,beats,revised[name],profile.fps,
                                             specification=spec,extra_cues=CHAPTER_CUES)
         print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
-    plan_path=out/"documentary_plan.json"
+    plan_path=reports/"Timing_Plan.json"
     write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","visual_revision":REVISION,"identity":audio["audition_identity"],
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
         filename=scene_file(chapter,name)
         source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
-        return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
+        return render_one(root,source,name,profile,scene_dirs[name],plan_path,plans[name],threads,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
     print(f"Chapter review folder: {out}",flush=True)
     results=execute_jobs(list(SCENES),workers,job,cancel_event=cancel,fail_fast=True)
-    write_json(out/"render_results.json",results)
+    write_json(reports/"Render_Results.json",results)
     if not all(r["ok"] for r in results):
-        raise ValueError(f"Chapter render failed; see {out/'render_results.json'}; reuse audio on retry")
+        raise ValueError(f"Chapter render failed; see {reports/'Render_Results.json'}; reuse audio on retry")
     clips=[Path(r["video"]) for r in results]
     boundaries={}
     for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
-        pair=out/f"boundary_{a}_{b}";pair.mkdir()
-        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
+        pair=boundary_folder(out,a,b);pair.mkdir()
+        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],scene_dirs[a],scene_dirs[b],profile,pair,require_raw=True)
     total=sum(p.frames for p in plans.values())
-    silent=concat_clips(clips,out,profile,total)
+    silent=concat_clips(clips,out,profile,total,listing=reports/"Clip_Sequence.txt")
     voices=[];groups=[];cursor=0
     for name,spec in SCENES.items():
         sample=revised[name]
-        voice=padded_voice(out/f"{name.upper()}_Timed_Narration.wav",out/name/"Narration.wav",plans[name])
+        voice=padded_voice(timed_files[name],scene_dirs[name]/"Narration.wav",plans[name])
         voices.append(voice)
         for g in sample["planned"]["groups"]:
             groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
@@ -97,9 +104,9 @@ def main():
     if len(voice)*profile.fps!=total*SAMPLE_RATE:
         raise ValueError("Chapter PCM/frame mismatch")
     # Copy original padded PCM chunks, not a rescaled float conversion.
-    if assemble([(out/name/"Narration.wav",0) for name in SCENES],out/"Narration.wav")!=len(voice):
+    if assemble([(scene_dirs[name]/"Narration.wav",0) for name in SCENES],audio_dir/"Narration.wav")!=len(voice):
         raise ValueError("Raw voice assembly mismatch")
-    mux(silent,out/"Narration.wav",out/"Narration_Only.mp4")
+    mux(silent,audio_dir/"Narration.wav",out/"Narration_Only.mp4")
     music_info=None
     review=out/"Narration_Only.mp4"
     if not args.voice_only:
@@ -110,8 +117,8 @@ def main():
         with output_lock(CACHE):
             music,placements=build_bed(tracks,len(voice),4.0)
         mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=len(voices[0]))
-        write_pcm(out/"Narration_and_Music.wav",mixed)
-        mux(silent,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
+        write_pcm(audio_dir/"Narration_and_Music.wav",mixed)
+        mux(silent,audio_dir/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
         review=out/"Narration_and_Music.mp4"
         music_info={"placements":placements,"mix":mix,"artist":lib["artist"],
                     "artist_source":lib["artist_source"],"license":lib["license"],
@@ -119,7 +126,7 @@ def main():
     motion=[]
     for r in results:
         name=r["scene"]
-        folder=out/name
+        folder=scene_dirs[name]
         for check in r["layout"]["checks"]:
             frame=min(plans[name].frames-1,check["frame"])
             subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}",
@@ -136,11 +143,13 @@ def main():
             "boundaries":boundaries,"holds":holds,"scenes":results,"motion_reviews":motion,
             "music":music_info,"review_video":review.name,"review_sha256":file_hash(review),
             "limitations":f"Chapter {chapter} only. Source speech PCM unchanged; extra chapter-card and observation silence inserted; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
-    write_json(out/"report.json",report)
-    write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
+    report_path=reports/"Chapter_Report.json"
+    write_json(report_path,report)
+    write_json(parent/"latest.json",{"folder":out.name,"report_file":str(report_path.relative_to(out)),
+                                      "report_sha256":file_hash(report_path)})
     print(f"Chapter {chapter} PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")
     print(f"Watch: {review}")
-    print(f"Report: {out/'report.json'}")
+    print(f"Report: {report_path}")
     print(report["limitations"])
 
 

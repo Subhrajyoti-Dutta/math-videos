@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 
 from pipeline.project import project_dir
+from pipeline.chapter_output_layout import chapter_report
 from pipeline.rename_preview_versions import metadata_edits,atomic_bytes,digest,encode
 
 
@@ -50,7 +51,7 @@ def prepare(root):
                 name=data.get("folder")
                 if not isinstance(name,str) or Path(name).name!=name or name in (".",".."):
                     raise ValueError(f"Unsafe pointer: {pointer}")
-                rel=Path(name)/"report.json"
+                rel=chapter_report(old/name).relative_to(old)
                 existing=(old/rel).read_bytes()
                 if digest(existing)!=data["report_sha256"]:
                     raise ValueError(f"Report checksum mismatch: {old/rel}")
@@ -71,7 +72,7 @@ def incomplete_versions(parent):
     for path in sorted(parent.iterdir()):
         if (not path.is_dir() or path.is_symlink() or
                 not re.fullmatch(r"V[1-9]\d*",path.name) or path.name==latest or
-                (path/"report.json").is_file()):
+                chapter_report(path).is_file()):
             continue
         dest=parent/"Incomplete_Runs"/path.name
         if dest.exists() or dest.is_symlink():

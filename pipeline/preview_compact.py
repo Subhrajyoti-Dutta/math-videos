@@ -108,8 +108,8 @@ def boundary(a,b,af,bf,profile,out,*,require_raw=False):
     return metrics
 
 
-def concat_clips(clips,out,profile,expected):
-    listing=out/"concat.txt"
+def concat_clips(clips,out,profile,expected,*,listing=None):
+    listing=out/"concat.txt" if listing is None else listing
     # All generated filenames are local; escape concat demuxer quoting.
     listing.write_text("\n".join("file '"+str(p.resolve()).replace("'","'\\''")+"'" for p in clips)+"\n")
     target=out/"Animation_Only.mp4"
