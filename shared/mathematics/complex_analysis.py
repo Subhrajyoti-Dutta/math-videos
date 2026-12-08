@@ -63,3 +63,58 @@ def zeta_path(points, *, digits=30, pole_radius=.05):
         if abs(a+u*delta-1) <= pole_radius:
             raise ValueError("Path crosses excluded zeta pole neighborhood")
     return np.asarray([continued_zeta(s, digits=digits, pole_radius=pole_radius) for s in points])
+
+
+
+def critical_line_samples(zeros, *, step=.025, stop=27.0, digits=25):
+    """Sample the actual continued zeta on Re(s)=1/2, including known zeros.
+
+    Insert numerical zero ordinates as sample nodes; do not snap the output
+    values to zero. The curve is a finite sampled image, not evidence that
+    all zeros of the function occur on this line.
+    """
+    zeros=np.asarray(zeros,dtype=complex)
+    if zeros.ndim!=1 or not len(zeros) or not np.isfinite(zeros).all():
+        raise ValueError("Invalid zero table")
+    if not np.allclose(zeros.real,.5,atol=1e-12,rtol=0) or not np.all(np.diff(zeros.imag)>0):
+        raise ValueError("Expected ordered positive critical-line zeros")
+    if not 0<step<=.1 or not 0<zeros.imag[0]<=zeros.imag[-1]<stop:
+        raise ValueError("Invalid critical-line sampling range")
+    ts=np.unique(np.r_[np.linspace(0,stop,int(np.ceil(stop/step))+1),zeros.imag])
+    ws=np.asarray([continued_zeta(.5+1j*t,digits=digits) for t in ts])
+    indices=np.searchsorted(ts,zeros.imag)
+    if np.max(np.abs(ws[indices]))>1e-9:
+        raise ValueError("Zero sample residual exceeds tolerance")
+    return ts,ws,indices
+
+
+def polyline_crossings(ts,ws,*,origin_radius=.045):
+    """Detect transverse self-crossings of the sampled output polyline.
+
+    Return (later traversal parameter, intersection) for visible non-origin
+    crossings. Reject adjacent segments, parallel/tangent contacts and
+    duplicate vertex hits. These are crossings of the rendered numerical
+    polyline, not exact symbolic intersection claims.
+    """
+    ts=np.asarray(ts,float);ws=np.asarray(ws,complex)
+    if ts.shape!=ws.shape or ts.ndim!=1 or len(ts)<2 or not np.all(np.diff(ts)>0):
+        raise ValueError("Invalid sampled curve")
+    a=ws[:-1];d=np.diff(ws);events=[]
+    for j in range(2,len(d)):
+        b=d[j];delta=a[j]-a[:j-1];v=d[:j-1]
+        det=(v.conjugate()*b).imag
+        valid=np.abs(det)>1e-8*np.abs(v)*abs(b)
+        if not np.any(valid):
+            continue
+        ii=np.flatnonzero(valid)
+        u=(delta[ii].conjugate()*b).imag/det[ii]
+        k=(delta[ii].conjugate()*v[ii]).imag/det[ii]
+        for i,kj in zip(ii[(u>=0)&(u<=1)&(k>=0)&(k<=1)],k[(u>=0)&(u<=1)&(k>=0)&(k<=1)]):
+            z=a[j]+kj*b
+            time=float(ts[j]+kj*(ts[j+1]-ts[j]))
+            if abs(z)<=origin_radius:
+                continue
+            if events and abs(time-events[-1][0])<.055 and abs(z-events[-1][1])<.055:
+                continue
+            events.append((time,complex(z)))
+    return sorted(events,key=lambda e:e[0])

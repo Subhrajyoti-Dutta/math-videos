@@ -200,3 +200,37 @@ def test_functional_equation_and_negative_even_zeros():
             assert mp.zeta(s)==0
             assert mp.isfinite(mp.gamma(1-s)*mp.zeta(1-s))
             assert mp.gamma(1-s)*mp.zeta(1-s)!=0
+
+
+
+def test_critical_line_trace_and_crossing_detection():
+    from shared.mathematics.complex_analysis import critical_line_samples,polyline_crossings,zeta_zero,continued_zeta
+    zeros=np.array([complex(zeta_zero(i)) for i in (1,2,3)])
+    ts,ws,indices=critical_line_samples(zeros,step=.05)
+    assert np.all(np.diff(ts)>0)
+    assert np.allclose(ts[indices],zeros.imag,atol=1e-12)
+    assert np.max(np.abs(ws[indices]))<1e-9
+    for j in (0,10,100,len(ts)-1):
+        assert abs(ws[j]-continued_zeta(.5+1j*ts[j],digits=25))<1e-12
+    # A true transverse crossing in a simple polyline, not at origin.
+    events=polyline_crossings(np.arange(4),np.array([1+1j,3+3j,1+3j,3+1j]))
+    assert len(events)==1
+    assert abs(events[0][0]-2.5)<1e-12
+    assert abs(events[0][1]-(2+2j))<1e-12
+
+
+def test_critical_line_output_viewports(monkeypatch):
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import critical_output_plane,zero_overview
+    from shared.mathematics.complex_analysis import zeta_zero
+    zeros=np.array([complex(zeta_zero(i)) for i in (1,2,3)])
+    p,*_=zero_overview({"zeros":zeros})
+    assert p.xlim==(-1,2)
+    a,b=critical_output_plane(),critical_output_plane(dominant=True)
+    assert b.units[0]>a.units[0]
+    assert b.units[0]==b.units[1]
+    assert all(b.contains(z) for z in (-1.46,2.35+1.57j,-1.3j))
+    check_regions({"output":b.axes})

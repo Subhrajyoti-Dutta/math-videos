@@ -304,12 +304,14 @@ def zeta_map(continued=False):
          "plot":VGroup(p.axes,q.axes,inputs,outputs,boundary,pole,names),"caption":note})
 
 
-def zero_overview(arrays,*,pair_only=False):
+def zero_overview(arrays,*,pair_only=False,center=None,width=None,height=None):
     """The y-axis is compressed relative to x: explicitly disclose this."""
     th=load_theme()
-    p=Plane((.50 if not pair_only else .30,.57),(-.25,1.25),(-28,28),
-            width=8.2 if not pair_only else 4.2,height=4.65 if not pair_only else 4.0,
-            xticks=(0,.5,1),yticks=(-20,-10,10,20),compressed=True)
+    p=Plane(center or (.50 if not pair_only else .30,.57),
+            (-.25,1.25) if pair_only else (-1,2),(-28,28),
+            width=width or (8.2 if not pair_only else 4.2),
+            height=height or (4.65 if not pair_only else 4.0),
+            xticks=(0,.5,1) if pair_only else (-1,0,.5,1,2),yticks=(-20,-10,10,20),compressed=True)
     lo=p.project(0-28j);hi=p.project(1+28j)
     strip=Rectangle(width=hi[0]-lo[0],height=hi[1]-lo[1],fill_color=th["analytic_trend_real"],
                     fill_opacity=.12,stroke_opacity=0).move_to((lo+hi)/2).set_z_index(-1)
@@ -339,3 +341,11 @@ def critical_line_and_pair(arrays):
         "left":VGroup(strip,p.axes,edges,line,marks,heights),
         "right":VGroup(ax,wave),
         "caption":caption("Different axis scales on the left.")})
+
+
+
+def critical_output_plane(*,dominant=False):
+    """Equal-unit output viewport containing the entire sampled spindle."""
+    return Plane((.50,.565) if dominant else (.74,.565),(-1.85,2.7),(-1.9,1.9),
+                 width=9.6 if dominant else 5.2,height=4.85 if dominant else 3.65,
+                 xticks=(-1,1,2),yticks=(-1,1),grid=True)

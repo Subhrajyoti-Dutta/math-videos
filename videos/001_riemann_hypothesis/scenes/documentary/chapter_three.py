@@ -4,15 +4,15 @@ import cmath
 import numpy as np
 from manim import (VGroup,Line,Dot,DashedLine,Arrow,FadeIn,FadeOut,Create,
                    Transform,TransformFromCopy,Rotate,LaggedStart,UpdateFromAlphaFunc,
-                   Indicate,UP,DOWN,LEFT,RIGHT)
+                   Indicate,Circle,linear,UP,DOWN,LEFT,RIGHT)
 from chapter_two import ConnectedBeat
 from chapter_two_layout import euler_boundary
 from chapter_one_layout import heading,caption,eq_at,plot_formula,text_at,chapter_card
 from chapter_three_layout import (Plane,single_plane,rotation_plane,complex_plane,arrow_planes,panel_names,
     zeta_value,partial_objects,zeta_input_output,map_groups,map_planes,mapping_pairs,zeta_map,
-    zero_overview,critical_line_and_pair)
+    zero_overview,critical_line_and_pair,critical_output_plane)
 from shared.components.visuals import label
-from shared.mathematics.complex_analysis import partial_sum_path
+from shared.mathematics.complex_analysis import partial_sum_path,critical_line_samples,polyline_crossings
 from shared.core.anchors import install_anchor,record_anchor
 
 
@@ -469,28 +469,120 @@ class CriticalLine(ConnectedBeat):
         self.shot(c,"d15",2)
         stripplane,strip,edges,line,marks,heights=zero_overview(self.arrays)
         newtitle=heading("The Critical Strip")
-        stripformula=plot_formula(r"0<\operatorname{Re}(s)<1",w=.85,h=.105)
-        stripnote=caption("Different real and imaginary axis scales.")
-        # Move the existing input coordinate stage into the expanded
-        # critical strip; retain the identity of the input axes.
-        self.move(c,2.8,Transform(p.axes,stripplane.axes),FadeOut(q.axes),FadeOut(names),
-                  FadeOut(origin),FadeOut(a),FadeOut(b),FadeOut(title),FadeIn(newtitle),
-                  FadeOut(formula),FadeIn(stripformula),FadeIn(stripnote),
-                  FadeIn(strip),Create(edges),until="d15:extra:first",window="critical_strip")
+        inequality=eq_at(r"0<\operatorname{Re}(s)<1",.81,.085,.25,.045)
+        stripnote=caption("Different real and imaginary axis scales on the input.")
+        begin=c.cursor;end=c.schedule.event("d15:extra:first").frame
+        middle=begin+round((end-begin)*.45)
+        c.play_until(middle,Transform(p.axes,stripplane.axes),FadeOut(q.axes),FadeOut(names),
+                     FadeOut(origin),FadeOut(a),FadeOut(b),FadeOut(title),FadeIn(newtitle),
+                     FadeOut(formula),FadeIn(inequality),FadeIn(stripnote),FadeIn(strip),
+                     Create(edges),Create(line))
         self.remove(p.axes);self.add(stripplane.axes)
+        self.check_layout(c,"critical_strip_start",title=newtitle,formula=inequality,
+                          plot=VGroup(strip,stripplane.axes,edges,line),caption=stripnote)
+        # Numerical image of the critical line. Every vertex is evaluated,
+        # including the first three known zero ordinates. No stylized spindle.
+        ts,ws,roots=critical_line_samples(np.asarray(self.arrays["zeros"])[:3])
+        crossings=polyline_crossings(ts,ws)
+        left,lstrip,ledges,lline,_,_=zero_overview(self.arrays,center=(.25,.57),width=5.0,height=4.55)
+        right=critical_output_plane()
+        initial=int(np.searchsorted(ts,3.0))
+        trace=right.trace(ws[:2],purple,2.4)
+        endpoint=right.dot(ws[0],gold,.065)
+        moving_input=stripplane.dot(.5,gold,.065)
+        initial_group=VGroup(trace,endpoint,moving_input)
+        self.add(initial_group)
+        def start_mapping(group,alpha):
+            j=min(initial,max(1,round(initial*alpha)))
+            group[0].set_points_as_corners(right.project(ws[:j+1]))
+            group[1].move_to(right.project(ws[j]))
+            z=.5+1j*ts[j]
+            group[2].move_to((1-alpha)*stripplane.project(z)+alpha*left.project(z))
+        c.play_until(end,Transform(stripplane.axes,left.axes),Transform(strip,lstrip),
+                     Transform(edges,ledges),Transform(line,lline),FadeIn(right.axes),
+                     UpdateFromAlphaFunc(initial_group,start_mapping,rate_func=linear),rate_func=linear)
+        self.remove(initial_group);self.add(trace,endpoint,moving_input)
+        self.review_motion(c,"critical_strip",begin)
         self.extra(c,"d15","first")
-        begin=c.cursor;end=c.schedule.event("d15:shot:3").frame
-        # Positive zeros appear in spoken order. Conjugates are not drawn
-        # until the symmetry explanation; the data come from the validated table.
-        for i in range(3):
-            c.play_until(begin+round((end-begin)*(i+1)/3),FadeIn(marks[2*i]),FadeIn(heights[i]))
+        begin=c.cursor;end=c.schedule.event("d15:extra:second").frame
+        zoom_end=begin+max(1,round((end-begin)*.22))
+        dominant=critical_output_plane(dominant=True)
+        c.play_until(zoom_end,FadeOut(stripplane.axes),FadeOut(strip),FadeOut(edges),
+                     FadeOut(line),FadeOut(moving_input),FadeOut(stripnote),FadeOut(inequality),
+                     Transform(right.axes,dominant.axes),
+                     Transform(trace,dominant.trace(ws[:initial+1],purple,2.4)),
+                     Transform(endpoint,dominant.dot(ws[initial],gold,.065)))
+        # Retain the transformed objects rather than swapping coordinate systems.
+        output_axes=right.axes
+        output_origin=dominant.dot(0,gold,.045)
+        self.add(output_origin)
+        rings=VGroup(*[Circle(radius=.085,color=gold,stroke_width=1.4,
+                              stroke_opacity=0).move_to(dominant.project(z))
+                       for _,z in crossings])
+        sweep_group=VGroup(trace,endpoint,rings)
+        self.remove(trace,endpoint);self.add(sweep_group)
+        previous=initial
+        zero_label=None
+
+        def sweep(to_index,end_frame):
+            nonlocal previous
+            lo,hi=float(ts[previous]),float(ts[to_index])
+            seconds=(end_frame-c.cursor)/c.schedule.fps
+            if seconds<=0:
+                raise ValueError("Missing critical-line animation budget")
+            pulse_width=max(.001,(hi-lo)*.15/seconds)
+            def update(group,alpha):
+                now=lo+(hi-lo)*alpha
+                j=min(to_index,max(1,int(np.searchsorted(ts,now,side="right")-1)))
+                if j<to_index:
+                    u=(now-ts[j])/(ts[j+1]-ts[j])
+                    value=ws[j]+u*(ws[j+1]-ws[j])
+                    vertices=np.r_[ws[:j+1],value]
+                else:
+                    value=ws[to_index]
+                    vertices=ws[:to_index+1]
+                group[0].set_points_as_corners(dominant.project(vertices))
+                group[1].move_to(dominant.project(value))
+                for ring,(time,_) in zip(group[2],crossings):
+                    opacity=.40*max(0.,1.-abs(now-time)/pulse_width) if lo<time<hi else 0.
+                    ring.set_stroke(opacity=opacity)
+            c.play_until(end_frame,UpdateFromAlphaFunc(sweep_group,update,rate_func=linear))
+            for ring in rings:
+                ring.set_stroke(opacity=0)
+            previous=to_index
+
+        # Synchronize each origin arrival to the corresponding spoken height.
+        # The displayed values are rounded numerical ordinates, hence approx.
+        for i,(index,key) in enumerate(zip(roots,("d15:extra:second","d15:extra:third","d15:shot:3"))):
+            if i:
+                self.extra(c,"d15",("second","third")[i-1])
+                self.move(c,.20,FadeOut(zero_label),until=key)
+                zero_label=None
+            begin_i=c.cursor;end_i=c.schedule.event(key).frame
+            hit=begin_i+max(1,round((end_i-begin_i)*.72))
+            sweep(int(index),hit)
+            text=eq_at(rf"s\approx\frac12+{ts[index]:.6f}i",.70,.17,.48,.085)
+            animations=[FadeIn(text)]
+            reveal=min(end_i,hit+max(1,round(.30*c.schedule.fps)))
+            c.play_until(reveal,*animations)
+            zero_label=text
+            c.wait_until(end_i)
         self.review_motion(c,"reveal_zeros",begin)
+        self.check_layout(c,"critical_line_output",title=newtitle,formula=zero_label,
+                          plot=VGroup(output_axes,trace,endpoint,output_origin))
         self.shot(c,"d15",3)
+        # Restore the input-plane overview to show all three points together.
+        # Their coordinates and the subsequent symmetry argument are unchanged.
         c.wait_until("d15:hold:3:start")
-        end=c.schedule.event("d15:hold:3:end").frame;begin=c.cursor
         midpoint=plot_formula(r"\operatorname{Re}(s)=\frac12",w=.85,h=.105)
-        self.move(c,1.1,Create(line),Transform(stripformula,midpoint),until="d15:hold:3:end",
-                  window="critical_line")
+        stripplane,strip,edges,line,marks,heights=zero_overview(self.arrays)
+        stripformula=midpoint
+        stripnote=caption("Different real and imaginary axis scales.")
+        self.move(c,1.2,FadeOut(output_axes),FadeOut(sweep_group),FadeOut(output_origin),
+                  FadeOut(zero_label),FadeIn(stripformula),FadeIn(stripnote),
+                  FadeIn(stripplane.axes),FadeIn(strip),FadeIn(edges),FadeIn(line),
+                  *[FadeIn(m) for m in marks[::2]],FadeIn(heights),
+                  until="d15:hold:3:end",window="critical_line")
         self.check_layout(c,"first_three_zeros",title=newtitle,formula=stripformula,
                           plot=VGroup(strip,stripplane.axes,edges,line,*marks[::2],heights),caption=stripnote)
         c.wait_until("d15:hold:3:end")

@@ -371,10 +371,10 @@ Retain the pole marker; reveal the complete zeta functional equation in a spacio
 Highlight output origin. Recall the sine factor of the functional equation; substitute -2 and -4 explicitly, establish the other factors are finite and nonzero, and transfer genuine zero inputs to the origin. Do not generalize to zero or positive even integers.
 
 **2. Cue: “the vertical strip between real part zero and real part one”**
-Show shaded open strip 0<Re(s)<1 and true zeros ±14.134725,±21.022040,±25.010858 with equal-unit scaling or clearly labeled compressed overview.
+Show the open strip with real-axis range -1 to 2 and its middle line. Move the inequality to the upper-right corner. Slide the input plane left while drawing the actual zeta image of the critical line on the right, then expand the output plane to center stage. Extend the sampled curve in increasing imaginary coordinate order. Use subtle short flashes at non-origin polyline crossings; at each of the first three numerical zeros show its corresponding approximate input.
 
 **3. Cue: “their horizontal coordinates agree.”**
-Move camera horizontally to show Re=1/2 precisely; draw dashed middle line after points. Pause.
+Return from the completed output trace to the input strip with the three computed positive zeros and the visible middle line at Re(s)=1/2; retain the scale qualification. Pause.
 **Observation:** 4s after “their horizontal coordinates agree.”.
 
 **4. Cue: “A mirror can have matching points”**

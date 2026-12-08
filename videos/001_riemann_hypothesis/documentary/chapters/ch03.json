@@ -163,12 +163,12 @@
         },
         {
           "cue": "the vertical strip between real part zero and real part one",
-          "visual": "Show shaded open strip 0<Re(s)<1 and true zeros ±14.134725,±21.022040,±25.010858 with equal-unit scaling or clearly labeled compressed overview.",
+          "visual": "Show the open strip with real-axis range -1 to 2 and its middle line. Move the inequality to the upper-right corner. Slide the input plane left while drawing the actual zeta image of the critical line on the right, then expand the output plane to center stage. Extend the sampled curve in increasing imaginary coordinate order. Use subtle short flashes at non-origin polyline crossings; at each of the first three numerical zeros show its corresponding approximate input.",
           "hold_after_seconds": 0
         },
         {
           "cue": "their horizontal coordinates agree.",
-          "visual": "Move camera horizontally to show Re=1/2 precisely; draw dashed middle line after points. Pause.",
+          "visual": "Return from the completed output trace to the input strip with the three computed positive zeros and the visible middle line at Re(s)=1/2; retain the scale qualification. Pause.",
           "hold_after_seconds": 4,
           "pause_after": "their horizontal coordinates agree."
         },

@@ -46,6 +46,8 @@ CHAPTER_CUES={
         "minus_four":"If we substitute negative four",
         "other_factors":"At each of these inputs the other factors",
         "first":"In the upper half of the plane",
+        "second":"The second is a little above twenty-one",
+        "third":"and the third is about twenty-five",
         "half":"All three have real part one half.",
         "symmetry":"and there is a symmetry about that middle line.",
         "statement":"Riemann's hypothesis was that",
