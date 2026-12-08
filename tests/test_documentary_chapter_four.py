@@ -1,6 +1,7 @@
 """Chapter 4 cue coverage, exact arithmetic and settled layouts."""
 import json
 import numpy as np
+import pytest
 from pipeline.project import project_dir
 from pipeline.documentary_chapter_two import chapter_config,scene_file
 from pipeline.preflight_documentary_chapter import synthetic_samples
@@ -89,3 +90,32 @@ def test_chapter_four_layouts(monkeypatch):
         check_regions(reconstruction_stage(arrays,k,zoom=True,compare=k==50).objects)
     check_regions(stage("filter","The Explicit Formula",plot=weight_bars(arrays,n=16,half_at=13)).objects)
     check_regions(stage("contour","The Explicit Formula",plot=contour_plot(arrays,shifted=True)).objects)
+
+
+def test_v4_selected_motion_windows_match_choreography():
+    """The V4 derivations must not retain the pre-rewrite motion identifiers."""
+    from pipeline.preflight_documentary_chapter import (
+        selected_motion_windows,validate_selected_motion_windows,
+    )
+    registered={
+        "d16": "ordinary prime_bars echoes weights accumulate trend return_to_product",
+        "d17": "log_product one_factor exponential_slope relative_change chain_rule "
+               "all_primes geometric_echoes recover_weights simple_zero double_zero local_factor zero_bridge",
+        "d18": "gate ratio vertical_integral circle residue closure half_gate weighted_gate "
+               "shift pole_one zero_residue small_terms complete_formula isolate_pair",
+        "d19": "identify_zero complex_power rotate_contributions cancel_imaginary logarithmic_waves ordinary_x",
+        "d20": "smooth_baseline add_one add_five add_twenty zoom_thirteen add_fifty compare_midpoint return_to_opening",
+        "d21": "actual_half hypothetical_zeros growth_comparison sum_warning equivalence return_to_counts",
+    }
+    required=selected_motion_windows(4)
+    results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in names.split()]}}
+             for scene,names in registered.items()]
+    validate_selected_motion_windows(results,required)
+    assert {"chain_rule","simple_zero","double_zero","local_factor"}<=required["d17"]
+    assert {"circle","residue","closure","half_gate","zero_residue","complete_formula"}<=required["d18"]
+    # A duplicate cannot hide a missing required registration.
+    checks=results[1]["layout"]["motion_checks"]
+    checks[:]=[w for w in checks if w["name"]!="double_zero"]
+    checks.append({"name":"simple_zero"})
+    with pytest.raises(ValueError,match=r"missing d17:double_zero; duplicate d17:simple_zero"):
+        validate_selected_motion_windows(results,required)
