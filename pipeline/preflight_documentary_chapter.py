@@ -57,6 +57,55 @@ def check_scene_syntax(root):
         compile(path.read_bytes(),str(path),"exec")
 
 
+def selected_motion_windows(chapter):
+    review_windows={"opening":{"sum_actual_waves"},
+                    "d02":{"reveal_prime_leaves","align_matching_prime_multisets"},
+                    "d03":{"one_left_over","five_consecutive_integers"},
+                    "d04":{"count_each_prime_once","scale_to_hundred","scale_to_thousand","scale_to_million",
+                           "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
+                    "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
+    if chapter==2:
+        review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","build_thirty","integer_examples","expand_nine_products","expand_all_primes","cancel_matching_powers","contract_rows","reveal_euler_identity"}}
+    if chapter==3:
+        review_windows={"d11":{"rotate_unit","rectangular_coordinates","multiplication_setup","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","functional_equation","reflect_input","continue_grid"},"d15":{"trivial_zeros","critical_strip","reveal_zeros","extended_critical_line","critical_line"}}
+    if chapter==4:
+        # V4's worked examples replace the earlier three-stage derivations.
+        # Keep the new explanatory transitions subject to decoded-frame QA.
+        review_windows={"d16":{"prime_bars","echoes","weights","accumulate","trend"},
+                        "d17":{"one_factor","exponential_slope","chain_rule","all_primes",
+                               "geometric_echoes","recover_weights","simple_zero","double_zero","local_factor"},
+                        "d18":{"ratio","vertical_integral","circle","residue","closure","half_gate",
+                               "weighted_gate","shift","pole_one","zero_residue","small_terms","complete_formula"},
+                        "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
+                        "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
+                        "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
+    return review_windows
+
+
+def validate_selected_motion_windows(results,required):
+    """Report exact missing or duplicated registrations before decoding frames."""
+    missing=[];duplicates=[]
+    for result in results:
+        scene=result["scene"]
+        names=[window["name"] for window in result["layout"]["motion_checks"]]
+        for name in sorted(required[scene]):
+            count=names.count(name)
+            if count==0:
+                missing.append(f"{scene}:{name}")
+            elif count>1:
+                duplicates.append(f"{scene}:{name}")
+    rendered={result["scene"] for result in results}
+    for scene in sorted(required.keys()-rendered):
+        missing.extend(f"{scene}:{name}" for name in sorted(required[scene]))
+    if missing or duplicates:
+        details=[]
+        if missing:
+            details.append("missing "+", ".join(missing))
+        if duplicates:
+            details.append("duplicate "+", ".join(duplicates))
+        raise ValueError("Invalid selected motion review windows: "+"; ".join(details))
+
+
 def run(root,workers=2,resolution=270,*,chapter=1):
     check_scene_syntax(root)
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
@@ -92,23 +141,8 @@ def run(root,workers=2,resolution=270,*,chapter=1):
         pair=out/f"boundary_{a}_{b}";pair.mkdir()
         boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
     motion=[]
-    review_windows={"opening":{"sum_actual_waves"},
-                    "d02":{"reveal_prime_leaves","align_matching_prime_multisets"},
-                    "d03":{"one_left_over","five_consecutive_integers"},
-                    "d04":{"count_each_prime_once","scale_to_hundred","scale_to_thousand","scale_to_million",
-                           "zoom_to_half_million","zoom_back_to_million","measure_density","accumulate_density_slices"},
-                    "d05":{"signed_vertical_differences","transfer_to_zero_baseline","settle_actual_residual"}}
-    if chapter==2:
-        review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","build_thirty","integer_examples","expand_nine_products","expand_all_primes","cancel_matching_powers","contract_rows","reveal_euler_identity"}}
-    if chapter==3:
-        review_windows={"d11":{"rotate_unit","rectangular_coordinates","multiplication_setup","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","functional_equation","reflect_input","continue_grid"},"d15":{"trivial_zeros","critical_strip","reveal_zeros","extended_critical_line","critical_line"}}
-    if chapter==4:
-        review_windows={"d16":{"prime_power_weights","accumulate_weights","large_scale_trend"},
-                        "d17":{"expand_prime_rows","recover_weights","zero_singularities"},
-                        "d18":{"half_at_jump","shift_contour","explicit_formula"},
-                        "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
-                        "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
-                        "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
+    review_windows=selected_motion_windows(chapter)
+    validate_selected_motion_windows(results,review_windows)
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:
@@ -119,7 +153,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
             if window["name"] in review_windows[name]:
                 motion.append(dict(scene=name,**contact_sheet(r["video"],out/name,name,window,profile,plans[name].frames)))
     if len(motion)!=sum(map(len,review_windows.values())):
-        raise ValueError("Missing selected motion review windows")
+        raise ValueError("Incomplete selected motion review contact sheets")
     write_json(out/"report.json",{"status":"synthetic_preflight_pass","boundaries":boundaries,"motion_reviews":motion,
                "results":results,"limitations":"Synthetic timing only, no narration or score, no actual playback approval."})
     print(f"Offline Chapter {chapter} preflight PASS: {len(SCENES)} actual visual renders, {len(boundaries)} decoded boundaries; {out}")
