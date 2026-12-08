@@ -1,9 +1,12 @@
 """Narration-aligned Chapter 4: from prime powers to the hidden rhythm."""
 import numpy as np
-from manim import VGroup,FadeIn,FadeOut,Transform,Create,UpdateFromAlphaFunc,linear
+from manim import (VGroup,Line,Dot,FadeIn,FadeOut,Transform,Create,UpdateFromAlphaFunc,linear,
+                   TransformFromCopy,TransformMatchingTex,LaggedStart,DOWN,RIGHT)
 from shared.core.anchors import install_anchor
 from shared.core.theme import load_theme
-from shared.core.layout import normalized_point
+from shared.core.layout import normalized_point,place_in_box,FRAME_WIDTH
+from shared.components.visuals import math_label,plot_axes
+from shared.mathematics.distributions import chebyshev_values,step_vertices
 from chapter_two import ConnectedBeat
 from chapter_one_layout import chapter_card,eq_at,heading,caption,text_at,graph
 from chapter_three_layout import critical_line_and_pair,Plane,zero_overview
@@ -38,6 +41,29 @@ class RhythmBeat(ConnectedBeat):
         if window:
             self.review_motion(c,window,start)
 
+    def sequence(self,c,phases,*,window,seconds=None):
+        """Allocate measured frames to semantic phases, not overlapping slides.
+
+        Each phase is a callable or a tuple of simultaneous animations.
+        Use all available narration time unless a shorter budget is deliberate.
+        """
+        start=c.cursor
+        upcoming=[e.frame for e in c.schedule.events if e.frame>start and e.id not in c.marks]
+        stop=min([c.schedule.frames-3,*upcoming])
+        if seconds is not None:
+            stop=min(stop,start+round(seconds*c.schedule.fps))
+        if stop-start<len(phases):
+            raise ValueError(f"Insufficient motion budget for {window}: {stop-start} frames")
+        for i,phase in enumerate(phases,1):
+            animations=phase() if callable(phase) else phase
+            end=start+round((stop-start)*i/len(phases))
+            c.play_until(end,*animations)
+        self.review_motion(c,window,start)
+
+    def commit_view(self,c,anchor):
+        self.current=install_anchor(self,anchor).objects
+        self.check_layout(c,anchor.name,**self.current)
+
     def start(self,c,anchor):
         self.current=self.begin(c,anchor)
 
@@ -70,9 +96,57 @@ def derivation(name,title,*rows,note=None):
         for i,tex in enumerate(rows)]),note=note)
 
 
+def equation(*parts,y=.46,w=.83,h=.20):
+    """Independently matchable TeX tokens with consistent shared typography."""
+    return place_in_box(math_label(*parts,roles={r"\ln p":GOLD,r"p^{-s}":CYAN,
+                         r"p^s":CYAN,r"\ln 2":GOLD,r"\ln 3":GOLD}).scale(1.35),
+                        (.5,y),(w,h))
+
+
+def fraction_parts(top,bottom,*,x=.5,y=.52,w=.68,h=.24):
+    """Numerator and denominator are separate semantic animation objects."""
+    colors={r"\ln p":GOLD,r"\ln 2":GOLD,r"\ln 3":GOLD,r"p^{-s}":CYAN,r"p^s":CYAN}
+    num=math_label(*top,roles=colors)
+    den=math_label(*bottom,roles=colors)
+    line=Line(LEFT_POINT,RIGHT_POINT,color=load_theme()["text"],stroke_width=2.2)
+    line.set_length(max(num.width,den.width)+.18)
+    group=VGroup(num,line,den).arrange(DOWN,buff=.10)
+    place_in_box(group,(x,y),(w,h))
+    return group
+
+
+LEFT_POINT=np.array([-1.,0.,0.])
+RIGHT_POINT=np.array([1.,0.,0.])
+
+
+def fraction_change(old,new):
+    """Match the actual factors, keep the fraction bar, replace only operands."""
+    return (TransformMatchingTex(old[0],new[0]),
+            Transform(old[1],new[1]),
+            TransformMatchingTex(old[2],new[2]))
+
+
+def fraction_adopt(old,new):
+    return VGroup(new[0],old[1],new[2])
+
+
+def series_row(p,*,y=.52):
+    """Three separate fractions, making the coefficient-copy operation visible."""
+    parts=[];fracs=[]
+    for k in (1,2,3):
+        f=fraction_parts((rf"\ln {p}",),(rf"{p**k}^s",),w=.20,h=.19)
+        fracs.append(f);parts.append(f)
+        parts.append(math_label("+"))
+    parts.append(math_label(r"\cdots"))
+    group=VGroup(*parts).arrange(RIGHT,buff=.25)
+    place_in_box(group,(.5,y),(.82,.20))
+    return group,fracs
+
+
 class WeightedPrimeCount(RhythmBeat):
     def animate_timed(self,c):
-        a=self.arrays;self.start(c,critical_line_and_pair(a))
+        a=self.arrays;th=self.theme;gold=th[GOLD]
+        self.start(c,critical_line_and_pair(a))
         c.wait_until(3)
         card=chapter_card(4,"The Hidden Rhythm")
         c.play_until("revision:blank:end",*[FadeOut(m) for m in self.current.values()])
@@ -82,40 +156,243 @@ class WeightedPrimeCount(RhythmBeat):
         c.play_until("revision:card:end",FadeOut(card))
         self.current={}
         title="Weighted Prime Counts"
-        for i,target in enumerate([
-            stage("ordinary",title,plot=staircase_plot(a,limit=12,weighted=False)),
-            stage("prime_bars",title,plot=weight_bars(a,prime_only=True)),
-            stage("echoes",title,tex=r"2,\ 2^2,\ 2^3;\quad 3,\ 3^2",plot=weight_bars(a)),
-            stage("weights",title,tex=r"\Lambda(p^k)=\ln p,\quad \Lambda(6)=0",plot=weight_bars(a)),
-            stage("accumulate",title,tex=r"\psi(x)=\sum_{n\le x}\Lambda(n)",plot=staircase_plot(a,limit=12)),
-            stage("trend",title,tex=r"\psi(x)/x\to1",plot=staircase_plot(a,limit=60,trend=True))
-        ],1):
-            self.at(c,f"d16:shot:{i}")
-            self.switch(c,target,window=target.name,keep=("title",),morph=("plot",) if i in (3,4,5,6) else (),seconds=2.5)
+
+        self.at(c,"d16:shot:1")
+        ordinary=stage("ordinary",title,tex=r"\pi(x)",plot=staircase_plot(a,limit=12,weighted=False))
+        o=ordinary.objects
+        self.sequence(c,[(FadeIn(o["title"]),FadeIn(o["formula"]),FadeIn(o["plot"][0])),
+                         (Create(o["plot"][1],rate_func=linear),)],
+                      window="ordinary_trace",seconds=8)
+        self.commit_view(c,ordinary)
+
+        # The next three cues share ONE ruler. No cross-topology Transform.
+        self.at(c,"d16:shot:2")
+        barsplot=weight_bars(a)
+        axis,bars,labs=barsplot
+        indices=VGroup(*[labs[2*i] for i in range(8)])
+        prime_indices=(0,1,3,5)  # integer slots 2,3,5,7
+        old=self.current
+        h=heading(title)
+        self.sequence(c,[(FadeOut(old["formula"]),FadeOut(old["plot"])),
+                         (FadeIn(axis),FadeIn(indices)),
+                         (LaggedStart(*[Create(bars[i]) for i in prime_indices],lag_ratio=.32),
+                          LaggedStart(*[FadeIn(labs[2*i+1]) for i in prime_indices],lag_ratio=.32))],
+                      window="prime_bars",seconds=9)
+        h=old["title"]
+
+        self.at(c,"d16:shot:3")
+        # Copy the actual bar (and its weight), rather than fabricating a morph.
+        phases=[]
+        for src,dst in ((0,2),(0,6),(1,7)):
+            phases.append((TransformFromCopy(bars[src],bars[dst]),
+                           TransformFromCopy(labs[2*src+1],labs[2*dst+1])))
+        self.sequence(c,phases,window="echoes",seconds=9)
+
+        self.at(c,"d16:shot:4")
+        rule=eq_at(r"\Lambda(p^k)=\ln p,\qquad \Lambda(6)=0",.5,.18,.82,.11)
+        self.sequence(c,[(FadeIn(bars[4]),FadeIn(labs[9])),(FadeIn(rule),)],
+                      window="weights",seconds=5)
+        self.commit_view(c,stage("weights",title,plot=barsplot,tex=r"\Lambda(p^k)=\ln p,\qquad \Lambda(6)=0"))
+
+        self.at(c,"d16:shot:5")
+        old=self.current;left=old["plot"];left_target=left.copy()
+        place_in_box(left_target,(.265,.61),(.40,.48))
+        # Reserve a separate numerical coordinate map for the running total.
+        ax=plot_axes(x_range=[0,9,3],y_range=[0,9,3],x_length=5.1,y_length=3.45,numbers=True)
+        place_in_box(ax,(.735,.61),(.40,.48))
+        # Both coordinate systems retain their own honest vertical scale.
+        left_title=text_at("Individual weights",.265,.32,.38,.065)
+        right_title=text_at("Running total",.735,.32,.38,.065)
+        formula=eq_at(r"\psi(x)=\sum_{n\le x}\Lambda(n)",.5,.18,.82,.11)
+        cursor=Dot(ax.c2p(0,0),radius=.065,color=th[CYAN]).set_z_index(5)
+        values=chebyshev_values(np.arange(10),a["prime_power_events"])
+        phases=[(FadeOut(old["formula"]),Transform(left,left_target)),
+                (FadeIn(ax),FadeIn(left_title),FadeIn(right_title),FadeIn(cursor),FadeIn(formula))]
+        segments=VGroup()
+        for n in range(1,10):
+            previous=float(values[n-1]);total=float(values[n])
+            horizontal=Line(ax.c2p(n-1,previous),ax.c2p(n,previous),color=gold,stroke_width=3)
+            segments.add(horizontal)
+            phases.append(lambda line=horizontal,n=n,previous=previous:
+                          (Create(line,rate_func=linear),cursor.animate(rate_func=linear).move_to(ax.c2p(n,previous))))
+            if total>previous+1e-10:
+                jump=Line(ax.c2p(n,previous),ax.c2p(n,total),color=gold,stroke_width=3)
+                segments.add(jump)
+                phases.append(lambda n=n,jump=jump,total=total:
+                              (TransformFromCopy(left[1][n-2],jump),
+                               cursor.animate(rate_func=linear).move_to(ax.c2p(n,total))))
+        self.sequence(c,phases,window="accumulate")
+        diagram=VGroup(left,ax,segments,cursor)
+        self.check_layout(c,"cumulative_weighted_count",title=old["title"],formula=formula,
+                          panel_names=VGroup(left_title,right_title),diagram=diagram)
+
+        self.at(c,"d16:shot:6")
+        # Retire the little panels before opening the larger coordinate range.
+        # Trace the exact larger staircase and its independent y=x reference.
+        target=stage("trend",title,tex=r"\psi(x)/x\to1",plot=staircase_plot(a,limit=60,trend=True))
+        t=target.objects
+        self.sequence(c,[(FadeOut(diagram),FadeOut(left_title),FadeOut(right_title),FadeOut(formula)),
+                         (FadeIn(t["plot"][0]),FadeIn(t["formula"])),
+                         (Create(t["plot"][1],rate_func=linear),),
+                         (Create(t["plot"][2],rate_func=linear),)],
+                      window="trend",seconds=11)
+        self.commit_view(c,target)
+
         self.at(c,"d16:extra:product")
-        target=weighted_count_and_product(a)
-        self.switch(c,target,window="return_to_product")
+        target=weighted_count_and_product(a);new=target.objects
+        # The same staircase moves left; the Euler factor enters beside it.
+        self.sequence(c,[(FadeOut(self.current["formula"]),Transform(self.current["plot"],new["plot"][0])),
+                         (FadeIn(new["plot"][1]),)],window="return_to_product")
+        self.commit_view(c,target)
         self.finish(c,target)
 
 
 class LogDerivative(RhythmBeat):
     def animate_timed(self,c):
-        a=self.arrays;self.start(c,weighted_count_and_product(a))
-        t="The Arithmetic Hidden in Zeta"
-        targets=[
-            derivation("log_product",t,PRODUCT,r"-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{\ln p}{p^s-1}"),
-            stage("one_factor",t,tex=r"\frac{\ln2}{2^s-1}",plot=eq_at(r"\frac{2^{-s}}{1-2^{-s}}\ln2",.5,.55,.72,.18)),
-            stage("geometric_echoes",t,tex=r"\frac{\ln2}{2^s-1}",plot=eq_at(r"\frac{\ln2}{2^s}+\frac{\ln2}{4^s}+\frac{\ln2}{8^s}+\cdots",.5,.55,.84,.18)),
-            stage("all_primes",t,plot=product_rows(a)),
-            stage("recover_weights",t,tex=DERIVATIVE,plot=weight_bars(a)),
-            log_derivative_and_zeros(a)
-        ]
-        for i,target in enumerate(targets,1):
-            self.at(c,f"d17:shot:{i}")
-            self.switch(c,target,window=target.name,keep=("title",) if i<6 else (),
-                        morph=("plot",) if i==3 else (),seconds=2.5)
+        a=self.arrays;th=self.theme
+        self.start(c,weighted_count_and_product(a))
+        title=heading("The Arithmetic Hidden in Zeta")
+        context=equation(PRODUCT,y=.19,h=.11)
+        main=equation(r"F_p(s)","=",r"(1-p^{-s})^{-1}",y=.46)
+        domain=caption("Real part of s greater than 1.",role="muted")
+        self.at(c,"d17:shot:1")
+        old=self.current
+        self.sequence(c,[(FadeOut(old["title"]),FadeOut(old["plot"][0]),
+                          Transform(old["plot"][1],old["plot"][1].copy().move_to(context))),
+                         (FadeOut(old["plot"][1]),),
+                         (FadeIn(title),FadeIn(context),FadeIn(main),FadeIn(domain))],
+                      window="one_factor",seconds=7)
+        self.check_layout(c,"generic_factor",title=title,context=context,equation=main,caption=domain)
+
+        self.at(c,"d17:shot:2")
+        log_context=equation(r"\ln\zeta(s)","=",r"\sum_p\ln F_p(s)",y=.19,h=.11)
+        logged=equation(r"\ln F_p(s)","=",r"-\ln(1-p^{-s})",y=.46)
+        self.sequence(c,[(TransformMatchingTex(main,logged),),
+                         (TransformMatchingTex(context,log_context),)],
+                      window="take_log",seconds=6)
+        main=logged;context=log_context
+
+        self.at(c,"d17:shot:3")
+        exp=equation(r"p^{-s}","=",r"e^{-s\ln p}",y=.40)
+        slope=equation(r"\frac{d}{ds}",r"p^{-s}","=",r"-\ln p",r"p^{-s}",y=.40)
+        inner=equation(r"u=1-p^{-s}",r"\qquad","u'=",r"\ln p",r"p^{-s}",y=.66,h=.13)
+        op=equation(r"-\frac{d}{ds}\ln F_p(s)","=",r"\frac{u'}u",y=.40)
+        frac=fraction_parts((r"\ln p",r"p^{-s}"),("1","-",r"p^{-s}"),y=.48)
+        self.sequence(c,[(TransformMatchingTex(main,exp),),
+                         (TransformMatchingTex(exp,slope),),
+                         (FadeIn(inner),),
+                         (TransformMatchingTex(slope,op),),
+                         (FadeOut(op),FadeOut(inner)),
+                         (FadeIn(frac),)],
+                      window="chain_rule")
+        self.check_layout(c,"chain_rule",title=title,context=context,fraction=frac,caption=domain)
+
+        self.at(c,"d17:shot:4")
+        multiplied=fraction_parts((r"\ln p",r"p^{-s}",r"p^s"),
+                                  (r"p^s","-",r"p^{-s}",r"p^s"),y=.48)
+        reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),y=.48)
+        cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
+        def reduce_factors():
+            return fraction_change(fraction_adopt(frac,multiplied),reduced)
+        self.sequence(c,[(lambda: fraction_change(frac,multiplied)),
+                         (FadeIn(cancellation),),
+                         reduce_factors],
+                      window="cancel_powers")
+        frac=fraction_adopt(frac,reduced)
+
+        self.at(c,"d17:shot:5")
+        two=fraction_parts((r"\ln 2",),("2^s","-","1"),y=.48)
+        geo=fraction_parts((r"\ln 2",r"2^{-s}"),("1","-",r"2^{-s}"),y=.48)
+        ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
+        self.sequence(c,[(FadeOut(cancellation),*fraction_change(frac,two)),
+                         lambda: fraction_change(fraction_adopt(frac,two),geo),
+                         (FadeIn(ratio),)],window="substitute_two")
+        frac=fraction_adopt(frac,geo)
+
+        self.at(c,"d17:shot:6")
+        factored=equation(r"\ln 2","(",r"\frac1{2^s}","+",r"\frac1{4^s}","+",r"\frac1{8^s}","+",r"\cdots",")",
+                          y=.39,h=.17)
+        row2,fs2=series_row(2,y=.68)
+        other_parts=[row2[i] for i in (1,3,5,6)]
+        self.sequence(c,[(FadeOut(frac),FadeOut(ratio)),
+                         (FadeIn(factored),),
+                         (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
+                         *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],
+                      window="geometric_echoes")
+        self.check_layout(c,"expanded_two",title=title,context=context,factored=factored,row=row2,caption=domain)
+
+        self.at(c,"d17:shot:7")
+        # Keep the first row; duplicate its structure for the next prime.
+        self.remove(*row2.get_family());self.add(row2)
+        row2_target=row2.copy().move_to(normalized_point(.5,.39))
+        row3,fs3=series_row(3,y=.64)
+        self.sequence(c,[(FadeOut(factored),),
+                         (Transform(row2,row2_target),),
+                         (TransformFromCopy(row2,row3),)],
+                      window="repeat_three",seconds=7)
+
+        self.at(c,"d17:shot:8")
+        general=equation(r"\sum_{k\ge1}",r"\frac{\ln p}{p^{ks}}","=",r"\frac{\ln p}{p^s-1}",y=.57)
+        self.sequence(c,[(FadeOut(row2),FadeOut(row3)),
+                         (FadeIn(general),)],
+                      window="all_primes",seconds=6)
+
+        self.at(c,"d17:shot:9")
+        # Keep the general prime contribution in the sum; the left side
+        # changes by the logarithmic derivative rule.
+        summed=equation(r"-\frac{d}{ds}\ln\zeta(s)","=",r"\sum_p",r"\frac{\ln p}{p^s-1}",y=.48)
+        identity=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"\sum_p",r"\frac{\ln p}{p^s-1}",y=.48)
+        self.sequence(c,[(TransformMatchingTex(general,summed),),
+                         (TransformMatchingTex(summed,identity),)],
+                      window="sum_log_derivative",seconds=9)
+
+        self.at(c,"d17:shot:10")
+        # Align the denominator n^s of each actual term with its integer slot.
+        # Copy its numerator down to the physical weight bar.
+        barsplot=weight_bars(a)
+        place_in_box(barsplot,(.5,.68),(.84,.37))
+        axis,bars,labs=barsplot
+        top=equation(DERIVATIVE,y=.19,h=.12)
+        powers={int(q):int(p) for q,p,k in a["prime_power_events"] if q<=9}
+        terms=[]
+        for n in range(2,10):
+            x=float(bars[n-2].get_center()[0])/FRAME_WIDTH+.5
+            numerator=rf"\ln {powers[n]}" if n in powers else "0"
+            terms.append(fraction_parts((numerator,),(rf"{n}^s",),x=x,y=.38,w=.085,h=.15))
+        indices=VGroup(*[labs[2*i] for i in range(8)])
+        phases=[(FadeOut(context),FadeOut(identity)),(FadeIn(top),FadeIn(axis),FadeIn(indices)),
+                (LaggedStart(*[FadeIn(term) for term in terms],lag_ratio=.12),)]
+        for i,term in enumerate(terms):
+            phases.append((TransformFromCopy(term[0],labs[2*i+1]),
+                           Create(bars[i]) if i!=4 else FadeIn(bars[i])))
+        self.sequence(c,phases,window="recover_weights")
+        self.check_layout(c,"ordered_prime_weights",title=title,formula=top,
+                          terms=VGroup(*terms),diagram=barsplot,caption=domain)
+
+        self.at(c,"d17:shot:11")
+        local=equation(r"\zeta(s)","=",r"(s-\rho)^m",r"g(s)",y=.36)
+        derivative=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",
+                            r"-\frac{m(s-\rho)^{m-1}}{(s-\rho)^m}",
+                            r"-\frac{g'(s)}{g(s)}",y=.58)
+        simplified=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"-\frac m{s-\rho}",
+                            r"-\frac{g'(s)}{g(s)}",y=.58)
+        regular=text_at("g is analytic and nonzero near the zero.",.5,.78,.85,.07,role="muted")
+        self.sequence(c,[(FadeOut(top),FadeOut(barsplot),FadeOut(VGroup(*terms)),FadeOut(domain)),
+                         (FadeIn(local),FadeIn(regular)),
+                         (FadeIn(derivative),),
+                         (TransformMatchingTex(derivative,simplified),)],
+                      window="local_factor")
+        self.check_layout(c,"local_zero",title=title,factor=local,equation=simplified,note=regular)
+
         self.at(c,"d17:extra:bridge")
-        self.finish(c,targets[-1])
+        target=log_derivative_and_zeros(a)
+        t=target.objects
+        self.sequence(c,[(FadeOut(title),FadeOut(local),FadeOut(regular),FadeOut(simplified)),
+                         (FadeIn(t["title"]),FadeIn(t["formula"]),FadeIn(t["caption"]),
+                          FadeIn(t["plot"][0]),Create(t["plot"][1][0]),FadeIn(t["plot"][1][1]))],
+                      window="zero_bridge")
+        self.commit_view(c,target)
+        self.finish(c,target)
 
 
 class ExplicitFormula(RhythmBeat):

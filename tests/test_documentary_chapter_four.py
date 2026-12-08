@@ -92,11 +92,14 @@ def test_chapter_four_layouts(monkeypatch):
     check_regions(stage("contour","The Explicit Formula",plot=contour_plot(arrays,shifted=True)).objects)
 
 
-def test_v5_selected_motion_windows_match_choreography():
+def test_revised_motion_windows_match_choreography():
     from pipeline.preflight_documentary_chapter import selected_motion_windows,validate_selected_motion_windows
     required=selected_motion_windows(4)
-    registered={**required,"d17":{"log_product","one_factor","geometric_echoes","all_primes","recover_weights","log_derivative_and_zeros"},
-                "d18":{"theorem","baseline","zero_correction","complete_formula","explicit_formula_pair"}}
+    registered={**required,
+                "d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
+                "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
+                       "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
+                       "recover_weights","local_factor","zero_bridge"}}
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
              for scene,names in registered.items()]
     validate_selected_motion_windows(results,required)
@@ -104,3 +107,26 @@ def test_v5_selected_motion_windows_match_choreography():
     results[1]["layout"]["motion_checks"]=[w for w in results[1]["layout"]["motion_checks"] if w["name"]!="one_factor"]
     with pytest.raises(ValueError,match="missing d17:one_factor"):
         validate_selected_motion_windows(results,required)
+
+
+def test_chebyshev_accumulation_matches_integer_weights():
+    from shared.mathematics.number_theory import prime_power_events
+    from shared.mathematics.distributions import chebyshev_values
+    events=prime_power_events(60)
+    values=chebyshev_values(np.arange(10),events)
+    assert np.allclose(np.diff(values),[0,np.log(2),np.log(3),np.log(2),np.log(5),0,np.log(7),np.log(2),np.log(3)])
+    assert np.isclose(values[8],np.log(840))
+    assert np.isclose(values[9],np.log(2520))
+
+
+def test_negative_log_derivative_prime_factor():
+    """Check signs and geometric expansion independently of animation."""
+    p=3.
+    s=2.0
+    q=p**(-s)
+    h=1e-5
+    log_factor=lambda z: -np.log(1-p**(-z))
+    negative_derivative=-(log_factor(s+h)-log_factor(s-h))/(2*h)
+    assert np.isclose(negative_derivative,np.log(p)/(p**s-1),rtol=1e-8)
+    assert np.isclose(np.log(p)*q/(1-q),np.log(p)/(p**s-1))
+    assert np.isclose(sum(np.log(p)*q**k for k in range(1,30)),np.log(p)/(p**s-1))
