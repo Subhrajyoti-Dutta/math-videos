@@ -6,6 +6,7 @@ import argparse
 from hashlib import sha1,sha256,md5
 import json
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
 import tempfile
 from urllib.parse import quote
@@ -143,7 +144,7 @@ def main():
     parent.mkdir(parents=True,exist_ok=True)
     settings=load_music_settings()
     with output_lock(parent):
-        out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+        out=new_version(parent)
         entries=[];playlist=[]
         for scene_id in ("s01","s29"):
             scene=next(s for s in board["scenes"] if s["id"]==scene_id)

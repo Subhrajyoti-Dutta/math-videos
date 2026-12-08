@@ -4,8 +4,8 @@ import asyncio
 from importlib.metadata import version
 import json
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import shutil
-import tempfile
 
 from pipeline.project import project_dir
 from pipeline.preview_documentary import approved_audition
@@ -29,12 +29,12 @@ async def generate(root,*,provider=synthesize,chapter=1):
     parent.mkdir(parents=True,exist_ok=True)
     records={}
     with output_lock(parent):
-        folder=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+        folder=new_version(parent)
         for name,spec in SCENES.items():
             if name in reuse:
                 sample=samples[reuse[name]]
                 source=audition/sample["planned_file"]
-                dest=folder/f"{name}.wav"
+                dest=folder/f"{name.upper()}_Narration.wav"
                 shutil.copyfile(source,dest)
                 if file_hash(dest)!=sample["planned_sha256"]:
                     raise ValueError("Approved audition copy mismatch")
@@ -48,7 +48,7 @@ async def generate(root,*,provider=synthesize,chapter=1):
                 _,path,_,meta,hit=await cached_segment(g["text"],settings,parent/".cache",provider_version,provider)
                 cached.append((path,meta))
                 print(f"{name} {j}/{len(groups)}: {'cached' if hit else 'generated'}",flush=True)
-            dest=folder/f"{name}.wav"
+            dest=folder/f"{name.upper()}_Narration.wav"
             result=build_version(groups,cached,targets,dest)
             for entry,g,target in zip(result["groups"],groups,targets):
                 entry.update(beat_id=g["beat_id"],pause_kind=g["pause_kind"],
@@ -63,7 +63,7 @@ async def generate(root,*,provider=synthesize,chapter=1):
         write_json(folder/"report.json",report)
         validate_bundle(root,folder,chapter=chapter)
         write_json(parent/"latest.json",{"folder":folder.name,"report_sha256":file_hash(folder/"report.json")})
-        (folder/"review.m3u").write_text("#EXTM3U\n"+"\n".join(r["file"] for r in records.values())+"\n",encoding="utf-8")
+        (folder/"Narration_Playlist.m3u").write_text("#EXTM3U\n"+"\n".join(r["file"] for r in records.values())+"\n",encoding="utf-8")
     print(f"Chapter {chapter} narration: {folder}",flush=True)
     print(f"Additional measured narration: {sum(r['planned']['frames'] for k,r in records.items() if k not in reuse)/SAMPLE_RATE:.3f}s",flush=True)
     return folder
@@ -104,7 +104,7 @@ def latest(root,*,chapter=1):
     parent=root/"audio"/f"documentary_ch{chapter:02d}"
     locator=json.loads((parent/"latest.json").read_text())
     folder=parent/locator["folder"]
-    if folder.parent!=parent or not folder.name.startswith("review-") or file_hash(folder/"report.json")!=locator["report_sha256"]:
+    if folder.parent!=parent or not is_version_name(folder.name) or file_hash(folder/"report.json")!=locator["report_sha256"]:
         raise ValueError("Invalid chapter audio locator")
     return folder
 

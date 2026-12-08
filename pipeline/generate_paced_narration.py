@@ -8,7 +8,7 @@ from hashlib import sha256
 from importlib.metadata import version
 import json
 from pathlib import Path
-import tempfile
+from pipeline.output_versions import new_version, is_version_name
 import wave
 
 from pipeline.project import ROOT, project_dir, read_yaml
@@ -168,7 +168,7 @@ async def generate(root,voice,provider_version,*,force=False,provider=synthesize
     parent=edition_paths(root,edition)[1];parent.mkdir(parents=True,exist_ok=True)
     cache_dir=parent/".cache"
     with output_lock(parent):
-        folder=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+        folder=new_version(parent)
         cached=[]
         for j,(s,g,i,t) in enumerate(rows,1):
             # Reuse the identical preview cache if available; copy to this bundle's own cache.
@@ -198,7 +198,7 @@ def latest(root,*,edition="full"):
     parent=edition_paths(root,edition)[1]
     name=json.loads((parent/"latest.json").read_text())["folder"]
     path=parent/name
-    if path.parent!=parent or not name.startswith("review-") or not path.is_dir():
+    if path.parent!=parent or not is_version_name(name) or not path.is_dir():
         raise ValueError("Invalid Andrew bundle locator")
     return path
 

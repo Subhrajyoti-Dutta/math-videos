@@ -10,9 +10,9 @@ from importlib.metadata import version
 import json
 import os
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
 import sys
-import tempfile
 import wave
 import numpy as np
 
@@ -95,21 +95,21 @@ async def generate(root,profile):
     with output_lock(PARENT):
         key,path,_,saved,hit=await cached_segment(text,voice_settings,PARENT/".cache",version("edge-tts"),synthesize)
         voice,group,lead,tail=padded_voice(path,saved["words"],cfg)
-        out=Path(tempfile.mkdtemp(prefix="review-",dir=PARENT))
+        out=new_version(PARENT)
         clip=render_visual(out,profile,cfg)
-        write_pcm(out/"voice_only.wav",voice)
+        write_pcm(out/"Narration.wav",voice)
         music=decode_track(music_path,len(voice))
         mixed,metrics=mix_music(voice,music,[group],load_music_settings())
-        write_pcm(out/"music_mix.wav",mixed)
-        mux(clip,out/"voice_only.wav",out/"01_voice_only.mp4")
-        mux(clip,out/"music_mix.wav",out/"02_with_music.mp4")
+        write_pcm(out/"Narration_and_Music.wav",mixed)
+        mux(clip,out/"Narration.wav",out/"Narration_Only.mp4")
+        mux(clip,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
         # A standalone 18s clip is not eligible for end screens. The longer
         # calibration clip is for an unlisted test only, never for final assembly.
         prefix=cfg["studio_test_duration_seconds"]-cfg["duration_seconds"]
-        subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(out/"02_with_music.mp4"),
+        subprocess.run(["ffmpeg","-nostdin","-v","error","-i",str(out/"Narration_and_Music.mp4"),
             "-vf",f"tpad=start_duration={prefix}:start_mode=clone",
             "-af",f"adelay={round(prefix*1000)}:all=1","-c:v","libx264","-pix_fmt","yuv420p",
-            "-c:a","aac","-movflags","+faststart",str(out/"03_studio_test_ONLY.mp4")],check=True)
+            "-c:a","aac","-movflags","+faststart",str(out/"Studio_Calibration.mp4")],check=True)
         (out/"studio_layout_guide.svg").write_text(guide_svg(cfg))
         credits=f"Music: {track['title']} by {library['artist']}, {library['copyright']}. Source: {library['artist_source']}. {library['license']} ({library['license_url']}). Edited excerpt, fades and volume adjustments.\n"
         (out/"credits.txt").write_text(credits)
@@ -123,13 +123,13 @@ async def generate(root,profile):
             "music":rights,"mix":metrics,"silent_video":str(clip.relative_to(out)),
             "entry_anchor":json.loads((out/"entry_anchor.json").read_text()),
             "exit_anchor":json.loads((out/"exit_anchor.json").read_text()),
-            "files":{name:sha(out/name) for name in ("voice_only.wav","music_mix.wav","01_voice_only.mp4","02_with_music.mp4","03_studio_test_ONLY.mp4","studio_layout_guide.svg","credits.txt")},
+            "files":{name:sha(out/name) for name in ("Narration.wav","Narration_and_Music.wav","Narration_Only.mp4","Narration_and_Music.mp4","Studio_Calibration.mp4","studio_layout_guide.svg","credits.txt")},
             "limitations":"Preview only. Studio overlay placement unverified. First video may require subscribe-only end screen until other videos exist; fixed narration/CTA requires review. Topic-specific bridge still requires rendered paired clips. Music excerpt not approved."}
         write_json(out/"report.json",report)
         write_json(PARENT/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
-    print(f"Outro preview: {out/'02_with_music.mp4'}")
-    print(f"Voice-only comparison: {out/'01_voice_only.mp4'}")
-    print(f"Studio test clip (unlisted upload only): {out/'03_studio_test_ONLY.mp4'}")
+    print(f"Outro preview: {out/'Narration_and_Music.mp4'}")
+    print(f"Voice-only comparison: {out/'Narration_Only.mp4'}")
+    print(f"Studio test clip (unlisted upload only): {out/'Studio_Calibration.mp4'}")
     print(f"Provisional placement guide: {out/'studio_layout_guide.svg'}")
     print(f"Report: {out/'report.json'}")
     print("18s candidate; actual Studio layout, narration, music and topic bridge not yet approved.")
@@ -139,7 +139,7 @@ async def generate(root,profile):
 def validate_latest():
     pointer=json.loads((PARENT/"latest.json").read_text())
     out=PARENT/pointer["folder"]
-    if out.parent!=PARENT or not out.name.startswith("review-") or sha(out/"report.json")!=pointer["report_sha256"]:
+    if out.parent!=PARENT or not is_version_name(out.name) or sha(out/"report.json")!=pointer["report_sha256"]:
         raise ValueError("Invalid outro preview locator")
     report=json.loads((out/"report.json").read_text())
     for name,digest in report["source_files"].items():
@@ -154,15 +154,18 @@ def validate_latest():
     inspect(data,profile,exact=True)
     if len(data["packets"])!=report["frames"] or report["frames"]!=report["config"]["duration_seconds"]*profile.fps:
         raise ValueError("Incorrect frame count")
-    for name,channels in (("voice_only.wav",1),("music_mix.wav",2)):
+    def media(new,old):
+        return new if new in report["files"] else old
+    for name,channels in ((media("Narration.wav","voice_only.wav"),1),(media("Narration_and_Music.wav","music_mix.wav"),2)):
         with wave.open(str(out/name),"rb") as f:
             if (f.getframerate(),f.getsampwidth(),f.getnchannels(),f.getnframes())!=(SAMPLE_RATE,2,channels,report["audio_frames"]):
                 raise ValueError("Incorrect outro PCM length")
-    test=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_format","-of","json",str(out/"03_studio_test_ONLY.mp4")]))
+    test=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_format","-of","json",str(out/media("Studio_Calibration.mp4","03_studio_test_ONLY.mp4"))]))
     if abs(float(test["format"]["duration"])-report["config"]["studio_test_duration_seconds"])>max(.1,1/profile.fps):
         raise ValueError("Incorrect Studio test clip duration")
     print(f"Outro candidate PASS: {report['frames']} frames at {profile.fps}fps, {report['audio_frames']} PCM frames")
-    print(f"Review: {out/'02_with_music.mp4'}")
+    review=out/media("Narration_and_Music.mp4","02_with_music.mp4")
+    print(f"Review: {review}")
     print(report["limitations"])
 
 

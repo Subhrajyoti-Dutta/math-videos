@@ -5,6 +5,7 @@ from hashlib import sha256
 from importlib.metadata import version
 import json
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
 import tempfile
 import wave
@@ -84,7 +85,7 @@ async def generate_preview(root, config, settings, provider_version, *, voice=No
     parent=root/"audio/pacing_preview"
     parent.mkdir(parents=True,exist_ok=True)
     with output_lock(parent):
-        folder=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+        folder=new_version(parent)
         cached=[]
         for g in groups:
             key,wav,_,saved,hit=await cached_segment(g["text"],chosen,parent/".cache",provider_version,provider,force)

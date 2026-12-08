@@ -3,7 +3,7 @@ import argparse
 import asyncio
 import json
 from pathlib import Path
-import tempfile
+from pipeline.output_versions import new_version, is_version_name
 import threading
 import subprocess
 import numpy as np
@@ -44,7 +44,7 @@ def main():
     bundle=latest(root,chapter=chapter) if args.reuse_audio else asyncio.run(generate(root,chapter=chapter))
     audio,beats=validate_bundle(root,bundle,chapter=chapter)
     if args.audio_only:
-        print(f"Chapter {chapter} voice playlist: {bundle/'review.m3u'}")
+        print(f"Chapter {chapter} voice playlist: {bundle/('Narration_Playlist.m3u' if (bundle/'Narration_Playlist.m3u').is_file() else 'review.m3u')}")
         return
     profile=load_profile(True,args.resolution,args.fps)
     if profile.renderer!="cairo" or profile.fps not in (30,60):
@@ -55,11 +55,11 @@ def main():
     _,math_manifest,_=prepare(root)
     parent=root/"previews"/f"documentary_ch{chapter:02d}"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+    out=new_version(parent)
     plans={};holds={};revised={}
     for name,spec in SCENES.items():
         source=audio["samples"][name]
-        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name}_revised.wav",chapter=chapter)
+        revised[name]=revise_sample(name,source,bundle/source["file"],out/f"{name.upper()}_Timed_Narration.wav",chapter=chapter)
         plans[name],holds[name]=schedule_for(name,beats,revised[name],profile.fps,
                                             specification=spec,extra_cues=CHAPTER_CUES)
         print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
@@ -87,7 +87,7 @@ def main():
     voices=[];groups=[];cursor=0
     for name,spec in SCENES.items():
         sample=revised[name]
-        voice=padded_voice(out/f"{name}_revised.wav",out/name/"voice.wav",plans[name])
+        voice=padded_voice(out/f"{name.upper()}_Timed_Narration.wav",out/name/"Narration.wav",plans[name])
         voices.append(voice)
         for g in sample["planned"]["groups"]:
             groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
@@ -96,11 +96,11 @@ def main():
     if len(voice)*profile.fps!=total*SAMPLE_RATE:
         raise ValueError("Chapter PCM/frame mismatch")
     # Copy original padded PCM chunks, not a rescaled float conversion.
-    if assemble([(out/name/"voice.wav",0) for name in SCENES],out/"voice.wav")!=len(voice):
+    if assemble([(out/name/"Narration.wav",0) for name in SCENES],out/"Narration.wav")!=len(voice):
         raise ValueError("Raw voice assembly mismatch")
-    mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
+    mux(silent,out/"Narration.wav",out/"Narration_Only.mp4")
     music_info=None
-    review=out/"01_voice_only.mp4"
+    review=out/"Narration_Only.mp4"
     if not args.voice_only:
         lib=json.loads(LIBRARY.read_text())
         order=("cylinder_01","cylinder_02","cylinder_05","cylinder_09","cylinder_03") if chapter==1 else ("cylinder_05","cylinder_09","cylinder_03","cylinder_01","cylinder_02")
@@ -109,9 +109,9 @@ def main():
         with output_lock(CACHE):
             music,placements=build_bed(tracks,len(voice),4.0)
         mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=len(voices[0]))
-        write_pcm(out/"mix.wav",mixed)
-        mux(silent,out/"mix.wav",out/"02_with_music.mp4")
-        review=out/"02_with_music.mp4"
+        write_pcm(out/"Narration_and_Music.wav",mixed)
+        mux(silent,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
+        review=out/"Narration_and_Music.mp4"
         music_info={"placements":placements,"mix":mix,"artist":lib["artist"],
                     "artist_source":lib["artist_source"],"license":lib["license"],
                     "license_url":lib["license_url"],"changes":"Edited excerpts, fades, crossfades and gain"}

@@ -2,8 +2,8 @@
 import argparse
 import json
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
-import tempfile
 
 import numpy as np
 from PIL import Image
@@ -69,7 +69,7 @@ def validate_transition(video_id, from_scene, to_scene, *, preview=True, resolut
     entry_state = json.loads((bf/"entry_anchor.json").read_text())
     parent = root/"qa"/"generated"
     parent.mkdir(parents=True, exist_ok=True)
-    dest = Path(tempfile.mkdtemp(prefix=f"transition-{from_scene}-{to_scene}-", dir=parent))
+    dest = new_version(parent,prefix=f"transition-{from_scene}-{to_scene}-",legacy_prefix=f"transition-{from_scene}-{to_scene}-")
     report = {"from_scene": from_scene, "to_scene": to_scene, "profile": profile.tag,
               "anchor": exit_state["anchor"], "passed": False}
     try:

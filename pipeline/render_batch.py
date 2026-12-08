@@ -3,9 +3,9 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import json
 import subprocess
-import tempfile
 import time
 import threading
 
@@ -89,7 +89,7 @@ def render_batch(video_id, *, requested=None, preview=False, resolution=None, fp
     chosen = select_scenes(read_yaml(root / "video.yaml"), requested)
     parent = root / "qa" / "generated"
     parent.mkdir(parents=True, exist_ok=True)
-    out = Path(tempfile.mkdtemp(prefix="batch-", dir=parent))
+    out = new_version(parent,prefix="batch-",legacy_prefix="batch-")
     print(f"{len(chosen)} scenes | up to {min(workers, len(chosen))} parallel Manim processes | {profile.tag}", flush=True)
 
     cancel_event=threading.Event()

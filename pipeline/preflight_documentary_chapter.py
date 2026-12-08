@@ -7,7 +7,7 @@ import argparse
 import json
 import math
 from pathlib import Path
-import tempfile
+from pipeline.output_versions import new_version, is_version_name
 import threading
 import subprocess
 
@@ -44,6 +44,10 @@ def synthetic_samples(beats,spec,*,chapter=1):
             "trailing_inserted_seconds":max(0,frames/SAMPLE_RATE-actual[-1]["start"]-actual[-1]["duration"])}}
 
 
+def preflight_prefix(chapter):
+    return "documentary-preflight-" if chapter==1 else f"documentary-ch{chapter:02d}-preflight-"
+
+
 def check_scene_syntax(root):
     """Compile documentary sources without importing Manim or writing bytecode."""
     sources=sorted((root/"scenes/documentary").rglob("*.py"))
@@ -63,7 +67,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     profile=load_profile(True,resolution,30)
     parent=root/"qa/generated"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="documentary-preflight-" if chapter==1 else f"documentary-ch{chapter:02d}-preflight-",dir=parent))
+    out=new_version(parent,prefix=preflight_prefix(chapter),legacy_prefix=preflight_prefix(chapter))
     plan_path=out/"synthetic_plan.json"
     plans={};holds={}
     for name,spec in SCENES.items():
@@ -120,13 +124,13 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
     """Diagnose every boundary in an existing offline run; never rerender."""
     parent=(root/"qa/generated").resolve()
     folder=Path(folder).resolve()
-    if folder.parent!=parent or not folder.name.startswith("documentary-preflight-" if chapter==1 else f"documentary-ch{chapter:02d}-preflight-"):
+    if folder.parent!=parent or not is_version_name(folder.name,preflight_prefix(chapter),preflight_prefix(chapter)):
         raise ValueError("Select an existing Chapter 1 offline preflight directory")
     profile=load_profile(True,resolution,30)
     stored=json.loads((folder/"render_results.json").read_text())
     if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
         raise ValueError("All independent chapter renders must have passed")
-    out=Path(tempfile.mkdtemp(prefix="boundary-diagnostics-",dir=folder))
+    out=new_version(folder,prefix="boundary-diagnostics-",legacy_prefix="boundary-diagnostics-")
     records={}
     for a,b in zip(SCENES,list(SCENES)[1:]):
         name=f"{a}_{b}"

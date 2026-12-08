@@ -9,9 +9,9 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
 import sys
-import tempfile
 import threading
 import numpy as np
 from PIL import Image
@@ -111,7 +111,7 @@ def concat_clips(clips,out,profile,expected):
     listing=out/"concat.txt"
     # All generated filenames are local; escape concat demuxer quoting.
     listing.write_text("\n".join("file '"+str(p.resolve()).replace("'","'\\''")+"'" for p in clips)+"\n")
-    target=out/"connected_silent.mp4"
+    target=out/"Animation_Only.mp4"
     subprocess.run(["ffmpeg","-nostdin","-v","error","-f","concat","-safe","0","-i",str(listing),"-c","copy",str(target)],check=True)
     normalize_video(target,profile)
     data=probe(target)
@@ -162,7 +162,7 @@ def main():
         raise ValueError("Prototype must be a contiguous opening sequence")
     parent=root/"previews"/"compact_prototypes"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+    out=new_version(parent)
     plan_path=out/"compact_plan.json"
     write_json(plan_path,{"board":board,"transitions":trans,"alignment":alignment})
     schedule={s.scene_id:s for s in schedules[profile.fps]}
@@ -213,10 +213,10 @@ def main():
     reference_samples=sum(schedule[s].frames for s in selected[:reference_scenes])*SAMPLE_RATE//profile.fps
     mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=reference_samples)
     rights=placements[0] if len(placements)==1 else placements
-    write_pcm(out/"voice.wav",voice)
-    write_pcm(out/"mix.wav",mixed)
-    mux(silent,out/"voice.wav",out/"01_voice_only.mp4")
-    mux(silent,out/"mix.wav",out/"02_with_music.mp4")
+    write_pcm(out/"Narration.wav",voice)
+    write_pcm(out/"Narration_and_Music.wav",mixed)
+    mux(silent,out/"Narration.wav",out/"Narration_Only.mp4")
+    mux(silent,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
     print("Extracting representative review frames...",flush=True)
     # Extract representative actual decoded frames, saved for human review.
     for i,fraction in enumerate((.025,.10,.18,.30,.48,.60,.78,.92)):
@@ -244,12 +244,12 @@ def main():
         "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
         "music_placements":placements,"music_status":spec["music_status"],
         "credits":f"{', '.join(p['title'] for p in placements)} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpts, crossfades and volume adjustments.",
-        "files":{name:sha(out/name) for name in ("connected_silent.mp4","01_voice_only.mp4","02_with_music.mp4","voice.wav","mix.wav")},
+        "files":{name:sha(out/name) for name in ("Animation_Only.mp4","Narration_Only.mp4","Narration_and_Music.mp4","Narration.wav","Narration_and_Music.wav")},
         "limitations":"Structural, numerical, frame and boundary checks only. Contact sheets sample actual motion; full-speed playback is mandatory to approve smoothness. Information coverage, dated source review and full production approval outstanding."}
     write_json(out/"report.json",report)
     write_json(parent/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
     print(f"Connected prototype PASS: {total} frames, {len(voice)} samples, {total/profile.fps:.3f}s")
-    print(f"Review with music: {out/'02_with_music.mp4'}")
+    print(f"Review with music: {out/'Narration_and_Music.mp4'}")
     print(f"Review report: {out/'report.json'}")
     print(report["limitations"])
 

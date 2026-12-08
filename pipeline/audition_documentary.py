@@ -10,7 +10,7 @@ from importlib.metadata import version
 import json
 import re
 from pathlib import Path
-import tempfile
+from pipeline.output_versions import new_version, is_version_name
 
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.validate_documentary import validate
@@ -137,7 +137,7 @@ async def audition(root, settings, provider_version, *, provider=synthesize):
                 "volume":settings["volume"],"provider_version":provider_version}
     records = []
     with output_lock(parent):
-        out = Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+        out = new_version(parent)
         for name, ids in SAMPLES:
             selected = [beats[bid] for bid in ids]
             groups, targets = groups_for(selected)

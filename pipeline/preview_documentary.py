@@ -6,8 +6,8 @@ import argparse
 from hashlib import sha256
 import json
 from pathlib import Path
+from pipeline.output_versions import new_version, is_version_name
 import subprocess
-import tempfile
 import threading
 import wave
 import numpy as np
@@ -37,7 +37,7 @@ def approved_audition(root,*,allow_unsampled_revision=False):
     parent=root/"audio/documentary_auditions"
     locator=json.loads((parent/"latest.json").read_text())
     folder=parent/locator["folder"]
-    if folder.parent!=parent or not folder.name.startswith("review-"):
+    if folder.parent!=parent or not is_version_name(folder.name):
         raise ValueError("Unsafe audition locator")
     report_path=folder/"report.json"
     if file_hash(report_path)!=locator["report_sha256"]:
@@ -104,7 +104,7 @@ def main():
     _,math_manifest,_=prepare(root)
     parent=root/"previews/documentary_prototypes"
     parent.mkdir(parents=True,exist_ok=True)
-    out=Path(tempfile.mkdtemp(prefix="review-",dir=parent))
+    out=new_version(parent)
     plans={};holds={}
     for name in args.samples:
         plans[name],holds[name]=schedule_for(name,beats,samples[PROTOTYPES[name]["sample"]],profile.fps)
@@ -131,19 +131,19 @@ def main():
         folder=out/name
         sample=samples[PROTOTYPES[name]["sample"]]
         schedule=plans[name]
-        voice=padded_voice(bundle/sample["planned_file"],folder/"voice.wav",schedule)
+        voice=padded_voice(bundle/sample["planned_file"],folder/"Narration.wav",schedule)
         clip=Path(r["video"])
-        mux(clip,folder/"voice.wav",folder/"01_voice_only.mp4")
-        video=folder/"01_voice_only.mp4"
+        mux(clip,folder/"Narration.wav",folder/"Narration_Only.mp4")
+        video=folder/"Narration_Only.mp4"
         music_info=None
         if not args.voice_only:
             CACHE.mkdir(parents=True,exist_ok=True)
             with output_lock(CACHE):
                 music,placements=build_bed(tracks,len(voice),4.0)
             mixed,mix=mix_music(voice,music,sample["planned"]["groups"],load_music_settings())
-            write_pcm(folder/"mix.wav",mixed)
-            mux(clip,folder/"mix.wav",folder/"02_with_music.mp4")
-            video=folder/"02_with_music.mp4"
+            write_pcm(folder/"Narration_and_Music.wav",mixed)
+            mux(clip,folder/"Narration_and_Music.wav",folder/"Narration_and_Music.mp4")
+            video=folder/"Narration_and_Music.mp4"
             music_info={"placements":placements,"mix":mix,"license":lib["license"],
                         "license_url":lib["license_url"],"artist":lib["artist"],
                         "changes":"Excerpt, fades, volume adjustments, crossfades if used"}
