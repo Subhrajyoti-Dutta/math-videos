@@ -72,10 +72,8 @@ def selected_motion_windows(chapter):
         # V4's worked examples replace the earlier three-stage derivations.
         # Keep the new explanatory transitions subject to decoded-frame QA.
         review_windows={"d16":{"prime_bars","echoes","weights","accumulate","trend"},
-                        "d17":{"one_factor","exponential_slope","chain_rule","all_primes",
-                               "geometric_echoes","recover_weights","simple_zero","double_zero","local_factor"},
-                        "d18":{"ratio","vertical_integral","circle","residue","closure","half_gate",
-                               "weighted_gate","shift","pole_one","zero_residue","small_terms","complete_formula"},
+                        "d17":{"one_factor","geometric_echoes","all_primes","recover_weights"},
+                        "d18":{"theorem","baseline","zero_correction","complete_formula","explicit_formula_pair"},
                         "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
                         "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
                         "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
