@@ -5,11 +5,11 @@
     40,
     45
   ],
-  "words": 7331,
+  "words": 5764,
   "beats": 25,
-  "shot_cues": 144,
-  "observation_holds": 56,
-  "observation_seconds": 184,
+  "shot_cues": 131,
+  "observation_holds": 41,
+  "observation_seconds": 154,
   "chapters": [
     {
       "id": "ch01",
