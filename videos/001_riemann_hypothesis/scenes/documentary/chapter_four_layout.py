@@ -253,5 +253,5 @@ def bounded_fluctuation(arrays):
     th=load_theme();x=np.asarray(arrays["reconstruction_x"]);v=steps(arrays,60)
     ax=plot_axes(x_range=[0,60,15],y_range=[0,65,20],x_length=10.4,y_length=4.2,numbers=True)
     return stage("bounded_fluctuation","Why One Half Matters",
-                 tex=r"\psi(x)=x+O(\sqrt{x}\log^2 x)\quad(\mathrm{RH})",
+                 tex=r"\operatorname{Re}(\rho)=\frac12\quad\text{(RH)}",
                  plot=fit_plot(ax,graph(ax,v[:,0],v[:,1],th[GOLD]),graph(ax,[0,60],[0,60],th[CYAN])))
