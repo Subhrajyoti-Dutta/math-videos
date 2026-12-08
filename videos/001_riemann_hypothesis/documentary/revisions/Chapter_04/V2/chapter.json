@@ -1,0 +1,334 @@
+{
+  "id": "ch04",
+  "title": "The hidden rhythm",
+  "beats": [
+    {
+      "id": "d16",
+      "title": "A different way to count primes",
+      "question": "Why change the staircase we started with?",
+      "narration": "At the end of our last chapter, we had a picture of the zeros of zeta and a rather mysterious wave. We still have not explained why the two belong in the same picture. To do that, let us go back to something we already know how to do: counting primes. Imagine walking along the numbers again with our little counter. At two the counter becomes one. At three it becomes two. At four nothing happens. At five it becomes three.\n\nNow imagine a second counter. Instead of giving every prime a score of one, let us give it a score equal to its natural logarithm. The natural logarithm of two is about zero point six nine. For three it is about one point one zero, and for five it is about one point six one. These are just lengths for the moment. Draw a little bar of each length above the corresponding prime.\n\nBut there is one more rule. At four, we can recognise two multiplied by two. At eight, we recognise two multiplied by two multiplied by two. Give each of these numbers another copy of the score we assigned to two. At nine, which is three multiplied by three, give another copy of the score of three. Notice that the bar at eight is not three times as tall as the bar at two. It is the same height.\n\nWhat about six? It is made from two different primes. Our rule asks for a power of one prime, so six receives nothing. One receives nothing either. A number's score is called its weight. We can collect this whole rule into a little function, called capital lambda. If the number is a positive power of a prime, its weight is the logarithm of that prime. Otherwise its weight is zero.\n\nNow let us actually use the weights. Start from zero. At two, go up by log two. At three, add log three to that height. At four, add another log two. At six, carry the previous height forward without changing it. The individual bars are being turned into the individual jumps of a staircase. When we arrive at eight, the height is the sum of all the scores we have collected up to that point.\n\nWe call the resulting height Chebyshev's psi function. The little lambda tells us the size of one jump; psi tells us the total height. When we zoom out, this weighted staircase has an especially simple average trend: its height approaches x in relative terms. The weights have not destroyed the prime information. The locations and sizes of the jumps still tell us where the prime powers occur. But why would anyone choose these particular weights? We are going to find them hiding in the product formula from Chapter Two.",
+      "shots": [
+        {
+          "cue": "At the end of our last chapter, we had a picture of the zeros of zeta and a rather mysterious wave.",
+          "visual": "Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Now imagine a second counter.",
+          "visual": "Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.",
+          "hold_after_seconds": 2,
+          "pause_after": "Draw a little bar of each length above the corresponding prime."
+        },
+        {
+          "cue": "But there is one more rule.",
+          "visual": "Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "What about six?",
+          "visual": "Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.",
+          "hold_after_seconds": 2,
+          "pause_after": "Otherwise its weight is zero."
+        },
+        {
+          "cue": "Now let us actually use the weights.",
+          "visual": "Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "We call the resulting height Chebyshev's psi function.",
+          "visual": "Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.",
+          "hold_after_seconds": 2,
+          "pause_after": "We are going to find them hiding in the product formula from Chapter Two."
+        }
+      ],
+      "exit": "weighted_count_and_product",
+      "entry": "critical_line_and_pair"
+    },
+    {
+      "id": "d17",
+      "title": "How the weights emerge",
+      "question": "How do we extract primes from the zeta function?",
+      "narration": "Here is Euler's product again. Remember the factor for two, then the factor for three, then the factor for five. Multiplying them generated all the integers. This time we want to pull their contributions apart rather than multiply them together. There is a familiar operation that turns multiplication into addition. The logarithm of two times three is the logarithm of two plus the logarithm of three. We can apply the same idea to the product.\n\nFocus on the factor for two. It is the reciprocal of one minus two to the power minus s. Taking a logarithm of a reciprocal introduces a minus sign. So the logarithm of this factor becomes minus the logarithm of one minus two to the power minus s. The other primes have exactly the same structure. For a moment, put them to one side.\n\nWhat we need next is a way of measuring change. Look at the graph of one over two to the power s. At s equal to two, its height is a quarter. If we increase s slightly, the height goes down. A derivative measures that instantaneous change per unit change in the input. One over two to the s is the same as the exponential of minus s times log two. The derivative of an exponential is the exponential itself, multiplied by the rate of change of its exponent. So the derivative here is minus log two times the original function.\n\nThere is another useful derivative rule. If the height of a positive curve is u, the derivative of its logarithm is the derivative of u divided by u. This measures the change relative to the current height. A rise of one is quite different when the starting height is two than when it is a thousand. That is why this particular ratio is useful. We can now combine these two rules, one piece at a time.\n\nInside the logarithm of our prime factor is one minus two to the minus s. Its derivative is positive log two times two to the minus s, because subtracting a decreasing function changes the sign. Divide this by the original expression, and keep the minus sign from taking the logarithm of the reciprocal. This is the derivative of the logarithm of the factor for two. Now multiply both the top and the bottom of the fraction by two to the s. The powers in the numerator cancel, and the denominator becomes two to the s minus one.\n\nEvery prime contributes the same kind of fraction. When we differentiate the logarithm of the whole product, the result is the sum of those fractions with minus signs. Let us reverse the overall sign so our coefficients will be positive. The derivative of log zeta is zeta prime divided by zeta. So our new object, which we can call F of s for now, is minus zeta prime divided by zeta. On the other side of the equation are the fractions from all the primes.\n\nWe have not yet explained why the weights were logarithms of primes. Look again at the fraction for two. Divide its numerator and denominator by two to the s. We get log two times a geometric expression. We already know how to expand that expression. The result is log two times a row containing one over two to the s, one over four to the s, one over eight to the s, and so on. Each entry has exactly the same log two in front of it.\n\nIf we add those rows, the coefficient above the denominator two to the s is log two. The one above four to the s is also log two. There is no term for six at all, so its coefficient is zero. This is the rule we used in our second counter. The logarithms appeared because we differentiated exponentials; the prime powers appeared because we expanded geometric series. It is not a coincidence. The entire sum is a list of our weights, with each weight divided by its index raised to s.\n\nWe have found a way to store every jump of our staircase in a single function. But something else is hiding in the fraction minus zeta prime divided by zeta. If zeta becomes zero, we are dividing by a number that is getting smaller and smaller. To see exactly what happens, forget zeta for a moment and try a simpler function. Let it be s minus three. It vanishes at three, its derivative is one, and minus its derivative divided by itself is minus one over s minus three.\n\nNow square the function. At three it still vanishes, but this time there are two identical factors of s minus three. Its derivative is two times s minus three. Put that over the original square and cancel one copy. What remains is minus two divided by s minus three. If we use m copies instead of two, the same cancellation leaves minus m divided by s minus three. The number m counts how many times the zero is repeated. Mathematicians call that its multiplicity.\n\nA zero of zeta behaves locally like this, except its location is usually complex. Call that location rho. Near it, zeta can be written as s minus rho to the power m, multiplied by a smooth analytic factor that is not zero there. Taking the logarithmic derivative separates the two factors. The extra factor contributes a regular term; the repeated zero contributes minus m over s minus rho. The entire fraction therefore has a singular part whose coefficient remembers the multiplicity of the zero. On one side of our new function are the prime-power weights. On the other are these singularities at the zeros. We have found the bridge. Now we need a way to cross it.",
+      "shots": [
+        {
+          "cue": "Here is Euler's product again.",
+          "visual": "Reuse actual Euler factors and show ln(2×3)=ln 2+ln 3 before introducing ln ζ(s). Visibly apply log to each factor. For real s>1 start with positive factors; generalization to Re(s)>1 uses the analytic logarithm of the product. Keep domain visible.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Focus on the factor for two.",
+          "visual": "Isolate the 2 factor, animate reciprocal rule ln(1/a)=−ln a, then ln ζ(s)=−Σ_p ln(1−p^{−s}). Dim, do not delete, remaining prime factors. Keep input operand positions and preserve signs.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "What we need next is a way of measuring change.",
+          "visual": "Plot actual y=2^{−s} on a real s axis. Mark s=2, show a shrinking secant and tangent; derivative at 2 equals −ln 2/4. Move 2^{−s} to e^{−s ln 2}; animate derivative of exponent −ln 2 and multiplication. Generalize to d(p^{−s})/ds=−ln p·p^{−s}. Keep graph through symbolic step.",
+          "hold_after_seconds": 2,
+          "pause_after": "So the derivative here is minus log two times the original function."
+        },
+        {
+          "cue": "There is another useful derivative rule.",
+          "visual": "Show two positive bars at 2 and 1000 with equal rise 1, compare fractional changes. Reveal d ln u/ds=u'/u. Start with u=1−2^{−s}, not entire product; show derivative of 1 is 0 and subtracting a negative creates plus ln 2·2^{−s}.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Inside the logarithm of our prime factor is one minus two to the minus s.",
+          "visual": "Keep u and u' in explicit slots. Build −(ln 2·2^{−s})/(1−2^{−s}) from the derivative rules, multiply numerator and denominator by 2^s, show 2^s·2^{−s}=1 in both places, reach −ln 2/(2^s−1). No jump via wholesale equation replacement.",
+          "hold_after_seconds": 2,
+          "pause_after": "The powers in the numerator cancel, and the denominator becomes two to the s minus one."
+        },
+        {
+          "cue": "Every prime contributes the same kind of fraction.",
+          "visual": "Duplicate the derived 2 fraction for 3 and 5, then sum over primes. Apply minus sign once to both sides. Reveal F(s)=−ζ'(s)/ζ(s)=Σ_p ln p/(p^s−1), Re(s)>1; keep both sides and label F as shorthand, not a new independent function.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "We have not yet explained why the weights were logarithms of primes.",
+          "visual": "Carry ln 2/(2^s−1) into ln 2·2^{−s}/(1−2^{−s}), then use q/(1−q)=q+q²+… with q=2^{−s}. Show ln 2·(1/2^s+1/4^s+1/8^s+…); distribute coefficient visibly into each term. Repeat for 3 and 5, not a preassembled dense grid.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "If we add those rows, the coefficient above the denominator two to the s is log two.",
+          "visual": "Move terms from prime rows into ordered slots 1…9, including 0/1^s and 0/6^s; separate coefficients from denominators and connect each coefficient to the corresponding existing bar. Assemble F(s)=Σ_{n≥1}Λ(n)/n^s. Keep weight table and sum side by side for the reveal.",
+          "hold_after_seconds": 2,
+          "pause_after": "The entire sum is a list of our weights, with each weight divided by its index raised to s."
+        },
+        {
+          "cue": "We have found a way to store every jump of our staircase in a single function.",
+          "visual": "Show f(s)=s−3, real graph crosses zero at 3; highlight derivative f'=1 and substitute into −f'/f. Plot −1/(s−3) separately with vertical asymptote, exclude s=3; show values at s=3.1 and 2.9 to make growth concrete.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Now square the function.",
+          "visual": "Build f(s)=(s−3)^2 as two factors; derive f'=2(s−3), visibly cancel a common factor away from 3. Generalize to m positive integer copies with derivative m(s−3)^{m−1}; display −m/(s−3). No claim that all zeta zeros are simple.",
+          "hold_after_seconds": 2,
+          "pause_after": "Mathematicians call that its multiplicity."
+        },
+        {
+          "cue": "A zero of zeta behaves locally like this, except its location is usually complex.",
+          "visual": "Show ζ(s)=(s−ρ)^m g(s), g analytic and nonzero near ρ. Differentiate using product rule, divide by the original product, cancel factors to obtain F(s)=−m/(s−ρ)−g'(s)/g(s). Highlight regular second term and singular first term, explicitly local and s≠ρ. Replace 3 by actual complex zero only after toy algebra. Connect F's Dirichlet series to the zero diagram; settle log_derivative_and_zeros anchor.",
+          "hold_after_seconds": 2,
+          "pause_after": "Now we need a way to cross it."
+        }
+      ],
+      "exit": "log_derivative_and_zeros",
+      "entry": "weighted_count_and_product"
+    },
+    {
+      "id": "d18",
+      "title": "A formula that turns zeros into corrections",
+      "question": "How can zeros control a counting function?",
+      "narration": "We have a function containing all the weights. But it is not yet a counter. Look at its series. The weight at two is divided by two to the s. The weight at three is divided by three to the s. The later weights are still there, even if we only want to count up to thirteen. We need a mathematical switch that takes a term's weight if its index is less than thirteen and throws it away if its index is greater.\n\nOne surprisingly useful first step is to multiply the whole series by thirteen to the s. A term with index eight now contains thirteen over eight raised to the power s. A term with index sixteen contains thirteen over sixteen to the s. The first base is greater than one; the second is smaller than one. In general we have changed each denominator into a ratio, x divided by n. If we could build a switch that distinguishes a ratio above one from a ratio below one, we could count the weights.\n\nHere is how complex numbers make that possible. Take a single positive ratio, call it q, and think of q to the s divided by s. In the complex plane it has a singularity at zero. Everywhere else it is well behaved. If we integrate along a vertical line to the right of zero, we are adding contributions for complex inputs whose imaginary parts run from negative to positive. There is a normalising factor, one over two pi i. Let us first understand what happens when an integration path encloses that singularity.\n\nSuppose we walk counterclockwise around a small circle centred at a point a. At each position, draw the vector from a to s. Its length is the radius. If we move a tiny distance around the circle, the displacement is at a right angle to that vector. Now divide the displacement by s minus a. The radius cancels, and the changing angle turns into the same imaginary direction every time. After one complete turn, the integral of one over s minus a is two pi i.\n\nThat is the reason for the strange normalising factor. Divide by two pi i and one enclosed simple singularity contributes one. If the numerator had a constant A, it would contribute A. Smooth analytic parts contribute zero around a closed path. More generally, if the singular expression has a smooth numerator, only its value at the singular point matters. The rest becomes a regular term. This is the essential idea behind the residue theorem: a closed path can detect the coefficients of these singular pieces.\n\nReturn to the ratio q. If q is greater than one, q to the s becomes small when the real part of s goes far to the left. So we close our integration path on the left. This encloses zero. The smooth numerator q to the s has value one at zero. The normalised integral therefore approaches one. If q is less than one, the decay is in the opposite direction. We close the path on the right, where there is no enclosed singularity, and the integral approaches zero. The extra sides disappear in the appropriate limit. The pictures are a guide to that limiting argument, rather than a proof of all the estimates involved.\n\nThere is one boundary case. If the ratio is one, the exponential disappears and we are integrating just one over s. On a vertical line, write s as c plus i times t. The imaginary parts from positive and negative t cancel. The remaining real contribution, after normalising, is the integral of c over c squared plus t squared, divided by two pi. The area over the whole real line is pi, so the switch gives one half. This is exactly the half-weight rule we need at a jump.\n\nNow apply the switch to every term in our weighted series. The weights at two, three, four and all other indices below thirteen survive. The weight at thirteen survives halfway. The weights after thirteen disappear. The result is the midpoint of the staircase at thirteen. We call this version psi nought. For a point where the staircase does not jump, it is just the ordinary psi value. This is why the integral of F of s times x to the s divided by s gives the counter we wanted.\n\nBut remember that F has another description, using zeta. The same integral can be evaluated from the singularities of that expression. Imagine moving the integration line to the left. In the region between the old and new lines there are points where the integrand is singular. Their contributions must be included, just like the little circle we studied. This is a different way of evaluating the very same integral. The positions of the zeros now matter.\n\nFirst consider the pole of zeta at one, which we encountered at the boundary of the original series. Near one, zeta looks like one over s minus one times a factor which stays nonzero. Its logarithmic derivative has a singular term minus one over s minus one, so our extra minus sign makes it positive. Multiply by x to the s divided by s and evaluate the smooth factor at one. The contribution is simply x. There is our straight-line trend.\n\nNext consider a nontrivial zero at rho. We derived its singular part a moment ago: minus m over s minus rho. The smooth factor now takes the value x to the rho divided by rho. Multiplying gives minus m times x to the rho divided by rho. Each zero contributes a correction, and repeated zeros contribute according to their multiplicity. We can write the sum by listing every zero with its multiplicity, so we no longer need to write m separately.\n\nTwo smaller corrections remain. The factor one over s creates a singularity at zero, even though zeta is not zero there. Its contribution is the value of minus zeta prime over zeta at zero, which is minus log two pi. The trivial zeros at minus two, minus four and so on give positive terms: one over two x squared, one over four x to the fourth, and the rest. Their sum is minus one half times the logarithm of one minus x to the minus two.\n\nPut these pieces together. We have a staircase on the left, its straight-line average on the right, then corrections from all the nontrivial zeros and the two small terms. This is the explicit formula. The rigorous theorem tells us how to take the infinite sum in symmetric order of imaginary height and justifies the contour limits. Our pictures explain where the pieces come from, not all the technical convergence estimates. What we want to do now is look at just one of these corrections and find out why it looks like a wave.",
+      "shots": [
+        {
+          "cue": "We have a function containing all the weights.",
+          "visual": "Use same ordered terms from d17. Put x=13 marker on ruler with actual weights; visually separate n<x, n=x, n>x. Show desired full, half and zero switch outputs; retain the weighted staircase.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "One surprisingly useful first step is to multiply the whole series by thirteen to the s.",
+          "visual": "Animate x^s into every term of F(s), explicitly Λ(8)(13/8)^s and Λ(16)(13/16)^s, with numerical ratios. Show n=x gives ratio 1. Factor out Λ(n) and name q=x/n; retain actual nonzero weights at both examples.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Here is how complex numbers make that possible.",
+          "visual": "Introduce K_T(q)=(1/(2πi))∫_{c−iT}^{c+iT}q^s/s ds, c>0. Draw finite vertical line and a pole at 0, with orientation. Show integration as accumulation of f(s)·Δs on short segments (complex arrows), not area under a real curve. Keep q fixed; label finite T and limiting target.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Suppose we walk counterclockwise around a small circle centred at a point a.",
+          "visual": "Use equal-unit Argand plane; animate s=a+r e^{iθ}, tangent ds=i r e^{iθ}dθ. Divide tangent by radial complex vector: ds/(s−a)=i dθ, accumulating aligned arrows from θ=0→2π to 2πi. Show ∮ds/(s−a)=2πi only after completing a loop. Label differential as limit of small steps.",
+          "hold_after_seconds": 2,
+          "pause_after": "After one complete turn, the integral of one over s minus a is two pi i."
+        },
+        {
+          "cue": "That is the reason for the strange normalising factor.",
+          "visual": "Animate A/(s−a) with A=3 and normalized result 3; contrast a constant smooth field with closed displacement sum zero as an example, state Cauchy's theorem for general analytic parts. Show h(s)=h(a)+(s−a)k(s), h(s)/(s−a)=h(a)/(s−a)+k(s); highlight coefficient and label residue. No claim all singularities are simple.",
+          "hold_after_seconds": 2,
+          "pause_after": "This is the essential idea behind the residue theorem: a closed path can detect the coefficients of these singular pieces."
+        },
+        {
+          "cue": "Return to the ratio q.",
+          "visual": "Show q=13/8>1 and q=13/16<1, with real-axis decay curves |q^s|=q^{Re s}. Draw correct orientations and schematic left/right closing contours; pole at 0 enclosed only on left. Fade distant sides as limiting operation, not finite zero; display K(q)=1 or 0. Use c>1 for eventual shared line, avoiding poles. Keep q^0=1 visible.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "There is one boundary case.",
+          "visual": "For q=1, substitute s=c+it and ds=i dt; show 1/(c+it)=(c−it)/(c²+t²), pair t and −t; plot real c/(c²+t²) on a symmetric real t axis. Display antiderivative arctan(t/c) from −∞ to +∞ = π; normalized 1/2. Distinguish finite cutoff from limit.",
+          "hold_after_seconds": 2,
+          "pause_after": "This is exactly the half-weight rule we need at a jump."
+        },
+        {
+          "cue": "Now apply the switch to every term in our weighted series.",
+          "visual": "Restore weighted rows; attach K(x/n) factors, carry each selected coefficient onto existing staircase. At 13 show half ln 13, lower and upper levels and midpoint. Assemble ψ₀(x)=lim_{T→∞}(1/(2πi))∫_{c−iT}^{c+iT}F(s)x^s/s ds, c>1, x>1. Explain justified sum/integral interchange and limiting prescription are theorem conditions, not established by animation.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "But remember that F has another description, using zeta.",
+          "visual": "Return to F=−ζ'/ζ, preserve integral and line c>1. Use schematic finite rectangle with correctly directed boundary, new left line and isolated singularity markers, little counterclockwise residue loops; display original line = new line + residues + horizontal corrections (or oriented closed contour identity). Explain limiting sequences and estimates are needed; never imply arbitrary finite shift proves full formula.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "First consider the pole of zeta at one, which we encountered at the boundary of the original series.",
+          "visual": "Show ζ(s)=(s−1)^{−1}g(s), g analytic/nonzero, and F(s)=1/(s−1)−g'/g. Bring smooth factor x^s/s into residue slot at s=1 and derive +x. Highlight pole 1 in gold and grow trend y=x on same scale as staircase.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Next consider a nontrivial zero at rho.",
+          "visual": "Reuse exact factor derivation from d17, substitute h(ρ)=ρ^{−1}x^ρ into residue slot, animate −m x^ρ/ρ. Connect to actual conjugate markers, assemble −Σ_ρ x^ρ/ρ with symmetric-height ordering and multiplicity. Keep +x at left, not a complete formula yet.",
+          "hold_after_seconds": 2,
+          "pause_after": "We can write the sum by listing every zero with its multiplicity, so we no longer need to write m separately."
+        },
+        {
+          "cue": "Two smaller corrections remain.",
+          "visual": "Separate s=0 in muted color; show known special-value identity ζ'(0)/ζ(0)=ln(2π), not an invented derivation. For trivial zeros −2k substitute into −x^{−2k}/(−2k)=x^{−2k}/(2k). Recall −ln(1−u)=u+u²/2+… for |u|<1; set u=x^{−2} and collect half factor. Keep nontrivial zero sum separate.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Put these pieces together.",
+          "visual": "Build ψ₀(x)=x−Σ_ρ x^ρ/ρ−ln(2π)−½ln(1−x^{−2}) one term at a time using persistent color-coded provenance; x>1, midpoint at jumps, symmetric-height limit counting multiplicity. Then isolate actual first conjugate pair and corresponding terms; settle explicit_formula_pair anchor.",
+          "hold_after_seconds": 2,
+          "pause_after": "What we want to do now is look at just one of these corrections and find out why it looks like a wave."
+        }
+      ],
+      "exit": "explicit_formula_pair",
+      "entry": "log_derivative_and_zeros"
+    },
+    {
+      "id": "d19",
+      "title": "What a zero sounds like in a picture",
+      "question": "Why are the corrections waves?",
+      "narration": "Take the first zero above the real axis. Its horizontal coordinate is one half and its vertical coordinate is about fourteen point one three. Call the horizontal coordinate beta, and the vertical one gamma. There is a reflected zero below the real axis. Its horizontal coordinate is unchanged and its imaginary coordinate has the opposite sign. We want to see what the correction from these two points actually does as x increases.\n\nBefore adding the fraction from the explicit formula, look at x raised to rho. Write x to the rho as an exponential of rho times the natural logarithm of x. Split the real and imaginary parts. The real part becomes x to the beta. The imaginary part becomes a rotation through an angle gamma times log x. Imagine an arrow whose length grows and whose angle turns as we move along x.\n\nThe contribution we actually need is minus x to the rho divided by rho. Multiplying by the fixed complex number minus one over rho does two things: it rescales the length by one over the magnitude of rho, and rotates the arrow by a fixed angle. That is all. It does not change the rate at which the arrow turns when x changes. The arrow now represents precisely the term in the explicit formula.\n\nNow draw the contribution from the reflected zero. Because x is a positive real number, this second arrow is the mirror image of the first across the real axis. At any given moment their horizontal components are equal, and their vertical components are opposite. Slide the second arrow to the tip of the first without rotating it. The combined arrow lands on the real axis. We have obtained twice the real component of the original correction.\n\nLet that real arrow leave a trace as x grows. Sometimes it points to the right, sometimes to the left. A plot of its signed length produces a wave. If we use log x as our horizontal coordinate, the turning angle increases at a constant rate. A higher zero turns faster. The wave's maximum size at a given x is controlled by its envelope, two times x to the beta divided by the magnitude of rho. Its height in the zero diagram sets the frequency, while its horizontal position sets the rate of growth of that envelope.\n\nOn an ordinary x axis, the waves are not evenly spaced, because the logarithm changes more slowly as x increases. But each pair gives a real correction. And each correction has been calculated from its zero, not chosen to fit a picture of primes. We can finally do the experiment we began with: add them together.",
+      "shots": [
+        {
+          "cue": "Take the first zero above the real axis.",
+          "visual": "Reuse actual first pair and labeled projections β and γ. Highlight ρ=β+iγ and conjugate. Recall Chapter 3 rotations rather than reintroducing complex arithmetic.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Before adding the fraction from the explicit formula, look at x raised to rho.",
+          "visual": "Build x^ρ=e^{(β+iγ)ln x}=x^β e^{iγ ln x}, transferring β and γ from coordinates. Animate true values from x=2 onward; label length and angle independently; equal-unit projection. Show same arrow through motion.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The contribution we actually need is minus x to the rho divided by rho.",
+          "visual": "Use actual complex multiplier −1/ρ; animate scaling and fixed phase rotation, with magnitude x^β/|ρ|. Keep x constant during multiplication, then resume true −x^ρ/ρ motion. Do not silently substitute one quantity for another.",
+          "hold_after_seconds": 2,
+          "pause_after": "The arrow now represents precisely the term in the explicit formula."
+        },
+        {
+          "cue": "Now draw the contribution from the reflected zero.",
+          "visual": "Use actual conjugate arrows and head-to-tail addition on the same equal-unit plane, maintain lengths/directions. Display canceling vertical projections and resulting real vector. Build −x^ρ/ρ−x^{conj ρ}/conj ρ=−2 Re(x^ρ/ρ).",
+          "hold_after_seconds": 2,
+          "pause_after": "We have obtained twice the real component of the original correction."
+        },
+        {
+          "cue": "Let that real arrow leave a trace as x grows.",
+          "visual": "Use synchronized moving x marker, actual vector endpoint projection and exact pair_correction samples. Plot against u=ln x and show γ controls angular frequency; overlay ±2x^β/|ρ| envelopes. Add second actual pair with same coordinate scale; not normalized independently. Transform to ordinary x with explicit axis labels and varying spacing.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "On an ordinary x axis, the waves are not evenly spaced, because the logarithm changes more slowly as x increases.",
+          "visual": "Hold actual two or three pair corrections on the same x axis, link each to true zero pair and distinct consistent trace styling. Return to the canonical actual_zero_waves handoff; avoid implying these are literal sound recordings.",
+          "hold_after_seconds": 2,
+          "pause_after": "We can finally do the experiment we began with: add them together."
+        }
+      ],
+      "exit": "actual_zero_waves",
+      "entry": "explicit_formula_pair"
+    },
+    {
+      "id": "d20",
+      "title": "The opening picture returns",
+      "question": "Can we recover a staircase from those waves?",
+      "narration": "Here is our original staircase, constructed independently from primes and prime powers. Here is the almost straight curve from the explicit formula, including the two smaller corrections. At this stage we have used no nontrivial zeros. The difference between the two pictures is the information we want to recover.\n\nBring in the first pair of zeros. The wave we just built tells us how much to add at each position. Where the wave is positive, the curve moves upwards. Where it is negative, it moves downwards. Watch a few individual points move by exactly those amounts. Then let all the points move together. The curve has begun to bend towards the shape we want, though it still misses many details.\n\nNow add the next four pairs. These new waves contribute their own changes, not replacements for the first wave. We are adding to the previous result. Repeat the process until there are twenty pairs. At many of the steps, the curve starts to turn more sharply. Some parts can get worse temporarily, because adding oscillations does not guarantee that the error decreases at every point.\n\nLook closely at thirteen. It is a prime, so the staircase jumps by log thirteen. Just before thirteen, we have one height. Just after thirteen, we have another. At thirteen itself, our integration rule chooses the halfway point. A finite sum of smooth waves cannot jump vertically like this staircase, but it can make a rapidly changing curve that passes near the midpoint. It may also overshoot on either side.\n\nLet us use fifty pairs now. We still have only a finite approximation, but notice the small details appearing close to the places where the weighted staircase jumps. In the mathematical formula, the zeros are included up to increasing imaginary heights, counting multiplicity and including the reflected partners. In that limit the result equals the midpoint at a jump and the staircase value elsewhere. We have not fitted a single frequency to the primes.\n\nWe can now understand what we were seeing at the start of the documentary. The jumps were built using elementary arithmetic. The waves came from complex zeros. And the explicit formula says that these are two ways of describing the same information. There is still one final question. What does it change if those zeros all lie on the middle line?",
+      "shots": [
+        {
+          "cue": "Here is our original staircase, constructed independently from primes and prime powers.",
+          "visual": "Return to same opening x range, exact gold staircase and true baseline x−ln(2π)−½ln(1−x^{−2}) with x>1. Label zero pairs: 0. Plot actual difference with aligned x positions.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Bring in the first pair of zeros.",
+          "visual": "Show signed correction arrows at selected exact sample x positions (e.g. 8, 13, 16); animate baseline plus first actual correction continuously at every sample. Maintain exact staircase and count 1. No hand-fit curves.",
+          "hold_after_seconds": 2,
+          "pause_after": "The curve has begun to bend towards the shape we want, though it still misses many details."
+        },
+        {
+          "cue": "Now add the next four pairs.",
+          "visual": "Compute cumulative 1→5→20 pair curves with matching coordinates. Show small incoming wave bundle as a signed delta before morphing cumulative numerical curve; labels update only when terms have been added. Keep independent gold staircase and settled comparison.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Look closely at thirteen.",
+          "visual": "Zoom continuously into exact local staircase at 13 with true upper and lower levels, mark Δ=ln 13 and midpoint. Show 20-pair curve; no finite exact midpoint claim. Preserve axes through zoom.",
+          "hold_after_seconds": 2,
+          "pause_after": "It may also overshoot on either side."
+        },
+        {
+          "cue": "Let us use fifty pairs now.",
+          "visual": "Add 20→50 genuine pair corrections, compare 20 and 50 at the same local viewport. Mark convergence target, not a guarantee of monotonic improvement or exact finite equality. Zoom back to opening composition with count 50 and accurate legends.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "We can now understand what we were seeing at the start of the documentary.",
+          "visual": "Return to opening image with now meaningful labels and correct data. Settle reconstructed_staircase anchor and prepare the error question.",
+          "hold_after_seconds": 2,
+          "pause_after": "What does it change if those zeros all lie on the middle line?"
+        }
+      ],
+      "exit": "reconstructed_staircase",
+      "entry": "actual_zero_waves"
+    },
+    {
+      "id": "d21",
+      "title": "Why one half matters",
+      "question": "What would an off-line zero change?",
+      "narration": "Remember the two parts of a zero. Gamma determines the rhythm of its oscillation. Beta determines how quickly its envelope can grow. When beta equals one half, the power of x in the envelope is the square root of x. That does not mean the wave always has that height. It is a moving upper and lower limit for this particular correction.\n\nImagine a different possibility, just as a thought experiment. Move the horizontal coordinate from one half to three quarters, keeping the imaginary height fixed. A hypothetical zero there would require reflected partners, so we mark the whole hypothetical quartet. For the moment we compare only the power of x that would occur in a single pair's envelope, ignoring its fixed constant. Compare square root of x with x to the three quarters.\n\nAt x equal to one, both of these power functions have value one. At x equal to a hundred, the square root becomes ten, whereas the other power becomes about thirty-two. At x equal to ten thousand, the first is a hundred and the second is a thousand. The ratio keeps increasing as we move to larger values. The difference is not a small shift in the position of a dot. It changes the rate at which a contribution can grow.\n\nNow return to the whole staircase. The deviation is the height of the staircase minus the straight-line trend. We want to know how large that deviation can become. The waves are added together, so we cannot simply point at one envelope and declare the answer. There are infinitely many corrections, and they may reinforce or cancel one another. Controlling the entire sum requires a theorem, not just this picture.\n\nHere is the remarkable theorem. The Riemann hypothesis is equivalent to saying that, for every positive epsilon, the absolute deviation eventually stays below some fixed constant times x to the power one half plus epsilon. Epsilon can be as small as we like, although the constant and the point beyond which the bound holds may depend on it. If we choose epsilon to be zero point zero one, for example, the allowed growth is like x to the power zero point five one, up to that constant. The notation big O is just shorthand for this kind of eventual bound.\n\nThere is also a classical, more precise bound under the same hypothesis, involving the square root of x times the square of log x. The details are for another journey. What matters here is that a geometric statement about where zeros lie becomes a statement about how far the prime-power staircase can wander from its average. It does not tell us the next prime. It tells us something about the distribution as a whole. And that is why mathematicians cared so deeply about the line we drew in the complex plane.",
+      "shots": [
+        {
+          "cue": "Remember the two parts of a zero.",
+          "visual": "Reuse actual first pair and its signed wave with exact ±2√x/|ρ| envelope. Link β to horizontal coordinate, γ to rotation. Label envelope, not total prime-counting error.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Imagine a different possibility, just as a thought experiment.",
+          "visual": "Use warning red hypothetical quartet at β=.25,.75 and ±γ, explicitly not observed zeros; keep actual line and actual zero pair distinct. Plot normalized envelope growth x^{1/2} and x^{3/4} with same scale; explain constants removed only for growth-rate comparison.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "At x equal to one, both of these power functions have value one.",
+          "visual": "Animate exact values at x=1,100,10000; x^{3/4} at 100 is 31.6228. Use consistent log-scale axes with labeled units or progressively expand viewport, show ratio x^{1/4}. This is a growth illustration, not an actual reconstructed error.",
+          "hold_after_seconds": 2,
+          "pause_after": "It changes the rate at which a contribution can grow."
+        },
+        {
+          "cue": "Now return to the whole staircase.",
+          "visual": "Plot exact ψ(x)−x derived from same numerical data; show two actual pair contributions reinforcing or cancelling at selected x values. Distinguish single-pair envelopes from global error. Do not depict a single hypothetical contribution as proof.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Here is the remarkable theorem.",
+          "visual": "Introduce |ψ(x)−x|≤C_ε x^{1/2+ε} for x≥X_ε, ε>0 before big-O shorthand. Illustrate conceptual upper/lower bands ±C_ε x^{1/2+ε}, with explicit illustrative constants not claimed as computed theorem constants. Reveal ψ(x)=x+O(x^{1/2+ε}) for every ε>0; equivalence is a theorem, not established here.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "There is also a classical, more precise bound under the same hypothesis, involving the square root of x times the square of log x.",
+          "visual": "Show ψ(x)−x=O(√x log²x) under RH, define terms with earlier visual meaning. Return from exact error plot to staircase/trend and actual critical-line image; settle bounded_fluctuation anchor for Chapter 5. No claims about current proof status here.",
+          "hold_after_seconds": 2,
+          "pause_after": "And that is why mathematicians cared so deeply about the line we drew in the complex plane."
+        }
+      ],
+      "exit": "bounded_fluctuation",
+      "entry": "reconstructed_staircase"
+    }
+  ],
+  "source_ids": [
+    "B1",
+    "B3",
+    "B4",
+    "B6",
+    "B13"
+  ]
+}
