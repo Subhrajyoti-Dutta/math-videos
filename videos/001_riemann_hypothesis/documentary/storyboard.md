@@ -395,156 +395,197 @@ Keep middle line and selected genuine conjugate pair. Bring back opening wave th
 
 **Viewer question:** Why change the staircase we started with?
 **Entry:** `critical_line_and_pair` | **Exit:** `weighted_count_and_product`
-**Narration:** 208 words | **Designed observation holds:** 4s (provisional)
 
-**1. Cue: “return to the whole numbers”**
-Transition from critical strip to integer axis using earlier gold markers; make conceptual cut explicit. Keep π(x) and ψ(x) in separate panels, labels persistent.
+**1. Cue: “What if the primes had a secret rhythm, and we had been listening to them the wrong way?”**
+Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.
 
-**2. Cue: “add the logarithm of that prime.”**
-Show integer marks 2,3,4,5,6,7,8,9. Add vertical bars heights ln2,ln3,ln2,ln5,0,ln7,ln2,ln3. Display ln2 numerical scale if helpful.
+**2. Cue: “Instead of counting each prime as one, give it a little bar whose length is its natural logarithm.”**
+Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.
+Observation: 2s after “So far, this looks like a rather arbitrary game.”.
 
-**3. Cue: “The height of the staircase accumulates these weights.”**
-Move bars to successive jump heights on exact ψ staircase. At integer jumps show right-continuous value; use distinct midpoint dots later for ψ₀.
-**Observation:** 4s after “The height of the staircase accumulates these weights.”.
+**3. Cue: “Here is the strange part.”**
+Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.
 
-**4. Cue: “straight line y equals x.”**
-Overlay actual y=x on same scale, compare broad trend; label ψ(x)~x, no claim of finite equality.
+**4. Cue: “Six, on the other hand, is two times three.”**
+Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.
+Observation: 2s after “Everywhere else it is zero.”.
 
-**5. Cue: “emerges naturally from Euler's product”**
-Bring back the exact prime geometric rows from d10 and keep small weighted staircase inset as question.
+**5. Cue: “Now watch what happens when we stack these bars instead of leaving them separate.”**
+Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.
 
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “This staircase has a name, Chebyshev's psi function.”**
+Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.
+Observation: 2s after “They were already inside Euler's product.”.
 
 ### d17 — How the weights emerge
 
 **Viewer question:** How do we extract primes from the zeta function?
 **Entry:** `weighted_count_and_product` | **Exit:** `log_derivative_and_zeros`
-**Narration:** 260 words | **Designed observation holds:** 5s (provisional)
 
-**1. Cue: “take its logarithm”**
-Animate log of product → sum of log factors, reuse product from d10. One factor enlarged; all others dim. Use correct minus signs.
+**1. Cue: “Remember this machine from Chapter Two?”**
+Reuse actual Euler factors and show ln(2×3)=ln 2+ln 3 before introducing ln ζ(s). Visibly apply log to each factor. For real s>1 start with positive factors; generalization to Re(s)>1 uses the analytic logarithm of the product. Keep domain visible.
 
-**2. Cue: “look at how that logarithm changes”**
-Show -ζ'/ζ and one-prime expression ln p/(p^s−1); annotate 'calculus step' optional; no derivation assumed. Re(s)>1 remains visible.
+**2. Cue: “Let us put the entire universe of primes aside and keep just two.”**
+Isolate the 2 factor, animate reciprocal rule ln(1/a)=−ln a, then ln ζ(s)=−Σ_p ln(1−p^{−s}). Dim, do not delete, remaining prime factors. Keep input operand positions and preserve signs.
 
-**3. Cue: “Expand the fraction into a row.”**
-Move factor into geometric row ln p (p⁻ˢ+p⁻²ˢ+…); verify equality. Show rows p=2,3,5 with gold coefficient badges.
+**3. Cue: “The next move is the one that makes the logarithms of primes appear.”**
+Plot actual y=2^{−s} on a real s axis. Mark s=2, show a shrinking secant and tangent; derivative at 2 equals −ln 2/4. Move 2^{−s} to e^{−s ln 2}; animate derivative of exponent −ln 2 and multiplication. Generalize to d(p^{−s})/ds=−ln p·p^{−s}. Keep graph through symbolic step.
+Observation: 2s after “And there it is: minus log two, multiplying the original curve.”.
 
-**4. Cue: “the little weights we used”**
-Extract coefficients onto corresponding integer tiles at true prime-power positions, show zero at 6. Reassemble exact weighted staircase. Hold visual correspondence.
-**Observation:** 5s after “the little weights we used in our staircase.”.
+**4. Cue: “We need one more small trick.”**
+Show two positive bars at 2 and 1000 with equal rise 1, compare fractional changes. Reveal d ln u/ds=u'/u. Start with u=1−2^{−s}, not entire product; show derivative of 1 is 0 and subtracting a negative creates plus ln 2·2^{−s}.
 
-**5. Cue: “At a zero of zeta”**
-Return to zero input and enlarged quotient; show pole behavior conceptually (local -m/(s−ρ) if zero multiplicity m), not finite value at zero. End with two sides joined by same expression.
+**5. Cue: “Watch the signs carefully.”**
+Keep u and u' in explicit slots. Build −(ln 2·2^{−s})/(1−2^{−s}) from the derivative rules, multiply numerator and denominator by 2^s, show 2^s·2^{−s}=1 in both places, reach −ln 2/(2^s−1). No jump via wholesale equation replacement.
+Observation: 2s after “The powers cancel upstairs, leaving minus log two over two to the s minus one.”.
 
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “The other primes do exactly the same thing.”**
+Duplicate the derived 2 fraction for 3 and 5, then sum over primes. Apply minus sign once to both sides. Reveal F(s)=−ζ'(s)/ζ(s)=Σ_p ln p/(p^s−1), Re(s)>1; keep both sides and label F as shorthand, not a new independent function.
+
+**7. Cue: “Now comes the payoff.”**
+Carry ln 2/(2^s−1) into ln 2·2^{−s}/(1−2^{−s}), then use q/(1−q)=q+q²+… with q=2^{−s}. Show ln 2·(1/2^s+1/4^s+1/8^s+…); distribute coefficient visibly into each term. Repeat for 3 and 5, not a preassembled dense grid.
+
+**8. Cue: “Do the same for three and five, then arrange the terms by their denominators.”**
+Move terms from prime rows into ordered slots 1…9, including 0/1^s and 0/6^s; separate coefficients from denominators and connect each coefficient to the corresponding existing bar. Assemble F(s)=Σ_{n≥1}Λ(n)/n^s. Keep weight table and sum side by side for the reveal.
+Observation: 2s after “F contains every single weight of our staircase.”.
+
+**9. Cue: “But there is a second secret inside F.”**
+Show f(s)=s−3, real graph crosses zero at 3; highlight derivative f'=1 and substitute into −f'/f. Plot −1/(s−3) separately with vertical asymptote, exclude s=3; show values at s=3.1 and 2.9 to make growth concrete.
+
+**10. Cue: “Square the original function.”**
+Build f(s)=(s−3)^2 as two factors; derive f'=2(s−3), visibly cancel a common factor away from 3. Generalize to m positive integer copies with derivative m(s−3)^{m−1}; display −m/(s−3). No claim that all zeta zeros are simple.
+Observation: 2s after “That number tells us how many times the zero is repeated, its multiplicity.”.
+
+**11. Cue: “A zeta zero at rho behaves locally in exactly this way.”**
+Show ζ(s)=(s−ρ)^m g(s), g analytic and nonzero near ρ. Differentiate using product rule, divide by the original product, cancel factors to obtain F(s)=−m/(s−ρ)−g'(s)/g(s). Highlight regular second term and singular first term, explicitly local and s≠ρ. Replace 3 by actual complex zero only after toy algebra. Connect F's Dirichlet series to the zero diagram; settle log_derivative_and_zeros anchor.
+Observation: 2s after “Can we use those singularities to recover the staircase?”.
 
 ### d18 — A formula that turns zeros into corrections
 
 **Viewer question:** How can zeros control a counting function?
 **Entry:** `log_derivative_and_zeros` | **Exit:** `explicit_formula_pair`
-**Narration:** 244 words | **Designed observation holds:** 8s (provisional)
 
-**1. Cue: “a filter which lets through”**
-Draw input index tiles and x marker; for n<x pass full weight, n=x pass half, n>x pass zero. Demonstrate with x=13 and ln13/2. Define midpoint ψ₀, same weights as d16.
-**Observation:** 3s after “a filter which lets through every weight whose index is below x, and removes every weight whose index is above x.”.
+**1. Cue: “Imagine asking our function a question: how much weight have we collected by thirteen?”**
+Use same ordered terms from d17. Put x=13 marker on ruler with actual weights; visually separate n<x, n=x, n>x. Show desired full, half and zero switch outputs; retain the weighted staircase.
 
-**2. Cue: “multiplied by x to the s divided by s.”**
-Display integrand (-ζ'/ζ)x^s/s and a finite vertical contour c>1; say schematic not full proof. Animate moving contour left around poles, not through them without residue accounting.
+**2. Cue: “Multiply the series by x to the s.”**
+Animate x^s into every term of F(s), explicitly Λ(8)(13/8)^s and Λ(16)(13/16)^s, with numerical ratios. Show n=x gives ratio 1. Factor out Λ(n) and name q=x/n; retain actual nonzero weights at both examples.
 
-**3. Cue: “The pole of zeta supplies the main term x.”**
-Highlight pole at 1 and x term; highlight conjugate zero pair and −x^ρ/ρ contributions; separate trivial-zero and s=0 corrections.
+**3. Cue: “Here is where the complex plane earns its keep.”**
+Introduce K_T(q)=(1/(2πi))∫_{c−iT}^{c+iT}q^s/s ds, c>0. Draw finite vertical line and a pole at 0, with orientation. Show integration as accumulation of f(s)·Δs on short segments (complex arrows), not area under a real curve. Keep q fixed; label finite T and limiting target.
 
-**4. Cue: “The resulting relationship is called an explicit formula.”**
-Reveal ψ₀(x)=x−Σρ x^ρ/ρ−ln(2π)−½ln(1−x⁻²), x>1. Color-code baseline, nontrivial zero sum, small terms. Explain symmetric height truncation and multiplicity in caption; hold actual equation.
-**Observation:** 5s after “The resulting relationship is called an explicit formula.”.
+**4. Cue: “Walk once counterclockwise around a point a.”**
+Use equal-unit Argand plane; animate s=a+r e^{iθ}, tangent ds=i r e^{iθ}dθ. Divide tangent by radial complex vector: ds/(s−a)=i dθ, accumulating aligned arrows from θ=0→2π to 2πi. Show ∮ds/(s−a)=2πi only after completing a loop. Label differential as limit of small steps.
+Observation: 2s after “The integral of one over s minus a is two pi i.”.
 
-**5. Cue: “what each correction looks like”**
-Isolate one conjugate pair from formula, keep same purple zero markers and fade other terms.
+**5. Cue: “So dividing by two pi i gives one.”**
+Animate A/(s−a) with A=3 and normalized result 3; contrast a constant smooth field with closed displacement sum zero as an example, state Cauchy's theorem for general analytic parts. Show h(s)=h(a)+(s−a)k(s), h(s)/(s−a)=h(a)/(s−a)+k(s); highlight coefficient and label residue. No claim all singularities are simple.
+Observation: 2s after “This is the residue theorem's remarkable trick: a whole journey around a point can extract a single coefficient.”.
 
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “Back to our gate.”**
+Show q=13/8>1 and q=13/16<1, with real-axis decay curves |q^s|=q^{Re s}. Draw correct orientations and schematic left/right closing contours; pole at 0 enclosed only on left. Fade distant sides as limiting operation, not finite zero; display K(q)=1 or 0. Use c>1 for eventual shared line, avoiding poles. Keep q^0=1 visible.
+
+**7. Cue: “What if q is exactly one?”**
+For q=1, substitute s=c+it and ds=i dt; show 1/(c+it)=(c−it)/(c²+t²), pair t and −t; plot real c/(c²+t²) on a symmetric real t axis. Display antiderivative arctan(t/c) from −∞ to +∞ = π; normalized 1/2. Distinguish finite cutoff from limit.
+Observation: 2s after “So the gate opens halfway.”.
+
+**8. Cue: “Now send our entire series through it.”**
+Restore weighted rows; attach K(x/n) factors, carry each selected coefficient onto existing staircase. At 13 show half ln 13, lower and upper levels and midpoint. Assemble ψ₀(x)=lim_{T→∞}(1/(2πi))∫_{c−iT}^{c+iT}F(s)x^s/s ds, c>1, x>1. Explain justified sum/integral interchange and limiting prescription are theorem conditions, not established by animation.
+
+**9. Cue: “And now the twist.”**
+Return to F=−ζ'/ζ, preserve integral and line c>1. Use schematic finite rectangle with correctly directed boundary, new left line and isolated singularity markers, little counterclockwise residue loops; display original line = new line + residues + horizontal corrections (or oriented closed contour identity). Explain limiting sequences and estimates are needed; never imply arbitrary finite shift proves full formula.
+
+**10. Cue: “Start with the pole of zeta at one.”**
+Show ζ(s)=(s−1)^{−1}g(s), g analytic/nonzero, and F(s)=1/(s−1)−g'/g. Bring smooth factor x^s/s into residue slot at s=1 and derive +x. Highlight pole 1 in gold and grow trend y=x on same scale as staircase.
+
+**11. Cue: “Next, a nontrivial zero at rho.”**
+Reuse exact factor derivation from d17, substitute h(ρ)=ρ^{−1}x^ρ into residue slot, animate −m x^ρ/ρ. Connect to actual conjugate markers, assemble −Σ_ρ x^ρ/ρ with symmetric-height ordering and multiplicity. Keep +x at left, not a complete formula yet.
+Observation: 2s after “Every zero leaves its own correction.”.
+
+**12. Cue: “There are two final pieces.”**
+Separate s=0 in muted color; show known special-value identity ζ'(0)/ζ(0)=ln(2π), not an invented derivation. For trivial zeros −2k substitute into −x^{−2k}/(−2k)=x^{−2k}/(2k). Recall −ln(1−u)=u+u²/2+… for |u|<1; set u=x^{−2} and collect half factor. Keep nontrivial zero sum separate.
+
+**13. Cue: “Look at the equation we have built.”**
+Build ψ₀(x)=x−Σ_ρ x^ρ/ρ−ln(2π)−½ln(1−x^{−2}) one term at a time using persistent color-coded provenance; x>1, midpoint at jumps, symmetric-height limit counting multiplicity. Then isolate actual first conjugate pair and corresponding terms; settle explicit_formula_pair anchor.
+Observation: 2s after “But what does one of those corrections actually look like?”.
 
 ### d19 — What a zero sounds like in a picture
 
 **Viewer question:** Why are the corrections waves?
 **Entry:** `explicit_formula_pair` | **Exit:** `actual_zero_waves`
-**Narration:** 230 words | **Designed observation holds:** 9s (provisional)
 
-**1. Cue: “Write its real part as beta”**
-Choose actual ρ≈.5+14.134725i, label β horizontally and γ vertically; show conjugate below. Reuse earlier complex arrow colors.
+**1. Cue: “Pick the first zero above the real axis.”**
+Reuse actual first pair and labeled projections β and γ. Highlight ρ=β+iγ and conjugate. Recall Chapter 3 rotations rather than reintroducing complex arithmetic.
 
-**2. Cue: “split into two pieces”**
-Show x^ρ=x^β exp(iγ ln x). Animate arrow as log x increases. Include factor −1/ρ in actual contribution via scaling/phase.
+**2. Cue: “Take x to the rho.”**
+Build x^ρ=e^{(β+iγ)ln x}=x^β e^{iγ ln x}, transferring β and γ from coordinates. Animate true values from x=2 onward; label length and angle independently; equal-unit projection. Show same arrow through motion.
 
-**3. Cue: “Their imaginary parts cancel”**
-Draw conjugate contribution arrows from same origin then sum them to real-axis vector; project endpoint into signed wave, using exact −2 Re(x^ρ/ρ).
-**Observation:** 5s after “Their imaginary parts cancel, and we get a real oscillation.”.
+**3. Cue: “The actual correction includes minus one over rho.”**
+Use actual complex multiplier −1/ρ; animate scaling and fixed phase rotation, with magnitude x^β/|ρ|. Keep x constant during multiplication, then resume true −x^ρ/ρ motion. Do not silently substitute one quantity for another.
+Observation: 2s after “We are now looking at the actual correction, not just a convenient illustration.”.
 
-**4. Cue: “frequency of that oscillation”**
-Plot same three actual zero pairs against log x with envelope 2x^β/|ρ|; compare rates without arbitrary rescaling. Then switch to x-axis with labeled coordinate change.
+**4. Cue: “Bring in the reflected zero.”**
+Use actual conjugate arrows and head-to-tail addition on the same equal-unit plane, maintain lengths/directions. Display canceling vertical projections and resulting real vector. Build −x^ρ/ρ−x^{conj ρ}/conj ρ=−2 Re(x^ρ/ρ).
+Observation: 2s after “What remains is a real number, twice the real component of the original correction.”.
 
-**5. Cue: “Its height tells us about the rhythm”**
-Keep dots and corresponding waves linked by color or direct connector. Hold for appreciation.
-**Observation:** 4s after “Its height tells us about the rhythm of a correction, and its horizontal position tells us how quickly the size of that correction can grow.”.
+**5. Cue: “Watch that real arrow leave a trail.”**
+Use synchronized moving x marker, actual vector endpoint projection and exact pair_correction samples. Plot against u=ln x and show γ controls angular frequency; overlay ±2x^β/|ρ| envelopes. Add second actual pair with same coordinate scale; not normalized independently. Transform to ordinary x with explicit axis labels and varying spacing.
 
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “On the ordinary x axis the waves spread out, because log x grows more slowly.”**
+Hold actual two or three pair corrections on the same x axis, link each to true zero pair and distinct consistent trace styling. Return to the canonical actual_zero_waves handoff; avoid implying these are literal sound recordings.
+Observation: 2s after “What happens if we let them play together?”.
 
 ### d20 — The opening picture returns
 
 **Viewer question:** Can we recover a staircase from those waves?
 **Entry:** `actual_zero_waves` | **Exit:** `reconstructed_staircase`
-**Narration:** 233 words | **Designed observation holds:** 26s (provisional)
 
-**1. Cue: “First draw the smooth part”**
-Reuse the actual same opening coordinates and data, no synthetic curves. Baseline x−ln(2π)−½ln(1−x⁻²); exact ψ staircase from integer prime powers.
+**1. Cue: “Here is our original staircase, built from prime powers alone.”**
+Return to same opening x range, exact gold staircase and true baseline x−ln(2π)−½ln(1−x^{−2}) with x>1. Label zero pairs: 0. Plot actual difference with aligned x positions.
 
-**2. Cue: “add the correction coming from the first conjugate pair”**
-Animate cumulative correction 0→1 with true values and legend pair count; hold.
-**Observation:** 3s after “add the correction coming from the first conjugate pair of zeros.”.
+**2. Cue: “Let the first pair in.”**
+Show signed correction arrows at selected exact sample x positions (e.g. 8, 13, 16); animate baseline plus first actual correction continuously at every sample. Maintain exact staircase and count 1. No hand-fit curves.
+Observation: 2s after “A hint of the staircase begins to appear.”.
 
-**3. Cue: “So add the next few pairs.”**
-Build 1→5→20 then 50 using cached reconstruction arrays with consistent axes and labels. Leave each stage visible, with independent gold staircase.
-**Observation:** 8s after “And now add twenty pairs.”.
+**3. Cue: “Add four more pairs.”**
+Compute cumulative 1→5→20 pair curves with matching coordinates. Show small incoming wave bundle as a signed delta before morphing cumulative numerical curve; labels update only when terms have been added. Keep independent gold staircase and settled comparison.
 
-**4. Cue: “look near thirteen.”**
-Zoom around x=13 using actual data, mark before/after values and midpoint; show finite overshoot without exaggeration. Distinguish ψ₀ at jump.
-**Observation:** 5s after “It curves through the transition, and it can overshoot near a jump.”.
+**4. Cue: “Zoom in at thirteen.”**
+Zoom continuously into exact local staircase at 13 with true upper and lower levels, mark Δ=ln 13 and midpoint. Show 20-pair curve; no finite exact midpoint claim. Preserve axes through zoom.
+Observation: 2s after “Smooth waves cannot make an instantaneous jump with only finitely many terms, but they can turn sharply near it, sometimes overshooting.”.
 
-**5. Cue: “approaches the midpoint”**
-Hold 20 vs 50 comparison and exact midpoint dot. No finite equality claim; annotate convergence via symmetric height limit.
-**Observation:** 3s after “That is why we introduced the half-weight convention a moment ago.”.
+**5. Cue: “Now fifty pairs.”**
+Add 20→50 genuine pair corrections, compare 20 and 50 at the same local viewport. Mark convergence target, not a guarantee of monotonic improvement or exact finite equality. Zoom back to opening composition with count 50 and accurate legends.
 
-**6. Cue: “the connection we saw at the beginning.”**
-Match original opening composition precisely, now with full interpretive labels. Allow music and image to breathe.
-**Observation:** 7s after “the finite reconstruction we can draw on a screen is only an approximation.”.
-
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “That is the picture we started with.”**
+Return to opening image with now meaningful labels and correct data. Settle reconstructed_staircase anchor and prepare the error question.
+Observation: 2s after “But one mystery remains: why should the horizontal position of a zero matter so much?”.
 
 ### d21 — Why one half matters
 
 **Viewer question:** What would an off-line zero change?
 **Entry:** `reconstructed_staircase` | **Exit:** `bounded_fluctuation`
-**Narration:** 249 words | **Designed observation holds:** 12s (provisional)
 
-**1. Cue: “If beta is one half”**
-Reuse actual conjugate pair and envelope 2x^.5/|ρ|. Link β to horizontal coordinate, γ to frequency.
+**1. Cue: “Imagine each wave as having two controls.”**
+Reuse actual first pair and its signed wave with exact ±2√x/|ρ| envelope. Link β to horizontal coordinate, γ to rotation. Label envelope, not total prime-counting error.
 
-**2. Cue: “purely as a thought experiment”**
-Show hypothetical β=.75 and symmetric β=.25 pair with same gamma, warning color, explicitly not actual zeros. Compare individual normalized growth x^.5 vs x^.75, not full reconstruction.
-**Observation:** 3s after “purely as a thought experiment, that there were a zero with real part three quarters instead.”.
+**2. Cue: “What if one zero were further right, at three quarters?”**
+Use warning red hypothetical quartet at β=.25,.75 and ±γ, explicitly not observed zeros; keep actual line and actual zero pair distinct. Plot normalized envelope growth x^{1/2} and x^{3/4} with same scale; explain constants removed only for growth-rate comparison.
 
-**3. Cue: “multiply x by ten thousand”**
-Use log-scale x and y with explicit 100 vs 1000 growth ratios, fixed normalized initial envelope. No claim these are actual prime errors.
-**Observation:** 4s after “multiply x by ten thousand, and the square-root factor grows by a hundred, while the three-quarter power grows by a thousand.”.
+**3. Cue: “At one, both equal one.”**
+Animate exact values at x=1,100,10000; x^{3/4} at 100 is 31.6228. Use consistent log-scale axes with labeled units or progressively expand viewport, show ratio x^{1/4}. This is a growth illustration, not an actual reconstructed error.
+Observation: 2s after “A tiny horizontal change on our zero diagram has changed the growth rate of a wave.”.
 
-**4. Cue: “a bound for one oscillation”**
-Return actual critical line; show infinite sum symbol and note cancellation/order matter. Then show ψ(x)=x+O(x^(1/2+ε)) for each ε>0; optional precise ψ−x=O(√x log²x). Define O as eventual constant bound.
-**Observation:** 5s after “a bound for one oscillation is not automatically a bound for their infinite sum.”.
+**4. Cue: “Now look at the difference between the staircase and the straight line.”**
+Plot exact ψ(x)−x derived from same numerical data; show two actual pair contributions reinforcing or cancelling at selected x values. Distinguish single-pair envelopes from global error. Do not depict a single hypothetical contribution as proof.
 
-**5. Cue: “not a formula for the next prime”**
-Rejoin exact staircase and average trend with labeled deviation; move to wider view.
+**5. Cue: “But here is the extraordinary theorem.”**
+Introduce |ψ(x)−x|≤C_ε x^{1/2+ε} for x≥X_ε, ε>0 before big-O shorthand. Illustrate conceptual upper/lower bands ±C_ε x^{1/2+ε}, with explicit illustrative constants not claimed as computed theorem constants. Reveal ψ(x)=x+O(x^{1/2+ε}) for every ε>0; equivalence is a theorem, not established here.
 
-**Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
+**6. Cue: “A sharper classical bound under the hypothesis uses square root of x times log squared x.”**
+Show ψ(x)−x=O(√x log²x) under RH, define terms with earlier visual meaning. Return from exact error plot to staircase/trend and actual critical-line image; settle bounded_fluctuation anchor for Chapter 5. No claims about current proof status here.
+Observation: 2s after “But it can constrain how far the entire distribution wanders from its average.”.
+
 
 ## A century and a half of obsession (ch05)
 

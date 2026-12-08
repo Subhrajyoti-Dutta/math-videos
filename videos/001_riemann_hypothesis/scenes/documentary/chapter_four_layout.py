@@ -67,12 +67,12 @@ def counting_panels(arrays):
     return VGroup(*panels)
 
 
-def weight_bars(arrays,*,n=9,half_at=None):
+def weight_bars(arrays,*,n=9,half_at=None,prime_only=False):
     th=load_theme();w=weights(arrays,n)
     ax=plot_axes(x_range=[1,n+1,1],y_range=[0,3.2,1],x_length=10.6,y_length=3.6,numbers=False)
     bars=VGroup();labs=VGroup()
     for i in range(2,n+1):
-        height=w[i-1]
+        height=w[i-1] if not prime_only or i in arrays["primes"] else 0
         shown=height*(1 if half_at is None or i<half_at else .5 if i==half_at else 0)
         x=ax.c2p(i,0)
         labs.add(label(i,size="caption",role="text").next_to(x,DOWN,buff=.12))
@@ -82,7 +82,7 @@ def weight_bars(arrays,*,n=9,half_at=None):
             bars.add(Dot(x,color=th["muted"],radius=.045))
         if n<=9:
             p=next((int(p) for q,p,k in arrays["prime_power_events"] if q==i),None)
-            labs.add(label(f"ln {p}" if p else "0",size="caption",role=GOLD if p else "muted")
+            labs.add(label(f"ln {p}" if p and shown else "0",size="caption",role=GOLD if p else "muted")
                      .scale(.72).next_to(ax.c2p(i,shown),UP,buff=.10))
     if half_at is not None:
         marker=DashedLine(ax.c2p(half_at,0),ax.c2p(half_at,3.2),color=th[CYAN],stroke_width=2)
@@ -91,9 +91,9 @@ def weight_bars(arrays,*,n=9,half_at=None):
     return fit_plot(ax,bars,labs)
 
 
-def staircase_plot(arrays,*,limit=60,trend=False):
+def staircase_plot(arrays,*,limit=60,trend=False,weighted=True):
     th=load_theme()
-    values=steps(arrays,limit)
+    values=steps(arrays,limit,weighted)
     ax=plot_axes(x_range=[0,limit,limit/4],y_range=[0,math.ceil(limit*1.12),max(2,limit/4)],
                  x_length=10.4,y_length=4.2,numbers=True)
     stair=graph(ax,values[:,0],values[:,1],th[GOLD],2.8)

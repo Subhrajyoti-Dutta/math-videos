@@ -9,12 +9,18 @@ SCENES={
 }
 CHAPTER_CONCEPT_ENDINGS={}
 CHAPTER_CUES={
-    "d16":{"psi":"Mathematicians call it Chebyshev's psi function."},
-    "d17":{"rows":"Look at the row for two."},
-    "d18":{"half":"If the index is exactly x","path":"An integration path originally to the right of one"},
-    "d19":{"log":"If we use the logarithm of x as our horizontal coordinate",
-           "ordinary":"on an ordinary x axis the spacing is not uniform"},
-    "d20":{"twenty":"And now add twenty pairs.","fifty":"Increase the number of pairs again."},
-    "d21":{"theorem":"In fact, the Riemann hypothesis is equivalent to saying",
-           "log_bound":"There is a more precise classical bound involving logarithms."},
+    "d16": {
+        "product": "They were already inside Euler's product."
+    },
+    "d17": {
+        "bridge": "Can we use those singularities to recover the staircase?"
+    },
+    "d18": {
+        "pair": "But what does one of those corrections actually look like?"
+    },
+    "d19": {},
+    "d20": {
+        "twenty": "Then twenty in total."
+    },
+    "d21": {}
 }

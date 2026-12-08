@@ -62,6 +62,14 @@ class RhythmBeat(ConnectedBeat):
         self.settle(c,anchor)
 
 
+
+def derivation(name,title,*rows,note=None):
+    """Readable successive equations, with a fixed shared safe-area grid."""
+    return stage(name,title,plot=VGroup(*[
+        eq_at(tex,.5,.30+i*.48/max(1,len(rows)-1),.84,min(.13,.36/len(rows)))
+        for i,tex in enumerate(rows)]),note=note)
+
+
 class WeightedPrimeCount(RhythmBeat):
     def animate_timed(self,c):
         a=self.arrays;self.start(c,critical_line_and_pair(a))
@@ -73,93 +81,74 @@ class WeightedPrimeCount(RhythmBeat):
         c.wait_until(end-round(.6*c.schedule.fps))
         c.play_until("revision:card:end",FadeOut(card))
         self.current={}
-        self.at(c,"d16:shot:1")
-        self.switch(c,stage("two_counters","Weighted Prime Counts",plot=counting_panels(a)),
-                    window="compare_counts")
-        self.at(c,"d16:shot:2")
-        self.switch(c,stage("integer_weights","Weighted Prime Counts",
-                            tex=r"\Lambda(p^k)=\ln p",plot=weight_bars(a)),keep=("title",),
-                    window="prime_power_weights",seconds=2.3)
-        self.at(c,"d16:shot:3")
-        self.switch(c,stage("small_staircase","Weighted Prime Counts",
-                            tex=r"\psi(x)=\sum_{n\le x}\Lambda(n)",plot=staircase_plot(a,limit=12)),
-                    keep=("title",),window="accumulate_weights")
-        self.at(c,"d16:shot:4")
-        self.switch(c,stage("linear_trend","Weighted Prime Counts",tex=r"\psi(x)\sim x",
-                            plot=staircase_plot(a,limit=60,trend=True)),
-                    keep=("title",),morph=("plot",),window="large_scale_trend")
-        self.at(c,"d16:extra:psi")
-        self.at(c,"d16:shot:5")
+        title="Weighted Prime Counts"
+        for i,target in enumerate([
+            stage("ordinary",title,plot=staircase_plot(a,limit=12,weighted=False)),
+            stage("prime_bars",title,plot=weight_bars(a,prime_only=True)),
+            stage("echoes",title,tex=r"2,\ 2^2,\ 2^3;\quad 3,\ 3^2",plot=weight_bars(a)),
+            stage("weights",title,tex=r"\Lambda(p^k)=\ln p,\quad \Lambda(6)=0",plot=weight_bars(a)),
+            stage("accumulate",title,tex=r"\psi(x)=\sum_{n\le x}\Lambda(n)",plot=staircase_plot(a,limit=12)),
+            stage("trend",title,tex=r"\psi(x)/x\to1",plot=staircase_plot(a,limit=60,trend=True))
+        ],1):
+            self.at(c,f"d16:shot:{i}")
+            self.switch(c,target,window=target.name,keep=("title",))
+        self.at(c,"d16:extra:product")
         target=weighted_count_and_product(a)
-        self.switch(c,target,keep=("title",),window="return_to_product")
+        self.switch(c,target,window="return_to_product")
         self.finish(c,target)
 
 
 class LogDerivative(RhythmBeat):
     def animate_timed(self,c):
         a=self.arrays;self.start(c,weighted_count_and_product(a))
-        self.at(c,"d17:shot:1")
-        self.switch(c,stage("product_to_log","The Logarithmic Derivative",
-                            tex=PRODUCT,plot=eq_at(r"\ln\zeta(s)=-\sum_p\ln(1-p^{-s})",.5,.55,.87,.20),
-                            note="Re(s) > 1."),window="take_logarithm")
-        self.at(c,"d17:shot:2")
-        self.switch(c,stage("derivative","The Logarithmic Derivative",
-                            tex=r"-\frac{\zeta'(s)}{\zeta(s)}",
-                            plot=eq_at(r"\sum_p\frac{\ln p}{p^s-1}",.5,.54,.75,.22),
-                            note="Re(s) > 1."),keep=("title","caption"),window="differentiate")
-        self.at(c,"d17:shot:3")
-        self.switch(c,stage("geometric_rows","The Logarithmic Derivative",
-                            tex=r"\frac{\ln p}{p^s-1}=\ln p\sum_{k\ge1}p^{-ks}",
-                            plot=product_rows(a),note="Re(s) > 1."),
-                    keep=("title","caption"),window="expand_prime_rows",seconds=2.3)
-        self.at(c,"d17:extra:rows")
-        self.at(c,"d17:shot:4")
-        self.switch(c,stage("recover_coefficients","The Logarithmic Derivative",tex=DERIVATIVE,
-                            plot=weight_bars(a)),keep=("title",),window="recover_weights")
-        self.at(c,"d17:hold:4:end")
-        self.at(c,"d17:shot:5")
+        t="The Logarithmic Derivative"
+        targets=[
+            derivation("log_product",t,PRODUCT,r"\ln(ab)=\ln a+\ln b",r"\ln\zeta(s)=-\sum_p\ln(1-p^{-s})"),
+            derivation("one_factor",t,r"F_2(s)=(1-2^{-s})^{-1}",r"\ln F_2(s)=-\ln(1-2^{-s})"),
+            derivation("exponential_slope",t,r"2^{-s}=e^{-s\ln2}",r"\frac{d}{ds}e^{-s\ln2}=e^{-s\ln2}(-\ln2)",r"\frac{d}{ds}2^{-s}=-2^{-s}\ln2"),
+            derivation("relative_change",t,r"\frac{d}{ds}\ln u=\frac{u'}u",r"\frac12=50\%,\qquad\frac1{1000}=0.1\%"),
+            derivation("chain_rule",t,r"u=1-2^{-s},\quad u'=2^{-s}\ln2",r"-\frac{u'}u=-\frac{2^{-s}\ln2}{1-2^{-s}}",r"-\frac{2^s2^{-s}\ln2}{2^s(1-2^{-s})}=-\frac{\ln2}{2^s-1}"),
+            derivation("all_primes",t,r"F(s)=-\frac{\zeta'(s)}{\zeta(s)}",r"F(s)=\sum_p\frac{\ln p}{p^s-1}",note="Re(s) > 1."),
+            derivation("geometric_echoes",t,r"\frac{\ln2}{2^s-1}=\ln2\frac{2^{-s}}{1-2^{-s}}",r"\frac q{1-q}=q+q^2+q^3+\cdots",r"\ln2\left(\frac1{2^s}+\frac1{4^s}+\frac1{8^s}+\cdots\right)"),
+            stage("recover_weights",t,tex=DERIVATIVE,plot=weight_bars(a)),
+            derivation("simple_zero",t,r"f(s)=s-3,\qquad f'(s)=1",r"-\frac{f'(s)}{f(s)}=-\frac1{s-3}"),
+            derivation("double_zero",t,r"f(s)=(s-3)^2,\quad f'(s)=2(s-3)",r"-\frac{2(s-3)}{(s-3)^2}=-\frac2{s-3}",r"-\frac{m(s-3)^{m-1}}{(s-3)^m}=-\frac m{s-3}"),
+            derivation("local_factor",t,r"\zeta(s)=(s-\rho)^m g(s)",r"\zeta'(s)=m(s-\rho)^{m-1}g(s)+(s-\rho)^m g'(s)",r"-\frac{\zeta'(s)}{\zeta(s)}=-\frac m{s-\rho}-\frac{g'(s)}{g(s)}",note="g is analytic and nonzero near rho.")
+        ]
+        for i,target in enumerate(targets,1):
+            self.at(c,f"d17:shot:{i}")
+            self.switch(c,target,window=target.name,keep=("title",))
+        self.at(c,"d17:extra:bridge")
         target=log_derivative_and_zeros(a)
-        self.switch(c,target,keep=("title",),window="zero_singularities")
+        self.switch(c,target,window="zero_bridge")
         self.finish(c,target)
 
 
 class ExplicitFormula(RhythmBeat):
     def animate_timed(self,c):
         a=self.arrays;self.start(c,log_derivative_and_zeros(a))
-        self.at(c,"d18:shot:1")
-        self.switch(c,stage("full_weights","The Explicit Formula",
-                            tex=r"\Lambda(n)",plot=weight_bars(a,n=16)),window="index_filter")
-        self.at(c,"d18:extra:half")
-        self.switch(c,stage("half_weights","The Explicit Formula",
-                            tex=r"\psi_0(13)=\sum_{n<13}\Lambda(n)+\tfrac12\ln13",
-                            plot=weight_bars(a,n=16,half_at=13)),
-                    keep=("title",),morph=("plot",),window="half_at_jump")
-        self.at(c,"d18:shot:2")
-        self.switch(c,stage("vertical_contour","The Explicit Formula",
-                            tex=r"-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}",
-                            plot=contour_plot(a),
-                            note="Schematic contour; real and imaginary axes use different scales."),
-                    keep=("title",),window="integration_filter")
-        self.at(c,"d18:extra:path")
-        self.switch(c,stage("shifted_contour","The Explicit Formula",
-                            tex=r"\frac{1}{2\pi i}\int_{c-iT}^{c+iT}-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}\,ds",
-                            plot=contour_plot(a,shifted=True),
-                            note="Schematic contour; real and imaginary axes use different scales."),
-                    keep=("title","caption"),morph=("plot",),window="shift_contour")
-        self.at(c,"d18:shot:3")
-        terms=VGroup(eq_at(r"s=1:\quad x",.5,.36,.80,.10),
-                     eq_at(r"s=\rho:\quad-\frac{x^\rho}{\rho}",.5,.53,.80,.12),
-                     eq_at(r"s=0,\,-2,\,-4,\ldots:\quad\text{remaining corrections}",.5,.70,.85,.10))
-        self.switch(c,stage("residues","The Explicit Formula",plot=terms),keep=("title",),
-                    window="collect_residues")
-        self.at(c,"d18:shot:4")
-        self.switch(c,stage("complete_formula","The Explicit Formula",
-                            plot=eq_at(EXPLICIT,.5,.47,.88,.23),
-                            note="x > 1; zeros counted with multiplicity in symmetric height order."),
-                    keep=("title",),window="explicit_formula")
-        self.at(c,"d18:shot:5")
+        t="The Explicit Formula"
+        targets=[
+            stage("gate",t,plot=weight_bars(a,n=16,half_at=13)),
+            derivation("ratio",t,r"x^s\frac{\Lambda(n)}{n^s}=\Lambda(n)(x/n)^s",r"13/8>1,\qquad13/16<1"),
+            derivation("vertical_integral",t,r"K_T(q)=\frac1{2\pi i}\int_{c-iT}^{c+iT}\frac{q^s}{s}\,ds",r"c>1,\quad q=x/n"),
+            derivation("circle",t,r"s=a+re^{i\theta}",r"ds=ire^{i\theta}d\theta",r"\frac{ds}{s-a}=i\,d\theta",r"\oint\frac{ds}{s-a}=2\pi i"),
+            derivation("residue",t,r"\frac{h(s)}{s-a}=\frac{h(a)}{s-a}+k(s)",r"\frac1{2\pi i}\oint\frac{h(s)}{s-a}\,ds=h(a)"),
+            derivation("closure",t,r"|q^s|=q^{\operatorname{Re}s}",r"q>1:\ \leftarrow\quad K(q)=1",r"0<q<1:\ \rightarrow\quad K(q)=0",note="Distant contour sides vanish in the appropriate limit."),
+            derivation("half_gate",t,r"s=c+it,\quad ds=i\,dt",r"\frac1{c+it}=\frac{c-it}{c^2+t^2}",r"\frac1{2\pi}\int_{-\infty}^{\infty}\frac{c\,dt}{c^2+t^2}=\frac12"),
+            stage("weighted_gate",t,tex=r"\psi_0(13)=\sum_{n<13}\Lambda(n)+\tfrac12\ln13",plot=weight_bars(a,n=16,half_at=13)),
+            stage("shift",t,tex=r"\frac1{2\pi i}\int_{c-iT}^{c+iT}F(s)\frac{x^s}{s}\,ds",plot=contour_plot(a,shifted=True),note="Schematic contour; limiting estimates required."),
+            derivation("pole_one",t,r"\zeta(s)=(s-1)^{-1}g(s)",r"F(s)=\frac1{s-1}-\frac{g'(s)}{g(s)}",r"\left.\frac{x^s}{s}\right|_{s=1}=x"),
+            derivation("zero_residue",t,r"F(s)=-\frac m{s-\rho}+\text{regular}",r"\operatorname{Res}_{s=\rho}F(s)\frac{x^s}{s}=-m\frac{x^\rho}{\rho}",r"-\sum_\rho\frac{x^\rho}{\rho}"),
+            derivation("small_terms",t,r"F(0)=-\ln(2\pi)",r"\frac{x^{-2k}}{2k}",r"\sum_{k\ge1}\frac{x^{-2k}}{2k}=-\frac12\ln(1-x^{-2})"),
+            derivation("complete_formula",t,EXPLICIT,note="x > 1; symmetric-height limit, counting multiplicity.")
+        ]
+        for i,target in enumerate(targets,1):
+            self.at(c,f"d18:shot:{i}")
+            self.switch(c,target,window=target.name,keep=("title",))
+        self.at(c,"d18:extra:pair")
         target=explicit_formula_pair(a)
-        self.switch(c,target,keep=("title",),window="isolate_pair")
+        self.switch(c,target,window="isolate_pair")
         self.finish(c,target)
 
 
@@ -188,7 +177,7 @@ class ZeroWaves(RhythmBeat):
             group[1].become(p.arrow(z.conjugate(),color=th[CYAN]))
         self.motion(c,UpdateFromAlphaFunc(pair,rotate,rate_func=linear),
                     window="rotate_contributions",seconds=4)
-        self.at(c,"d19:shot:3")
+        self.at(c,"d19:shot:4")
         z=-60**rho/rho
         # Head-to-tail vector addition on the existing plane: the second
         # vector retains its length and direction as its tail moves to z.
@@ -204,15 +193,13 @@ class ZeroWaves(RhythmBeat):
                     window="cancel_imaginary",seconds=2.0)
         self.current=install_anchor(self,target).objects
         self.check_layout(c,target.name,**self.current)
-        self.at(c,"d19:extra:log")
+        self.at(c,"d19:shot:5")
         self.switch(c,stage("log_frequency","Waves From Zeta Zeros",tex=r"\frac{2x^\beta}{|\rho|}",
                             plot=wave_plot(a,logarithmic=True)),keep=("title",),window="logarithmic_waves")
-        self.at(c,"d19:shot:4")
-        self.at(c,"d19:extra:ordinary")
+        self.at(c,"d19:shot:6")
         self.switch(c,stage("ordinary_frequency","Waves From Zeta Zeros",tex=PAIR,
                             plot=wave_plot(a,logarithmic=False)),keep=("title",),
                     morph=("plot",),window="ordinary_x")
-        self.at(c,"d19:shot:5")
         target=actual_zero_waves(a)
         # Same mathematical composition as the preceding view.
         self.finish(c,target)
@@ -241,9 +228,8 @@ class Reconstruction(RhythmBeat):
         self.at(c,"d20:shot:4")
         self.switch(c,reconstruction_stage(a,20,zoom=True,name="zoom_at_thirteen"),
                     keep=("title","legend"),morph=("plot",),window="zoom_thirteen",seconds=2.0)
-        self.at(c,"d20:extra:fifty")
-        self.add_pairs(c,reconstruction_stage(a,50,zoom=True,name="fifty_pairs_local"),"add_fifty")
         self.at(c,"d20:shot:5")
+        self.add_pairs(c,reconstruction_stage(a,50,zoom=True,name="fifty_pairs_local"),"add_fifty")
         comparison=reconstruction_stage(a,50,zoom=True,compare=True,name="midpoint")
         self.motion(c,FadeIn(comparison.objects["plot"][3][-1]),
                     FadeOut(self.current["counter"]),FadeIn(comparison.objects["counter"]),
@@ -282,15 +268,14 @@ class WhyHalfMatters(RhythmBeat):
                             plot=eq_at(r"-\sum_\rho\frac{x^\rho}{\rho}",.5,.51,.80,.23),
                             note="An individual term bound does not bound the infinite sum."),
                     keep=("title",),window="sum_warning")
-        self.at(c,"d21:extra:theorem")
+        self.at(c,"d21:shot:5")
         self.switch(c,stage("equivalent_bound","Why One Half Matters",
                             plot=VGroup(eq_at(r"\mathrm{RH}\ \Longleftrightarrow",.5,.36,.84,.12),
                                 eq_at(r"\psi(x)=x+O(x^{1/2+\varepsilon})",.5,.53,.86,.15),
                                 eq_at(r"\text{for every fixed }\varepsilon>0",.5,.70,.80,.10)),
                             note="O means an eventual bound by a constant multiple."),
                     keep=("title",),window="equivalence")
-        self.at(c,"d21:extra:log_bound")
+        self.at(c,"d21:shot:6")
         target=bounded_fluctuation(a)
         self.switch(c,target,keep=("title",),window="return_to_counts")
-        self.at(c,"d21:shot:5")
         self.finish(c,target)

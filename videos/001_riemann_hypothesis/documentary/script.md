@@ -256,94 +256,135 @@ Non-spoken source references: A1, A2, B1, B2, B3, B6 (see ../../sources.yaml and
 ### d16 — A different way to count primes
 
 <!-- narration:start -->
-We are going to return to the whole numbers, but this time with a slightly different counter. Instead of adding one every time we meet a prime, add the logarithm of that prime. And when we reach a power of that prime, add the very same amount again.
+What if the primes had a secret rhythm, and we had been listening to them the wrong way? Our original counter is perfectly sensible. Two, three, five: each prime adds one. Four adds nothing. But try changing the rules.
 
-So at two, four and eight, add log two. At three and nine, add log three. At six, add nothing, because six is not a power of a single prime. The height of the staircase accumulates these weights.
+Instead of counting each prime as one, give it a little bar whose length is its natural logarithm. Two gets about zero point six nine. Three gets one point one zero. Five gets one point six one. So far, this looks like a rather arbitrary game.
 
-At first this might seem like an unnecessarily strange thing to do. But compare the picture with the ordinary prime count. This new staircase has a particularly simple average behaviour. Its large-scale trend is the straight line y equals x.
+Here is the strange part. Four gets a copy of the bar at two. So does eight. Nine gets a copy of the bar at three. Why? Four is two squared, eight is two cubed, and nine is three squared. We are giving each prime a kind of echo at every power of itself. The echo at eight is exactly as tall as the original bar at two.
 
-Mathematicians call it Chebyshev's psi function. Although it is not the number of primes, the weights are built entirely from primes and their powers. Knowing the exact jumps tells you which integers are prime powers, and the first occurrence of each prime tells you which numbers are prime.
+Six, on the other hand, is two times three. It is not a power of a single prime, so it gets silence. So does one. Mathematicians call these scores the von Mangoldt function, capital lambda. At a prime power, it is the logarithm of the underlying prime. Everywhere else it is zero.
 
-The reason we are changing the counter is not to make the answer look nicer. It is because this weighted count emerges naturally from Euler's product. We will see why before we use it.
+Now watch what happens when we stack these bars instead of leaving them separate. At two we climb by log two. At three we climb by log three. At four we climb by log two again. At six we walk horizontally. The bars have become a staircase.
+
+This staircase has a name, Chebyshev's psi function. Zoom out and something rather beautiful happens. Its height, relative to x, approaches one. All that irregular arithmetic follows a remarkably simple trend. But why those logarithms? Why those echoes? It turns out we did not have to invent the rules at all. They were already inside Euler's product.
 <!-- narration:end -->
+
+**Sources:** B1, B3, B4, B6.
 
 ### d17 — How the weights emerge
 
 <!-- narration:start -->
-The product formula says that every prime supplies its own factor to zeta. There is a standard way to take a product apart: take its logarithm, so that multiplying many things turns into adding their logarithms.
+Remember this machine from Chapter Two? Euler's product multiplied prime factors together and somehow produced every integer. Now we want to run a different experiment on it. A logarithm turns multiplication into addition. Log of two times three becomes log two plus log three. Suddenly we can examine each prime's contribution separately.
 
-If we then look at how that logarithm changes as s changes, each prime produces a remarkably simple contribution. For a prime p, after changing the sign, the contribution is a fraction. The numerator is log p. The denominator is p raised to the power s, with one subtracted.
+Let us put the entire universe of primes aside and keep just two. Its factor is one over one minus two to the minus s. Taking the logarithm of a reciprocal flips the sign. We now have minus log of one minus two to the minus s.
 
-You do not need to follow the calculus to see the key idea. We have met this denominator before, in the geometric series. Expand the fraction into a row. Its terms are log p times one over p to the s, one over p squared to the s, and so on.
+The next move is the one that makes the logarithms of primes appear. Look at the curve two to the minus s. At s equal to two, its height is a quarter. Tilt a line until it follows the curve at that point. Its slope is the derivative. To calculate it, rewrite the power as an exponential of minus s times log two. An exponential's derivative is itself times the derivative of its exponent. And there it is: minus log two, multiplying the original curve.
 
-Look at the row for two. Every term has the same coefficient, log two. The denominators correspond to two, four, eight, and all the higher powers of two. The row for three has log three in every term. The row for five works in exactly the same way.
+We need one more small trick. The derivative of log u is u prime divided by u. Think about a rise of one unit. If you started at two, that is enormous compared with starting at a thousand. Dividing by the original height measures relative change.
 
-When we add the rows together, the coefficients are precisely the little weights we used in our staircase. So this expression involving the rate of change of zeta has encoded our new counter.
+Watch the signs carefully. Inside our logarithm is one minus two to the minus s. The derivative of the constant one is zero. Subtract the negative derivative we just found, and we get positive log two times two to the minus s. Divide by the original inner expression and keep the minus sign outside. Now multiply top and bottom by two to the s. The powers cancel upstairs, leaving minus log two over two to the s minus one.
 
-There is a second reason this expression is so useful. It involves dividing by zeta itself. At a zero of zeta, that division becomes singular. The locations of the zeros are now connected directly to the very expression that encodes the prime-power weights.
+The other primes do exactly the same thing. Add their fractions and flip the overall sign so the coefficients are positive. Call the resulting function F. It is minus zeta prime divided by zeta. On the other side is a sum of fractions, one for each prime.
+
+Now comes the payoff. Take the fraction for two and divide top and bottom by two to the s. Recognise our old geometric series? Expand it. Out come one over two to the s, one over four to the s, one over eight to the s, all carrying the same log two.
+
+Do the same for three and five, then arrange the terms by their denominators. Look at the coefficients. Two, four, eight: log two. Six: nothing. It is exactly our peculiar game from a moment ago. Differentiation produced the logarithms; geometric expansion produced the echoes. F contains every single weight of our staircase.
+
+But there is a second secret inside F. Its denominator is zeta, and we spent the last chapter finding places where zeta vanishes. What happens when we divide by something approaching zero? Try s minus three. Its derivative is one, so the negative logarithmic derivative is minus one over s minus three.
+
+Square the original function. Its zero is still at three, but now there are two copies of the same factor. Differentiate: two times s minus three. Divide by the square and cancel one copy. What survives is minus two over s minus three. With m copies, the numerator becomes minus m. That number tells us how many times the zero is repeated, its multiplicity.
+
+A zeta zero at rho behaves locally in exactly this way. Write zeta as s minus rho to the power m, times an analytic factor g that does not vanish there. The product rule gives two terms. Divide by zeta and cancel the common factors. One term stays regular; the other is minus m over s minus rho. Think about what we have found. The very same function that encodes our prime weights develops singularities precisely at zeta's zeros. Can we use those singularities to recover the staircase?
 <!-- narration:end -->
+
+**Sources:** B1, B3, B4, B6.
 
 ### d18 — A formula that turns zeros into corrections
 
 <!-- narration:start -->
-There is a remarkable mathematical step between knowing the coefficients of a series and knowing the sum of the coefficients below a particular number. It uses integration in the complex plane.
+Imagine asking our function a question: how much weight have we collected by thirteen? It contains infinitely many weights, so we need a way to let the early ones through and stop the rest. A mathematical gate.
 
-Here is the intuition rather than the technical proof. We would like a filter which lets through every weight whose index is below x, and removes every weight whose index is above x. If the index is exactly x, let through half of its weight. The half is a convention that will explain what happens at a jump of our staircase.
+Multiply the series by x to the s. Now each term contains the ratio x over n raised to s. At thirteen, the ratio for eight is greater than one; the ratio for sixteen is smaller. We have turned the counting problem into a test of whether a number is bigger or smaller than one.
 
-Complex integration gives us such a filter. The expression from our last picture is multiplied by x to the s divided by s. An integration path originally to the right of one can then be moved left. Whenever it passes a singularity, that point contributes a term to the answer.
+Here is where the complex plane earns its keep. Call the ratio q. We will integrate q to the s divided by s up a vertical line to the right of zero, then divide by two pi i. That sounds mysterious. But the key is a tiny circle.
 
-The pole of zeta supplies the main term x. The nontrivial zeros supply the correction terms. The remaining singularities account for smaller, explicit corrections.
+Walk once counterclockwise around a point a. Draw the radius vector from a to your position s. Your tiny displacement is perpendicular to it. Divide the displacement by that radius as a complex number. The length cancels, and the direction becomes the same imaginary direction at every point. All those tiny changes of angle add up to one full turn. The integral of one over s minus a is two pi i.
 
-The resulting relationship is called an explicit formula. The weighted prime staircase, on the one hand, equals a straight-line trend corrected by a sum indexed by zeros of the zeta function, on the other.
+So dividing by two pi i gives one. Put a constant A in the numerator and you get A instead. Analytic terms contribute zero around a closed path. Even with an analytic numerator, only its value at the singular point matters. This is the residue theorem's remarkable trick: a whole journey around a point can extract a single coefficient.
 
-We have skipped the difficult analysis that makes this argument rigorous, including the way the infinitely many terms are ordered. But we have not skipped the idea we need. Once we know what each correction looks like, we can actually reconstruct our opening picture.
+Back to our gate. If q exceeds one, q to the s shrinks as we travel left. Close the path on that side. Zero is trapped inside, and the numerator at zero is one. The normalised integral approaches one. If q is smaller than one, the decay is to the right instead. Close there and the singularity is outside. The integral approaches zero. The distant sides vanish in the appropriate limit. We have a switch.
+
+What if q is exactly one? The exponential disappears. Write s as c plus i times t. Pair the positive and negative values of t: the imaginary parts cancel. The real part left to integrate is c over c squared plus t squared, divided by two pi. That bell-shaped curve has total area pi before normalisation. So the gate opens halfway.
+
+Now send our entire series through it. The weights below thirteen pass through. Those above thirteen disappear. The weight at thirteen is halved. Our answer is exactly the midpoint of the staircase at thirteen. Call this psi nought. Between jumps, it is just ordinary psi.
+
+And now the twist. We can calculate that very same integral without reading the list of prime weights. Replace F by minus zeta prime over zeta. Move the vertical line left. Each singularity we cross leaves behind its residue, like the coefficient we extracted with our little circle.
+
+Start with the pole of zeta at one. Locally it has a factor one over s minus one. Its negative logarithmic derivative has singular part positive one over s minus one. The rest of our integrand is x to the s divided by s. At one, that is simply x. The straight line we saw when we zoomed out has emerged from a single pole.
+
+Next, a nontrivial zero at rho. Remember the singular part minus m over s minus rho? Multiply its coefficient by the remaining factor evaluated at rho. Out comes minus m times x to the rho divided by rho. Count each zero with its multiplicity and we can drop the separate m. Every zero leaves its own correction.
+
+There are two final pieces. At zero, the factor one over s contributes minus log two pi, from a known special value of the logarithmic derivative. The trivial zeros at minus two, minus four and so on contribute one over two x squared, one over four x to the fourth, and the rest. The logarithmic series gathers these into minus one half log of one minus x to the minus two.
+
+Look at the equation we have built. On the left, a staircase made from whole numbers. On the right, a straight line and corrections from complex zeros, plus two small terms. This is the explicit formula. The rigorous theorem justifies the limiting contours and the symmetric ordering of zeros by height. Our picture explains where the pieces come from. But what does one of those corrections actually look like?
 <!-- narration:end -->
+
+**Sources:** B1, B3, B4, B6.
 
 ### d19 — What a zero sounds like in a picture
 
 <!-- narration:start -->
-Take one of the zeros above the real axis. Write its real part as beta, and its imaginary part as gamma. There is a corresponding zero below the real axis with the same beta and the opposite gamma.
+Pick the first zero above the real axis. Its horizontal coordinate beta is one half. Its vertical coordinate gamma is about fourteen point one three. Its mirror below the axis has the opposite imaginary coordinate.
 
-The power of x associated with the first zero can be split into two pieces, just as we split the complex powers earlier. One piece is x raised to beta. That gives a size. The other rotates, with an angle that increases in proportion to gamma times the logarithm of x.
+Take x to the rho. Rewrite it as the exponential of rho times log x, then split the real and imaginary parts. The result is a rotating arrow. Its length is x to the beta. Its angle is gamma times log x. As x grows, the arrow turns.
 
-Now combine the contributions of the two reflected zeros. Their imaginary parts cancel, and we get a real oscillation. If we use the logarithm of x as our horizontal coordinate, the frequency of that oscillation is determined by gamma. Its amplitude grows with x according to beta, with a constant factor that also depends on the zero.
+The actual correction includes minus one over rho. Multiplying by this fixed complex number shrinks the arrow by one over the magnitude of rho and rotates it by a fixed angle. The speed of rotation is unchanged. We are now looking at the actual correction, not just a convenient illustration.
 
-This is why the opening waves looked a little like musical notes. It is not literally a sound recording of primes, and on an ordinary x axis the spacing is not uniform. But mathematically, each pair contributes its own oscillation, and we can combine oscillations of different frequencies.
+Bring in the reflected zero. Its arrow is a mirror image. Slide it to the tip of the first arrow. The vertical components cancel; the horizontal ones add. What remains is a real number, twice the real component of the original correction.
 
-The location of a zero is no longer an abstract dot. Its height tells us about the rhythm of a correction, and its horizontal position tells us how quickly the size of that correction can grow.
+Watch that real arrow leave a trail. It swings right, then left, then right again. A wave appears. On a log x axis, its rhythm is constant. Gamma sets the frequency. Beta sets the growth of the envelope, whose size is two times x to the beta divided by the magnitude of rho. Two coordinates of a dot have become two properties of a wave.
+
+On the ordinary x axis the waves spread out, because log x grows more slowly. And there is a whole collection of them, one for each conjugate pair. What happens if we let them play together?
 <!-- narration:end -->
+
+**Sources:** B1, B3, B4, B6.
 
 ### d20 — The opening picture returns
 
 <!-- narration:start -->
-Let's put the whole thing together. First draw the smooth part of the explicit formula. Then add the correction coming from the first conjugate pair of zeros.
+Here is our original staircase, built from prime powers alone. Beside it is the almost straight baseline, including the two smaller corrections. No nontrivial zeros yet.
 
-There is already a little movement in the curve. But it is not much like the irregular staircase yet. So add the next few pairs. The picture becomes more complicated. And now add twenty pairs.
+Let the first pair in. Its wave pushes the curve upwards here, downwards there. Watch individual points move by the exact correction, then the whole curve. A hint of the staircase begins to appear.
 
-Notice how the approximation changes rapidly near many of the jumps in the exact weighted staircase. For instance, look near thirteen. The approximation does not become an exact vertical step with a finite number of waves. It curves through the transition, and it can overshoot near a jump.
+Add four more pairs. Then twenty in total. The waves are not replacing each other; they are accumulating. Some transitions sharpen, although the approximation need not improve everywhere at once.
 
-Increase the number of pairs again. We are not choosing the frequencies to fit the data. The frequencies and amplitudes come from the zeros, while the staircase was calculated separately from the prime powers.
+Zoom in at thirteen. The jump is log thirteen. Our gate selected its midpoint. Smooth waves cannot make an instantaneous jump with only finitely many terms, but they can turn sharply near it, sometimes overshooting.
 
-There is a lovely detail here. Right at a jump, the symmetrically truncated formula approaches the midpoint between the two staircase heights, rather than the upper endpoint. That is why we introduced the half-weight convention a moment ago.
+Now fifty pairs. Remember, we never fitted these frequencies to the staircase. They came from zeros of a completely different-looking function. In the symmetric-height limit, counting multiplicity, the formula gives the staircase, or its midpoint at a jump.
 
-This is the connection we saw at the beginning. All that time, the smooth waves were carrying information about where the primes and their powers occur. And the mathematical statement linking the two pictures is exact, even though the finite reconstruction we can draw on a screen is only an approximation.
+That is the picture we started with. The primes made the steps. The zeros made the waves. And somehow, the two describe the same thing. But one mystery remains: why should the horizontal position of a zero matter so much?
 <!-- narration:end -->
+
+**Sources:** B1, B3, B4, B6.
 
 ### d21 — Why one half matters
 
 <!-- narration:start -->
-We can now understand why Riemann cared about the middle line of that strip. Remember what the real part of a zero controls. If beta is one half, the size of its individual oscillation grows like the square root of x, multiplied by a fixed constant.
+Imagine each wave as having two controls. Gamma changes its rhythm. Beta changes how its envelope grows. With beta equal to one half, the envelope grows like the square root of x, times a fixed constant. That is a limit on one correction, not on all of them.
 
-Imagine, purely as a thought experiment, that there were a zero with real part three quarters instead. Its individual correction would grow like x to the three quarters. At small scales the difference might not look dramatic. But multiply x by ten thousand, and the square-root factor grows by a hundred, while the three-quarter power grows by a thousand.
+What if one zero were further right, at three quarters? Its symmetry partners would have to exist too. Compare the growth powers alone, leaving aside their fixed constants: square root of x and x to the three quarters.
 
-That is a very different kind of deviation from the main trend. A single off-line zero would also have reflected partners, so this is not a realistic picture of moving just one isolated dot. And a bound for one oscillation is not automatically a bound for their infinite sum. But the example gives us the right intuition for the theorem.
+At one, both equal one. At a hundred, they are ten and about thirty-two. At ten thousand, a hundred and a thousand. The gap keeps widening. A tiny horizontal change on our zero diagram has changed the growth rate of a wave.
 
-In fact, the Riemann hypothesis is equivalent to saying that the error in the weighted count is bounded by a constant times x to the power one half plus any fixed positive epsilon, for sufficiently large x. There is a more precise classical bound involving logarithms.
+Now look at the difference between the staircase and the straight line. That is the deviation we want to control. Infinitely many waves can reinforce or cancel each other. We cannot simply bound one and declare victory over the entire sum.
 
-It is not a formula for the next prime. It is a statement about how tightly the entire distribution is constrained. Those points in the complex plane tell us how far arithmetic can wander from its average behaviour.
+But here is the extraordinary theorem. The Riemann hypothesis is equivalent to saying that, for every positive epsilon, the absolute deviation eventually stays below a constant times x to the power one half plus epsilon. Make epsilon as small as you like. The constant and starting point may depend on it. Choose zero point zero one, for example, and the power is zero point five one. Big O is shorthand for that eventual bound.
+
+A sharper classical bound under the hypothesis uses square root of x times log squared x. Think about the distance we have travelled. We began with the apparently erratic arrival of primes. We ended with a geometric question about a line in the complex plane. It cannot tell us the next prime. But it can constrain how far the entire distribution wanders from its average.
 <!-- narration:end -->
 
-Non-spoken source references: B1, B3, B4, B6, B13 (see ../../sources.yaml and source_review.md).
+**Sources:** B1, B3, B4, B6.
+
 
 ## A century and a half of obsession (ch05)
 

@@ -5,11 +5,11 @@
     40,
     45
   ],
-  "words": 6233,
+  "words": 7331,
   "beats": 25,
-  "shot_cues": 127,
-  "observation_holds": 49,
-  "observation_seconds": 206,
+  "shot_cues": 144,
+  "observation_holds": 56,
+  "observation_seconds": 184,
   "chapters": [
     {
       "id": "ch01",
@@ -35,8 +35,8 @@
     {
       "id": "ch04",
       "title": "The hidden rhythm",
-      "words": 1424,
-      "holds": 64,
+      "words": 2522,
+      "holds": 42,
       "beats": 6
     },
     {

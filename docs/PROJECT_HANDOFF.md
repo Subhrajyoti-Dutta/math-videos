@@ -310,3 +310,6 @@ Owner requested 2,500–2,800 spoken words. Preferred staged candidate is now `d
 ### Chapter 4 V4 pop-science revision
 
 Preferred editorial candidate is now `documentary/revisions/Chapter_04/V4/` (2522 words, 48 shots). Owner requested a more interesting pop-science narrative. Use discovery, prime-power echoes, a counting gate, residue extraction, rotating arrows and the opening reconstruction payoff; retain V2 mathematical comprehension gates and all derivations. V3 is historical. No active scene/audio changes yet.
+
+
+Chapter 4 V4 promoted with updated cue-driven scene implementation. Initial derivation panels implemented; detailed storyboard motion and playback QA still pending. Do not treat this as approved playback.
