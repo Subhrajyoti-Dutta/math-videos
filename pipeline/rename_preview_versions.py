@@ -225,8 +225,9 @@ def main():
     parser.add_argument("--apply",action="store_true",help="Perform the displayed renames; default is dry run")
     args=parser.parse_args()
     root=project_dir(args.video_id)
-    parents=sorted(p for p in (root/"previews").glob("*") if p.is_dir() and
-                   (p.name.startswith("documentary_ch") or p.name in ("documentary_prototypes","compact_prototypes")))
+    from pipeline.preview_paths import chapter_previews,prototype_previews
+    parents=sorted({chapter_previews(root,n) for n in range(1,100)} |
+                   {prototype_previews(root,e) for e in ("compact","documentary")})
     count=sum(migrate(p,apply=args.apply) for p in parents)
     print(f"{count} historical preview folders {'migrated' if args.apply else 'planned; use --apply to rename'}")
     print("Version order uses filesystem timestamps, not inferred approval order. Audio and QA history unchanged.")

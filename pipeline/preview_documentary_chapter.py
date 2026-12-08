@@ -4,6 +4,7 @@ import asyncio
 import json
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.preview_paths import chapter_previews
 import threading
 import subprocess
 import numpy as np
@@ -53,7 +54,7 @@ def main():
     workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
     threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
     _,math_manifest,_=prepare(root)
-    parent=root/"previews"/f"documentary_ch{chapter:02d}"
+    parent=chapter_previews(root,chapter)
     parent.mkdir(parents=True,exist_ok=True)
     out=new_version(parent)
     plans={};holds={};revised={}

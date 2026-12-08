@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.preview_paths import prototype_previews
 import subprocess
 import sys
 import threading
@@ -160,7 +161,7 @@ def main():
     expected_prefix=[s["id"] for s in board["scenes"][:len(selected)]]
     if len(selected)<2 or selected!=expected_prefix or any(s not in spec["scenes"] for s in selected):
         raise ValueError("Prototype must be a contiguous opening sequence")
-    parent=root/"previews"/"compact_prototypes"
+    parent=prototype_previews(root,"compact")
     parent.mkdir(parents=True,exist_ok=True)
     out=new_version(parent)
     plan_path=out/"compact_plan.json"

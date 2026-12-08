@@ -22,7 +22,9 @@ def new_version(parent,*,prefix="",legacy_prefix="review-"):
     parent.mkdir(parents=True,exist_ok=True)
     pattern=re.compile(re.escape(prefix)+r"V([1-9]\d*)")
     highest=legacy=0
-    for path in parent.iterdir():
+    archive=parent/"Incomplete_Runs"
+    archived=list(archive.iterdir()) if archive.is_dir() and not archive.is_symlink() else []
+    for path in [*parent.iterdir(),*archived]:
         if not path.is_dir() or path.is_symlink():
             continue
         match=pattern.fullmatch(path.name)

@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from fractions import Fraction
 
 from pipeline.project import ROOT, read_yaml
+from pipeline.preview_paths import scene_previews
 
 
 @dataclass(frozen=True)
@@ -29,7 +30,7 @@ class RenderProfile:
         return f"{self.width}x{self.height}_{self.fps}fps_{self.renderer}"
 
     def media_dir(self, root, scene_id, preview):
-        return root / ("previews" if preview else "renders") / scene_id / self.tag
+        return (scene_previews(root,scene_id) if preview else root/"renders"/scene_id)/self.tag
 
     def manim_args(self):
         # No quality presets: those also modify dimensions and fps.

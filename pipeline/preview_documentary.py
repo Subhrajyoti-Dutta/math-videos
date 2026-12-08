@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.preview_paths import prototype_previews
 import subprocess
 import threading
 import wave
@@ -102,7 +103,7 @@ def main():
     bundle,identity,beats,samples=approved_audition(root)
     print("Approved audition identity and WAV checksums verified.",flush=True)
     _,math_manifest,_=prepare(root)
-    parent=root/"previews/documentary_prototypes"
+    parent=prototype_previews(root,"documentary")
     parent.mkdir(parents=True,exist_ok=True)
     out=new_version(parent)
     plans={};holds={}
