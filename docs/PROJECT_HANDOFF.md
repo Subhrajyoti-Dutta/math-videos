@@ -288,3 +288,8 @@ Owner accepted Chapter 3 playback and requested Chapter 4 implementation. The si
 ### Extended Critical-Line Trace (2026-12-08)
 
 Owner requested more output of the critical-line mapping. The scene now extends the genuine sampled zeta image from the first three positive zero examples to t=50 (ten positive numerical zeros), with a gradual wider equal-unit viewport, subtle crossing pulses and brief numerical input labels. Preserve the existing narration and original three-zero overview/exit. Allocate seven additional seconds of PCM silence only at the existing d15 observation boundary for continuous active animation, not an ordinary pause; all other three-second pause limits remain unchanged. Preserve source speech and reuse existing chapter audio; update measured preview timing and review the extra motion at full speed. This finite numerical trace does not establish RH.
+
+
+### Chapter 4 Initial Playback Preparation
+
+Chapter 3's extended critical-line playback is owner-approved. Chapter 4 remains a candidate for its first narrated review. Its conjugate correction arrows now display the exact quantity being animated, including the factor −1/ρ, then demonstrate cancellation with head-to-tail vector addition on the same Argand plane. Hypothetical off-line zeros use the existing warning color. No changes to canonical wording, previous chapters, or the chapter timing policy. Render Chapter 4 alone with `python -m pipeline.review_documentary_batch 001 --chapters 4` after pulling main. Actual motion, reading time and music balance remain playback checks.

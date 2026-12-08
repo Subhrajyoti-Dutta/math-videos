@@ -177,7 +177,7 @@ class ZeroWaves(RhythmBeat):
         z=-2**rho/rho
         pair=VGroup(p.arrow(z,color=th[PURPLE]),p.arrow(z.conjugate(),color=th[CYAN]))
         self.switch(c,stage("rotating_pair","Waves From Zeta Zeros",
-                            tex=r"x^\rho=x^\beta e^{i\gamma\ln x}",plot=VGroup(p.axes,pair)),
+                            tex=r"-\frac{x^\rho}{\rho}=-\frac{x^\beta}{\rho}e^{i\gamma\ln x}",plot=VGroup(p.axes,pair)),
                     keep=("title",),window="complex_power")
         # Update the actual conjugate corrections; fixed equal-unit viewport.
         pair=self.current["plot"][1]
@@ -190,10 +190,20 @@ class ZeroWaves(RhythmBeat):
                     window="rotate_contributions",seconds=4)
         self.at(c,"d19:shot:3")
         z=-60**rho/rho
-        arrows=VGroup(p.arrow(z,color=th[PURPLE]),p.arrow(z.conjugate(),color=th[CYAN]),
-                      p.arrow(z+z.conjugate(),color=th[GOLD]))
-        self.switch(c,stage("real_pair","Waves From Zeta Zeros",tex=PAIR,plot=VGroup(p.axes.copy(),arrows)),
-                    keep=("title",),window="cancel_imaginary")
+        # Head-to-tail vector addition on the existing plane: the second
+        # vector retains its length and direction as its tail moves to z.
+        # The resulting gold arrow lies on the real axis.
+        total=z+z.conjugate()
+        translated=p.arrow(total,start=z,color=th[CYAN])
+        resultant=p.arrow(total,color=th[GOLD])
+        arrows=VGroup(p.arrow(z,color=th[PURPLE]),translated,resultant)
+        target=stage("real_pair","Waves From Zeta Zeros",tex=PAIR,
+                     plot=VGroup(p.axes.copy(),arrows))
+        self.motion(c,Transform(pair[1],translated.copy()),FadeIn(resultant.copy()),
+                    FadeOut(self.current["formula"]),FadeIn(target.objects["formula"]),
+                    window="cancel_imaginary",seconds=2.0)
+        self.current=install_anchor(self,target).objects
+        self.check_layout(c,target.name,**self.current)
         self.at(c,"d19:extra:log")
         self.switch(c,stage("log_frequency","Waves From Zeta Zeros",tex=r"\frac{2x^\beta}{|\rho|}",
                             plot=wave_plot(a,logarithmic=True)),keep=("title",),window="logarithmic_waves")
@@ -256,11 +266,11 @@ class WhyHalfMatters(RhythmBeat):
                             plot=VGroup(strip,p.axes,edges,line,marks,heights),
                             note="Input axes use different scales."),window="actual_half")
         self.at(c,"d21:shot:2")
-        fake=VGroup(*[p.dot(b+1j*t,th["muted"]) for b in (.25,.75) for t in (rho.imag,-rho.imag)])
+        fake=VGroup(*[p.dot(b+1j*t,th["hypothetical_warning"]) for b in (.25,.75) for t in (rho.imag,-rho.imag)])
         self.switch(c,stage("hypothetical_quartet","Why One Half Matters",
                             tex=r"\beta=\frac34\quad\text{(hypothetical)}",
                             plot=VGroup(strip.copy(),p.axes.copy(),edges.copy(),line.copy(),fake),
-                            note="Hypothetical reflected quartet, not actual zeros; input axes use different scales."),
+                            note="Red points are hypothetical, not actual zeros; input axes use different scales."),
                     keep=("title",),window="hypothetical_zeros")
         self.at(c,"d21:shot:3")
         self.switch(c,stage("growth_ratios","Why One Half Matters",
