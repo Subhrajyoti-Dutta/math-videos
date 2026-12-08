@@ -10,7 +10,7 @@ from chapter_two_layout import euler_boundary
 from chapter_one_layout import heading,caption,eq_at,plot_formula,text_at,chapter_card
 from chapter_three_layout import (Plane,single_plane,rotation_plane,complex_plane,arrow_planes,panel_names,
     zeta_value,partial_objects,zeta_input_output,map_groups,map_planes,mapping_pairs,zeta_map,
-    zero_overview,critical_line_and_pair,critical_output_plane)
+    zero_overview,critical_line_and_pair,critical_output_plane,extended_zero_label)
 from shared.components.visuals import label
 from shared.mathematics.complex_analysis import partial_sum_path,critical_line_samples,polyline_crossings
 from shared.core.anchors import install_anchor,record_anchor
@@ -609,7 +609,7 @@ class CriticalLine(ConnectedBeat):
             cumulative=round(motion_frames*(float(ts[index]-ts[origin_index])/total_distance))
             hit=motion_start+cumulative+j*label_frames
             sweep(index,hit)
-            text=eq_at(rf"\text{{Zero {j+4}:}}\quad s\approx\frac12+{ts[index]:.3f}i",.68,.17,.56,.085)
+            text=extended_zero_label(j+4,ts[index])
             c.play_until(hit+label_frames,FadeOut(zero_label),FadeIn(text))
             zero_label=text
         sweep(len(ts)-1,sweep_end)

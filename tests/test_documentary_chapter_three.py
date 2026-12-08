@@ -293,3 +293,20 @@ def test_extended_d15_motion_preserves_original_pcm(tmp_path):
         shifted=round(after["start"]*SAMPLE_RATE)
         end=round((before["start"]+before["duration"])*SAMPLE_RATE)
         assert np.array_equal(pcm[start:end],actual[shifted:shifted+end-start])
+
+
+def test_extended_zero_labels_clear_title_and_output(monkeypatch):
+    from shared.core.layout_audit import check_regions
+    from shared.mathematics.complex_analysis import zeta_zero
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import critical_output_plane,extended_zero_label
+    from chapter_one_layout import heading
+    plane=critical_output_plane(dominant=True,extended=True)
+    title=heading("The Critical Strip")
+    for number in range(4,11):
+        ordinate=float(zeta_zero(number).imag)
+        formula=extended_zero_label(number,ordinate)
+        check_regions({"title":title,"formula":formula,"plot":plane.axes})
+

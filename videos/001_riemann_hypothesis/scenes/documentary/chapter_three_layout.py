@@ -354,3 +354,10 @@ def critical_output_plane(*,dominant=False,extended=False):
     return Plane((.50,.565) if dominant else (.74,.565),(-1.85,2.7),(-1.9,1.9),
                  width=9.6 if dominant else 5.2,height=4.85 if dominant else 3.65,
                  xticks=(-1,1,2),yticks=(-1,1),grid=True)
+
+
+def extended_zero_label(number, ordinate):
+    """Keep the wider numerical label within the shared 5% safe area."""
+    return eq_at(rf"\text{{Zero {number}:}}\quad s\approx\frac12+{ordinate:.3f}i",
+                 .66,.17,.56,.085)
+
