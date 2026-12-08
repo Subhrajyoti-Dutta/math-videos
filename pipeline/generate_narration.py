@@ -8,7 +8,7 @@ import re
 import shutil
 import sys
 
-from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.project import ROOT, project_dir, read_yaml, project_input
 from shared.narration.cache import SAMPLE_RATE, assemble, cached_segment, fingerprint, write_json
 from shared.narration.edge_provider import synthesize
 from shared.narration.script_parser import parse_script
@@ -34,7 +34,7 @@ def load_settings():
 
 async def generate(root: Path, settings: dict, provider_version: str,
                    chapter=None, preview=False, force=False, provider=synthesize):
-    script = (root / "script.md").read_text(encoding="utf-8")
+    script = (project_input(root,"script.md")).read_text(encoding="utf-8")
     chapters = parse_script(script)
     if chapter:
         chapters = [c for c in chapters if c.id == chapter]

@@ -8,7 +8,7 @@ import tempfile
 import wave
 from decimal import Decimal, ROUND_HALF_UP
 
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
 from pipeline.normalize_render import probe, inspect
 from pipeline.validate_storyboard import validate
@@ -17,7 +17,7 @@ from shared.narration.cache import write_json
 
 
 def plans(root, fps):
-    board=read_yaml(root/"storyboard.yaml")
+    board=read_yaml(project_input(root,"storyboard.yaml"))
     if board.get("timing_status")!="narration_aligned":
         raise ValueError("Narration-aligned storyboard required")
     transitions=json.loads((root/board["transition_plan"]).read_text())["transitions"]
@@ -69,7 +69,7 @@ def verify_rendered(root, scene_id, profile, preview):
 
 def make_audio_preview(root,schedule,video,folder):
     """Mux real source narration into a diagnostic clip, never modify the original."""
-    validate(root/"storyboard.yaml",root/"audio/timestamps.json",root/"sources.yaml")
+    validate(project_input(root,"storyboard.yaml"),root/"audio/timestamps.json",project_input(root,"sources.yaml"))
     def samples(seconds,rate):
         return int((Decimal(str(seconds))*rate).to_integral_value(rounding=ROUND_HALF_UP))
     dest=Path(tempfile.mkdtemp(prefix="sync-preview-",dir=folder))
@@ -106,11 +106,11 @@ def main():
     root=project_dir(args.video_id)
     profile=load_profile(not args.final,args.resolution,args.fps)
     if args.check_source:
-        validate(root/"storyboard.yaml",root/"audio/timestamps.json",root/"sources.yaml")
+        validate(project_input(root,"storyboard.yaml"),root/"audio/timestamps.json",project_input(root,"sources.yaml"))
     schedules=plans(root,profile.fps)
     if read_yaml(root/"video.yaml").get("narration_migration")=="pending":
         print("WARNING: these frame schedules are legacy Ava calibration only, not the revised Andrew timeline.")
-    board_ids=[s["id"] for s in read_yaml(root/"storyboard.yaml")["scenes"]]
+    board_ids=[s["id"] for s in read_yaml(project_input(root,"storyboard.yaml"))["scenes"]]
     full=[schedules[s] for s in board_ids]
     out=root/"qa/generated"
     out.mkdir(parents=True,exist_ok=True)

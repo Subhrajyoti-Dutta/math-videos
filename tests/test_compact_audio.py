@@ -3,7 +3,7 @@ import json
 import shutil
 import wave
 import pytest
-from pipeline.project import project_dir
+from pipeline.project import project_dir, project_input
 from pipeline import generate_paced_narration as gen
 from pipeline.compact_audio_review import review
 from shared.narration.cache import SAMPLE_RATE, fingerprint, write_json
@@ -14,7 +14,7 @@ def test_compact_generation_and_review(tmp_path, monkeypatch):
     root=tmp_path/"project"
     root.mkdir()
     for name in ("script.md","storyboard.yaml","transitions.json"):
-        shutil.copyfile(source/name,root/name)
+        shutil.copyfile(project_input(source,name),root/name)
     shutil.copytree(source/"editions/compact",root/"editions/compact")
     legacy=root/"audio/andrew"
     legacy.mkdir(parents=True)

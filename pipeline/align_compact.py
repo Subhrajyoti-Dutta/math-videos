@@ -177,7 +177,7 @@ def build(legacy,old_transitions,plan,spec,data,raw_hash):
 
 
 def main():
-    from pipeline.project import project_dir,read_yaml
+    from pipeline.project import project_dir,read_yaml, project_input
     from pipeline.generate_paced_narration import latest,validate_bundle
     from shared.narration.cache import write_json
     parser=argparse.ArgumentParser(description=__doc__)
@@ -186,8 +186,8 @@ def main():
     folder=latest(root,edition="compact")
     data=validate_bundle(root,folder,edition="compact")
     edition=root/"editions/compact"
-    board,trans,schedules,report=build(read_yaml(root/"storyboard.yaml"),
-        json.loads((root/"transitions.json").read_text()),json.loads((edition/"pacing_plan.json").read_text()),
+    board,trans,schedules,report=build(read_yaml(project_input(root,"storyboard.yaml")),
+        json.loads((project_input(root,"transitions.json")).read_text()),json.loads((edition/"pacing_plan.json").read_text()),
         json.loads((edition/"word_cues.json").read_text()),data,sha256((folder/"timestamps.json").read_bytes()).hexdigest())
     out=folder/"alignment";out.mkdir(exist_ok=True)
     (out/"storyboard.yaml").write_text(yaml.safe_dump(board,sort_keys=False,allow_unicode=True))

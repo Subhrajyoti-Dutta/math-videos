@@ -10,7 +10,7 @@ from pathlib import Path
 import re
 import yaml
 
-from pipeline.project import project_dir,read_yaml
+from pipeline.project import project_dir,read_yaml, project_input
 from pipeline.generate_paced_narration import latest,validate_bundle
 from pipeline.validate_storyboard import validate, ms, valid_cue
 from shared.core.timing import compile_board
@@ -123,12 +123,12 @@ def main():
     parser.add_argument("video_id")
     args=parser.parse_args();root=project_dir(args.video_id);folder=latest(root)
     data=validate_bundle(root,folder)
-    board,transitions=retime(read_yaml(root/"storyboard.yaml"),json.loads((root/"transitions.json").read_text()),data,
+    board,transitions=retime(read_yaml(project_input(root,"storyboard.yaml")),json.loads((project_input(root,"transitions.json")).read_text()),data,
                              sha256((folder/"timestamps.json").read_bytes()).hexdigest())
     out=folder/"alignment";out.mkdir(exist_ok=True)
     (out/"storyboard.yaml").write_text(yaml.safe_dump(board,sort_keys=False,allow_unicode=True))
     write_json(out/"transitions.json",transitions)
-    validate(out/"storyboard.yaml",folder/"timestamps.json",root/"sources.yaml")
+    validate(out/"storyboard.yaml",folder/"timestamps.json",project_input(root,"sources.yaml"))
     for fps in (30,60):
         schedules=compile_board(board,transitions["transitions"],fps)
         print(f"{fps}fps: {sum(s.frames for s in schedules)} frames")

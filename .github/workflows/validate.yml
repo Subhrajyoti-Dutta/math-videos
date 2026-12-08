@@ -57,7 +57,7 @@ jobs:
           python -m pipeline.timing_plan 001 --scene qa05 --fps 60
       - name: Validate video and extract representative frames
         run: |
-          video=$(find videos/001_riemann_hypothesis/previews/s00 -name SmokeTest.mp4 -not -path '*/partial_movie_files/*' -print -quit)
+          video=$(find videos/001_riemann_hypothesis/qa/generated/Scene_Previews/s00 -name SmokeTest.mp4 -not -path '*/partial_movie_files/*' -print -quit)
           test -n "$video"
           ffprobe -v error -show_entries stream=codec_type,width,height -show_entries format=duration -of json "$video"
           mkdir -p preview-qa
@@ -67,7 +67,7 @@ jobs:
           for item in qa01:ArithmeticDesign qa02:GeometryDesign qa03:PrimeTransitionOut qa04:PrimeTransitionIn qa05:TimedEulerDiagnostic; do
             id=${item%%:*}
             class=${item#*:}
-            clip=$(find "videos/001_riemann_hypothesis/previews/$id" -name "$class.mp4" -not -path '*/partial_movie_files/*' -print -quit)
+            clip=$(find "videos/001_riemann_hypothesis/qa/generated/Scene_Previews/$id" -name "$class.mp4" -not -path '*/partial_movie_files/*' -print -quit)
             test -n "$clip"
             mkdir -p "preview-qa/$id"
             cp "$clip" "preview-qa/$id/$class.mp4"

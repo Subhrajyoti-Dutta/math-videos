@@ -16,7 +16,7 @@ import sys
 import threading
 import numpy as np
 from PIL import Image
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import ROOT,project_dir,read_yaml, project_input
 from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
@@ -148,7 +148,7 @@ def main():
     print("Checking compact narration and measured alignment...",flush=True)
     bundle=latest(root,edition="compact")
     data=validate_bundle(root,bundle,edition="compact")
-    board,trans,schedules,alignment=build(read_yaml(root/"storyboard.yaml"),json.loads((root/"transitions.json").read_text()),
+    board,trans,schedules,alignment=build(read_yaml(project_input(root,"storyboard.yaml")),json.loads((project_input(root,"transitions.json")).read_text()),
         json.loads((edition/"pacing_plan.json").read_text()),json.loads((edition/"word_cues.json").read_text()),
         data,sha(bundle/"timestamps.json"))
     print("Preparing or validating cached numerical data...",flush=True)

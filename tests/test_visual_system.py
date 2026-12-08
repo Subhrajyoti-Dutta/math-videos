@@ -1,5 +1,5 @@
 import pytest
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 from shared.core.theme import load_theme, project_theme_path, validate_theme
 from shared.core.layout import FRAME_WIDTH, FRAME_HEIGHT
 
@@ -9,7 +9,7 @@ def test_project_theme_matches_storyboard(monkeypatch):
     path = project_theme_path(root, read_yaml(root / "video.yaml"))
     monkeypatch.setenv("MATH_VIDEO_THEME", str(path))
     theme = load_theme()
-    palette = read_yaml(root / "storyboard.yaml")["visual_style"]["palette"]
+    palette = read_yaml(project_input(root,"storyboard.yaml"))["visual_style"]["palette"]
     assert all(theme[k] == v for k, v in palette.items())
     assert theme["highlight"] == theme["prime_arithmetic"]
     assert theme["function"] == theme["analytic_trend_real"]

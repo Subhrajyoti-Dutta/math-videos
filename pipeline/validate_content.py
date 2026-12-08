@@ -1,14 +1,14 @@
 """Check script/outline consistency and registered source references (offline)."""
 import argparse
 import re
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 from shared.narration.script_parser import parse_script
 
 
 def validate_content(root):
-    script = (root / "script.md").read_text(encoding="utf-8")
+    script = (project_input(root,"script.md")).read_text(encoding="utf-8")
     chapters = parse_script(script)
-    sources = read_yaml(root / "sources.yaml")["sources"]
+    sources = read_yaml(project_input(root,"sources.yaml"))["sources"]
     index = {s["id"]: s for s in sources}
     if len(index) != len(sources):
         raise ValueError("Duplicate source IDs")
@@ -22,7 +22,7 @@ def validate_content(root):
             if index[ref].get("audit_status") in {"pending", "unverified", "missing_direct_link"}:
                 raise ValueError(f"Unverified narration source: {ref}")
     print(f"Script: {len(chapters)} chapters, {sum(len(p.split()) for c in chapters for p in c.paragraphs)} spoken words; source IDs PASS")
-    outline_path = root / "outline.md"
+    outline_path = project_input(root,"outline.md")
     manifest = read_yaml(root / "video.yaml")
     if outline_path.exists():
         outline = outline_path.read_text(encoding="utf-8")
@@ -33,10 +33,10 @@ def validate_content(root):
         if len(minutes) != len(chapters) or sum(minutes) * 60 != manifest.get("target_duration_seconds"):
             raise ValueError("Outline and manifest duration differ")
         print(f"Outline and target duration: {sum(minutes)} minutes PASS")
-    storyboard = read_yaml(root / "storyboard.yaml")
+    storyboard = read_yaml(project_input(root,"storyboard.yaml"))
     from pipeline.validate_storyboard import validate_choreography, validate_transition_file
     validate_choreography(storyboard)
-    validate_transition_file(storyboard, root)
+    validate_transition_file(storyboard, project_input(root,"storyboard.yaml").parent)
     estimated = sum(s.get("estimated_seconds", 0) for s in storyboard["scenes"])
     if estimated != manifest.get("target_duration_seconds"):
         if storyboard.get("timing_status") != "provisional":

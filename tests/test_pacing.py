@@ -3,7 +3,7 @@ import json
 import wave
 import numpy as np
 import pytest
-from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.project import ROOT, project_dir, read_yaml, project_input
 from pipeline.preview_pacing import load_groups, resolve_voice, generate_preview
 from shared.narration.pacing import gap_frames, build_version, mix_music
 from shared.narration.cache import SAMPLE_RATE, frame_count
@@ -61,7 +61,7 @@ def test_preview_preserves_production(tmp_path,monkeypatch):
     import pipeline.preview_pacing as module
     root=project_dir("001")
     for name in ("script.md","pacing_preview.yaml"):
-        (tmp_path/name).write_bytes((root/name).read_bytes())
+        (tmp_path/name).write_bytes(project_input(root,name).read_bytes())
     production=tmp_path/"audio/narration_full.wav"
     production.parent.mkdir()
     production.write_bytes(b"untouched")

@@ -1,13 +1,13 @@
 from copy import deepcopy
 import json
 import pytest
-from pipeline.project import project_dir
+from pipeline.project import project_dir, project_input
 from pipeline.validate_pacing_plan import validate_plan
 
 
 def test_revised_script_and_editorial_coverage():
     root=project_dir("001")
-    plan=json.loads((root/"pacing_plan.json").read_text())
+    plan=json.loads((project_input(root,"pacing_plan.json")).read_text())
     summary=validate_plan(root,plan)
     assert summary["segments"]==206
     assert summary["groups"]>206

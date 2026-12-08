@@ -14,7 +14,7 @@ import shutil
 import tempfile
 import wave
 import numpy as np
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import ROOT,project_dir,read_yaml, project_input
 from pipeline.generate_paced_narration import latest,validate_bundle,inputs
 from pipeline.align_compact import build
 from pipeline.audition_music import LIBRARY,CACHE,acquire,decode_track,excerpt,write_pcm
@@ -88,7 +88,7 @@ async def generate(root,music_only=False):
     bundle=latest(root,edition="compact")
     data=validate_bundle(root,bundle,edition="compact")
     edition=root/"editions/compact"
-    board,trans,_,alignment=build(read_yaml(root/"storyboard.yaml"),json.loads((root/"transitions.json").read_text()),
+    board,trans,_,alignment=build(read_yaml(project_input(root,"storyboard.yaml")),json.loads((project_input(root,"transitions.json")).read_text()),
         json.loads((edition/"pacing_plan.json").read_text()),json.loads((edition/"word_cues.json").read_text()),
         data,sha(bundle/"timestamps.json"))
     parent=root/"audio"/"delivery_review"

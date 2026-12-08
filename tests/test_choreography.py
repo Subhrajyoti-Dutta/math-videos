@@ -1,11 +1,11 @@
 from copy import deepcopy
 import pytest
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 from pipeline.validate_storyboard import validate_choreography
 
 
 def test_revised_choreography():
-    board = read_yaml(project_dir("001") / "storyboard.yaml")
+    board = read_yaml(project_input(project_dir("001"),"storyboard.yaml"))
     validate_choreography(board)
     for mutation, error in (
         (lambda b: b["scenes"][1]["choreography"].update(entry_anchor="wrong"), "discontinuous entry"),
@@ -21,8 +21,8 @@ def test_seamless_transitions():
     import json
     from pipeline.validate_storyboard import validate_transitions
     root = project_dir("001")
-    board = read_yaml(root / "storyboard.yaml")
-    plan = json.loads((root / "transitions.json").read_text())
+    board = read_yaml(project_input(root,"storyboard.yaml"))
+    plan = json.loads((project_input(root,"transitions.json")).read_text())
     validate_transitions(board, plan)
     for mutation, error in (
         (lambda p: p["transitions"].pop(), "Transition count"),

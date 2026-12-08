@@ -1,6 +1,6 @@
 import json
 import pytest
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import ROOT,project_dir,read_yaml, project_input
 from pipeline.align_compact import find_word,build,RATE
 from pipeline.generate_paced_narration import group_rows
 
@@ -35,8 +35,8 @@ def test_synthetic_compact_grid():
     cursor+=round(.1*RATE)
     data={"scope":"compact","sample_rate":RATE,"frames":cursor,"segments":segments,"groups":groups,
           "identity":{"edition":"compact"},"script_hash":"synthetic","settings_hash":"synthetic"}
-    board,trans,schedules,report=build(read_yaml(root/"storyboard.yaml"),
-        json.loads((root/"transitions.json").read_text()),plan,spec,data,"synthetic")
+    board,trans,schedules,report=build(read_yaml(project_input(root,"storyboard.yaml")),
+        json.loads((project_input(root,"transitions.json")).read_text()),plan,spec,data,"synthetic")
     assert report["scene_count"]==41 and report["visual_holds"]==44
     assert report["word_cues"]==85+len(spec["cues"])
     assert report["frames_60"]==2*report["frames_30"]

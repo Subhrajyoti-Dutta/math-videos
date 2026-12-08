@@ -8,7 +8,7 @@ import subprocess
 import wave
 
 from pipeline.generate_narration import load_settings
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 from shared.narration.cache import SAMPLE_RATE, frame_count, fingerprint
 from shared.narration.script_parser import parse_script
 
@@ -106,7 +106,7 @@ def validate_timeline(data, chapters, script_hash, settings_hash, audio, setting
 
 
 def validate_narration(root):
-    script = (root / "script.md").read_text(encoding="utf-8")
+    script = (project_input(root,"script.md")).read_text(encoding="utf-8")
     chapters = parse_script(script)
     settings = load_settings()
     audio = root / "audio"

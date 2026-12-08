@@ -2,7 +2,7 @@
 import argparse
 import json
 import math
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import ROOT,project_dir,read_yaml, project_input
 from shared.narration.script_parser import parse_script
 from shared.narration.pacing import pause_plan
 
@@ -11,8 +11,8 @@ def validate_compact(root):
     folder=root/"editions/compact"
     plan=json.loads((folder/"pacing_plan.json").read_text())
     chapters=parse_script((folder/"script.md").read_text())
-    old=parse_script((root/"script.md").read_text())
-    legacy=read_yaml(root/"storyboard.yaml")
+    old=parse_script((project_input(root,"script.md")).read_text())
+    legacy=read_yaml(project_input(root,"storyboard.yaml"))
     config=read_yaml(ROOT/"config/pacing.yaml")
     expected={f"{c.id}_p{i:03d}":t for c in chapters for i,t in enumerate(c.paragraphs,1)}
     old_ids=[f"{c.id}_p{i:03d}" for c in old for i,_ in enumerate(c.paragraphs,1)]
@@ -25,7 +25,7 @@ def validate_compact(root):
         raise ValueError("Compact scene order mismatch")
     if [i for s in segments for i in s["legacy_paragraph_ids"]]!=old_ids:
         raise ValueError("Legacy paragraph coverage mismatch")
-    transitions=json.loads((root/"transitions.json").read_text())["transitions"]
+    transitions=json.loads((project_input(root,"transitions.json")).read_text())["transitions"]
     if plan.get("editorial_revision") not in (5,6):
         raise ValueError("Expected discovery-led editorial revision 5 or 6")
     for i,(s,old_scene) in enumerate(zip(segments,legacy["scenes"])):

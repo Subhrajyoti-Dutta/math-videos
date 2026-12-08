@@ -2,24 +2,24 @@
 import argparse
 import json
 import re
-from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.project import ROOT, project_dir, read_yaml, project_input
 from shared.narration.script_parser import parse_script
 from shared.narration.pacing import pause_plan
 
 
 def validate_plan(root, plan=None):
     if plan is None:
-        plan=json.loads((root/"pacing_plan.json").read_text(encoding="utf-8"))
+        plan=json.loads((project_input(root,"pacing_plan.json")).read_text(encoding="utf-8"))
     if plan["schema"]!=1 or plan["status"]!="editorial_draft":
         raise ValueError("Unsupported editorial plan")
-    chapters=parse_script((root/"script.md").read_text(encoding="utf-8"))
+    chapters=parse_script((project_input(root,"script.md")).read_text(encoding="utf-8"))
     expected={f"{c.id}_p{i:03d}":t for c in chapters for i,t in enumerate(c.paragraphs,1)}
     segments=plan["segments"]
     if [s["segment_id"] for s in segments]!=list(expected):
         raise ValueError("Editorial plan missing, duplicate or reordered paragraphs")
     if plan["chapters"]!=[{"id":c.id,"paragraphs":len(c.paragraphs)} for c in chapters]:
         raise ValueError("Editorial chapter coverage mismatch")
-    board=read_yaml(root/"storyboard.yaml")
+    board=read_yaml(project_input(root,"storyboard.yaml"))
     beats={b["segment_id"]:(s["id"],b) for s in board["scenes"] for b in s["beats"]}
     config=read_yaml(ROOT/"config/pacing.yaml")
     def norm(text):

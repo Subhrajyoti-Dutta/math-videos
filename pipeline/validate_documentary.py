@@ -3,7 +3,7 @@ import argparse
 import json
 import re
 from pathlib import Path
-from pipeline.project import project_dir, read_yaml
+from pipeline.project import project_dir, read_yaml, project_input
 
 
 def validate(root: Path):
@@ -12,7 +12,7 @@ def validate(root: Path):
     chapters = [json.loads(p.read_text()) for p in sorted((edition / "chapters").glob("ch*.json"))]
     if [c["id"] for c in chapters] != [f"ch{i:02}" for i in range(1, 7)]:
         raise ValueError("Incomplete documentary chapters")
-    register = read_yaml(root / "sources.yaml")
+    register = read_yaml(project_input(root,"sources.yaml"))
     # Source register has multiple sections; recursively collect ID fields.
     def ids(obj):
         if isinstance(obj, dict):

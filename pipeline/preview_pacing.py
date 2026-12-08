@@ -11,7 +11,7 @@ import tempfile
 import wave
 
 import numpy as np
-from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.project import ROOT, project_dir, read_yaml, project_input
 from pipeline.generate_narration import load_settings
 from pipeline.render import output_lock
 from shared.narration.cache import SAMPLE_RATE, cached_segment, write_json
@@ -39,8 +39,8 @@ def resolve_voice(root, config, override=None):
 
 
 def load_groups(root):
-    plan=read_yaml(root/"pacing_preview.yaml")
-    chapter=next(c for c in parse_script((root/"script.md").read_text()) if c.id==plan["chapter"])
+    plan=read_yaml(project_input(root,"pacing_preview.yaml"))
+    chapter=next(c for c in parse_script((project_input(root,"script.md")).read_text()) if c.id==plan["chapter"])
     wanted=" ".join(chapter.paragraphs[i-1] for i in plan["paragraphs"])
     groups=plan["groups"]
     if " ".join(g["text"] for g in groups)!=wanted:

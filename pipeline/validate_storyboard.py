@@ -206,8 +206,12 @@ def main():
     root = matches[0] if len(matches) == 1 else None
     if (args.storyboard is None or args.timestamps is None) and root is None:
         parser.error('Run from repository root or provide --storyboard and --timestamps.')
+    # Explicit file arguments retain standalone behavior. Resolve defaults
+    # from the archived edition and shared source register when present.
+    legacy=root/"editions/legacy" if root and (root/"editions/legacy").is_dir() else root
+    evidence=root/"research" if root and (root/"research").is_dir() else root
     try:
-        validate(args.storyboard or root/'storyboard.yaml', args.timestamps or root/'audio'/'timestamps.json', args.sources or (root/'sources.yaml' if root else None))
+        validate(args.storyboard or legacy/'storyboard.yaml', args.timestamps or root/'audio'/'timestamps.json', args.sources or (evidence/'sources.yaml' if evidence else None))
     except (ValueError, KeyError, OSError, TypeError) as exc:
         print(f'Storyboard FAIL: {exc}', file=sys.stderr)
         return 1

@@ -6,13 +6,13 @@ import wave
 import pytest
 
 from pipeline.generate_narration import generate, load_settings
-from pipeline.project import project_dir
+from pipeline.project import project_dir, project_input
 from shared.narration import cache
 from shared.narration.script_parser import parse_script
 
 
 def test_project_script():
-    chapters = parse_script((project_dir("001") / "script.md").read_text(encoding="utf-8"))
+    chapters = parse_script((project_input(project_dir("001"),"script.md")).read_text(encoding="utf-8"))
     assert [c.id for c in chapters] == [f"ch{i:02d}" for i in range(1, 7)]
     assert chapters[0].paragraphs[0].startswith("Look at these waves.")
     assert all("Claim sources" not in p for c in chapters for p in c.paragraphs)

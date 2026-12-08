@@ -2,7 +2,7 @@ import json
 import wave
 from pathlib import Path
 import pytest
-from pipeline.project import project_dir,ROOT,read_yaml
+from pipeline.project import project_dir,ROOT,read_yaml, project_input
 from pipeline.generate_paced_narration import group_rows,write_assembled
 from pipeline.retime_paced_storyboard import match_cue,retime
 from shared.narration.cache import SAMPLE_RATE
@@ -47,9 +47,9 @@ def test_full_synthetic_retime(tmp_path):
     from pipeline.validate_storyboard import validate
     from shared.core.timing import compile_board
     root=project_dir("001")
-    plan=json.loads((root/"pacing_plan.json").read_text())
-    legacy=read_yaml(root/"storyboard.yaml")
-    transitions=json.loads((root/"transitions.json").read_text())
+    plan=json.loads((project_input(root,"pacing_plan.json")).read_text())
+    legacy=read_yaml(project_input(root,"storyboard.yaml"))
+    transitions=json.loads((project_input(root,"transitions.json")).read_text())
     rows=group_rows(plan,read_yaml(ROOT/"config/pacing.yaml"))
     cursor=0
     segments=[]
@@ -82,7 +82,7 @@ def test_full_synthetic_retime(tmp_path):
     board,new_transitions=retime(legacy,transitions,data,hashlib.sha256(timestamps.read_bytes()).hexdigest())
     (tmp_path/"storyboard.yaml").write_text(yaml.safe_dump(board,sort_keys=False))
     (tmp_path/"transitions.json").write_text(json.dumps(new_transitions))
-    validate(tmp_path/"storyboard.yaml",timestamps,root/"sources.yaml")
+    validate(tmp_path/"storyboard.yaml",timestamps,project_input(root,"sources.yaml"))
     assert len(board["scenes"])==41
     assert len(new_transitions["transitions"])==40
     assert sum(len(b["editorial_holds"]) for s in board["scenes"] for b in s["beats"])==70
