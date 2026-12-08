@@ -6,36 +6,36 @@
       "id": "d16",
       "title": "A different way to count primes",
       "question": "Why change the staircase we started with?",
-      "narration": "Remember the staircase from Chapter One? We built it from waves. Now we know where those waves come from.\n\nInstead of counting each prime as one, give it a weight equal to its natural logarithm.\n\nTwo leaves echoes at four and eight, each with the same weight as two. Three leaves an echo at nine.\n\nSix has no weight because it contains two different prime factors.\n\nNow watch what happens when we accumulate these weights. Each bar becomes a jump.\n\nFrom far away the staircase resembles a straight line. We call it Chebyshev's psi function. These weights are not arbitrary. They were already inside Euler's product.",
+      "narration": "Remember the staircase from Chapter One? We built it from waves without knowing what those waves meant. Before we can explain that picture, we need to understand precisely what the staircase counts. Start with the familiar prime counter. As we pass each prime, it goes up by one.\n\nNow change the size of each jump. Instead of one unit, give each prime a weight equal to its natural logarithm. The bar at two has height log two. The bar at three is a little taller, and the bars at five and seven are taller still.\n\nHere is the unexpected part. Make a copy of the bar at two and move it to four, then another to eight. They are powers of two, so they inherit exactly the same weight. Do the same for three and nine. Notice that eight inherits log two, not log eight.\n\nWhat about six? It is two times three, not a power of a single prime, so there is no bar there. We give this weight function the name capital lambda: the logarithm of the underlying prime at a prime power, and zero otherwise.\n\nNow watch the running total. Start at zero and move along the integers. At two, lift its bar into the staircase. At three, add its weight on top of what we already have. At four, add the second copy of log two. At five the staircase jumps again. At six there is nothing to add, so the line stays flat. Continue this process through seven, eight and nine. This accumulating weighted count is called Chebyshev's psi function.\n\nWhy introduce Chebyshev's function at all? From farther away, its staircase follows the simple straight line y equals x. That gives us a remarkably convenient description of the overall growth of primes. More importantly, its individual jumps record primes and prime powers, and their weights arise naturally from the zeta function. They were already inside Euler's product.",
       "shots": [
         {
           "cue": "Remember the staircase from Chapter One?",
-          "visual": "Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.",
+          "visual": "Trace the ordinary prime-count staircase from left to right with exact jumps at primes.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Instead of counting each prime as one, give it a weight equal to its natural logarithm.",
-          "visual": "Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.",
+          "cue": "Now change the size of each jump.",
+          "visual": "Retire the ordinary chart, keep the heading; grow the four prime bars from a fixed integer ruler.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Two leaves echoes at four and eight, each with the same weight as two.",
-          "visual": "Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.",
+          "cue": "Here is the unexpected part.",
+          "visual": "Copy actual bar and label objects from 2 to 4 and 8, and from 3 to 9 on the unchanged ruler.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Six has no weight because it contains two different prime factors.",
-          "visual": "Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.",
+          "cue": "What about six?",
+          "visual": "Mark 6 as zero and name the weight rule only after the copies are complete.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Now watch what happens when we accumulate these weights.",
-          "visual": "Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.",
+          "cue": "Now watch the running total.",
+          "visual": "Move copies of each bar into the matching vertical jump on a second coordinate plane; trace each horizontal step, move a cursor, and update the running total at each integer. No morph between unrelated plots.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "From far away the staircase resembles a straight line.",
-          "visual": "Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.",
+          "cue": "Why introduce Chebyshev's function at all?",
+          "visual": "Extend the exact weighted staircase to a larger coordinate range and draw y=x. Name Chebyshev's psi and connect its weights to the Euler product using the canonical split anchor.",
           "hold_after_seconds": 0
         }
       ],
@@ -46,36 +46,61 @@
       "id": "d17",
       "title": "How the weights emerge",
       "question": "How do we extract primes from the zeta function?",
-      "narration": "Remember Euler's product? Each prime had its own factor. Taking logarithms and differentiating gives a new function that encodes the prime weights.\n\nFocus on two. Its contribution is a fraction that expands into an infinite geometric series.\n\nThe logarithm of two accompanies every term, with denominators two, four, eight and so on, each raised to s.\n\nThree behaves the same way, with echoes at nine and twenty-seven.\n\nCombine the contributions. Their coefficients are exactly the weights of our staircase.\n\nThe same function also becomes singular at the zeros of zeta. That is the bridge between the two worlds. Can we use those singularities to recover the staircase?",
+      "narration": "Remember Euler's product? Each prime contributes a factor. Put the rest of the primes aside for a moment and call the factor associated with a general prime p, F sub p. We want to see what happens when we take its logarithm.\n\nTaking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.\n\nWatch the inner derivative. The power p to the minus s is an exponential with exponent minus s times log p. Differentiating it brings down minus log p. Inside one minus that power, the two negatives cancel. Applying the negative logarithmic derivative now gives log p times p to the minus s, divided by one minus p to the minus s.\n\nMultiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.\n\nNow set p equal to two. Reverse that simplification to get log two times a geometric fraction. Its ratio is two to the minus s. We already met geometric series in Chapter Two.\n\nExpand the geometric series. The powers give one over two to the s, one over four to the s, one over eight to the s, and so on. The log two outside the brackets is copied into every term. Look at those denominators. They are precisely the places where we copied the bar at two.\n\nThree follows the same pattern. The denominators are three, nine, twenty-seven and so on, and each coefficient is log three. Every prime produces its own row of echoes.\n\nReturn to a general prime. The coefficient is always log p, and the denominators are the successive powers of p. That single expression describes every row at once.\n\nNow add all the prime rows. Remember that a logarithm changes a product into a sum, so differentiating that sum gives the derivative of the logarithm of zeta. With the negative sign included, this is minus zeta dash divided by zeta. The prime fractions on the right are the contributions we just calculated. This identity holds where the real part of s is greater than one.\n\nRead the coefficients. Sort the terms by their denominators. At two, four and eight, we find log two. At three and nine, log three. At six, zero. Exactly the weights from Chebyshev's staircase. The zeta function has been carrying this arithmetic information all along.\n\nBut there is another side to this function. At a zero rho, zeta contains a factor s minus rho raised to some positive integer m, the number of times that zero is repeated. The negative logarithmic derivative of this factor is minus m divided by s minus rho. The remaining analytic nonzero factor contributes a regular term nearby. As s approaches rho, the singular term becomes large. So the same function that encodes prime powers also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?",
       "shots": [
         {
           "cue": "Remember Euler's product?",
-          "visual": "Reveal Euler product and logarithmic derivative.",
+          "visual": "Preserve the Euler-product context and isolate one generic factor F_p(s).",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Focus on two.",
-          "visual": "Expand the two-prime fraction.",
+          "cue": "Taking the logarithm brings the negative exponent down.",
+          "visual": "Transform the reciprocal into the negative logarithm, preserving the F_p identity; introduce the negative derivative with its sign visible.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "The logarithm of two accompanies every term, with denominators two, four, eight and so on, each raised to s.",
-          "visual": "Distribute the logarithm across powers.",
+          "cue": "Watch the inner derivative.",
+          "visual": "Animate the exponential derivative, show the inner derivative and substitute into the negative logarithmic derivative. Color the common p^{-s} and log p terms consistently.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Three behaves the same way, with echoes at nine and twenty-seven.",
-          "visual": "Repeat for three.",
+          "cue": "Multiply the top and bottom by p to the s.",
+          "visual": "Show numerator and denominator as separate groups, insert matching p^s factors, visibly simplify inverse-power products, and settle the general fraction.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Combine the contributions.",
-          "visual": "Connect coefficients to weighted bars.",
+          "cue": "Now set p equal to two.",
+          "visual": "Substitute p=2, preserve the coefficient, and transform to the geometric fraction.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "The same function also becomes singular at the zeros of zeta.",
-          "visual": "Reveal zero markers.",
+          "cue": "Expand the geometric series.",
+          "visual": "Build the three terms sequentially, then visibly copy the common log 2 coefficient into each fraction.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Three follows the same pattern.",
+          "visual": "Keep the row for 2 and introduce a row for 3 by copying and substituting the pattern.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Return to a general prime.",
+          "visual": "Generalize the two concrete rows to the p-series, keeping the coefficient and power positions aligned.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Now add all the prime rows.",
+          "visual": "Animate sum over p and the left-hand negative derivative of log zeta into the logarithmic derivative; retain the general fraction and show the domain.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Read the coefficients.",
+          "visual": "Retain the sum identity, arrange explicit terms by n, and link their coefficients to the matching gold bars before showing the compact Lambda series.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "But there is another side to this function.",
+          "visual": "Build the local factor and its negative logarithmic derivative, cancel the common powers using a separate term, then connect rho to the actual conjugate zero markers. The local term is not the full logarithmic derivative.",
           "hold_after_seconds": 0
         }
       ],

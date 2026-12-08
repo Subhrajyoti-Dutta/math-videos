@@ -256,17 +256,17 @@ Non-spoken source references: A1, A2, B1, B2, B3, B6 (see ../../sources.yaml and
 ### d16 — A different way to count primes
 
 <!-- narration:start -->
-Remember the staircase from Chapter One? We built it from waves. Now we know where those waves come from.
+Remember the staircase from Chapter One? We built it from waves without knowing what those waves meant. Before we can explain that picture, we need to understand precisely what the staircase counts. Start with the familiar prime counter. As we pass each prime, it goes up by one.
 
-Instead of counting each prime as one, give it a weight equal to its natural logarithm.
+Now change the size of each jump. Instead of one unit, give each prime a weight equal to its natural logarithm. The bar at two has height log two. The bar at three is a little taller, and the bars at five and seven are taller still.
 
-Two leaves echoes at four and eight, each with the same weight as two. Three leaves an echo at nine.
+Here is the unexpected part. Make a copy of the bar at two and move it to four, then another to eight. They are powers of two, so they inherit exactly the same weight. Do the same for three and nine. Notice that eight inherits log two, not log eight.
 
-Six has no weight because it contains two different prime factors.
+What about six? It is two times three, not a power of a single prime, so there is no bar there. We give this weight function the name capital lambda: the logarithm of the underlying prime at a prime power, and zero otherwise.
 
-Now watch what happens when we accumulate these weights. Each bar becomes a jump.
+Now watch the running total. Start at zero and move along the integers. At two, lift its bar into the staircase. At three, add its weight on top of what we already have. At four, add the second copy of log two. At five the staircase jumps again. At six there is nothing to add, so the line stays flat. Continue this process through seven, eight and nine. This accumulating weighted count is called Chebyshev's psi function.
 
-From far away the staircase resembles a straight line. We call it Chebyshev's psi function. These weights are not arbitrary. They were already inside Euler's product.
+Why introduce Chebyshev's function at all? From farther away, its staircase follows the simple straight line y equals x. That gives us a remarkably convenient description of the overall growth of primes. More importantly, its individual jumps record primes and prime powers, and their weights arise naturally from the zeta function. They were already inside Euler's product.
 <!-- narration:end -->
 
 **Sources:** B1, B3, B4, B6.
@@ -274,17 +274,27 @@ From far away the staircase resembles a straight line. We call it Chebyshev's ps
 ### d17 — How the weights emerge
 
 <!-- narration:start -->
-Remember Euler's product? Each prime had its own factor. Taking logarithms and differentiating gives a new function that encodes the prime weights.
+Remember Euler's product? Each prime contributes a factor. Put the rest of the primes aside for a moment and call the factor associated with a general prime p, F sub p. We want to see what happens when we take its logarithm.
 
-Focus on two. Its contribution is a fraction that expands into an infinite geometric series.
+Taking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.
 
-The logarithm of two accompanies every term, with denominators two, four, eight and so on, each raised to s.
+Watch the inner derivative. The power p to the minus s is an exponential with exponent minus s times log p. Differentiating it brings down minus log p. Inside one minus that power, the two negatives cancel. Applying the negative logarithmic derivative now gives log p times p to the minus s, divided by one minus p to the minus s.
 
-Three behaves the same way, with echoes at nine and twenty-seven.
+Multiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.
 
-Combine the contributions. Their coefficients are exactly the weights of our staircase.
+Now set p equal to two. Reverse that simplification to get log two times a geometric fraction. Its ratio is two to the minus s. We already met geometric series in Chapter Two.
 
-The same function also becomes singular at the zeros of zeta. That is the bridge between the two worlds. Can we use those singularities to recover the staircase?
+Expand the geometric series. The powers give one over two to the s, one over four to the s, one over eight to the s, and so on. The log two outside the brackets is copied into every term. Look at those denominators. They are precisely the places where we copied the bar at two.
+
+Three follows the same pattern. The denominators are three, nine, twenty-seven and so on, and each coefficient is log three. Every prime produces its own row of echoes.
+
+Return to a general prime. The coefficient is always log p, and the denominators are the successive powers of p. That single expression describes every row at once.
+
+Now add all the prime rows. Remember that a logarithm changes a product into a sum, so differentiating that sum gives the derivative of the logarithm of zeta. With the negative sign included, this is minus zeta dash divided by zeta. The prime fractions on the right are the contributions we just calculated. This identity holds where the real part of s is greater than one.
+
+Read the coefficients. Sort the terms by their denominators. At two, four and eight, we find log two. At three and nine, log three. At six, zero. Exactly the weights from Chebyshev's staircase. The zeta function has been carrying this arithmetic information all along.
+
+But there is another side to this function. At a zero rho, zeta contains a factor s minus rho raised to some positive integer m, the number of times that zero is repeated. The negative logarithmic derivative of this factor is minus m divided by s minus rho. The remaining analytic nonzero factor contributes a regular term nearby. As s approaches rho, the singular term becomes large. So the same function that encodes prime powers also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?
 <!-- narration:end -->
 
 **Sources:** B1, B3, B4, B6.

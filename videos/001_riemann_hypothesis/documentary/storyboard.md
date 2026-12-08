@@ -396,69 +396,61 @@ Keep middle line and selected genuine conjugate pair. Bring back opening wave th
 **Viewer question:** Why change the staircase we started with?
 **Entry:** `critical_line_and_pair` | **Exit:** `weighted_count_and_product`
 
-**1. Cue: “What if the primes had a secret rhythm, and we had been listening to them the wrong way?”**
-Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.
+**1. Cue: “Remember the staircase from Chapter One?”**
+Trace the ordinary prime-count staircase from left to right with exact jumps at primes.
 
-**2. Cue: “Instead of counting each prime as one, give it a little bar whose length is its natural logarithm.”**
-Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.
-Observation: 2s after “So far, this looks like a rather arbitrary game.”.
+**2. Cue: “Now change the size of each jump.”**
+Retire the ordinary chart, keep the heading; grow the four prime bars from a fixed integer ruler.
 
-**3. Cue: “Here is the strange part.”**
-Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.
+**3. Cue: “Here is the unexpected part.”**
+Copy actual bar and label objects from 2 to 4 and 8, and from 3 to 9 on the unchanged ruler.
 
-**4. Cue: “Six, on the other hand, is two times three.”**
-Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.
-Observation: 2s after “Everywhere else it is zero.”.
+**4. Cue: “What about six?”**
+Mark 6 as zero and name the weight rule only after the copies are complete.
 
-**5. Cue: “Now watch what happens when we stack these bars instead of leaving them separate.”**
-Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.
+**5. Cue: “Now watch the running total.”**
+Move copies of each bar into the matching vertical jump on a second coordinate plane; trace each horizontal step, move a cursor, and update the running total at each integer. No morph between unrelated plots.
 
-**6. Cue: “This staircase has a name, Chebyshev's psi function.”**
-Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.
-Observation: 2s after “They were already inside Euler's product.”.
+**6. Cue: “Why introduce Chebyshev's function at all?”**
+Extend the exact weighted staircase to a larger coordinate range and draw y=x. Name Chebyshev's psi and connect its weights to the Euler product using the canonical split anchor.
 
 ### d17 — How the weights emerge
 
 **Viewer question:** How do we extract primes from the zeta function?
 **Entry:** `weighted_count_and_product` | **Exit:** `log_derivative_and_zeros`
 
-**1. Cue: “Remember this machine from Chapter Two?”**
-Reuse actual Euler factors and show ln(2×3)=ln 2+ln 3 before introducing ln ζ(s). Visibly apply log to each factor. For real s>1 start with positive factors; generalization to Re(s)>1 uses the analytic logarithm of the product. Keep domain visible.
+**1. Cue: “Remember Euler's product?”**
+Preserve the Euler-product context and isolate one generic factor F_p(s).
 
-**2. Cue: “Let us put the entire universe of primes aside and keep just two.”**
-Isolate the 2 factor, animate reciprocal rule ln(1/a)=−ln a, then ln ζ(s)=−Σ_p ln(1−p^{−s}). Dim, do not delete, remaining prime factors. Keep input operand positions and preserve signs.
+**2. Cue: “Taking the logarithm brings the negative exponent down.”**
+Transform the reciprocal into the negative logarithm, preserving the F_p identity; introduce the negative derivative with its sign visible.
 
-**3. Cue: “The next move is the one that makes the logarithms of primes appear.”**
-Plot actual y=2^{−s} on a real s axis. Mark s=2, show a shrinking secant and tangent; derivative at 2 equals −ln 2/4. Move 2^{−s} to e^{−s ln 2}; animate derivative of exponent −ln 2 and multiplication. Generalize to d(p^{−s})/ds=−ln p·p^{−s}. Keep graph through symbolic step.
-Observation: 2s after “And there it is: minus log two, multiplying the original curve.”.
+**3. Cue: “Watch the inner derivative.”**
+Animate the exponential derivative, show the inner derivative and substitute into the negative logarithmic derivative. Color the common p^{-s} and log p terms consistently.
 
-**4. Cue: “We need one more small trick.”**
-Show two positive bars at 2 and 1000 with equal rise 1, compare fractional changes. Reveal d ln u/ds=u'/u. Start with u=1−2^{−s}, not entire product; show derivative of 1 is 0 and subtracting a negative creates plus ln 2·2^{−s}.
+**4. Cue: “Multiply the top and bottom by p to the s.”**
+Show numerator and denominator as separate groups, insert matching p^s factors, visibly simplify inverse-power products, and settle the general fraction.
 
-**5. Cue: “Watch the signs carefully.”**
-Keep u and u' in explicit slots. Build −(ln 2·2^{−s})/(1−2^{−s}) from the derivative rules, multiply numerator and denominator by 2^s, show 2^s·2^{−s}=1 in both places, reach −ln 2/(2^s−1). No jump via wholesale equation replacement.
-Observation: 2s after “The powers cancel upstairs, leaving minus log two over two to the s minus one.”.
+**5. Cue: “Now set p equal to two.”**
+Substitute p=2, preserve the coefficient, and transform to the geometric fraction.
 
-**6. Cue: “The other primes do exactly the same thing.”**
-Duplicate the derived 2 fraction for 3 and 5, then sum over primes. Apply minus sign once to both sides. Reveal F(s)=−ζ'(s)/ζ(s)=Σ_p ln p/(p^s−1), Re(s)>1; keep both sides and label F as shorthand, not a new independent function.
+**6. Cue: “Expand the geometric series.”**
+Build the three terms sequentially, then visibly copy the common log 2 coefficient into each fraction.
 
-**7. Cue: “Now comes the payoff.”**
-Carry ln 2/(2^s−1) into ln 2·2^{−s}/(1−2^{−s}), then use q/(1−q)=q+q²+… with q=2^{−s}. Show ln 2·(1/2^s+1/4^s+1/8^s+…); distribute coefficient visibly into each term. Repeat for 3 and 5, not a preassembled dense grid.
+**7. Cue: “Three follows the same pattern.”**
+Keep the row for 2 and introduce a row for 3 by copying and substituting the pattern.
 
-**8. Cue: “Do the same for three and five, then arrange the terms by their denominators.”**
-Move terms from prime rows into ordered slots 1…9, including 0/1^s and 0/6^s; separate coefficients from denominators and connect each coefficient to the corresponding existing bar. Assemble F(s)=Σ_{n≥1}Λ(n)/n^s. Keep weight table and sum side by side for the reveal.
-Observation: 2s after “F contains every single weight of our staircase.”.
+**8. Cue: “Return to a general prime.”**
+Generalize the two concrete rows to the p-series, keeping the coefficient and power positions aligned.
 
-**9. Cue: “But there is a second secret inside F.”**
-Show f(s)=s−3, real graph crosses zero at 3; highlight derivative f'=1 and substitute into −f'/f. Plot −1/(s−3) separately with vertical asymptote, exclude s=3; show values at s=3.1 and 2.9 to make growth concrete.
+**9. Cue: “Now add all the prime rows.”**
+Animate sum over p and the left-hand negative derivative of log zeta into the logarithmic derivative; retain the general fraction and show the domain.
 
-**10. Cue: “Square the original function.”**
-Build f(s)=(s−3)^2 as two factors; derive f'=2(s−3), visibly cancel a common factor away from 3. Generalize to m positive integer copies with derivative m(s−3)^{m−1}; display −m/(s−3). No claim that all zeta zeros are simple.
-Observation: 2s after “That number tells us how many times the zero is repeated, its multiplicity.”.
+**10. Cue: “Read the coefficients.”**
+Retain the sum identity, arrange explicit terms by n, and link their coefficients to the matching gold bars before showing the compact Lambda series.
 
-**11. Cue: “A zeta zero at rho behaves locally in exactly this way.”**
-Show ζ(s)=(s−ρ)^m g(s), g analytic and nonzero near ρ. Differentiate using product rule, divide by the original product, cancel factors to obtain F(s)=−m/(s−ρ)−g'(s)/g(s). Highlight regular second term and singular first term, explicitly local and s≠ρ. Replace 3 by actual complex zero only after toy algebra. Connect F's Dirichlet series to the zero diagram; settle log_derivative_and_zeros anchor.
-Observation: 2s after “Can we use those singularities to recover the staircase?”.
+**11. Cue: “But there is another side to this function.”**
+Build the local factor and its negative logarithmic derivative, cancel the common powers using a separate term, then connect rho to the actual conjugate zero markers. The local term is not the full logarithmic derivative.
 
 ### d18 — A formula that turns zeros into corrections
 
@@ -687,31 +679,21 @@ Fade analytic detail while retaining an original mathematical geometric motif; b
 
 
 
-## V5 replacement directions (supersede V4 for d16–d18 and d21)
-### d16
-- Remember the staircase from Chapter One? Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.
-- Instead of counting each prime as one, give it a weight equal to its natural logarithm. Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.
-- Two leaves echoes at four and eight, each with the same weight as two. Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.
-- Six has no weight because it contains two different prime factors. Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.
-- Now watch what happens when we accumulate these weights. Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.
-- From far away the staircase resembles a straight line. Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.
-### d17
-- Remember Euler's product? Reveal Euler product and logarithmic derivative.
-- Focus on two. Expand the two-prime fraction.
-- The logarithm of two accompanies every term, with denominators two, four, eight and so on, each raised to s. Distribute the logarithm across powers.
-- Three behaves the same way, with echoes at nine and twenty-seven. Repeat for three.
-- Combine the contributions. Connect coefficients to weighted bars.
-- The same function also becomes singular at the zeros of zeta. Reveal zero markers.
-### d18
-- Riemann discovered a remarkable connection. Introduce theorem.
-- First comes a nearly straight baseline. Trace baseline.
-- Then comes a correction for each nontrivial zero. Reveal zero correction.
-- Two smaller terms complete the formula. Show complete formula and midpoint condition.
-- Look at the first conjugate pair. Isolate conjugate pair.
-### d21
-- Imagine each wave as having two controls. Show actual zero.
-- What if one zero were further right, at three quarters? Move hypothetical symmetry partners.
-- At ten thousand the square root is one hundred, while the three-quarter power is one thousand. Trace growth curves.
-- One wave is not the whole story. Compare exact staircase and trend.
-- The Riemann hypothesis says every nontrivial zero lies on that single vertical line. Return to critical line.
-- Think about what that means. Settle handoff.
+## V5 replacement directions for d18 and d21
+
+### d18 — A formula that turns zeros into corrections
+
+- **Riemann discovered a remarkable connection.** Introduce theorem.
+- **First comes a nearly straight baseline.** Trace baseline.
+- **Then comes a correction for each nontrivial zero.** Reveal zero correction.
+- **Two smaller terms complete the formula.** Show complete formula and midpoint condition.
+- **Look at the first conjugate pair.** Isolate conjugate pair.
+
+### d21 — Why one half matters
+
+- **Imagine each wave as having two controls.** Show actual zero.
+- **What if one zero were further right, at three quarters?** Move hypothetical symmetry partners.
+- **At ten thousand the square root is one hundred, while the three-quarter power is one thousand.** Trace growth curves.
+- **One wave is not the whole story.** Compare exact staircase and trend.
+- **The Riemann hypothesis says every nontrivial zero lies on that single vertical line.** Return to critical line.
+- **Think about what that means.** Settle handoff.
