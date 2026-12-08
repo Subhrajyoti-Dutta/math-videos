@@ -482,7 +482,7 @@ class CriticalLine(ConnectedBeat):
                           plot=VGroup(strip,stripplane.axes,edges,line),caption=stripnote)
         # Numerical image of the critical line. Every vertex is evaluated,
         # including the first three known zero ordinates. No stylized spindle.
-        ts,ws,roots=critical_line_samples(np.asarray(self.arrays["zeros"])[:3])
+        ts,ws,roots=critical_line_samples(np.asarray(self.arrays["zeros"])[:10],stop=50.0)
         crossings=polyline_crossings(ts,ws)
         left,lstrip,ledges,lline,_,_=zero_overview(self.arrays,center=(.25,.57),width=5.0,height=4.55)
         right=critical_output_plane()
@@ -553,7 +553,7 @@ class CriticalLine(ConnectedBeat):
 
         # Synchronize each origin arrival to the corresponding spoken height.
         # The displayed values are rounded numerical ordinates, hence approx.
-        for i,(index,key) in enumerate(zip(roots,("d15:extra:second","d15:extra:third","d15:shot:3"))):
+        for i,(index,key) in enumerate(zip(roots[:3],("d15:extra:second","d15:extra:third","d15:shot:3"))):
             if i:
                 self.extra(c,"d15",("second","third")[i-1])
                 self.move(c,.20,FadeOut(zero_label),until=key)
@@ -571,9 +571,52 @@ class CriticalLine(ConnectedBeat):
         self.check_layout(c,"critical_line_output",title=newtitle,formula=zero_label,
                           plot=VGroup(output_axes,trace,endpoint,output_origin))
         self.shot(c,"d15",3)
-        # Restore the input-plane overview to show all three points together.
-        # Their coordinates and the subsequent symmetry argument are unchanged.
+        # Extend the actual mapped line in a dedicated observation window.
+        # Keep the first three spoken examples; the extra seven are visual.
         c.wait_until("d15:hold:3:start")
+        extension_start=c.cursor
+        hold_end=c.schedule.event("d15:hold:3:end").frame
+        fps=c.schedule.fps
+        return_frames=round(1.2*fps)
+        sweep_end=hold_end-return_frames
+        zoom_end=c.cursor+round(.7*fps)
+        if sweep_end-zoom_end<round(4.5*fps):
+            raise ValueError("Insufficient continuous critical-line extension budget")
+        expanded=critical_output_plane(dominant=True,extended=True)
+        if not all(expanded.contains(z) for z in ws):
+            raise ValueError("Extended zeta trace exceeds its output viewport")
+        general=eq_at(r"s=\frac12+it,\quad 0\leq t\leq50",.70,.17,.48,.085)
+        c.play_until(zoom_end,FadeOut(zero_label),FadeIn(general),
+                     Transform(output_axes,expanded.axes),
+                     Transform(trace,expanded.trace(ws[:previous+1],purple,2.4)),
+                     Transform(endpoint,expanded.dot(ws[previous],gold,.065)),
+                     Transform(output_origin,expanded.dot(0,gold,.045)))
+        dominant=expanded
+        for ring,(_,z) in zip(rings,crossings):
+            ring.move_to(dominant.project(z))
+        zero_label=general
+        # Allocate time by input distance with a short readable label beat
+        # at every additional numerical origin crossing. No fabricated zeros.
+        extra_indices=[int(i) for i in roots[3:]]
+        total_distance=float(ts[-1]-ts[previous])
+        label_frames=max(1,round(.30*fps))
+        motion_frames=sweep_end-c.cursor-label_frames*len(extra_indices)
+        if motion_frames<=len(extra_indices)+1:
+            raise ValueError("Missing frames for extended zero arrivals")
+        origin_index=previous
+        motion_start=c.cursor
+        for j,index in enumerate(extra_indices):
+            cumulative=round(motion_frames*(float(ts[index]-ts[origin_index])/total_distance))
+            hit=motion_start+cumulative+j*label_frames
+            sweep(index,hit)
+            text=eq_at(rf"\text{{Zero {j+4}:}}\quad s\approx\frac12+{ts[index]:.3f}i",.68,.17,.56,.085)
+            c.play_until(hit+label_frames,FadeOut(zero_label),FadeIn(text))
+            zero_label=text
+        sweep(len(ts)-1,sweep_end)
+        self.review_motion(c,"extended_critical_line",extension_start)
+        self.check_layout(c,"extended_critical_line",title=newtitle,formula=zero_label,
+                          plot=VGroup(output_axes,trace,endpoint,output_origin))
+        # Restore the original three spoken examples and preserve the exit anchor.
         midpoint=plot_formula(r"\operatorname{Re}(s)=\frac12",w=.85,h=.105)
         stripplane,strip,edges,line,marks,heights=zero_overview(self.arrays)
         stripformula=midpoint

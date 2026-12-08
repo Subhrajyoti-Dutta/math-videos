@@ -87,7 +87,8 @@ def schedule_for(name, beats, sample, fps, *, specification=None, extra_cues=Non
             next_onset=groups[j+1]["words"][0]["start"] if j+1<len(groups) else frames/SAMPLE_RATE
             extension=sample.get("visual_revision",{}).get("extended_after",{}).get(shot["pause_after"],0)
             requested=shot["hold_after_seconds"]+extension
-            cap=sample.get("visual_revision",{}).get("max_hold_seconds")
+            revision=sample.get("visual_revision",{})
+            cap=revision.get("hold_caps",{}).get(shot["pause_after"],revision.get("max_hold_seconds"))
             if cap is not None:
                 requested=min(requested,cap,max(0.,next_onset-begin))
             end=min(begin+requested,next_onset,frames/SAMPLE_RATE)

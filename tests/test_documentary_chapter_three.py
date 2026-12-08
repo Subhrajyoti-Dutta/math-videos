@@ -21,11 +21,17 @@ def test_chapter_three_timing_and_canonical_coverage():
         assert scene_file(3,name)=="chapter_three.py"
         sample=synthetic_samples(beats,spec,chapter=3)
         revised=revise_sample(name,sample,chapter=3)
-        assert revised["visual_revision"]["max_estimated_inter_group_gap_seconds"]<=3.0+1/SAMPLE_RATE
+        extension=revised["visual_revision"]["animated_extension_seconds"]
+        assert extension==(7.0 if name=="d15" else 0.)
+        assert revised["visual_revision"]["max_estimated_inter_group_gap_seconds"]<=3.0+extension+1/SAMPLE_RATE
         for fps in (30,60):
             plan,holds=schedule_for(name,beats,revised,fps,specification=spec,extra_cues=cues)
             assert plan.frames*SAMPLE_RATE//fps>=revised["planned"]["frames"]
             assert len(holds)==sum(bool(shot["hold_after_seconds"]) for b in spec["beats"] for shot in beats[b]["shots"])
+            if name=="d15":
+                h=next(h for h in holds if h["shot"]==3)
+                assert 7.0<=h["requested_seconds"]<=9.5
+                assert plan.event("d15:hold:3:end").frame-plan.event("d15:hold:3:start").frame>=7*fps
             if name=="d11":
                 assert plan.event("revision:blank:end").frame==round(.5*fps)
                 assert plan.event("revision:card:end").frame==2*fps
@@ -234,3 +240,56 @@ def test_critical_line_output_viewports(monkeypatch):
     assert b.units[0]==b.units[1]
     assert all(b.contains(z) for z in (-1.46,2.35+1.57j,-1.3j))
     check_regions({"output":b.axes})
+
+
+
+def test_extended_critical_line_contains_ten_numerical_zeros(monkeypatch):
+    from shared.mathematics.complex_analysis import critical_line_samples,zeta_zero
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_three_layout import critical_output_plane
+    from shared.core.layout_audit import check_regions
+    zeros=np.array([complex(zeta_zero(i)) for i in range(1,11)])
+    ts,ws,indices=critical_line_samples(zeros,step=.025,stop=50.)
+    assert ts[-1]==50 and len(indices)==10
+    assert np.max(np.abs(ws[indices]))<1e-9
+    p=critical_output_plane(dominant=True,extended=True)
+    assert p.units[0]==p.units[1]
+    assert all(p.contains(z) for z in ws)
+    check_regions({"output":p.axes})
+
+
+
+def test_extended_d15_motion_preserves_original_pcm(tmp_path):
+    import wave
+    root=project_dir("001")
+    chapter=json.loads((root/"documentary/chapters/ch03.json").read_text())
+    beats={b["id"]:b for b in chapter["beats"]}
+    scenes,_,_,_=chapter_config(3)
+    sample=synthetic_samples(beats,scenes["d15"],chapter=3)
+    old=sample["planned"]
+    pcm=np.zeros(old["frames"],dtype="<i2")
+    for g in old["groups"]:
+        start=round(g["start"]*SAMPLE_RATE)
+        end=round((g["start"]+g["duration"])*SAMPLE_RATE)
+        pcm[start:end]=1234
+    source=tmp_path/"original.wav"
+    dest=tmp_path/"timed.wav"
+    with wave.open(str(source),"wb") as w:
+        w.setparams((1,2,SAMPLE_RATE,0,"NONE","not compressed"))
+        w.writeframes(pcm.tobytes())
+    original_bytes=source.read_bytes()
+    revised=revise_sample("d15",sample,source,dest,chapter=3)
+    with wave.open(str(dest),"rb") as w:
+        actual=np.frombuffer(w.readframes(w.getnframes()),dtype="<i2")
+    assert source.read_bytes()==original_bytes
+    assert len(actual)==revised["planned"]["frames"]
+    assert np.array_equal(actual[actual!=0],pcm[pcm!=0])
+    edits=revised["visual_revision"]["pcm_edits"]
+    assert sum(add for _,_,add in edits)==7*SAMPLE_RATE
+    for before,after in zip(old["groups"],revised["planned"]["groups"]):
+        start=round(before["start"]*SAMPLE_RATE)
+        shifted=round(after["start"]*SAMPLE_RATE)
+        end=round((before["start"]+before["duration"])*SAMPLE_RATE)
+        assert np.array_equal(pcm[start:end],actual[shifted:shifted+end-start])

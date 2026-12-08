@@ -344,8 +344,13 @@ def critical_line_and_pair(arrays):
 
 
 
-def critical_output_plane(*,dominant=False):
-    """Equal-unit output viewport containing the entire sampled spindle."""
+def critical_output_plane(*,dominant=False,extended=False):
+    """Equal-unit output viewports; the wider one contains the t<=50 trace."""
+    if extended:
+        if not dominant:
+            raise ValueError("Extended viewport requires center stage")
+        return Plane((.50,.565),(-2,4.2),(-2.7,2.7),width=10.4,height=4.85,
+                     xticks=(-1,1,2,3,4),yticks=(-2,-1,1,2),grid=True)
     return Plane((.50,.565) if dominant else (.74,.565),(-1.85,2.7),(-1.9,1.9),
                  width=9.6 if dominant else 5.2,height=4.85 if dominant else 3.65,
                  xticks=(-1,1,2),yticks=(-1,1),grid=True)

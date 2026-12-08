@@ -8,9 +8,12 @@ import wave
 from pathlib import Path
 from shared.narration.cache import SAMPLE_RATE,frame_count
 
-REVISION=6
+REVISION=7
 MAX_OBSERVATION_SECONDS=2.5
 MAX_PAUSE_SECONDS=3.0
+# An explicit, animated demonstration, not an ordinary editorial pause.
+CRITICAL_LINE_MOTION_PHRASE="their horizontal coordinates agree."
+CRITICAL_LINE_MOTION_SECONDS=7.0
 LATER_CHAPTER_LEAD=2.0
 OPENING_BLANK=2.5
 CHAPTER_CARD=3.5
@@ -114,6 +117,15 @@ def cap_sample(name,sample,source=None,destination=None,*,chapter):
         edits.append((0,0,lead))
     shift=lead
     removed=0
+    motion_boundary=None
+    motion_seconds=0.
+    if chapter==3 and name=="d15":
+        matches=[i+1 for i,g in enumerate(originals[:-1])
+                 if g["text"].endswith(CRITICAL_LINE_MOTION_PHRASE) and g["pause_kind"]=="visual"]
+        if len(matches)!=1:
+            raise ValueError("Missing critical-line visual motion boundary")
+        motion_boundary=matches[0]
+        motion_seconds=CRITICAL_LINE_MOTION_SECONDS
     def end_word(g):
         return min(g["start"]+g["duration"],max(w["start"]+w["duration"] for w in g["words"]))
     for i,(before,after) in enumerate(zip(originals,groups)):
@@ -130,7 +142,11 @@ def cap_sample(name,sample,source=None,destination=None,*,chapter):
                 edits.append((at-n,n,0))
                 shift-=n
                 removed+=n
-            after["inserted_before_seconds"]=(padding-n)/SAMPLE_RATE
+            extra=round(motion_seconds*SAMPLE_RATE) if i==motion_boundary else 0
+            if extra:
+                edits.append((at,0,extra))
+                shift+=extra
+            after["inserted_before_seconds"]=(padding-n+extra)/SAMPLE_RATE
         after["start"]+=shift/SAMPLE_RATE
         for w in after["words"]:
             w["start"]+=shift/SAMPLE_RATE
@@ -150,17 +166,20 @@ def cap_sample(name,sample,source=None,destination=None,*,chapter):
     planned["duration_seconds"]=planned["frames"]/SAMPLE_RATE
     planned["trailing_inserted_seconds"]=(tail-n)/SAMPLE_RATE
     planned["inserted_silence_seconds"]=max(0,old.get("inserted_silence_seconds",sum(
-        g.get("inserted_before_seconds",0) for g in originals)+tail/SAMPLE_RATE)+lead/SAMPLE_RATE-removed/SAMPLE_RATE)
+        g.get("inserted_before_seconds",0) for g in originals)+tail/SAMPLE_RATE)+lead/SAMPLE_RATE-removed/SAMPLE_RATE+motion_seconds)
     gaps=[b["words"][0]["start"]-end_word(a) for a,b in zip(groups,groups[1:])]
     # Provider silence is not trimmed. A long provider-native break needs
     # listening review rather than silently deleting nonzero speech samples.
-    if any(g>MAX_PAUSE_SECONDS+1/SAMPLE_RATE for g in gaps) or groups[0]["words"][0]["start"]>MAX_PAUSE_SECONDS or planned["frames"]/SAMPLE_RATE-end_word(groups[-1])>MAX_PAUSE_SECONDS:
+    if any(g>MAX_PAUSE_SECONDS+(motion_seconds if i==motion_boundary else 0)+1/SAMPLE_RATE
+           for i,g in enumerate(gaps,1)) or groups[0]["words"][0]["start"]>MAX_PAUSE_SECONDS or planned["frames"]/SAMPLE_RATE-end_word(groups[-1])>MAX_PAUSE_SECONDS:
         raise ValueError("Provider-native boundary exceeds three seconds; inspect original narration")
     result["visual_revision"]={"revision":REVISION,"lead_seconds":lead/SAMPLE_RATE,
         "blank_seconds":.5,"max_hold_seconds":MAX_OBSERVATION_SECONDS,
         "removed_inserted_seconds":removed/SAMPLE_RATE,"pcm_edits":edits,
         "max_estimated_inter_group_gap_seconds":max(gaps,default=0),
-        "extended_after":{},"windows":{}}
+        "extended_after":{CRITICAL_LINE_MOTION_PHRASE:motion_seconds} if motion_seconds else {},
+        "hold_caps":{CRITICAL_LINE_MOTION_PHRASE:MAX_OBSERVATION_SECONDS+motion_seconds} if motion_seconds else {},
+        "animated_extension_seconds":motion_seconds,"windows":{}}
     if source is not None:
         source,destination=Path(source),Path(destination)
         if source.resolve()==destination.resolve():

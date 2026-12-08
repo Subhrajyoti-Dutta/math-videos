@@ -374,7 +374,7 @@ Highlight output origin. Recall the sine factor of the functional equation; subs
 Show the open strip with real-axis range -1 to 2 and its middle line. Move the inequality to the upper-right corner. Slide the input plane left while drawing the actual zeta image of the critical line on the right, then expand the output plane to center stage. Extend the sampled curve in increasing imaginary coordinate order. Use subtle short flashes at non-origin polyline crossings; at each of the first three numerical zeros show its corresponding approximate input.
 
 **3. Cue: “their horizontal coordinates agree.”**
-Return from the completed output trace to the input strip with the three computed positive zeros and the visible middle line at Re(s)=1/2; retain the scale qualification. Pause.
+After the first three spoken zero examples, extend the actual mapped critical line continuously to t=50. Gradually widen the equal-unit output viewport, retaining the curve, and reveal seven more numerical origin hits with brief approximate input labels. Use seven additional seconds of active visual motion at this existing observation boundary, not an ordinary pause. Return to the input strip showing the original three positive zeros for the symmetry explanation.
 **Observation:** 4s after “their horizontal coordinates agree.”.
 
 **4. Cue: “A mirror can have matching points”**

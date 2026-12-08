@@ -168,7 +168,7 @@
         },
         {
           "cue": "their horizontal coordinates agree.",
-          "visual": "Return from the completed output trace to the input strip with the three computed positive zeros and the visible middle line at Re(s)=1/2; retain the scale qualification. Pause.",
+          "visual": "After the first three spoken zero examples, extend the actual mapped critical line continuously to t=50. Gradually widen the equal-unit output viewport, retaining the curve, and reveal seven more numerical origin hits with brief approximate input labels. Use seven additional seconds of active visual motion at this existing observation boundary, not an ordinary pause. Return to the input strip showing the original three positive zeros for the symmetry explanation.",
           "hold_after_seconds": 4,
           "pause_after": "their horizontal coordinates agree."
         },
