@@ -685,3 +685,33 @@ Fade analytic detail while retaining an original mathematical geometric motif; b
 
 **Acceptance:** Check actual decoded frames at settled stages and the entire motion window; verify the viewer can follow the one stated question before introducing the next concept. Preserve the exit objects and their semantic IDs for the next sequence.
 
+
+
+## V5 replacement directions (supersede V4 for d16–d18 and d21)
+### d16
+- Remember the staircase from Chapter One? Return from the existing critical-line-and-pair entry anchor to the familiar integer ruler. Animate an ordinary counter increment at 2, 3, 5; hold at 4. Construct the exact gold π staircase progressively, with current input and count visible. No new notation yet.
+- Instead of counting each prime as one, give it a weight equal to its natural logarithm. Keep the ruler and ordinary counter; introduce a separate weighted counter. Grow precisely scaled bars at 2, 3, 5, 7 with ln p and rounded numeric values; retain a reference scale, no arbitrary bar heights. Introduce ln as the natural logarithm, not a prime-counting operation.
+- Two leaves echoes at four and eight, each with the same weight as two. Animate factor tiles 2→2²=4→2³=8 and 3→3²=9. Copy the original ln 2 bar onto 4 and 8, and ln 3 onto 9. Preserve identical lengths and labels; explicitly contrast ln 8=3 ln 2 with the chosen ln 2 weight.
+- Six has no weight because it contains two different prime factors. Factor 6 visibly into 2×3, compare with 4=2×2; place a zero marker at 6 and 1. Show table n=1…9, factorizations and exact weights. Reveal Λ(p^k)=ln p for integer k≥1 and Λ(n)=0 otherwise only after the examples.
+- Now watch what happens when we accumulate these weights. Move each actual bar from the ruler into a jump at its original x coordinate, accumulating a visible running sum through 8. At 6 extend the horizontal segment. Show ψ(8)=ln 2+ln 3+ln 2+ln 5+ln 7+ln 2=ln 840≈6.7334, without omitting 5 or 7.
+- From far away the staircase resembles a straight line. Reveal ψ(x)=Σ_{n≤x}Λ(n) using the existing running sum. Zoom the same exact staircase to wider scales using computed data; add y=x and label ψ(x)/x→1, not equality. Return to earlier Euler product while retaining a small weighted staircase. Settle the weighted_count_and_product exit anchor.
+### d17
+- Remember Euler's product? Reveal Euler product and logarithmic derivative.
+- Focus on two. Expand the two-prime fraction.
+- The logarithm of two accompanies every term, with denominators two, four, eight and so on, each raised to s. Distribute the logarithm across powers.
+- Three behaves the same way, with echoes at nine and twenty-seven. Repeat for three.
+- Combine the contributions. Connect coefficients to weighted bars.
+- The same function also becomes singular at the zeros of zeta. Reveal zero markers.
+### d18
+- Riemann discovered a remarkable connection. Introduce theorem.
+- First comes a nearly straight baseline. Trace baseline.
+- Then comes a correction for each nontrivial zero. Reveal zero correction.
+- Two smaller terms complete the formula. Show complete formula and midpoint condition.
+- Look at the first conjugate pair. Isolate conjugate pair.
+### d21
+- Imagine each wave as having two controls. Show actual zero.
+- What if one zero were further right, at three quarters? Move hypothetical symmetry partners.
+- At ten thousand the square root is one hundred, while the three-quarter power is one thousand. Trace growth curves.
+- One wave is not the whole story. Compare exact staircase and trend.
+- The Riemann hypothesis says every nontrivial zero lies on that single vertical line. Return to critical line.
+- Think about what that means. Settle handoff.
