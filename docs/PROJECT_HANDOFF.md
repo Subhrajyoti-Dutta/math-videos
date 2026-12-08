@@ -313,3 +313,8 @@ Preferred editorial candidate is now `documentary/revisions/Chapter_04/V4/` (252
 
 
 Chapter 4 V4 promoted with updated cue-driven scene implementation. Initial derivation panels implemented; detailed storyboard motion and playback QA still pending. Do not treat this as approved playback.
+
+
+## Chapter 4 corrective pass: cumulative and semantic animation (2026-12-08)
+
+Owner rejected V5 D16–D17 playback: interpolating unlike plot groups created unreadable diagonal shapes; equations overlapped during transitions, and generic formulas lacked motivation and provenance. Never transform a bar-chart group into a staircase or morph unrelated axes/labels as one group. Build the actual prime-power staircase by copying physical weights into each vertical jump and drawing the horizontal segments with a moving cursor and running total. Explain that Chebyshev's psi is the cumulative weighted prime-power count, approaches y=x relatively, and is naturally encoded by the negative logarithmic derivative of zeta. Derive a generic Euler factor with visible chain rule, correct negative sign, numerator/denominator multiplication and cancellation, then specialize to 2 and 3, generalize, and sum over primes. Copy coefficient objects to their matching integer positions. Explain the local singular term with the analytic nonzero factor and multiplicity. Avoid long empty formula layouts and simultaneous crossfades of overlapping equations. Preserve later chapter-four scenes pending further owner feedback. Direct-to-main commits are owner preference; keep mathematical and render preflight gates enabled and do not claim visual approval from CI alone. This pass is a render candidate, not an approved narrated chapter.

@@ -172,13 +172,11 @@ class WeightedPrimeCount(RhythmBeat):
         indices=VGroup(*[labs[2*i] for i in range(8)])
         prime_indices=(0,1,3,5)  # integer slots 2,3,5,7
         old=self.current
-        h=heading(title)
         self.sequence(c,[(FadeOut(old["formula"]),FadeOut(old["plot"])),
                          (FadeIn(axis),FadeIn(indices)),
                          (LaggedStart(*[Create(bars[i]) for i in prime_indices],lag_ratio=.32),
                           LaggedStart(*[FadeIn(labs[2*i+1]) for i in prime_indices],lag_ratio=.32))],
                       window="prime_bars",seconds=9)
-        h=old["title"]
 
         self.at(c,"d16:shot:3")
         # Copy the actual bar (and its weight), rather than fabricating a morph.
@@ -206,32 +204,36 @@ class WeightedPrimeCount(RhythmBeat):
         formula=eq_at(r"\psi(x)=\sum_{n\le x}\Lambda(n)",.5,.18,.82,.11)
         cursor=Dot(ax.c2p(0,0),radius=.065,color=th[CYAN]).set_z_index(5)
         values=chebyshev_values(np.arange(10),a["prime_power_events"])
+        counters=[text_at(f"Total at {n}: {values[n]:.2f}",.735,.90,.38,.045,
+                          size="caption",role=CYAN) for n in range(10)]
         phases=[(FadeOut(old["formula"]),Transform(left,left_target)),
-                (FadeIn(ax),FadeIn(left_title),FadeIn(right_title),FadeIn(cursor),FadeIn(formula))]
+                (FadeIn(ax),FadeIn(left_title),FadeIn(right_title),FadeIn(cursor),FadeIn(formula),FadeIn(counters[0]))]
         segments=VGroup()
         for n in range(1,10):
             previous=float(values[n-1]);total=float(values[n])
             horizontal=Line(ax.c2p(n-1,previous),ax.c2p(n,previous),color=gold,stroke_width=3)
             segments.add(horizontal)
             phases.append(lambda line=horizontal,n=n,previous=previous:
-                          (Create(line,rate_func=linear),cursor.animate(rate_func=linear).move_to(ax.c2p(n,previous))))
+                          (Create(line,rate_func=linear),cursor.animate(rate_func=linear).move_to(ax.c2p(n,previous)),FadeOut(counters[n-1])))
             if total>previous+1e-10:
                 jump=Line(ax.c2p(n,previous),ax.c2p(n,total),color=gold,stroke_width=3)
                 segments.add(jump)
                 phases.append(lambda n=n,jump=jump,total=total:
                               (TransformFromCopy(left[1][n-2],jump),
-                               cursor.animate(rate_func=linear).move_to(ax.c2p(n,total))))
+                               cursor.animate(rate_func=linear).move_to(ax.c2p(n,total)),FadeIn(counters[n]))))
+            else:
+                phases.append((FadeIn(counters[n]),))
         self.sequence(c,phases,window="accumulate")
         diagram=VGroup(left,ax,segments,cursor)
         self.check_layout(c,"cumulative_weighted_count",title=old["title"],formula=formula,
-                          panel_names=VGroup(left_title,right_title),diagram=diagram)
+                          panel_names=VGroup(left_title,right_title),diagram=diagram,total=counters[-1])
 
         self.at(c,"d16:shot:6")
         # Retire the little panels before opening the larger coordinate range.
         # Trace the exact larger staircase and its independent y=x reference.
         target=stage("trend",title,tex=r"\psi(x)/x\to1",plot=staircase_plot(a,limit=60,trend=True))
         t=target.objects
-        self.sequence(c,[(FadeOut(diagram),FadeOut(left_title),FadeOut(right_title),FadeOut(formula)),
+        self.sequence(c,[(FadeOut(diagram),FadeOut(left_title),FadeOut(right_title),FadeOut(formula),FadeOut(counters[-1])),
                          (FadeIn(t["plot"][0]),FadeIn(t["formula"])),
                          (Create(t["plot"][1],rate_func=linear),),
                          (Create(t["plot"][2],rate_func=linear),)],
@@ -275,22 +277,23 @@ class LogDerivative(RhythmBeat):
         self.at(c,"d17:shot:3")
         exp=equation(r"p^{-s}","=",r"e^{-s\ln p}",y=.40)
         slope=equation(r"\frac{d}{ds}",r"p^{-s}","=",r"-\ln p",r"p^{-s}",y=.40)
-        inner=equation(r"u=1-p^{-s}",r"\qquad","u'=",r"\ln p",r"p^{-s}",y=.66,h=.13)
+        inner=equation(r"u=1-p^{-s},\qquad u'=",r"\ln p",r"p^{-s}",y=.66,h=.13)
         op=equation(r"-\frac{d}{ds}\ln F_p(s)","=",r"\frac{u'}u",y=.40)
-        frac=fraction_parts((r"\ln p",r"p^{-s}"),("1","-",r"p^{-s}"),y=.48)
+        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_p(s)","=").scale(1.35),(.265,.48),(.34,.18))
+        frac=fraction_parts((r"\ln p",r"p^{-s}"),("1","-",r"p^{-s}"),x=.66,y=.48,w=.44)
         self.sequence(c,[(TransformMatchingTex(main,exp),),
                          (TransformMatchingTex(exp,slope),),
                          (FadeIn(inner),),
                          (TransformMatchingTex(slope,op),),
                          (FadeOut(op),FadeOut(inner)),
-                         (FadeIn(frac),)],
+                         (FadeIn(lhs),FadeIn(frac))],
                       window="chain_rule")
-        self.check_layout(c,"chain_rule",title=title,context=context,fraction=frac,caption=domain)
+        self.check_layout(c,"chain_rule",title=title,context=context,operator=lhs,fraction=frac,caption=domain)
 
         self.at(c,"d17:shot:4")
         multiplied=fraction_parts((r"\ln p",r"p^{-s}",r"p^s"),
-                                  (r"p^s","-",r"p^{-s}",r"p^s"),y=.48)
-        reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),y=.48)
+                                  (r"p^s","-",r"p^{-s}",r"p^s"),x=.66,y=.48,w=.44)
+        reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),x=.66,y=.48,w=.44)
         cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
         def reduce_factors():
             return fraction_change(fraction_adopt(frac,multiplied),reduced)
@@ -301,10 +304,11 @@ class LogDerivative(RhythmBeat):
         frac=fraction_adopt(frac,reduced)
 
         self.at(c,"d17:shot:5")
-        two=fraction_parts((r"\ln 2",),("2^s","-","1"),y=.48)
-        geo=fraction_parts((r"\ln 2",r"2^{-s}"),("1","-",r"2^{-s}"),y=.48)
+        two=fraction_parts((r"\ln 2",),("2^s","-","1"),x=.66,y=.48,w=.44)
+        geo=fraction_parts((r"\ln 2",r"2^{-s}"),("1","-",r"2^{-s}"),x=.66,y=.48,w=.44)
+        lhs2=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_2(s)","=").scale(1.35),(.265,.48),(.34,.18))
         ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
-        self.sequence(c,[(FadeOut(cancellation),*fraction_change(frac,two)),
+        self.sequence(c,[(FadeOut(cancellation),TransformMatchingTex(lhs,lhs2),*fraction_change(frac,two)),
                          lambda: fraction_change(fraction_adopt(frac,two),geo),
                          (FadeIn(ratio),)],window="substitute_two")
         frac=fraction_adopt(frac,geo)
@@ -314,7 +318,7 @@ class LogDerivative(RhythmBeat):
                           y=.39,h=.17)
         row2,fs2=series_row(2,y=.68)
         other_parts=[row2[i] for i in (1,3,5,6)]
-        self.sequence(c,[(FadeOut(frac),FadeOut(ratio)),
+        self.sequence(c,[(FadeOut(frac),FadeOut(ratio),FadeOut(lhs2)),
                          (FadeIn(factored),),
                          (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
                          *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],
