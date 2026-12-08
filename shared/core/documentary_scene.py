@@ -23,7 +23,7 @@ class DocumentaryPrototype(CompactPrototype):
             raise ValueError("Documentary sample schedule required")
         self.arrays,_,_=load_bundle(root)
         clock=SceneClock(self,decode_schedule(plan["schedules"][name]))
-        capture=configure_chapter_writer(self.renderer.file_writer,clock.schedule.frames) if plan.get("chapter") in ("ch01","ch02","ch03") else None
+        capture=configure_chapter_writer(self.renderer.file_writer,clock.schedule.frames) if plan.get("chapter") in ("ch01","ch02","ch03","ch04") else None
         self.layout_checks=[];self.motion_checks=[]
         self.animate_timed(clock)
         clock.finish()

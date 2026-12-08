@@ -46,3 +46,13 @@ def test_scene_syntax_gate_rejects_bad_source_before_render(tmp_path,monkeypatch
     with pytest.raises(SyntaxError,match="closing parenthesis"):
         batch.run("001")
     assert calls==[]
+
+
+
+def test_new_chapter_only(monkeypatch):
+    calls=[]
+    monkeypatch.setattr(subprocess,"run",lambda args,check:calls.append(args))
+    run("001",chapters=(4,))
+    assert len(calls)==2
+    assert all(a[a.index("--chapter")+1]=="4" for a in calls)
+    assert "--reuse-audio" not in calls[-1]

@@ -17,6 +17,12 @@ SCENE_NAMES={
     "d13":"Complex_Functions",
     "d14":"Analytic_Continuation",
     "d15":"Critical_Line",
+    "d16":"Weighted_Prime_Count",
+    "d17":"Logarithmic_Derivative",
+    "d18":"Explicit_Formula",
+    "d19":"Zero_Waves",
+    "d20":"Reconstruction",
+    "d21":"Why_One_Half_Matters",
 }
 
 

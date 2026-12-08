@@ -102,6 +102,13 @@ def run(root,workers=2,resolution=270,*,chapter=1):
         review_windows={"d06":{"half_steps","harmonic_blocks"},"d07":{"square_terms","basel_partial_sums","specialize_exponents"},"d08":{"vary_exponent","approach_one","prime_bases"},"euler":{"build_twelve","build_thirty","integer_examples","expand_nine_products","expand_all_primes","cancel_matching_powers","contract_rows","reveal_euler_identity"}}
     if chapter==3:
         review_windows={"d11":{"rotate_unit","rectangular_coordinates","multiplication_setup","multiply_angles"},"d12":{"rotating_terms","partial_sum_motion"},"d13":{"square_grid","zeta_grid"},"d14":{"geometric_extension","functional_equation","reflect_input","continue_grid"},"d15":{"trivial_zeros","critical_strip","reveal_zeros","critical_line"}}
+    if chapter==4:
+        review_windows={"d16":{"prime_power_weights","accumulate_weights","large_scale_trend"},
+                        "d17":{"expand_prime_rows","recover_weights","zero_singularities"},
+                        "d18":{"half_at_jump","shift_contour","explicit_formula"},
+                        "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
+                        "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
+                        "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
     for r in results:
         name=r["scene"]
         for check in r["layout"]["checks"]:
@@ -163,7 +170,7 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--chapter",type=int,choices=(1,2,3),default=1)
+    parser.add_argument("--chapter",type=int,choices=(1,2,3,4),default=1)
     parser.add_argument("--workers",type=int,default=2)
     parser.add_argument("--resolution",type=int,default=270)
     parser.add_argument("--inspect-existing",type=Path,help="Check all four boundaries in an existing preflight run without rendering")

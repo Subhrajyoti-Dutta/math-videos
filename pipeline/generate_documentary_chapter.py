@@ -112,7 +112,7 @@ def latest(root,*,chapter=1):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
-    parser.add_argument("--chapter",type=int,choices=(1,2,3),default=1)
+    parser.add_argument("--chapter",type=int,choices=(1,2,3,4),default=1)
     args=parser.parse_args()
     asyncio.run(generate(project_dir(args.video_id),chapter=args.chapter))
 
