@@ -1,123 +1,123 @@
-# Chapter 4 — The Hidden Rhythm (V3)
+# Chapter 4: The Hidden Rhythm — editorial revision V3
 
-Editorial V3: approximately 20-minute target, pending measured narration and synchronized animation implementation. Supersedes V2; V2 retained for history.
+Editorial revision V3 — review candidate. Shortened at owner request to 2,500–2,800 spoken words; retains all 48 visual cues and essential derivations. Not active for rendering.
 
 ## d16 — A different way to count primes
 
 <!-- narration:start -->
-How can the zeros we just saw tell us about primes? Return to our familiar counter. Walking along the integers, we add one at two, another at three, nothing at four, and another at five.
+Return to our prime counter. At two the count becomes one, at three it becomes two, at four nothing happens, and at five it becomes three.
 
-Now give each prime a different score: its natural logarithm. Two gets about zero point six nine, three gets one point one zero, and five gets one point six one. Draw bars with these lengths.
+Imagine a second counter. Instead of one, give each prime a score equal to its natural logarithm. For two that is about zero point six nine, for three about one point one zero, and for five about one point six one. Draw bars of those lengths.
 
-Here is the unusual rule. Four is two squared, and eight is two cubed. Give both another copy of the bar at two. Nine is three squared, so it gets a copy of the bar at three. The exponent does not change the weight.
+But there is one more rule. At four, we can recognise two multiplied by two. At eight, we recognise two multiplied by two multiplied by two. Give each of these numbers another copy of the score we assigned to two. At nine, which is three multiplied by three, give another copy of the score of three. Notice that the bar at eight is not three times as tall as the bar at two. It is the same height.
 
-Six, however, contains two different primes. It is not a power of one prime, so its weight is zero. One also gets zero. Call this weight capital lambda: the logarithm of the prime base at a prime power, and zero otherwise.
+What about six? It is made from two different primes. Our rule asks for a power of one prime, so six receives nothing. One receives nothing either. A number's score is called its weight. We can collect this whole rule into a little function, called capital lambda. If the number is a positive power of a prime, its weight is the logarithm of that prime. Otherwise its weight is zero.
 
-Now turn those bars into jumps. Start at zero, add log two at two, log three at three, and another log two at four. Keep accumulating the weights. At six, the staircase stays flat. At eight, its height is the sum of all the bars through eight.
+Now accumulate the weights. At two, go up by log two. At three, add log three. At four, add another log two. At six, carry the previous height forward. Each bar becomes a jump in our staircase.
 
-This accumulated height is Chebyshev's psi function. Lambda is one jump; psi is the total height. Zoom out and the staircase approaches the line y equals x in relative terms. Why choose these strange weights? The answer is hiding in Euler's product.
+We call the accumulated height Chebyshev's psi function. Lambda measures one jump; psi measures the total height. Zoom out and the staircase approaches the line y equals x in relative terms. Why choose these peculiar weights? They are hiding in Euler's product.
 <!-- narration:end -->
 
 ## d17 — How the weights emerge
 
 <!-- narration:start -->
-Remember Euler's product: multiplying one factor for each prime generated every integer. Now we want to separate those factors. The logarithm of two times three equals log two plus log three. Taking the logarithm turns our product into a sum.
+Here is Euler's product again. Multiplying its prime factors generated all the integers. To separate those factors, take a logarithm. Logarithm turns multiplication into addition, just as log of two times three equals log two plus log three.
 
-Focus on the factor for two. It is one over one minus two to the minus s. Taking the logarithm of a reciprocal introduces a minus sign. Set the other prime factors aside.
+Focus on the factor for two. It is the reciprocal of one minus two to the power minus s. Taking the logarithm of a reciprocal introduces a minus sign. Put the other primes aside for a moment.
 
-Look at the graph of two to the minus s. At s equal to two, the height is a quarter. The derivative measures the slope of the tangent. Rewrite the power as an exponential of minus s times log two. Differentiating an exponential multiplies it by the derivative of its exponent. Here that multiplier is minus log two.
+What we need next is a way of measuring change. Look at the graph of one over two to the power s. At s equal to two, its height is a quarter. If we increase s slightly, the height goes down. A derivative measures that instantaneous change per unit change in the input. One over two to the s is the same as the exponential of minus s times log two. The derivative of an exponential is the exponential itself, multiplied by the rate of change of its exponent. So the derivative here is minus log two times the original function.
 
-We also need the derivative of a logarithm. If a positive quantity is u, the derivative of log u is u prime divided by u. This measures change relative to the current size: an increase of one matters much more when starting at two than at a thousand.
+One more rule is needed. The derivative of the logarithm of a positive function u is its derivative divided by u. Think of it as measuring change relative to the current height. A rise of one means something different at two than at a thousand.
 
-Inside our logarithm is one minus two to the minus s. Its derivative is positive log two times two to the minus s. Divide by the original expression and retain the minus sign from the reciprocal. Now multiply top and bottom by two to the s. The numerator simplifies to minus log two, and the denominator to two to the s minus one.
+Inside the logarithm of our prime factor is one minus two to the minus s. Its derivative is positive log two times two to the minus s, because subtracting a decreasing function changes the sign. Divide this by the original expression, and keep the minus sign from taking the logarithm of the reciprocal. This is the derivative of the logarithm of the factor for two. Now multiply both the top and the bottom of the fraction by two to the s. The powers in the numerator cancel, and the denominator becomes two to the s minus one.
 
-Every prime contributes a fraction of this form. Reverse the overall sign to make the coefficients positive. Since the derivative of log zeta is zeta prime over zeta, we obtain this new function F: minus zeta prime over zeta, equal to the sum of these prime fractions.
+Every prime contributes a fraction of this form. Add them together and reverse the overall sign to make the coefficients positive. The derivative of log zeta is zeta prime divided by zeta. Call the negative of that ratio F of s. We have two expressions for the same function.
 
-Look again at the fraction for two. Divide top and bottom by two to the s. The geometric series we met earlier expands this into log two times one over two to the s, plus one over four to the s, plus one over eight to the s, all inside the same brackets.
+Look at the fraction for two. Divide top and bottom by two to the s. The geometric series we met earlier expands this into log two times a row: one over two to the s, one over four to the s, one over eight to the s, and so on.
 
-Repeat for three and five, then arrange the terms by their denominators. Two, four and eight have coefficient log two. Six has no term, so its coefficient is zero. The logarithms came from differentiation; the prime powers came from geometric series. These are exactly our staircase weights.
+Add the rows for all primes. The coefficients at two, four and eight are all log two. There is no term for six. These are exactly our staircase weights. The logarithms came from differentiation, and the prime powers came from geometric expansion. F is a series containing every weight divided by its index raised to s.
 
-But F has another side. What happens when zeta approaches zero? Try a simpler function first: s minus three. Its derivative is one. Minus its derivative divided by itself is minus one over s minus three. As s approaches three, this fraction becomes unbounded.
+But F also divides by zeta, which can vanish. Try a simpler function first: s minus three. It vanishes at three, its derivative is one, and minus its derivative divided by itself is minus one over s minus three.
 
-Now square that function. Its derivative is two times s minus three. Divide by the original square and cancel one copy. We get minus two over s minus three. With m copies, the same cancellation gives minus m over s minus three. The number of repeated factors is called the multiplicity.
+Now square the function. At three it still vanishes, but this time there are two identical factors of s minus three. Its derivative is two times s minus three. Put that over the original square and cancel one copy. What remains is minus two divided by s minus three. If we use m copies instead of two, the same cancellation leaves minus m divided by s minus three. The number m counts how many times the zero is repeated. Mathematicians call that its multiplicity.
 
-Near a zeta zero at rho, we can factor zeta into s minus rho to the power m, times an analytic factor g that does not vanish there. The product rule separates the logarithmic derivative into two fractions. The g fraction stays regular. The other is minus m over s minus rho. So the same function that stores prime weights also detects zeta's zeros.
+A zero of zeta behaves locally like this, except its location is usually complex. Call that location rho. Near it, zeta can be written as s minus rho to the power m, multiplied by a smooth analytic factor that is not zero there. Taking the logarithmic derivative separates the two factors. The extra factor contributes a regular term; the repeated zero contributes minus m over s minus rho. The entire fraction therefore has a singular part whose coefficient remembers the multiplicity of the zero. On one side of our new function are the prime-power weights. On the other are these singularities at the zeros. We have found the bridge. Now we need a way to cross it.
 <!-- narration:end -->
 
 ## d18 — A formula that turns zeros into corrections
 
 <!-- narration:start -->
-Our series stores all the weights, but we want only those up to thirteen. Imagine a switch: keep weights below thirteen, discard those above, and take half the weight at thirteen itself.
+We have stored the weights, but how do we count only those below thirteen? We need a switch that keeps weights below our chosen number, discards those above it, and keeps half the weight exactly at the boundary.
 
-Multiply the series by x to the s, with x equal to thirteen. The term for eight now contains thirteen over eight raised to s. The term for sixteen contains thirteen over sixteen raised to s. One base exceeds one, the other is smaller. We need a switch that distinguishes these ratios.
+Multiply the series by x to the s. Each term now contains x over n raised to s. At x equal to thirteen, the ratio for eight is greater than one, and the ratio for sixteen is smaller than one. Our switch only needs to distinguish those two cases.
 
-Complex integration provides that switch. Call the ratio q. Integrate q to the s divided by s along a vertical line to the right of zero, with the normalising factor one over two pi i. To see why this works, first look at a tiny circle around a singularity.
+Consider a positive ratio q. Complex integration provides a switch by integrating q to the s divided by s along a vertical line to the right of zero, with a normalising factor of one over two pi i. To see why, first look at a circle around a singularity.
 
-As we travel around a point a, the displacement is tangent to the circle. Divide that displacement by the radial vector s minus a. The radius cancels and the result points in the imaginary direction, with size equal to the tiny angle travelled. One full turn accumulates two pi i.
+Suppose we walk counterclockwise around a small circle centred at a point a. At each position, draw the vector from a to s. Its length is the radius. If we move a tiny distance around the circle, the displacement is at a right angle to that vector. Now divide the displacement by s minus a. The radius cancels, and the changing angle turns into the same imaginary direction every time. After one complete turn, the integral of one over s minus a is two pi i.
 
-Divide by two pi i and the result is one. With a numerator A, the result is A. Analytic parts contribute zero around a closed contour. So for a simple pole, the normalised integral extracts the coefficient of one over s minus a. This is the residue theorem's key idea.
+Divide by two pi i and the result is one. If the numerator were a constant A, the result would be A. Analytic parts contribute zero around a closed path. For a smooth analytic numerator, only its value at the singular point survives. This is the idea behind the residue theorem.
 
-Return to q. If q exceeds one, q to the s decays far to the left. Close the path on that side and it encloses zero, where the numerator equals one. If q is smaller than one, close to the right instead. No pole is enclosed. In the appropriate limit the switch gives one or zero.
+Return to the ratio q. If q is greater than one, q to the s becomes small when the real part of s goes far to the left. So we close our integration path on the left. This encloses zero. The smooth numerator q to the s has value one at zero. The normalised integral therefore approaches one. If q is less than one, the decay is in the opposite direction. We close the path on the right, where there is no enclosed singularity, and the integral approaches zero. The extra sides disappear in the appropriate limit. The pictures are a guide to that limiting argument, rather than a proof of all the estimates involved.
 
-When q equals one, neither side is preferred. On the vertical line s equals c plus i t, the imaginary contributions cancel in pairs. The remaining real integral has area pi before division by two pi. The switch therefore gives one half. Watch the symmetric area on screen.
+There is one boundary case. If the ratio is one, the exponential disappears and we are integrating just one over s. On a vertical line, write s as c plus i times t. The imaginary parts from positive and negative t cancel. The remaining real contribution, after normalising, is the integral of c over c squared plus t squared, divided by two pi. The area over the whole real line is pi, so the switch gives one half. This is exactly the half-weight rule we need at a jump.
 
-Apply this switch to every weight. Below thirteen we keep everything; at thirteen we keep half; above it we keep nothing. The result is the midpoint of the jump, called psi nought. Away from jumps it equals ordinary psi. This is the counting function represented by our integral.
+Apply this switch to every weight. Below thirteen we keep everything, at thirteen we keep half of log thirteen, and above thirteen we keep nothing. The result is the midpoint of the staircase at thirteen, called psi nought. Away from jumps it equals ordinary psi.
 
-But F also equals minus zeta prime over zeta. Move the integration line left, collecting the residues of the singularities between the lines. We are evaluating the same integral in a second way. The full limiting argument requires convergence estimates; the picture shows where the contributions come from.
+But F has another description, using zeta. Evaluate the same integral by moving the vertical line left. Each enclosed singularity contributes its residue, just as in our circle example. The positions of the zeros now matter.
 
-At one, zeta has a simple pole. Locally it behaves like one over s minus one times a nonvanishing factor. Our negative logarithmic derivative therefore has singular part positive one over s minus one. The remaining factor, x to the s over s, evaluated at one gives x. There is our straight-line trend.
+First consider the pole of zeta at one, which we encountered at the boundary of the original series. Near one, zeta looks like one over s minus one times a factor which stays nonzero. Its logarithmic derivative has a singular term minus one over s minus one, so our extra minus sign makes it positive. Multiply by x to the s divided by s and evaluate the smooth factor at one. The contribution is simply x. There is our straight-line trend.
 
-At a nontrivial zero rho, we already derived the singular part minus m over s minus rho. Evaluate the remaining factor at rho and multiply: minus m times x to the rho over rho. Sum these contributions, listing repeated zeros according to multiplicity.
+Next consider a nontrivial zero at rho. We derived its singular part a moment ago: minus m over s minus rho. The smooth factor now takes the value x to the rho divided by rho. Multiplying gives minus m times x to the rho divided by rho. Each zero contributes a correction, and repeated zeros contribute according to their multiplicity. We can write the sum by listing every zero with its multiplicity, so we no longer need to write m separately.
 
-Two smaller corrections come from the factor one over s at zero and the trivial zeros at negative even integers. The first is minus log two pi. The others form a familiar logarithmic series: one over two x squared, plus one over four x to the fourth, and so on.
+Two smaller corrections remain. The factor one over s creates a singularity at zero, even though zeta is not zero there. Its contribution is the value of minus zeta prime over zeta at zero, which is minus log two pi. The trivial zeros at minus two, minus four and so on give positive terms: one over two x squared, one over four x to the fourth, and the rest. Their sum is minus one half times the logarithm of one minus x to the minus two.
 
-Now assemble the explicit formula. The weighted staircase equals the straight-line trend, corrected by the nontrivial zeros and those two smaller terms. The infinite zero sum is taken in symmetric height order. Let us isolate one pair of zeros and see why its correction looks like a wave.
+Put everything together: the weighted staircase equals the straight-line trend, corrected by the nontrivial zeros and two smaller terms. This is the explicit formula. The rigorous theorem justifies the integration limits and orders the zeros symmetrically by imaginary height. We have explained the mechanism, not every convergence estimate. Now look at one correction.
 <!-- narration:end -->
 
 ## d19 — What a zero sounds like in a picture
 
 <!-- narration:start -->
-Take the first zero above the real axis. Its horizontal coordinate beta is one half; its vertical coordinate gamma is about fourteen point one three. Its reflected partner has the opposite imaginary coordinate.
+Take the first zero above the real axis. Its horizontal coordinate beta is one half, and its vertical coordinate gamma is about fourteen point one three. Its conjugate below the axis has the opposite imaginary coordinate.
 
-Start with x raised to rho. Write it as an exponential of rho times log x. The real part of rho produces a length x to the beta. The imaginary part produces a rotation through gamma times log x. Watch the arrow grow and turn.
+Before adding the fraction from the explicit formula, look at x raised to rho. Write x to the rho as an exponential of rho times the natural logarithm of x. Split the real and imaginary parts. The real part becomes x to the beta. The imaginary part becomes a rotation through an angle gamma times log x. Imagine an arrow whose length grows and whose angle turns as we move along x.
 
-The actual correction is minus x to the rho over rho. Multiplying by minus one over rho rescales the arrow by one over the magnitude of rho and rotates it through a fixed angle. Its turning rate is unchanged.
+The contribution we actually need is minus x to the rho divided by rho. Multiplying by the fixed complex number minus one over rho does two things: it rescales the length by one over the magnitude of rho, and rotates the arrow by a fixed angle. That is all. It does not change the rate at which the arrow turns when x changes. The arrow now represents precisely the term in the explicit formula.
 
-The reflected zero produces the conjugate arrow. Their horizontal components agree and their vertical components cancel. Slide the second arrow to the tip of the first. Their sum lies entirely on the real axis, twice the real component of the original correction.
+Draw the conjugate contribution. Its horizontal component is identical, and its vertical component is opposite. Slide it to the tip of the first arrow. Their sum lies on the real axis, twice the real component of the original correction.
 
-Let the signed real length leave a trace as x grows. It produces a wave. Against log x, the angle increases at a constant rate, determined by gamma. The envelope is two times x to the beta divided by the magnitude of rho. Gamma controls the rhythm; beta controls the envelope's growth.
+Let that real arrow leave a trace as x grows. Sometimes it points to the right, sometimes to the left. A plot of its signed length produces a wave. If we use log x as our horizontal coordinate, the turning angle increases at a constant rate. A higher zero turns faster. The wave's maximum size at a given x is controlled by its envelope, two times x to the beta divided by the magnitude of rho. Its height in the zero diagram sets the frequency, while its horizontal position sets the rate of growth of that envelope.
 
-On an ordinary x axis the spacing is uneven because log x grows more slowly. Each pair produces a real correction, calculated from its zero rather than fitted to primes. Now let us add them.
+On an ordinary x axis, the waves are not evenly spaced because the logarithm changes more slowly. Each pair nevertheless gives a real correction calculated from its zero. Let us add them together.
 <!-- narration:end -->
 
 ## d20 — The opening picture returns
 
 <!-- narration:start -->
-Here is the exact staircase from prime powers, and here is the smooth baseline from the explicit formula, including the two smaller corrections. No nontrivial zeros have been used yet.
+Here is the staircase calculated independently from prime powers. Here is the almost straight baseline from the explicit formula, including its two smaller corrections. No nontrivial zeros have been used yet.
 
-Add the first pair. Where its wave is positive, lift the curve; where negative, lower it. Watch individual points move by exactly those amounts, then the whole curve. Some of the staircase's shape begins to appear.
+Add the first pair. Where its wave is positive, move the baseline upwards. Where negative, move it downwards. Watch individual points move by those exact amounts, then the whole curve. It begins to bend towards the staircase.
 
-Add four more pairs, then continue until we have twenty. Each new wave adds to the previous result. Many transitions sharpen, although the approximation need not improve at every point.
+Add four more pairs, then continue until there are twenty. The new waves add to the previous result. Many transitions become sharper, although adding waves need not improve the approximation at every point.
 
-Zoom in on thirteen. The staircase jumps by log thirteen. Our integration switch selects the midpoint of that jump. A finite sum of smooth waves cannot jump vertically, but it can turn sharply near thirteen and may overshoot.
+Look near thirteen. The staircase jumps by log thirteen. Our integration switch selects the midpoint between the two heights. A finite sum of smooth waves cannot jump vertically, but it can turn rapidly near the midpoint and may overshoot.
 
-Now use fifty pairs. The frequencies and amplitudes come entirely from the zeros. As the symmetric height cutoff increases without bound, the formula converges to the midpoint at jumps and the staircase elsewhere. Our finite picture is still an approximation.
+Now use fifty pairs. The details become clearer. In the symmetric-height limit, counting multiplicities, the explicit formula equals the midpoint at jumps and the staircase elsewhere. We have not fitted any frequencies to the primes.
 
-This is the opening mystery resolved: elementary arithmetic built the jumps, complex zeros built the waves, and the explicit formula connects them. What changes if every zero lies on the middle line?
+This is the opening picture again. Arithmetic produced the jumps, complex zeros produced the waves, and the explicit formula connects them. What changes if every zero lies on the middle line?
 <!-- narration:end -->
 
 ## d21 — Why one half matters
 
 <!-- narration:start -->
-Beta controls the envelope of each correction. If beta is one half, its growth is proportional to the square root of x. The envelope bounds the wave; the wave itself oscillates within it.
+Gamma determines the rhythm of a correction. Beta determines its envelope's growth. When beta equals one half, the envelope grows like the square root of x, multiplied by a fixed constant. This is a limit on one correction, not the whole staircase error.
 
-Imagine a hypothetical zero at three quarters instead. Its reflected partners would also have to exist. Ignoring fixed constants for this growth comparison, its pair's envelope grows like x to the three quarters instead of the square root of x.
+Imagine a hypothetical zero at real part three quarters, with its required reflected partners. Compare only the growth powers, ignoring their fixed constants: square root of x versus x to the three quarters.
 
-At one, both powers equal one. At a hundred, they become ten and about thirty-two. At ten thousand, they become a hundred and a thousand. The difference grows with scale.
+At one both powers equal one. At a hundred they are ten and about thirty-two. At ten thousand they are a hundred and a thousand. The ratio keeps increasing. Moving the zero changes the growth rate.
 
-But the actual deviation is the whole staircase minus x. Infinitely many corrections can reinforce or cancel each other. A bound on one wave is not a bound on their sum. We need a theorem.
+Return to the staircase and subtract the straight-line trend. We want to control this deviation. Infinitely many waves can reinforce or cancel each other, so a bound on one wave does not automatically bound their sum.
 
-The Riemann hypothesis is equivalent to saying that for every positive epsilon, the absolute deviation eventually stays below a constant times x to the power one half plus epsilon. Epsilon may be arbitrarily small, though the constant and starting point can depend on it. Big O is shorthand for that eventual bound.
+Here is the remarkable theorem. The Riemann hypothesis is equivalent to saying that, for every positive epsilon, the absolute deviation eventually stays below some fixed constant times x to the power one half plus epsilon. Epsilon can be as small as we like, although the constant and the point beyond which the bound holds may depend on it. If we choose epsilon to be zero point zero one, for example, the allowed growth is like x to the power zero point five one, up to that constant. The notation big O is just shorthand for this kind of eventual bound.
 
-A sharper classical bound under the hypothesis uses square root of x times log squared x. The remarkable thing is that the location of complex zeros controls how far the prime-power staircase can wander from its average. It does not predict the next prime. It constrains their distribution as a whole.
+A sharper classical bound under the hypothesis uses square root of x times log squared x. The essential point is that the location of complex zeros controls how far the prime-power staircase can wander from its average. It does not predict the next prime. It constrains the distribution as a whole.
 <!-- narration:end -->

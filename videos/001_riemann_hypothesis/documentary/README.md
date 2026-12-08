@@ -106,3 +106,7 @@ Owner rejected the first narrated Chapter 4 for excessive conceptual density and
 ### Chapter 4 V3 runtime refinement
 
 Owner requested approximately 20 minutes instead of V2's 24–28 minute estimate. V3 at `documentary/revisions/Chapter_04/V3/` supersedes V2, with 2112 spoken words, 48 visual cues and 42s planned holds. Preserve all mathematical derivations and visual bridges; remove repetitive narration. Actual runtime depends on measured speech and motion QA. V3 is staged, not yet renderable; do not promote the old canonical Chapter 4 or V2. Chapters 1–3 remain unchanged.
+
+### Chapter 4 V3 editorial revision
+
+Owner requested 2,500–2,800 spoken words. Preferred staged candidate is now `documentary/revisions/Chapter_04/V3/` (2727 words, 48 shots). V2 is historical. Preserve all mathematical derivations and visual bridges; no rendering until choreography and timing are synchronized.
