@@ -12,7 +12,7 @@ import re
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
 
-from pipeline.project import ROOT, project_dir, read_yaml
+from pipeline.project import ROOT, project_dir, read_yaml, edition_dir
 from pipeline.validate_documentary import validate
 from pipeline.generate_narration import load_settings
 from pipeline.preview_pacing import resolve_voice
@@ -124,7 +124,7 @@ def file_hash(path):
 
 async def audition(root, settings, provider_version, *, provider=synthesize):
     summary = validate(root)
-    edition = root / "editions/documentary"
+    edition = edition_dir(root,"documentary")
     beats = {b["id"]: b for path in sorted((edition / "chapters").glob("ch*.json"))
              for b in json.loads(path.read_text())["beats"]}
     parent = root / "audio/documentary_auditions"

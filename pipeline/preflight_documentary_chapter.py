@@ -11,7 +11,7 @@ from pipeline.output_versions import new_version, is_version_name
 import threading
 import subprocess
 
-from pipeline.project import project_dir
+from pipeline.project import project_dir, edition_dir
 from pipeline.documentary_chapter import SCENES,CHAPTER_CUES,CHAPTER_CONCEPT_ENDINGS
 from pipeline.documentary_chapter_two import chapter_config,scene_file
 from pipeline.audition_documentary import groups_for
@@ -61,7 +61,7 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     check_scene_syntax(root)
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
     validate(root)
-    beats={b["id"]:b for p in sorted((root/"editions/documentary/chapters").glob("ch*.json"))
+    beats={b["id"]:b for p in sorted((edition_dir(root,"documentary")/"chapters").glob("ch*.json"))
            for b in json.loads(p.read_text())["beats"]}
     prepare(root)
     profile=load_profile(True,resolution,30)

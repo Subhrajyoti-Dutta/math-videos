@@ -10,7 +10,7 @@ from pipeline.output_versions import new_version
 
 def test_new_paths(tmp_path):
     assert chapter_previews(tmp_path,1)==tmp_path/"previews/Chapter_01"
-    assert prototype_previews(tmp_path,"compact")==tmp_path/"previews/Archive/Compact_Prototypes"
+    assert prototype_previews(tmp_path,"compact")==tmp_path/"archive/Experimental_Previews/Compact_Prototypes"
     assert scene_previews(tmp_path,"qa01")==tmp_path/"qa/generated/Scene_Previews/qa01"
 
 
@@ -44,7 +44,10 @@ def test_moves_categories_and_preserves_version_identity(tmp_path):
     pointer=json.loads((new/"latest.json").read_text())
     assert pointer["folder"]=="V4"
     assert pointer["report_sha256"]==hashlib.sha256((new/"V4/report.json").read_bytes()).hexdigest()
-    assert new_version(new).name=="V5"
+    # Simulate a completed next run, not an abandoned empty reservation.
+    next_version=new_version(new)
+    assert next_version.name=="V5"
+    (next_version/"report.json").write_text("{}")
     assert (scene_previews(tmp_path,"qa01")/"frame.png").read_bytes()==b"frame"
     assert (prototype_previews(tmp_path,"compact")/"V2").is_dir()
     assert unknown.is_dir()
@@ -77,3 +80,20 @@ def test_incomplete_runs_are_preserved_and_numbers_never_reused(tmp_path):
     assert (parent/"Incomplete_Runs/V5/render.log").read_text()=="interrupted render"
     assert completed.is_dir() and latest.is_dir()
     assert new_version(parent).name=="V6"
+
+
+
+def test_relocate_existing_archive_and_smoke_test(tmp_path):
+    from pipeline.preview_paths import scene_renders
+    old=tmp_path/"previews/Archive/Documentary_Prototypes/V1"
+    old.mkdir(parents=True)
+    (old/"report.json").write_text("{}")
+    diagnostic=tmp_path/"renders/s00"
+    diagnostic.mkdir(parents=True)
+    (diagnostic/"SmokeTest.mp4").write_bytes(b"diagnostic")
+    assert organize(tmp_path)==2
+    assert organize(tmp_path,apply=True)==2
+    assert not (tmp_path/"previews/Archive").exists()
+    assert (prototype_previews(tmp_path,"documentary")/"V1/report.json").is_file()
+    assert (scene_renders(tmp_path,"s00")/"SmokeTest.mp4").read_bytes()==b"diagnostic"
+    assert organize(tmp_path,apply=True)==0

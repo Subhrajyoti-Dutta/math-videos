@@ -12,9 +12,9 @@ def test_archived_inputs_and_shared_research():
     from pipeline.validate_all import active_stages
     from pipeline.project import read_yaml
     root=project_dir("001")
-    assert legacy_dir(root)==root/"editions/legacy"
+    assert legacy_dir(root)==root/"archive/Legacy_Edition"
     for name in LEGACY_INPUTS:
-        assert project_input(root,name)==root/"editions/legacy"/name
+        assert project_input(root,name)==root/"archive/Legacy_Edition"/name
         assert project_input(root,name).is_file()
         assert not (root/name).exists()
     for name in RESEARCH_INPUTS:
@@ -30,7 +30,23 @@ def test_flat_template_and_missing_archived_input(tmp_path):
     old=tmp_path/"script.md"
     old.write_text("old")
     assert project_input(tmp_path,"script.md")==old
-    (tmp_path/"editions/legacy").mkdir(parents=True)
+    (tmp_path/"archive/Legacy_Edition").mkdir(parents=True)
     # Once the archive exists, never silently fall back to a stale root copy.
-    assert project_input(tmp_path,"script.md")==tmp_path/"editions/legacy/script.md"
+    assert project_input(tmp_path,"script.md")==tmp_path/"archive/Legacy_Edition/script.md"
     assert not project_input(tmp_path,"script.md").exists()
+
+
+
+def test_single_archive_and_old_layout_compatibility(tmp_path):
+    import pytest
+    from pipeline.project import edition_dir
+    root=project_dir("001")
+    assert edition_dir(root,"documentary")==root/"documentary"
+    assert edition_dir(root,"compact")==root/"archive/Compact_Edition"
+    assert not (root/"editions").exists()
+    previous=tmp_path/"editions/documentary"
+    previous.mkdir(parents=True)
+    assert edition_dir(tmp_path,"documentary")==previous
+    (tmp_path/"documentary").mkdir()
+    with pytest.raises(ValueError,match="Duplicate"):
+        edition_dir(tmp_path,"documentary")

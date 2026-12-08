@@ -11,7 +11,7 @@ from shared.narration.cache import SAMPLE_RATE
 
 def test_chapter_two_schedule_and_reuse():
     root=project_dir("001")
-    chapter=json.loads((root/"editions/documentary/chapters/ch02.json").read_text())
+    chapter=json.loads((root/"documentary/chapters/ch02.json").read_text())
     beats={b["id"]:b for b in chapter["beats"]}
     scenes,cues,_,reuse=chapter_config(2)
     assert [b for spec in scenes.values() for b in spec["beats"]]==list(beats)
@@ -79,7 +79,7 @@ def test_euler_revision_products_and_observation_windows(monkeypatch):
     assert [chosen_product(c) for c in ((2,1,0,0),(1,1,1,0),(2,1,1,0))]==[12,30,60]
     assert len({chosen_product((i,j,0,0)) for i in range(3) for j in range(3)})==9
     assert scene_file(2,"euler")=="euler_revision.py"
-    chapter=json.loads((root/"editions/documentary/chapters/ch02.json").read_text())
+    chapter=json.loads((root/"documentary/chapters/ch02.json").read_text())
     beats={b["id"]:b for b in chapter["beats"]}
     scenes,cues,_,_=chapter_config(2)
     sample=synthetic_samples(beats,scenes["euler"],chapter=2)

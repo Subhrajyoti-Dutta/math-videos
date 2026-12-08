@@ -9,7 +9,7 @@ from shared.narration.cache import SAMPLE_RATE
 
 
 def canonical():
-    folder=project_dir("001")/"editions/documentary/chapters"
+    folder=project_dir("001")/"documentary/chapters"
     return {b["id"]:b for p in sorted(folder.glob("ch*.json"))
             for b in json.loads(p.read_text())["beats"]}
 

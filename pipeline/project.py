@@ -29,10 +29,27 @@ LEGACY_INPUTS=frozenset(("outline.md","pacing_plan.json","pacing_preview.yaml",
 RESEARCH_INPUTS=frozenset(("research.md","sources.yaml","recording_source_review.md"))
 
 
-def legacy_dir(root):
+def edition_dir(root,edition):
+    """Single active documentary and a single historical archive.
+
+    Flat historical fixtures and pre-consolidation projects remain readable.
+    Reject duplicate locations rather than silently choosing stale sources.
+    """
     root=Path(root)
-    folder=root/"editions"/"legacy"
-    return folder if folder.is_dir() else root
+    names={"documentary":"documentary","compact":"archive/Compact_Edition",
+           "legacy":"archive/Legacy_Edition"}
+    canonical=root/names[edition]
+    previous=root/"editions"/edition
+    existing=[p for p in (canonical,previous) if p.is_dir()]
+    if len(existing)>1:
+        raise ValueError(f"Duplicate {edition} source directories: {existing}")
+    if existing:
+        return existing[0]
+    return root if edition=="legacy" else canonical
+
+
+def legacy_dir(root):
+    return edition_dir(root,"legacy")
 
 
 def project_input(root,name):

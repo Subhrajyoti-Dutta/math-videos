@@ -208,7 +208,8 @@ def main():
         parser.error('Run from repository root or provide --storyboard and --timestamps.')
     # Explicit file arguments retain standalone behavior. Resolve defaults
     # from the archived edition and shared source register when present.
-    legacy=root/"editions/legacy" if root and (root/"editions/legacy").is_dir() else root
+    legacy=(root/"archive/Legacy_Edition" if (root/"archive/Legacy_Edition").is_dir() else
+            root/"editions/legacy" if (root/"editions/legacy").is_dir() else root) if root else None
     evidence=root/"research" if root and (root/"research").is_dir() else root
     try:
         validate(args.storyboard or legacy/'storyboard.yaml', args.timestamps or root/'audio'/'timestamps.json', args.sources or (evidence/'sources.yaml' if evidence else None))

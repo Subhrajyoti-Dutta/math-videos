@@ -18,8 +18,10 @@ def chapter_previews(root,chapter):
 def prototype_previews(root,edition):
     if edition not in ("compact","documentary"):
         raise ValueError("Unknown prototype edition")
-    return choose_path(root/"previews"/f"{edition}_prototypes",
-                       root/"previews"/"Archive"/f"{edition.title()}_Prototypes")
+    old=root/"previews"/f"{edition}_prototypes"
+    intermediate=root/"previews"/"Archive"/f"{edition.title()}_Prototypes"
+    new=root/"archive"/"Experimental_Previews"/f"{edition.title()}_Prototypes"
+    return choose_path(choose_path(old,intermediate),new)
 
 
 def scene_previews(root,scene_id):
@@ -27,3 +29,11 @@ def scene_previews(root,scene_id):
         return choose_path(root/"previews"/scene_id,
                            root/"qa"/"generated"/"Scene_Previews"/scene_id)
     return root/"previews"/scene_id
+
+
+
+def scene_renders(root,scene_id):
+    if scene_id=="s00" or re.fullmatch(r"qa\d+",scene_id):
+        return choose_path(root/"renders"/scene_id,
+                           root/"qa"/"generated"/"Scene_Renders"/scene_id)
+    return root/"renders"/scene_id

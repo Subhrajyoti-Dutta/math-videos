@@ -1,0 +1,24 @@
+{
+  "files.exclude": {
+    "**/.cache": true,
+    "**/.pytest_cache": true,
+    "**/.venv": true,
+    "**/__pycache__": true,
+    "**/*.egg-info": true,
+    ".tmp": true
+  },
+  "search.exclude": {
+    "**/.cache": true,
+    "**/.venv": true,
+    "**/.pytest_cache": true,
+    "**/*.egg-info": true,
+    "**/qa/generated": true,
+    "**/Production_Files": true
+  },
+  "files.watcherExclude": {
+    "**/.cache/**": true,
+    "**/.venv/**": true,
+    "**/qa/generated/**": true,
+    "**/Production_Files/**": true
+  }
+}

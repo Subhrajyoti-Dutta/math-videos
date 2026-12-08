@@ -8,7 +8,7 @@ from shared.narration.cache import SAMPLE_RATE
 
 
 def test_chapter_one_canonical_coverage_and_sample_grid():
-    chapter=json.loads((project_dir("001")/"editions/documentary/chapters/ch01.json").read_text())
+    chapter=json.loads((project_dir("001")/"documentary/chapters/ch01.json").read_text())
     beats={b["id"]:b for b in chapter["beats"]}
     assert [b for spec in SCENES.values() for b in spec["beats"]]==list(beats)
     assert all(a["exit"]==b["entry"] for a,b in zip(chapter["beats"],chapter["beats"][1:]))
@@ -51,7 +51,7 @@ def test_revised_pcm_preserves_every_original_sample(tmp_path):
     import numpy as np
     from pipeline.documentary_revision import revise_sample,OPENING_LEAD
     from pipeline.preflight_documentary_chapter import synthetic_samples
-    chapter=json.loads((project_dir("001")/"editions/documentary/chapters/ch01.json").read_text())
+    chapter=json.loads((project_dir("001")/"documentary/chapters/ch01.json").read_text())
     beats={b["id"]:b for b in chapter["beats"]}
     for name,spec in SCENES.items():
         sample=synthetic_samples(beats,spec)

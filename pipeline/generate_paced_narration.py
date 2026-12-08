@@ -11,7 +11,7 @@ from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
 import wave
 
-from pipeline.project import ROOT, project_dir, read_yaml, legacy_dir
+from pipeline.project import ROOT, project_dir, read_yaml, legacy_dir, edition_dir
 from pipeline.generate_narration import load_settings
 from pipeline.preview_pacing import resolve_voice
 from pipeline.render import output_lock
@@ -25,7 +25,7 @@ def edition_paths(root, edition):
     if edition == "full":
         return legacy_dir(root), root/"audio/andrew"
     if edition == "compact":
-        return root/"editions/compact", root/"audio/andrew_compact"
+        return edition_dir(root,"compact"), root/"audio/andrew_compact"
     raise ValueError(f"Unknown narration edition: {edition}")
 
 

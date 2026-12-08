@@ -3,7 +3,7 @@ import argparse
 import json
 from hashlib import sha256
 from pathlib import Path
-from pipeline.project import project_dir, project_input
+from pipeline.project import project_dir, project_input, edition_dir
 from pipeline.generate_paced_narration import latest, validate_bundle
 from shared.narration.cache import SAMPLE_RATE, write_json
 from shared.core.timing import frame_at
@@ -12,7 +12,7 @@ from shared.core.timing import frame_at
 def review(root,folder,data):
     if data["scope"]!="compact" or data["identity"].get("edition")!="compact":
         raise ValueError("Compact audio required")
-    plan=json.loads((root/"editions/compact/pacing_plan.json").read_text())
+    plan=json.loads((edition_dir(root,"compact")/"pacing_plan.json").read_text())
     transitions=json.loads((project_input(root,"transitions.json")).read_text())["transitions"]
     by_scene={t["from_scene"]:t for t in transitions}
     groups=data["groups"]

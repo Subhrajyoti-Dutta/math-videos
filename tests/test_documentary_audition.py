@@ -4,7 +4,7 @@ from pipeline.audition_documentary import SAMPLES, groups_for, listening_targets
 
 
 def test_audition_exact_text_and_sentence_holds():
-    root=project_dir("001")/"editions/documentary/chapters"
+    root=project_dir("001")/"documentary/chapters"
     beats={b["id"]:b for p in sorted(root.glob("ch*.json"))
            for b in json.loads(p.read_text())["beats"]}
     assert [ids for _,ids in SAMPLES]==[("d01",),("d07",),("d09","d10")]
@@ -26,7 +26,7 @@ def test_audition_exact_text_and_sentence_holds():
 
 
 def test_balanced_preserves_paragraphs_and_full_visual_budgets():
-    root=project_dir("001")/"editions/documentary/chapters"
+    root=project_dir("001")/"documentary/chapters"
     beats={b["id"]:b for p in sorted(root.glob("ch*.json")) for b in json.loads(p.read_text())["beats"]}
     for _,ids in SAMPLES:
         groups,targets=groups_for([beats[i] for i in ids])

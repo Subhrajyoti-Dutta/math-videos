@@ -13,7 +13,7 @@ from urllib.parse import quote
 from urllib.request import Request,urlopen
 import wave
 import numpy as np
-from pipeline.project import ROOT,project_dir,read_yaml, project_input
+from pipeline.project import ROOT,project_dir,read_yaml, project_input, edition_dir
 from pipeline.generate_paced_narration import latest,validate_bundle
 from pipeline.align_compact import build
 from pipeline.render import output_lock
@@ -136,7 +136,7 @@ def main():
     root=project_dir(args.video_id)
     folder=latest(root,edition="compact")
     data=validate_bundle(root,folder,edition="compact")
-    edition=root/"editions/compact"
+    edition=edition_dir(root,"compact")
     board,_,_,alignment=build(read_yaml(project_input(root,"storyboard.yaml")),json.loads((project_input(root,"transitions.json")).read_text()),
         json.loads((edition/"pacing_plan.json").read_text()),json.loads((edition/"word_cues.json").read_text()),
         data,digest(folder/"timestamps.json"))

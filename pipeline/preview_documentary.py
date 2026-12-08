@@ -13,7 +13,7 @@ import threading
 import wave
 import numpy as np
 
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import ROOT,project_dir,read_yaml, edition_dir
 from pipeline.validate_documentary import validate
 from pipeline.audition_documentary import PAUSE_POLICY,CONCEPT_ENDINGS,groups_for,file_hash
 from pipeline.documentary_timing import PROTOTYPES,schedule_for,encode_schedule
@@ -32,7 +32,7 @@ from shared.narration.music import load_music_settings
 
 def approved_audition(root,*,allow_unsampled_revision=False):
     validate(root)
-    edition=root/"editions/documentary"
+    edition=edition_dir(root,"documentary")
     beats={b["id"]:b for p in sorted((edition/"chapters").glob("ch*.json"))
            for b in json.loads(p.read_text())["beats"]}
     parent=root/"audio/documentary_auditions"

@@ -33,3 +33,6 @@ videos/*/qa/generated/
 
 # Repository-local disposable exports and temporary review archives
 /.tmp/
+
+# Historical generated previews remain local, not source-controlled.
+videos/*/archive/Experimental_Previews/

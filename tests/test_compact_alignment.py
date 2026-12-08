@@ -17,8 +17,8 @@ def test_exact_provider_token_matching():
 
 def test_synthetic_compact_grid():
     root=project_dir("001")
-    plan=json.loads((root/"editions/compact/pacing_plan.json").read_text())
-    spec=json.loads((root/"editions/compact/word_cues.json").read_text())
+    plan=json.loads((root/"archive/Compact_Edition/pacing_plan.json").read_text())
+    spec=json.loads((root/"archive/Compact_Edition/word_cues.json").read_text())
     rows=group_rows(plan,read_yaml(ROOT/"config/pacing.yaml"))
     cursor=0;groups=[];segments=[]
     for s,g,i,t in rows:

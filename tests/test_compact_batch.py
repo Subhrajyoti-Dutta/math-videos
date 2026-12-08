@@ -54,8 +54,8 @@ def test_batch_numeric_values_and_layout(monkeypatch):
 
 def test_batch_anchor_names_and_scope():
     root=project_dir("001")
-    plan=json.loads((root/"editions/compact/pacing_plan.json").read_text())
-    spec=read_yaml(root/"editions/compact/prototypes.yaml")
+    plan=json.loads((root/"archive/Compact_Edition/pacing_plan.json").read_text())
+    spec=read_yaml(root/"archive/Compact_Edition/prototypes.yaml")
     assert spec["sequence"]==[f"s{i:02d}" for i in range(1,14)]
     assert [s["scene_id"] for s in plan["segments"][:13]]==spec["sequence"]
     assert all(a["exit_anchor"]==b["entry_anchor"] for a,b in zip(plan["segments"][:13],plan["segments"][1:14]))

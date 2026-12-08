@@ -4,13 +4,13 @@ from datetime import datetime, timezone
 import subprocess
 import sys
 
-from pipeline.project import ROOT, project_dir, read_yaml, project_input
+from pipeline.project import ROOT, project_dir, read_yaml, project_input, edition_dir
 from pipeline.render_profiles import add_profile_arguments
 from shared.narration.cache import write_json
 
 
 def active_stages(root,manifest):
-    if manifest.get('preferred_next_edition')=='editions/documentary':
+    if manifest.get('preferred_next_edition') in ('documentary','editions/documentary'):
         stages={'environment','project','tests','documentary'}
         if (root/'data/computation.yaml').is_file():
             stages.add('math')
@@ -63,13 +63,13 @@ def main():
         commands["pacing"] = ["-m", "pipeline.validate_pacing_plan", args.video_id]
     if args.stage == "andrew":
         commands["andrew"] = ["-m", "pipeline.generate_paced_narration", args.video_id, "--validate"]
-    if (root/"editions/compact/pacing_plan.json").is_file():
+    if (edition_dir(root,"compact")/"pacing_plan.json").is_file():
         commands["compact"] = ["-m", "pipeline.validate_compact_edition", args.video_id]
     if args.stage == "compact-audio":
         commands["compact-audio"] = ["-m", "pipeline.generate_paced_narration", args.video_id, "--edition", "compact", "--validate"]
     if args.stage == "compact-timing":
         commands["compact-timing"] = ["-m", "pipeline.align_compact", args.video_id]
-    if (root/"editions/documentary/chapters").is_dir() or args.stage=="documentary":
+    if (edition_dir(root,"documentary")/"chapters").is_dir() or args.stage=="documentary":
         commands["documentary"] = ["-m", "pipeline.validate_documentary", args.video_id]
     if args.stage == "outro":
         commands["outro"] = ["-m", "pipeline.preview_outro", args.video_id, "--validate"]

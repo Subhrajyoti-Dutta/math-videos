@@ -16,7 +16,7 @@ import sys
 import threading
 import numpy as np
 from PIL import Image
-from pipeline.project import ROOT,project_dir,read_yaml, project_input
+from pipeline.project import ROOT,project_dir,read_yaml, project_input, edition_dir
 from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
@@ -135,7 +135,7 @@ def main():
     parser.add_argument("--through",help="Render a connected prefix ending at this scene (default: all implemented)")
     add_profile_arguments(parser)
     args=parser.parse_args()
-    root=project_dir(args.video_id);edition=root/"editions/compact"
+    root=project_dir(args.video_id);edition=edition_dir(root,"compact")
     spec=read_yaml(edition/"prototypes.yaml")
     profile=load_profile(not args.final,args.resolution,args.fps)
     if profile.renderer!="cairo" or profile.fps not in (30,60):

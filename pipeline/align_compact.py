@@ -177,7 +177,7 @@ def build(legacy,old_transitions,plan,spec,data,raw_hash):
 
 
 def main():
-    from pipeline.project import project_dir,read_yaml, project_input
+    from pipeline.project import project_dir,read_yaml, project_input, edition_dir
     from pipeline.generate_paced_narration import latest,validate_bundle
     from shared.narration.cache import write_json
     parser=argparse.ArgumentParser(description=__doc__)
@@ -185,7 +185,7 @@ def main():
     root=project_dir(parser.parse_args().video_id)
     folder=latest(root,edition="compact")
     data=validate_bundle(root,folder,edition="compact")
-    edition=root/"editions/compact"
+    edition=edition_dir(root,"compact")
     board,trans,schedules,report=build(read_yaml(project_input(root,"storyboard.yaml")),
         json.loads((project_input(root,"transitions.json")).read_text()),json.loads((edition/"pacing_plan.json").read_text()),
         json.loads((edition/"word_cues.json").read_text()),data,sha256((folder/"timestamps.json").read_bytes()).hexdigest())

@@ -11,7 +11,7 @@ from shared.narration.cache import SAMPLE_RATE
 
 def test_chapter_three_timing_and_canonical_coverage():
     root=project_dir("001")
-    chapter=json.loads((root/"editions/documentary/chapters/ch03.json").read_text())
+    chapter=json.loads((root/"documentary/chapters/ch03.json").read_text())
     beats={b["id"]:b for b in chapter["beats"]}
     scenes,cues,_,reuse=chapter_config(3)
     assert not reuse

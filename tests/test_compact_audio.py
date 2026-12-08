@@ -15,7 +15,7 @@ def test_compact_generation_and_review(tmp_path, monkeypatch):
     root.mkdir()
     for name in ("script.md","storyboard.yaml","transitions.json"):
         shutil.copyfile(project_input(source,name),root/name)
-    shutil.copytree(source/"editions/compact",root/"editions/compact")
+    shutil.copytree(source/"archive/Compact_Edition",root/"archive/Compact_Edition")
     legacy=root/"audio/andrew"
     legacy.mkdir(parents=True)
     (legacy/"latest.json").write_text("legacy untouched")

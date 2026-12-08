@@ -3,11 +3,11 @@ import argparse
 import json
 import re
 from pathlib import Path
-from pipeline.project import project_dir, read_yaml, project_input
+from pipeline.project import project_dir, read_yaml, project_input, edition_dir
 
 
 def validate(root: Path):
-    edition = root / "editions/documentary"
+    edition = edition_dir(root,"documentary")
     summary = json.loads((edition / "summary.json").read_text())
     chapters = [json.loads(p.read_text()) for p in sorted((edition / "chapters").glob("ch*.json"))]
     if [c["id"] for c in chapters] != [f"ch{i:02}" for i in range(1, 7)]:

@@ -6,7 +6,7 @@ from shared.core.timing import frame_at
 
 def test_opening_prototype_manifest():
     root=project_dir("001")
-    folder=root/"editions/compact"
+    folder=root/"archive/Compact_Edition"
     plan=json.loads((folder/"pacing_plan.json").read_text())
     cues=json.loads((folder/"word_cues.json").read_text())
     spec=read_yaml(folder/"prototypes.yaml")
@@ -34,7 +34,7 @@ def test_factor_tree_math_and_actual_layout(monkeypatch):
     left,right=layout["trees"]
     check_regions(dict(title=layout["title"],left=tree_group(left),right=tree_group(right),question=layout["question"]))
     check_regions(aligned_regions(layout))
-    plan=json.loads((root/"editions/compact/pacing_plan.json").read_text())
+    plan=json.loads((root/"archive/Compact_Edition/pacing_plan.json").read_text())
     assert plan["segments"][1]["exit_anchor"]==plan["segments"][2]["entry_anchor"]=="prime_tiles_factor_60"
     assert plan["segments"][2]["exit_anchor"]==plan["segments"][3]["entry_anchor"]=="factor_leaf_row"
     assert [p["seconds"] for p in plan["segments"][2]["groups"][0]["visual_hold"]["phases"]]==[2,1,1]

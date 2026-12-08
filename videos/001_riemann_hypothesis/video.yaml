@@ -3,8 +3,8 @@ title: The Riemann Hypothesis
 working_title: The Hidden Pattern Behind Prime Numbers
 status: planning
 narration_migration: pending
-editorial_pacing_plan: editions/legacy/pacing_plan.json
-preferred_next_edition: editions/documentary
+editorial_pacing_plan: archive/Legacy_Edition/pacing_plan.json
+preferred_next_edition: documentary
 documentary_status: editorial_review
 documentary_target_minutes_including_outro: [40, 45]
 # Historical compact candidate; no longer the preferred production path.

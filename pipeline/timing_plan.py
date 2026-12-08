@@ -20,7 +20,7 @@ def plans(root, fps):
     board=read_yaml(project_input(root,"storyboard.yaml"))
     if board.get("timing_status")!="narration_aligned":
         raise ValueError("Narration-aligned storyboard required")
-    transitions=json.loads((root/board["transition_plan"]).read_text())["transitions"]
+    transitions=json.loads(project_input(root,board["transition_plan"]).read_text())["transitions"]
     result={s.scene_id:s for s in compile_board(board,transitions,fps)}
     lookup={s["id"]:s for s in board["scenes"]}
     for scene in read_yaml(root/"video.yaml")["scenes"]:

@@ -2,13 +2,13 @@
 import argparse
 import json
 import math
-from pipeline.project import ROOT,project_dir,read_yaml, project_input
+from pipeline.project import ROOT,project_dir,read_yaml, project_input, edition_dir
 from shared.narration.script_parser import parse_script
 from shared.narration.pacing import pause_plan
 
 
 def validate_compact(root):
-    folder=root/"editions/compact"
+    folder=edition_dir(root,"compact")
     plan=json.loads((folder/"pacing_plan.json").read_text())
     chapters=parse_script((folder/"script.md").read_text())
     old=parse_script((project_input(root,"script.md")).read_text())

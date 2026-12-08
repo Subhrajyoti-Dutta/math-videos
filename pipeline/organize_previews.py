@@ -16,10 +16,8 @@ from pipeline.rename_preview_versions import metadata_edits,atomic_bytes,digest,
 def destinations(root):
     root=Path(root).resolve()
     previews=root/"previews"
-    if not previews.is_dir():
-        return []
     rows=[]
-    for source in sorted(previews.iterdir()):
+    for source in sorted(previews.iterdir()) if previews.is_dir() else []:
         if not source.is_dir() or source.is_symlink():
             continue
         name=source.name
@@ -27,8 +25,7 @@ def destinations(root):
         if match:
             dest=previews/f"Chapter_{match.group(1)}"
         elif name in ("compact_prototypes","documentary_prototypes"):
-            dest=previews/"Archive"/name.replace("_prototypes","").title()
-            dest=dest.with_name(dest.name+"_Prototypes")
+            dest=root/"archive"/"Experimental_Previews"/(name.replace("_prototypes","").title()+"_Prototypes")
         elif name=="s00" or re.fullmatch(r"qa\d+",name):
             dest=root/"qa"/"generated"/"Scene_Previews"/name
         else:
@@ -36,6 +33,25 @@ def destinations(root):
         if dest.exists() or dest.is_symlink():
             raise ValueError(f"Destination already exists; no files moved: {dest}")
         rows.append((source,dest))
+    # Migrate already-organized historical previews and full-quality diagnostics.
+    for name in ("Compact_Prototypes","Documentary_Prototypes"):
+        source=previews/"Archive"/name
+        if source.is_dir() and not source.is_symlink():
+            rows.append((source,root/"archive"/"Experimental_Previews"/name))
+    renders=root/"renders"
+    for source in sorted(renders.iterdir()) if renders.is_dir() else []:
+        if source.is_dir() and not source.is_symlink() and (source.name=="s00" or re.fullmatch(r"qa\d+",source.name)):
+            rows.append((source,root/"qa"/"generated"/"Scene_Renders"/source.name))
+    if len({new for _,new in rows})!=len(rows):
+        raise ValueError("Multiple source folders for one destination; reconcile manually.")
+    for old,new in rows:
+        if new.exists() or new.is_symlink():
+            raise ValueError(f"Destination already exists; no files moved: {new}")
+        for parent in new.parents:
+            if parent==root:
+                break
+            if parent.is_symlink():
+                raise ValueError(f"Unsafe destination parent: {parent}")
     return rows
 
 
@@ -84,12 +100,12 @@ def incomplete_versions(parent):
 def category_paths(root):
     """Active chapters and historical prototypes; exclude custom directories."""
     parent=root/"previews"
-    if not parent.is_dir():
-        return []
-    active=[p for p in parent.iterdir() if p.is_dir() and not p.is_symlink()
+    active=[p for p in (parent.iterdir() if parent.is_dir() else []) if p.is_dir() and not p.is_symlink()
             and re.fullmatch(r"(?:Chapter_|documentary_ch)\d{2}",p.name)]
     prototypes=[parent/"compact_prototypes",parent/"documentary_prototypes",
-                parent/"Archive/Compact_Prototypes",parent/"Archive/Documentary_Prototypes"]
+                parent/"Archive/Compact_Prototypes",parent/"Archive/Documentary_Prototypes",
+                root/"archive/Experimental_Previews/Compact_Prototypes",
+                root/"archive/Experimental_Previews/Documentary_Prototypes"]
     return sorted(set(active+prototypes))
 
 
@@ -131,6 +147,10 @@ def organize(root,*,apply=False):
         for action in reversed(undo):
             action()
         raise
+    # Remove the old archive container only if genuinely empty.
+    old_archive=root/"previews"/"Archive"
+    if old_archive.is_dir() and not old_archive.is_symlink() and not any(old_archive.iterdir()):
+        old_archive.rmdir()
     return len(rows)+len(incomplete)
 
 
