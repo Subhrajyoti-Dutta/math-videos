@@ -74,8 +74,8 @@ def selected_motion_windows(chapter):
         review_windows={"d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
                         "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
                                "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
-                               "recover_weights","local_factor","zero_bridge"},
-                        "d18":{"theorem","baseline","zero_correction","complete_formula","explicit_formula_pair"},
+                               "recover_weights","define_rho","local_factor","zero_bridge"},
+                        "d18":{"theorem","midpoint","baseline","counting_gate","contour_bridge","zero_correction","remaining_terms","complete_formula","explicit_formula_pair"},
                         "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
                         "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
                         "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}

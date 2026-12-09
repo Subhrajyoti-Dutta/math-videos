@@ -46,7 +46,7 @@
       "id": "d17",
       "title": "How the weights emerge",
       "question": "How do we extract primes from the zeta function?",
-      "narration": "Remember Euler's product? Each prime contributes a factor. Put the rest of the primes aside for a moment and call the factor associated with a general prime p, F sub p. We want to see what happens when we take its logarithm.\n\nTaking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.\n\nWatch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The negative logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.\n\nMultiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.\n\nNow set p equal to two. Reverse that simplification to get log two times a geometric fraction. Its ratio is two to the minus s. We already met geometric series in Chapter Two.\n\nExpand the geometric series. The powers give one over two to the s, one over four to the s, one over eight to the s, and so on. The log two outside the brackets is copied into every term. Look at those denominators. They are precisely the places where we copied the bar at two.\n\nThree follows the same pattern. The denominators are three, nine, twenty-seven and so on, and each coefficient is log three. Every prime produces its own row of echoes.\n\nReturn to a general prime. The coefficient is always log p, and the denominators are the successive powers of p. That single expression describes every row at once.\n\nNow add all the prime rows. Remember that a logarithm changes a product into a sum, so differentiating that sum gives the derivative of the logarithm of zeta. With the negative sign included, this is minus zeta dash divided by zeta. The prime fractions on the right are the contributions we just calculated. This identity holds where the real part of s is greater than one.\n\nRead the coefficients. Sort the terms by their denominators. At two, four and eight, we find log two. At three and nine, log three. At six, zero. Exactly the weights from Chebyshev's staircase. The zeta function has been carrying this arithmetic information all along.\n\nBut there is another side to this function. At a zero rho, zeta contains a factor s minus rho raised to some positive integer m, the number of times that zero is repeated. The negative logarithmic derivative of this factor is minus m divided by s minus rho. The remaining analytic nonzero factor contributes a regular term nearby. As s approaches rho, the singular term becomes large. So the same function that encodes prime powers also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?",
+      "narration": "Remember Euler's product? Each prime contributes a factor. Put the rest of the primes aside for a moment and call the factor associated with a general prime p, F sub p. We want to see what happens when we take its logarithm.\n\nTaking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.\n\nWatch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The negative logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.\n\nMultiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.\n\nNow set p equal to two. Reverse that simplification to get log two times a geometric fraction. Its ratio is two to the minus s. We already met geometric series in Chapter Two.\n\nExpand the geometric series. The powers give one over two to the s, one over four to the s, one over eight to the s, and so on. The log two outside the brackets is copied into every term. Look at those denominators. They are precisely the places where we copied the bar at two.\n\nThree follows the same pattern. The denominators are three, nine, twenty-seven and so on, and each coefficient is log three. Every prime produces its own row of echoes.\n\nReturn to a general prime. The coefficient is always log p, and the denominators are the successive powers of p. That single expression describes every row at once.\n\nNow add all the prime rows. Remember that a logarithm changes a product into a sum, so differentiating that sum gives the derivative of the logarithm of zeta. With the negative sign included, this is minus zeta dash divided by zeta. The prime fractions on the right are the contributions we just calculated. This identity holds where the real part of s is greater than one.\n\nRead the coefficients. Sort the terms by their denominators. At two, four and eight, we find log two. At three and nine, log three. At six, zero. Exactly the weights from Chebyshev's staircase. The zeta function has been carrying this arithmetic information all along.\n\nBut there is another side to this function. Remember the points we discovered in Chapter Three where zeta becomes zero? Here is the first nontrivial zero above the real axis. Its real part is one half, and its imaginary part is about fourteen point one three. We give such a complex input the Greek letter rho. Zeta of rho equals zero.\n\nZoom in near that zero. Zeta contains a factor s minus rho raised to some positive integer m, the number of times the zero is repeated. The remaining factor g is analytic and nonzero nearby. The negative logarithmic derivative is minus m divided by s minus rho, plus a regular term from g. As s approaches rho the singular term becomes large. The same function that carries prime-power weights also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?",
       "shots": [
         {
           "cue": "Remember Euler's product?",
@@ -100,7 +100,12 @@
         },
         {
           "cue": "But there is another side to this function.",
-          "visual": "Build the local factor and its negative logarithmic derivative, cancel the common powers using a separate term, then connect rho to the actual conjugate zero markers. The local term is not the full logarithmic derivative.",
+          "visual": "Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Zoom in near that zero.",
+          "visual": "Introduce the local factor with the previously defined rho, then differentiate and cancel the matching powers. The analytic nonzero factor contributes the separate regular term.",
           "hold_after_seconds": 0
         }
       ],
@@ -111,31 +116,51 @@
       "id": "d18",
       "title": "A formula that turns zeros into corrections",
       "question": "How can zeros control a counting function?",
-      "narration": "Riemann discovered a remarkable connection. We will use the resulting theorem rather than prove it here.\n\nFirst comes a nearly straight baseline. It captures the broad growth but misses the individual jumps.\n\nThen comes a correction for each nontrivial zero. Each position in the complex plane determines a function of x.\n\nTwo smaller terms complete the formula. The infinite sum, taken in the appropriate order, gives the weighted count, or the midpoint at a jump.\n\nLook at the first conjugate pair. Their contributions fit together beautifully. But what does one of those corrections actually look like?",
+      "narration": "Return to our staircase. Remember Chebyshev's psi function? It adds the prime-power weights up to a chosen input x. Choose six and a half. We have passed two, three, four and five, so we add log two, log three, log two again, and log five. Six adds nothing. The total is log sixty. The next jump, at seven, is still ahead of us.\n\nThere is one small convention. At an exact jump, we use the middle of the vertical step rather than the top. We call this version psi zero. Away from the jumps it is exactly the same function. The midpoint is what the explicit formula returns at a discontinuity.\n\nHere is the challenge. Our negative logarithmic derivative contains every weight, divided by its integer raised to s. But we want only weights whose integers are at most x. Multiply the series by x to the s, divided by s. Notice what happens to each fraction: it now contains the ratio x over n, raised to s. The ratio is greater than one for integers below our cutoff, and less than one for integers above it.\n\nA remarkable counting rule, called Perron's formula, uses integration along a vertical line in the complex plane. Think of it as a mathematical switch. Applied to the ratio x over n, it returns one if n is smaller than x, zero if n is larger, and one half at equality. Look again at our example, six and a half. The switch keeps the weights at two, three, four and five, includes the zero at six, and removes everything after that. So integrating the expression gives exactly the staircase height. We will not prove this integration rule here.\n\nNow comes the extraordinary part. We can compute that same integral in a completely different way. Start with a vertical line to the right of one, where the prime series converges. Complex analysis lets us move the line left and count the singularities we pass. Each singularity contributes a specific coefficient called its residue. With the appropriate limiting argument, the sum of those contributions gives the same answer. This is the mechanism behind the explicit formula, not a proof of the required convergence.\n\nConsider the zero labeled rho. We found that the negative logarithmic derivative contains minus m divided by s minus rho near that zero. But our new integrand also contains x to the s divided by s. To extract the residue, multiply by s minus rho and let s approach rho. The singular denominator cancels. In the remaining smooth factor, replace s by rho. There it is: minus m times x to the rho divided by rho. That is exactly where the mysterious power of x comes from. A zero repeated m times contributes m copies of the same term.\n\nThe point one contributes too. Zeta has a pole there rather than a zero. Its negative logarithmic derivative behaves like one divided by s minus one. The same residue operation leaves x to the one divided by one, which is simply x. That is the straight line underneath the staircase. The singularity at zero and the trivial zeros at minus two, minus four and so on contribute the remaining terms: minus log two pi, and minus one half times log of one minus x to the minus two.\n\nPut the contributions together. On the left is the staircase we constructed from primes and prime powers. On the right is the straight line, a correction from every nontrivial zero counted with multiplicity, and the two remaining terms. This is the Riemann von Mangoldt explicit formula, valid for x greater than one with the midpoint convention. The zero sum is taken in symmetric height order. The remarkable thing is that the entire staircase is encoded by the zeros and a few known terms. No individual prime appears on the right.\n\nLook at the first conjugate pair. The zero above the real axis and its reflected partner below it give conjugate contributions. Their sum is real, just as our staircase is real. But what does one of those corrections actually look like?",
       "shots": [
         {
-          "cue": "Riemann discovered a remarkable connection.",
-          "visual": "Introduce theorem.",
+          "cue": "Return to our staircase.",
+          "visual": "Draw the actual weighted staircase, mark x=6.5 and its height; show the selected sum and log 60.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "First comes a nearly straight baseline.",
-          "visual": "Trace baseline.",
+          "cue": "There is one small convention.",
+          "visual": "Keep the same axes and curve; move the input marker from 6.5 to 5 and highlight the exact midpoint. Show psi_0 and its value.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Then comes a correction for each nontrivial zero.",
-          "visual": "Reveal zero correction.",
+          "cue": "Here is the challenge.",
+          "visual": "Build the series identity and multiply both sides by x^s/s; transform the powers into (x/n)^s.",
           "hold_after_seconds": 0
         },
         {
-          "cue": "Two smaller terms complete the formula.",
-          "visual": "Show complete formula and midpoint condition.",
+          "cue": "A remarkable counting rule",
+          "visual": "Show the integral kernel and its three possible outputs, then animate selection of integer weights at x=6.5 and recover log 60.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Now comes the extraordinary part.",
+          "visual": "Show the integrand and a schematic complex input plane. Move the vertical line across the pole at one, actual nontrivial zero points, the origin and a trivial zero.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Consider the zero labeled rho.",
+          "visual": "Multiply the local singular factor by x^s/s, cancel s-rho, substitute s=rho and show the resulting contribution with the actual numerical rho.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "The point one contributes too.",
+          "visual": "Transform the local pole at 1 into x^1/1=x; identify the origin and trivial-zero terms separately.",
+          "hold_after_seconds": 0
+        },
+        {
+          "cue": "Put the contributions together.",
+          "visual": "Assemble the explicit formula by moving the known terms into their slots; keep the exact staircase and y=x beneath it.",
           "hold_after_seconds": 0
         },
         {
           "cue": "Look at the first conjugate pair.",
-          "visual": "Isolate conjugate pair.",
+          "visual": "Isolate the first conjugate pair from the zero sum and settle the canonical pair handoff.",
           "hold_after_seconds": 0
         }
       ],

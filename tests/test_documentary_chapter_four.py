@@ -99,7 +99,7 @@ def test_revised_motion_windows_match_choreography():
                 "d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
                 "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
                        "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
-                       "recover_weights","local_factor","zero_bridge"}}
+                       "recover_weights","define_rho","local_factor","zero_bridge"}}
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
              for scene,names in registered.items()]
     validate_selected_motion_windows(results,required)
@@ -194,3 +194,15 @@ def test_mapped_equation_transform_handles_unequal_glyph_families(monkeypatch):
         anim.clean_up_from_scene(scene)
         assert scene.mobjects==[target]
         assert np.allclose(target.get_all_points(),expected)
+
+
+def test_explicit_formula_counting_bridge_examples():
+    from shared.mathematics.number_theory import prime_power_events
+    from shared.mathematics.distributions import chebyshev_values
+    e=prime_power_events(60)
+    assert np.isclose(chebyshev_values([6.5],e)[0],np.log(60))
+    assert np.isclose(chebyshev_values([5],e,midpoint=True)[0],np.log(12)+np.log(5)/2)
+    rho=.5+14.134725141734693j
+    x=6.5
+    m=2
+    assert np.isclose(-m*np.exp(rho*np.log(x))/rho,-m*x**rho/rho)

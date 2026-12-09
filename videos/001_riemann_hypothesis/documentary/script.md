@@ -294,7 +294,9 @@ Now add all the prime rows. Remember that a logarithm changes a product into a s
 
 Read the coefficients. Sort the terms by their denominators. At two, four and eight, we find log two. At three and nine, log three. At six, zero. Exactly the weights from Chebyshev's staircase. The zeta function has been carrying this arithmetic information all along.
 
-But there is another side to this function. At a zero rho, zeta contains a factor s minus rho raised to some positive integer m, the number of times that zero is repeated. The negative logarithmic derivative of this factor is minus m divided by s minus rho. The remaining analytic nonzero factor contributes a regular term nearby. As s approaches rho, the singular term becomes large. So the same function that encodes prime powers also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?
+But there is another side to this function. Remember the points we discovered in Chapter Three where zeta becomes zero? Here is the first nontrivial zero above the real axis. Its real part is one half, and its imaginary part is about fourteen point one three. We give such a complex input the Greek letter rho. Zeta of rho equals zero.
+
+Zoom in near that zero. Zeta contains a factor s minus rho raised to some positive integer m, the number of times the zero is repeated. The remaining factor g is analytic and nonzero nearby. The negative logarithmic derivative is minus m divided by s minus rho, plus a regular term from g. As s approaches rho the singular term becomes large. The same function that carries prime-power weights also carries the positions of the zeta zeros. Can we use those singularities to recover the staircase?
 <!-- narration:end -->
 
 **Sources:** B1, B3, B4, B6.
@@ -302,15 +304,23 @@ But there is another side to this function. At a zero rho, zeta contains a facto
 ### d18 — A formula that turns zeros into corrections
 
 <!-- narration:start -->
-Riemann discovered a remarkable connection. We will use the resulting theorem rather than prove it here.
+Return to our staircase. Remember Chebyshev's psi function? It adds the prime-power weights up to a chosen input x. Choose six and a half. We have passed two, three, four and five, so we add log two, log three, log two again, and log five. Six adds nothing. The total is log sixty. The next jump, at seven, is still ahead of us.
 
-First comes a nearly straight baseline. It captures the broad growth but misses the individual jumps.
+There is one small convention. At an exact jump, we use the middle of the vertical step rather than the top. We call this version psi zero. Away from the jumps it is exactly the same function. The midpoint is what the explicit formula returns at a discontinuity.
 
-Then comes a correction for each nontrivial zero. Each position in the complex plane determines a function of x.
+Here is the challenge. Our negative logarithmic derivative contains every weight, divided by its integer raised to s. But we want only weights whose integers are at most x. Multiply the series by x to the s, divided by s. Notice what happens to each fraction: it now contains the ratio x over n, raised to s. The ratio is greater than one for integers below our cutoff, and less than one for integers above it.
 
-Two smaller terms complete the formula. The infinite sum, taken in the appropriate order, gives the weighted count, or the midpoint at a jump.
+A remarkable counting rule, called Perron's formula, uses integration along a vertical line in the complex plane. Think of it as a mathematical switch. Applied to the ratio x over n, it returns one if n is smaller than x, zero if n is larger, and one half at equality. Look again at our example, six and a half. The switch keeps the weights at two, three, four and five, includes the zero at six, and removes everything after that. So integrating the expression gives exactly the staircase height. We will not prove this integration rule here.
 
-Look at the first conjugate pair. Their contributions fit together beautifully. But what does one of those corrections actually look like?
+Now comes the extraordinary part. We can compute that same integral in a completely different way. Start with a vertical line to the right of one, where the prime series converges. Complex analysis lets us move the line left and count the singularities we pass. Each singularity contributes a specific coefficient called its residue. With the appropriate limiting argument, the sum of those contributions gives the same answer. This is the mechanism behind the explicit formula, not a proof of the required convergence.
+
+Consider the zero labeled rho. We found that the negative logarithmic derivative contains minus m divided by s minus rho near that zero. But our new integrand also contains x to the s divided by s. To extract the residue, multiply by s minus rho and let s approach rho. The singular denominator cancels. In the remaining smooth factor, replace s by rho. There it is: minus m times x to the rho divided by rho. That is exactly where the mysterious power of x comes from. A zero repeated m times contributes m copies of the same term.
+
+The point one contributes too. Zeta has a pole there rather than a zero. Its negative logarithmic derivative behaves like one divided by s minus one. The same residue operation leaves x to the one divided by one, which is simply x. That is the straight line underneath the staircase. The singularity at zero and the trivial zeros at minus two, minus four and so on contribute the remaining terms: minus log two pi, and minus one half times log of one minus x to the minus two.
+
+Put the contributions together. On the left is the staircase we constructed from primes and prime powers. On the right is the straight line, a correction from every nontrivial zero counted with multiplicity, and the two remaining terms. This is the Riemann von Mangoldt explicit formula, valid for x greater than one with the midpoint convention. The zero sum is taken in symmetric height order. The remarkable thing is that the entire staircase is encoded by the zeros and a few known terms. No individual prime appears on the right.
+
+Look at the first conjugate pair. The zero above the real axis and its reflected partner below it give conjugate contributions. Their sum is real, just as our staircase is real. But what does one of those corrections actually look like?
 <!-- narration:end -->
 
 **Sources:** B1, B3, B4, B6.

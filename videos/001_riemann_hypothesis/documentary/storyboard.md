@@ -450,56 +450,42 @@ Animate sum over p and the left-hand negative derivative of log zeta into the lo
 Retain the sum identity, arrange explicit terms by n, and link their coefficients to the matching gold bars before showing the compact Lambda series.
 
 **11. Cue: “But there is another side to this function.”**
-Build the local factor and its negative logarithmic derivative, cancel the common powers using a separate term, then connect rho to the actual conjugate zero markers. The local term is not the full logarithmic derivative.
+Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
+
+**12. Cue: “Zoom in near that zero.”**
+Introduce the local factor with the previously defined rho, then differentiate and cancel the matching powers. The analytic nonzero factor contributes the separate regular term.
 
 ### d18 — A formula that turns zeros into corrections
 
 **Viewer question:** How can zeros control a counting function?
 **Entry:** `log_derivative_and_zeros` | **Exit:** `explicit_formula_pair`
 
-**1. Cue: “Imagine asking our function a question: how much weight have we collected by thirteen?”**
-Use same ordered terms from d17. Put x=13 marker on ruler with actual weights; visually separate n<x, n=x, n>x. Show desired full, half and zero switch outputs; retain the weighted staircase.
+**1. Cue: “Return to our staircase.”**
+Draw the actual weighted staircase, mark x=6.5 and its height; show the selected sum and log 60.
 
-**2. Cue: “Multiply the series by x to the s.”**
-Animate x^s into every term of F(s), explicitly Λ(8)(13/8)^s and Λ(16)(13/16)^s, with numerical ratios. Show n=x gives ratio 1. Factor out Λ(n) and name q=x/n; retain actual nonzero weights at both examples.
+**2. Cue: “There is one small convention.”**
+Keep the same axes and curve; move the input marker from 6.5 to 5 and highlight the exact midpoint. Show psi_0 and its value.
 
-**3. Cue: “Here is where the complex plane earns its keep.”**
-Introduce K_T(q)=(1/(2πi))∫_{c−iT}^{c+iT}q^s/s ds, c>0. Draw finite vertical line and a pole at 0, with orientation. Show integration as accumulation of f(s)·Δs on short segments (complex arrows), not area under a real curve. Keep q fixed; label finite T and limiting target.
+**3. Cue: “Here is the challenge.”**
+Build the series identity and multiply both sides by x^s/s; transform the powers into (x/n)^s.
 
-**4. Cue: “Walk once counterclockwise around a point a.”**
-Use equal-unit Argand plane; animate s=a+r e^{iθ}, tangent ds=i r e^{iθ}dθ. Divide tangent by radial complex vector: ds/(s−a)=i dθ, accumulating aligned arrows from θ=0→2π to 2πi. Show ∮ds/(s−a)=2πi only after completing a loop. Label differential as limit of small steps.
-Observation: 2s after “The integral of one over s minus a is two pi i.”.
+**4. Cue: “A remarkable counting rule”**
+Show the integral kernel and its three possible outputs, then animate selection of integer weights at x=6.5 and recover log 60.
 
-**5. Cue: “So dividing by two pi i gives one.”**
-Animate A/(s−a) with A=3 and normalized result 3; contrast a constant smooth field with closed displacement sum zero as an example, state Cauchy's theorem for general analytic parts. Show h(s)=h(a)+(s−a)k(s), h(s)/(s−a)=h(a)/(s−a)+k(s); highlight coefficient and label residue. No claim all singularities are simple.
-Observation: 2s after “This is the residue theorem's remarkable trick: a whole journey around a point can extract a single coefficient.”.
+**5. Cue: “Now comes the extraordinary part.”**
+Show the integrand and a schematic complex input plane. Move the vertical line across the pole at one, actual nontrivial zero points, the origin and a trivial zero.
 
-**6. Cue: “Back to our gate.”**
-Show q=13/8>1 and q=13/16<1, with real-axis decay curves |q^s|=q^{Re s}. Draw correct orientations and schematic left/right closing contours; pole at 0 enclosed only on left. Fade distant sides as limiting operation, not finite zero; display K(q)=1 or 0. Use c>1 for eventual shared line, avoiding poles. Keep q^0=1 visible.
+**6. Cue: “Consider the zero labeled rho.”**
+Multiply the local singular factor by x^s/s, cancel s-rho, substitute s=rho and show the resulting contribution with the actual numerical rho.
 
-**7. Cue: “What if q is exactly one?”**
-For q=1, substitute s=c+it and ds=i dt; show 1/(c+it)=(c−it)/(c²+t²), pair t and −t; plot real c/(c²+t²) on a symmetric real t axis. Display antiderivative arctan(t/c) from −∞ to +∞ = π; normalized 1/2. Distinguish finite cutoff from limit.
-Observation: 2s after “So the gate opens halfway.”.
+**7. Cue: “The point one contributes too.”**
+Transform the local pole at 1 into x^1/1=x; identify the origin and trivial-zero terms separately.
 
-**8. Cue: “Now send our entire series through it.”**
-Restore weighted rows; attach K(x/n) factors, carry each selected coefficient onto existing staircase. At 13 show half ln 13, lower and upper levels and midpoint. Assemble ψ₀(x)=lim_{T→∞}(1/(2πi))∫_{c−iT}^{c+iT}F(s)x^s/s ds, c>1, x>1. Explain justified sum/integral interchange and limiting prescription are theorem conditions, not established by animation.
+**8. Cue: “Put the contributions together.”**
+Assemble the explicit formula by moving the known terms into their slots; keep the exact staircase and y=x beneath it.
 
-**9. Cue: “And now the twist.”**
-Return to F=−ζ'/ζ, preserve integral and line c>1. Use schematic finite rectangle with correctly directed boundary, new left line and isolated singularity markers, little counterclockwise residue loops; display original line = new line + residues + horizontal corrections (or oriented closed contour identity). Explain limiting sequences and estimates are needed; never imply arbitrary finite shift proves full formula.
-
-**10. Cue: “Start with the pole of zeta at one.”**
-Show ζ(s)=(s−1)^{−1}g(s), g analytic/nonzero, and F(s)=1/(s−1)−g'/g. Bring smooth factor x^s/s into residue slot at s=1 and derive +x. Highlight pole 1 in gold and grow trend y=x on same scale as staircase.
-
-**11. Cue: “Next, a nontrivial zero at rho.”**
-Reuse exact factor derivation from d17, substitute h(ρ)=ρ^{−1}x^ρ into residue slot, animate −m x^ρ/ρ. Connect to actual conjugate markers, assemble −Σ_ρ x^ρ/ρ with symmetric-height ordering and multiplicity. Keep +x at left, not a complete formula yet.
-Observation: 2s after “Every zero leaves its own correction.”.
-
-**12. Cue: “There are two final pieces.”**
-Separate s=0 in muted color; show known special-value identity ζ'(0)/ζ(0)=ln(2π), not an invented derivation. For trivial zeros −2k substitute into −x^{−2k}/(−2k)=x^{−2k}/(2k). Recall −ln(1−u)=u+u²/2+… for |u|<1; set u=x^{−2} and collect half factor. Keep nontrivial zero sum separate.
-
-**13. Cue: “Look at the equation we have built.”**
-Build ψ₀(x)=x−Σ_ρ x^ρ/ρ−ln(2π)−½ln(1−x^{−2}) one term at a time using persistent color-coded provenance; x>1, midpoint at jumps, symmetric-height limit counting multiplicity. Then isolate actual first conjugate pair and corresponding terms; settle explicit_formula_pair anchor.
-Observation: 2s after “But what does one of those corrections actually look like?”.
+**9. Cue: “Look at the first conjugate pair.”**
+Isolate the first conjugate pair from the zero sum and settle the canonical pair handoff.
 
 ### d19 — What a zero sounds like in a picture
 
@@ -679,17 +665,7 @@ Fade analytic detail while retaining an original mathematical geometric motif; b
 
 
 
-## V5 replacement directions for d18 and d21
-
-### d18 — A formula that turns zeros into corrections
-
-- **Riemann discovered a remarkable connection.** Introduce theorem.
-- **First comes a nearly straight baseline.** Trace baseline.
-- **Then comes a correction for each nontrivial zero.** Reveal zero correction.
-- **Two smaller terms complete the formula.** Show complete formula and midpoint condition.
-- **Look at the first conjugate pair.** Isolate conjugate pair.
-
-### d21 — Why one half matters
+## V5 replacement directions for d21
 
 - **Imagine each wave as having two controls.** Show actual zero.
 - **What if one zero were further right, at three quarters?** Move hypothetical symmetry partners.
