@@ -1,7 +1,7 @@
 """Narration-aligned Chapter 4: from prime powers to the hidden rhythm."""
 import numpy as np
 from manim import (VGroup,Line,Dot,FadeIn,FadeOut,Transform,Create,UpdateFromAlphaFunc,linear,
-                   TransformFromCopy,TransformMatchingTex,LaggedStart,DOWN,RIGHT)
+                   TransformFromCopy,TransformMatchingTex,ReplacementTransform,LaggedStart,DOWN,RIGHT)
 from shared.core.anchors import install_anchor
 from shared.core.theme import load_theme
 from shared.core.layout import normalized_point,place_in_box,FRAME_WIDTH
@@ -15,7 +15,7 @@ from chapter_four_layout import (
     counting_panels,weight_bars,staircase_plot,weighted_count_and_product,
     product_rows,log_derivative_and_zeros,contour_plot,explicit_formula_pair,
     wave_plot,actual_zero_waves,reconstruction_stage,reconstructed_staircase,
-    growth_plot,bounded_fluctuation,
+    growth_plot,bounded_fluctuation,weighted_psi_chart,psi_axis_labels,psi_curve_on_axis,
 )
 
 
@@ -195,55 +195,79 @@ class WeightedPrimeCount(RhythmBeat):
         self.at(c,"d16:shot:5")
         old=self.current;left=old["plot"];left_target=left.copy()
         place_in_box(left_target,(.265,.61),(.40,.48))
-        # Reserve a separate numerical coordinate map for the running total.
-        ax=plot_axes(x_range=[0,9,3],y_range=[0,9,3],x_length=5.1,y_length=3.45,numbers=True)
-        place_in_box(ax,(.735,.61),(.40,.48))
-        # Both coordinate systems retain their own honest vertical scale.
+        # Two independent diagrams. The bars stay where they are; the
+        # staircase is drawn in its own coordinate system, never from bars.
+        chart=weighted_psi_chart(a,limit=12)
+        place_in_box(chart,(.735,.61),(.40,.48))
+        ax,labs,exact=chart
+        point=lambda x,y: ax.c2p(5*x,5*y)
         left_title=text_at("Individual weights",.265,.32,.38,.065)
         right_title=text_at("Running total",.735,.32,.38,.065)
         formula=eq_at(r"\psi(x)=\sum_{n\le x}\Lambda(n)",.5,.18,.82,.11)
-        cursor=Dot(ax.c2p(0,0),radius=.065,color=th[CYAN]).set_z_index(5)
-        values=chebyshev_values(np.arange(10),a["prime_power_events"])
+        cursor=Dot(point(0,0),radius=.065,color=th[CYAN]).set_z_index(5)
+        values=chebyshev_values(np.arange(13),a["prime_power_events"])
         counters=[text_at(f"Total at {n}: {values[n]:.2f}",.735,.90,.38,.045,
-                          size="caption",role=CYAN) for n in range(10)]
+                          size="caption",role=CYAN) for n in range(13)]
         phases=[(FadeOut(old["formula"]),Transform(left,left_target)),
-                (FadeIn(ax),FadeIn(left_title),FadeIn(right_title),FadeIn(cursor),FadeIn(formula),FadeIn(counters[0]))]
+                (FadeIn(ax),FadeIn(labs),FadeIn(left_title),FadeIn(right_title),
+                 FadeIn(cursor),FadeIn(formula),FadeIn(counters[0]))]
         segments=VGroup()
-        for n in range(1,10):
+        for n in range(1,13):
             previous=float(values[n-1]);total=float(values[n])
-            horizontal=Line(ax.c2p(n-1,previous),ax.c2p(n,previous),color=gold,stroke_width=3)
+            horizontal=Line(point(n-1,previous),point(n,previous),color=gold,stroke_width=3)
             segments.add(horizontal)
             phases.append(lambda line=horizontal,n=n,previous=previous:
-                          (Create(line,rate_func=linear),cursor.animate(rate_func=linear).move_to(ax.c2p(n,previous)),FadeOut(counters[n-1])))
+                          (Create(line,rate_func=linear),
+                           cursor.animate(rate_func=linear).move_to(point(n,previous)),
+                           FadeOut(counters[n-1])))
             if total>previous+1e-10:
-                jump=Line(ax.c2p(n,previous),ax.c2p(n,total),color=gold,stroke_width=3)
+                jump=Line(point(n,previous),point(n,total),color=gold,stroke_width=3)
                 segments.add(jump)
                 phases.append(lambda n=n,jump=jump,total=total:
-                              (TransformFromCopy(left[1][n-2],jump),
-                               cursor.animate(rate_func=linear).move_to(ax.c2p(n,total)),FadeIn(counters[n]))))
+                              (Create(jump,rate_func=linear),
+                               cursor.animate(rate_func=linear).move_to(point(n,total)),
+                               FadeIn(counters[n])))
             else:
                 phases.append((FadeIn(counters[n]),))
         self.sequence(c,phases,window="accumulate")
-        diagram=VGroup(left,ax,segments,cursor)
+        # Replace the individually drawn segments by the identical numerical
+        # path, then keep that path live throughout the viewport expansion.
+        self.remove(*segments);self.add(exact)
+        self.remove(ax,labs,exact);self.add(chart)
         self.check_layout(c,"cumulative_weighted_count",title=old["title"],formula=formula,
-                          panel_names=VGroup(left_title,right_title),diagram=diagram,total=counters[-1])
+                          panel_names=VGroup(left_title,right_title),
+                          diagram=VGroup(left,chart,cursor),total=counters[-1])
 
         self.at(c,"d16:shot:6")
-        # Retire the little panels before opening the larger coordinate range.
-        # Trace the exact larger staircase and its independent y=x reference.
-        target=stage("trend",title,tex=r"\psi(x)/x\to1",plot=staircase_plot(a,limit=60,trend=True))
-        t=target.objects
-        self.sequence(c,[(FadeOut(diagram),FadeOut(left_title),FadeOut(right_title),FadeOut(formula),FadeOut(counters[-1])),
-                         (FadeIn(t["plot"][0]),FadeIn(t["formula"])),
-                         (Create(t["plot"][1],rate_func=linear),),
-                         (Create(t["plot"][2],rate_func=linear),)],
-                      window="trend",seconds=11)
-        self.commit_view(c,target)
+        full_small=weighted_psi_chart(a,limit=12)
+        scale=full_small.width/chart.width
+        psi_name=text_at("Chebyshev's psi function",.5,.18,.86,.075)
+        # First promote the *same* chart from the right panel. Then expand
+        # the domain continuously, recomputing exact step vertices per frame.
+        def expand_domain(curve,alpha):
+            limit=12+48*alpha
+            curve.become(psi_curve_on_axis(a,ax,limit))
+        # Build target labels after the chart has reached its new geometry.
+        trend=stage("trend",title,tex=r"\psi(x)/x\to1",
+                    plot=weighted_psi_chart(a,limit=60,trend=True))
+        final_labels=trend.objects["plot"][1]
+        trend_line=trend.objects["plot"][3]
+        final_formula=trend.objects["formula"]
+        self.sequence(c,[(FadeOut(left),FadeOut(left_title),FadeOut(right_title),
+                          FadeOut(cursor),FadeOut(counters[-1]),
+                          Transform(formula,psi_name)),
+                         (chart.animate.scale(scale).move_to(full_small.get_center()),),
+                         (FadeOut(labs),),
+                         (UpdateFromAlphaFunc(exact,expand_domain,rate_func=linear),),
+                         (FadeIn(final_labels),Create(trend_line,rate_func=linear),
+                          Transform(formula,final_formula))],
+                      window="trend")
+        self.commit_view(c,trend)
 
         self.at(c,"d16:extra:product")
         target=weighted_count_and_product(a);new=target.objects
-        # The same staircase moves left; the Euler factor enters beside it.
-        self.sequence(c,[(FadeOut(self.current["formula"]),Transform(self.current["plot"],new["plot"][0])),
+        self.sequence(c,[(FadeOut(self.current["formula"]),
+                          Transform(self.current["plot"],new["plot"][0])),
                          (FadeIn(new["plot"][1]),)],window="return_to_product")
         self.commit_view(c,target)
         self.finish(c,target)
@@ -275,23 +299,34 @@ class LogDerivative(RhythmBeat):
         main=logged;context=log_context
 
         self.at(c,"d17:shot:3")
-        exp=equation(r"p^{-s}","=",r"e^{-s\ln p}",y=.40)
-        slope=equation(r"\frac{d}{ds}",r"p^{-s}","=",r"-\ln p",r"p^{-s}",y=.40)
-        inner=equation(r"u=1-p^{-s},\qquad u'=",r"\ln p",r"p^{-s}",y=.66,h=.13)
-        op=equation(r"-\frac{d}{ds}\ln F_p(s)","=",r"\frac{u'}u",y=.40)
-        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_p(s)","=").scale(1.35),(.265,.48),(.34,.18))
-        frac=fraction_parts((r"\ln p",r"p^{-s}"),("1","-",r"p^{-s}"),x=.66,y=.48,w=.44)
-        self.sequence(c,[(TransformMatchingTex(main,exp),),
-                         (TransformMatchingTex(exp,slope),),
-                         (FadeIn(inner),),
-                         (TransformMatchingTex(slope,op),),
-                         (FadeOut(op),FadeOut(inner)),
-                         (FadeIn(lhs),FadeIn(frac))],
+        # State the elementary derivative directly, without deriving e^(-s ln p).
+        # Keep the original factor in view and turn its logarithm into the
+        # negative log derivative before simplifying the two signs.
+        slope=equation(r"\frac{d}{ds}",r"p^{-s}","=","-",r"p^{-s}",r"\cdot",r"\ln p",
+                       y=.72,h=.13)
+        applied=equation(r"-\frac{d}{ds}",r"\ln F_p(s)","=",
+                         r"\frac{d}{ds}",r"\ln(1-p^{-s})",y=.43)
+        chain=equation(r"-\frac{d}{ds}",r"\ln F_p(s)","=",
+                       r"\frac{(1-p^{-s})'}{1-p^{-s}}",y=.43)
+        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_p(s)","=").scale(1.35),
+                         (.265,.48),(.34,.18))
+        frac=fraction_parts((r"p^{-s}",r"\cdot",r"\ln p"),
+                            ("1","-",r"p^{-s}"),x=.66,y=.48,w=.44)
+        # Preserve the left side and equality; the fraction rule transforms
+        # into the numerator and denominator, rather than a whole-slide fade.
+        self.sequence(c,[(TransformMatchingTex(main,applied),FadeIn(slope)),
+                         (TransformMatchingTex(applied,chain),),
+                         (TransformMatchingTex(VGroup(*chain[:3]),lhs),
+                          Transform(chain[3],frac)),
+                         (FadeOut(slope),)],
                       window="chain_rule")
-        self.check_layout(c,"chain_rule",title=title,context=context,operator=lhs,fraction=frac,caption=domain)
+        # Canonicalize only the already settled fraction geometry.
+        self.remove(chain,chain[3]);self.add(frac)
+        self.check_layout(c,"chain_rule",title=title,context=context,operator=lhs,
+                          fraction=frac,caption=domain)
 
         self.at(c,"d17:shot:4")
-        multiplied=fraction_parts((r"\ln p",r"p^{-s}",r"p^s"),
+        multiplied=fraction_parts((r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),
                                   (r"p^s","-",r"p^{-s}",r"p^s"),x=.66,y=.48,w=.44)
         reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),x=.66,y=.48,w=.44)
         cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
@@ -305,7 +340,7 @@ class LogDerivative(RhythmBeat):
 
         self.at(c,"d17:shot:5")
         two=fraction_parts((r"\ln 2",),("2^s","-","1"),x=.66,y=.48,w=.44)
-        geo=fraction_parts((r"\ln 2",r"2^{-s}"),("1","-",r"2^{-s}"),x=.66,y=.48,w=.44)
+        geo=fraction_parts((r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"),x=.66,y=.48,w=.44)
         lhs2=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_2(s)","=").scale(1.35),(.265,.48),(.34,.18))
         ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
         self.sequence(c,[(FadeOut(cancellation),TransformMatchingTex(lhs,lhs2),*fraction_change(frac,two)),
@@ -318,8 +353,7 @@ class LogDerivative(RhythmBeat):
                           y=.39,h=.17)
         row2,fs2=series_row(2,y=.68)
         other_parts=[row2[i] for i in (1,3,5,6)]
-        self.sequence(c,[(FadeOut(frac),FadeOut(ratio),FadeOut(lhs2)),
-                         (FadeIn(factored),),
+        self.sequence(c,[(FadeOut(ratio),FadeOut(lhs2),ReplacementTransform(frac,factored)),
                          (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
                          *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],
                       window="geometric_echoes")

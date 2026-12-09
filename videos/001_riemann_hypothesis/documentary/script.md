@@ -264,9 +264,9 @@ Here is the unexpected part. Make a copy of the bar at two and move it to four, 
 
 What about six? It is two times three, not a power of a single prime, so there is no bar there. We give this weight function the name capital lambda: the logarithm of the underlying prime at a prime power, and zero otherwise.
 
-Now watch the running total. Start at zero and move along the integers. At two, lift its bar into the staircase. At three, add its weight on top of what we already have. At four, add the second copy of log two. At five the staircase jumps again. At six there is nothing to add, so the line stays flat. Continue this process through seven, eight and nine. This accumulating weighted count is called Chebyshev's psi function.
+Now watch the running total. Start at zero and move along the integers. At two, the line rises by log two. At three, it rises again, by log three. At four, add another log two. At five the staircase jumps again. At six there is nothing to add, so the line stays flat. Continue through the remaining integers, keeping a running total of every weight. This accumulating weighted count is called Chebyshev's psi function.
 
-Why introduce Chebyshev's function at all? From farther away, its staircase follows the simple straight line y equals x. That gives us a remarkably convenient description of the overall growth of primes. More importantly, its individual jumps record primes and prime powers, and their weights arise naturally from the zeta function. They were already inside Euler's product.
+Why introduce Chebyshev's function at all? Let the staircase fill the screen. As we expand the range, more steps come into view. From farther away, its staircase follows the simple straight line y equals x. That gives us a remarkably convenient description of the overall growth of primes. More importantly, its individual jumps record primes and prime powers, and their weights arise naturally from the zeta function. They were already inside Euler's product.
 <!-- narration:end -->
 
 **Sources:** B1, B3, B4, B6.
@@ -278,7 +278,7 @@ Remember Euler's product? Each prime contributes a factor. Put the rest of the p
 
 Taking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.
 
-Watch the inner derivative. The power p to the minus s is an exponential with exponent minus s times log p. Differentiating it brings down minus log p. Inside one minus that power, the two negatives cancel. Applying the negative logarithmic derivative now gives log p times p to the minus s, divided by one minus p to the minus s.
+Watch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.
 
 Multiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.
 

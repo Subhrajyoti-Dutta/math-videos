@@ -103,9 +103,42 @@ def staircase_plot(arrays,*,limit=60,trend=False,weighted=True):
     return fit_plot(*parts)
 
 
+def psi_axis_labels(ax,limit):
+    """Fixed tick positions, truthful values for the currently visible domain."""
+    items=VGroup()
+    for tick in (15,30,45,60):
+        value=tick*limit/60
+        items.add(label(f"{value:g}",size="caption",role="muted")
+                  .next_to(ax.c2p(tick,0),DOWN,buff=.13))
+        items.add(label(f"{value:g}",size="caption",role="muted")
+                  .next_to(ax.c2p(0,tick),LEFT,buff=.13))
+    return items
+
+
+def psi_curve_on_axis(arrays,ax,limit):
+    """Recalculate the entire visible exact staircase in a stable viewport.
+
+    Coordinates change only via the domain scale. No interpolation between
+    unrelated paths, no fractional prime-power jumps, no invented points.
+    """
+    v=steps(arrays,limit)
+    return graph(ax,v[:,0]*60/limit,v[:,1]*60/limit,load_theme()[GOLD],3)
+
+
+def weighted_psi_chart(arrays,limit=12,trend=False):
+    ax=plot_axes(x_range=[0,60,15],y_range=[0,68,15],x_length=10.4,
+                 y_length=4.2,numbers=False)
+    labs=psi_axis_labels(ax,limit)
+    curve=psi_curve_on_axis(arrays,ax,limit)
+    parts=[ax,labs,curve]
+    if trend:
+        parts.append(graph(ax,[0,60],[0,60],load_theme()[CYAN],2.5))
+    return fit_plot(*parts)
+
+
 def weighted_count_and_product(arrays):
     th=load_theme()
-    left=staircase_plot(arrays,limit=60,trend=True)
+    left=weighted_psi_chart(arrays,limit=60,trend=True)
     place_in_box(left,(.27,.58),(.40,.48))
     right=eq_at(r"\prod_p\frac1{1-p^{-s}}",.73,.55,.36,.19)
     return stage("weighted_count_and_product","Weighted Prime Counts",plot=VGroup(left,right),

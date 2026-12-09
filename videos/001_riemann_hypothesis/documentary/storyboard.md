@@ -409,10 +409,10 @@ Copy actual bar and label objects from 2 to 4 and 8, and from 3 to 9 on the unch
 Mark 6 as zero and name the weight rule only after the copies are complete.
 
 **5. Cue: “Now watch the running total.”**
-Move copies of each bar into the matching vertical jump on a second coordinate plane; trace each horizontal step, move a cursor, and update the running total at each integer. No morph between unrelated plots.
+Keep the weight bars stationary. Draw a separate exact staircase with horizontal runs and ordinary vertical increments, a moving cursor and a numerical running total; never move a bar into the staircase.
 
 **6. Cue: “Why introduce Chebyshev's function at all?”**
-Extend the exact weighted staircase to a larger coordinate range and draw y=x. Name Chebyshev's psi and connect its weights to the Euler product using the canonical split anchor.
+Promote the existing chart to the centre, continuously expand the numerical domain from 12 to 60 on stable axes, then reveal new scale labels and the y=x reference. Retain the actual weighted count and the canonical Euler-product handoff.
 
 ### d17 — How the weights emerge
 
@@ -426,7 +426,7 @@ Preserve the Euler-product context and isolate one generic factor F_p(s).
 Transform the reciprocal into the negative logarithm, preserving the F_p identity; introduce the negative derivative with its sign visible.
 
 **3. Cue: “Watch the inner derivative.”**
-Animate the exponential derivative, show the inner derivative and substitute into the negative logarithmic derivative. Color the common p^{-s} and log p terms consistently.
+State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit multiplication dot. Transform the logged factor into the negative logarithmic derivative and substitute the inner derivative, preserving the equality and common factors. Do not derive the elementary exponential derivative.
 
 **4. Cue: “Multiply the top and bottom by p to the s.”**
 Show numerator and denominator as separate groups, insert matching p^s factors, visibly simplify inverse-power products, and settle the general fraction.
