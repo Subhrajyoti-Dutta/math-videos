@@ -278,7 +278,7 @@ Remember Euler's product? Each prime contributes a factor. Put the rest of the p
 
 Taking the logarithm brings the negative exponent down. The product becomes a sum of logarithms. We will apply a negative derivative to each logarithm. This is the operation that reveals the prime weights.
 
-Watch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.
+Watch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The negative logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.
 
 Multiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.
 

@@ -115,25 +115,30 @@ def psi_axis_labels(ax,limit):
     return items
 
 
-def psi_curve_on_axis(arrays,ax,limit):
+def psi_curve_on_axis(arrays,ax,limit,*,events=None):
     """Recalculate the entire visible exact staircase in a stable viewport.
 
     Coordinates change only via the domain scale. No interpolation between
     unrelated paths, no fractional prime-power jumps, no invented points.
     """
-    v=steps(arrays,limit)
+    if events is None:
+        events=[(int(q),math.log(int(p))) for q,p,k in arrays["prime_power_events"] if q<=60]
+    v=step_vertices(events,start=0,end=limit)
     return graph(ax,v[:,0]*60/limit,v[:,1]*60/limit,load_theme()[GOLD],3)
 
 
 def weighted_psi_chart(arrays,limit=12,trend=False):
     ax=plot_axes(x_range=[0,60,15],y_range=[0,68,15],x_length=10.4,
                  y_length=4.2,numbers=False)
+    # Fit the axes before constructing labels and data so the coordinate
+    # map is invariant under changes in numeric label width.
+    place_in_box(ax,(.53,.57),(.75,.49))
     labs=psi_axis_labels(ax,limit)
     curve=psi_curve_on_axis(arrays,ax,limit)
     parts=[ax,labs,curve]
     if trend:
         parts.append(graph(ax,[0,60],[0,60],load_theme()[CYAN],2.5))
-    return fit_plot(*parts)
+    return VGroup(*parts)
 
 
 def weighted_count_and_product(arrays):

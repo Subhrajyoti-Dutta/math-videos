@@ -240,13 +240,14 @@ class WeightedPrimeCount(RhythmBeat):
 
         self.at(c,"d16:shot:6")
         full_small=weighted_psi_chart(a,limit=12)
-        scale=full_small.width/chart.width
+        scale=full_small[0].x_axis.get_length()/ax.x_axis.get_length()
         psi_name=text_at("Chebyshev's psi function",.5,.18,.86,.075)
         # First promote the *same* chart from the right panel. Then expand
         # the domain continuously, recomputing exact step vertices per frame.
+        events=[(int(q),float(np.log(p))) for q,p,k in a["prime_power_events"] if q<=60]
         def expand_domain(curve,alpha):
             limit=12+48*alpha
-            curve.become(psi_curve_on_axis(a,ax,limit))
+            curve.become(psi_curve_on_axis(a,ax,limit,events=events))
         # Build target labels after the chart has reached its new geometry.
         trend=stage("trend",title,tex=r"\psi(x)/x\to1",
                     plot=weighted_psi_chart(a,limit=60,trend=True))
@@ -256,7 +257,7 @@ class WeightedPrimeCount(RhythmBeat):
         self.sequence(c,[(FadeOut(left),FadeOut(left_title),FadeOut(right_title),
                           FadeOut(cursor),FadeOut(counters[-1]),
                           Transform(formula,psi_name)),
-                         (chart.animate.scale(scale).move_to(full_small.get_center()),),
+                         (chart.animate.scale(scale,about_point=ax.c2p(0,0)).shift(full_small[0].c2p(0,0)-ax.c2p(0,0)),),
                          (FadeOut(labs),),
                          (UpdateFromAlphaFunc(exact,expand_domain,rate_func=linear),),
                          (FadeIn(final_labels),Create(trend_line,rate_func=linear),
@@ -278,7 +279,7 @@ class LogDerivative(RhythmBeat):
         a=self.arrays;th=self.theme
         self.start(c,weighted_count_and_product(a))
         title=heading("The Arithmetic Hidden in Zeta")
-        context=equation(PRODUCT,y=.19,h=.11)
+        context=equation(r"\zeta(s)","=",r"\prod_p",r"(1-p^{-s})^{-1}",y=.19,h=.11)
         main=equation(r"F_p(s)","=",r"(1-p^{-s})^{-1}",y=.46)
         domain=caption("Real part of s greater than 1.",role="muted")
         self.at(c,"d17:shot:1")
@@ -291,37 +292,52 @@ class LogDerivative(RhythmBeat):
         self.check_layout(c,"generic_factor",title=title,context=context,equation=main,caption=domain)
 
         self.at(c,"d17:shot:2")
-        log_context=equation(r"\ln\zeta(s)","=",r"\sum_p\ln F_p(s)",y=.19,h=.11)
-        logged=equation(r"\ln F_p(s)","=",r"-\ln(1-p^{-s})",y=.46)
-        self.sequence(c,[(TransformMatchingTex(main,logged),),
-                         (TransformMatchingTex(context,log_context),)],
+        log_context=equation(r"\ln",r"\zeta(s)","=",r"\sum_p",r"\ln F_p(s)",y=.19,h=.11)
+        logged=equation(r"\ln",r"F_p(s)","=","-",r"\ln",r"(1-p^{-s})",y=.46)
+        self.sequence(c,[(TransformMatchingTex(main,logged,key_map={r"(1-p^{-s})^{-1}":r"(1-p^{-s})"}),),
+                         (TransformMatchingTex(context,log_context,key_map={r"\prod_p":r"\sum_p",r"(1-p^{-s})^{-1}":r"\ln F_p(s)"}),)],
                       window="take_log",seconds=6)
         main=logged;context=log_context
 
         self.at(c,"d17:shot:3")
-        # State the elementary derivative directly, without deriving e^(-s ln p).
-        # Keep the original factor in view and turn its logarithm into the
-        # negative log derivative before simplifying the two signs.
+        # Show the elementary derivative directly, in the owner's preferred
+        # order. The same p^{-s} and ln p tokens remain identifiable.
         slope=equation(r"\frac{d}{ds}",r"p^{-s}","=","-",r"p^{-s}",r"\cdot",r"\ln p",
                        y=.72,h=.13)
-        applied=equation(r"-\frac{d}{ds}",r"\ln F_p(s)","=",
-                         r"\frac{d}{ds}",r"\ln(1-p^{-s})",y=.43)
-        chain=equation(r"-\frac{d}{ds}",r"\ln F_p(s)","=",
-                       r"\frac{(1-p^{-s})'}{1-p^{-s}}",y=.43)
-        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_p(s)","=").scale(1.35),
+        applied=equation(r"-\frac{d}{ds}",r"\ln",r"F_p(s)","=",
+                         r"\frac{d}{ds}",r"\ln",r"(1-p^{-s})",y=.46)
+        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln",r"F_p(s)","=").scale(1.35),
                          (.265,.48),(.34,.18))
+        initial=fraction_parts((r"(1-p^{-s})'",),("1","-",r"p^{-s}"),
+                               x=.66,y=.48,w=.44)
         frac=fraction_parts((r"p^{-s}",r"\cdot",r"\ln p"),
                             ("1","-",r"p^{-s}"),x=.66,y=.48,w=.44)
-        # Preserve the left side and equality; the fraction rule transforms
-        # into the numerator and denominator, rather than a whole-slide fade.
+
+        def split_derivative():
+            # Re-parent existing visible tokens without changing their
+            # geometry. The equation halves have independent identities.
+            left=VGroup(*applied[:4]);right=VGroup(*applied[4:])
+            self.remove(applied);self.add(left,right)
+            return (ReplacementTransform(left,lhs),
+                    ReplacementTransform(right,initial))
+
+        def substitute_inner():
+            # Keep the bar and denominator; replace only the differentiated
+            # numerator. The direct derivative result stays on screen.
+            return (ReplacementTransform(initial[0],frac[0]),
+                    Transform(initial[1],frac[1]),
+                    TransformMatchingTex(initial[2],frac[2]))
+
         self.sequence(c,[(TransformMatchingTex(main,applied),FadeIn(slope)),
-                         (TransformMatchingTex(applied,chain),),
-                         (TransformMatchingTex(VGroup(*chain[:3]),lhs),
-                          Transform(chain[3],frac)),
+                         split_derivative,
+                         substitute_inner,
                          (FadeOut(slope),)],
                       window="chain_rule")
-        # Canonicalize only the already settled fraction geometry.
-        self.remove(chain,chain[3]);self.add(frac)
+        frac=fraction_adopt(initial,frac)
+        # Keep the exact settled fraction as three individually animated
+        # objects, not a stale parent containing the pre-transform children.
+        self.remove(initial,*initial.get_family(),*frac.get_family())
+        self.add(*frac)
         self.check_layout(c,"chain_rule",title=title,context=context,operator=lhs,
                           fraction=frac,caption=domain)
 
@@ -330,10 +346,14 @@ class LogDerivative(RhythmBeat):
                                   (r"p^s","-",r"p^{-s}",r"p^s"),x=.66,y=.48,w=.44)
         reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),x=.66,y=.48,w=.44)
         cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
+        marks=VGroup()
+        for pair in (VGroup(*multiplied[0][:2]),VGroup(*multiplied[2][2:4])):
+            marks.add(Line(pair.get_left()+DOWN*.13,pair.get_right()-DOWN*.13,
+                           color=th["hypothetical_warning"],stroke_width=3))
         def reduce_factors():
-            return fraction_change(fraction_adopt(frac,multiplied),reduced)
+            return (*fraction_change(fraction_adopt(frac,multiplied),reduced),FadeOut(marks))
         self.sequence(c,[(lambda: fraction_change(frac,multiplied)),
-                         (FadeIn(cancellation),),
+                         (FadeIn(cancellation),Create(marks)),
                          reduce_factors],
                       window="cancel_powers")
         frac=fraction_adopt(frac,reduced)
@@ -341,7 +361,7 @@ class LogDerivative(RhythmBeat):
         self.at(c,"d17:shot:5")
         two=fraction_parts((r"\ln 2",),("2^s","-","1"),x=.66,y=.48,w=.44)
         geo=fraction_parts((r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"),x=.66,y=.48,w=.44)
-        lhs2=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln F_2(s)","=").scale(1.35),(.265,.48),(.34,.18))
+        lhs2=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln",r"F_2(s)","=").scale(1.35),(.265,.48),(.34,.18))
         ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
         self.sequence(c,[(FadeOut(cancellation),TransformMatchingTex(lhs,lhs2),*fraction_change(frac,two)),
                          lambda: fraction_change(fraction_adopt(frac,two),geo),
@@ -353,10 +373,24 @@ class LogDerivative(RhythmBeat):
                           y=.39,h=.17)
         row2,fs2=series_row(2,y=.68)
         other_parts=[row2[i] for i in (1,3,5,6)]
-        self.sequence(c,[(FadeOut(ratio),FadeOut(lhs2),ReplacementTransform(frac,factored)),
+        geometric=equation(r"\frac q{1-q}","=","q","+",r"q^2","+",r"q^3","+",r"\cdots",
+                           y=.72,h=.13)
+        def expand_geometric():
+            # Separate the coefficient from the fraction before mapping its
+            # geometric part to the first three explicit powers. The log 2
+            # token moves as itself, not as a generic outline.
+            coefficient=frac[0][-1]
+            rest=VGroup(*frac[0][:-1],frac[1],frac[2])
+            self.remove(frac,*frac.get_family());self.add(coefficient,rest)
+            return (ReplacementTransform(coefficient,factored[0]),
+                    ReplacementTransform(rest,VGroup(*factored[1:])),
+                    FadeOut(lhs2),FadeOut(geometric))
+        self.sequence(c,[(TransformMatchingTex(ratio,geometric),),
+                         expand_geometric,
                          (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
                          *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],
                       window="geometric_echoes")
+        self.remove(*factored.get_family());self.add(factored)
         self.check_layout(c,"expanded_two",title=title,context=context,factored=factored,row=row2,caption=domain)
 
         self.at(c,"d17:shot:7")
@@ -370,9 +404,17 @@ class LogDerivative(RhythmBeat):
                       window="repeat_three",seconds=7)
 
         self.at(c,"d17:shot:8")
+        generic=equation(r"\frac{\ln p}{p^s}","+",r"\frac{\ln p}{p^{2s}}","+",
+                         r"\frac{\ln p}{p^{3s}}","+",r"\cdots",y=.50,h=.20)
         general=equation(r"\sum_{k\ge1}",r"\frac{\ln p}{p^{ks}}","=",r"\frac{\ln p}{p^s-1}",y=.57)
-        self.sequence(c,[(FadeOut(row2),FadeOut(row3)),
-                         (FadeIn(general),)],
+        def generalize_row():
+            return (FadeOut(row3),
+                    *[ReplacementTransform(fs2[i],generic[2*i]) for i in range(3)],
+                    *[ReplacementTransform(row2[i],generic[i]) for i in (1,3,5,6)])
+        def collect_general():
+            self.remove(row2,*row2.get_family(),*generic.get_family());self.add(generic)
+            return (TransformMatchingTex(generic,general),)
+        self.sequence(c,[generalize_row,collect_general],
                       window="all_primes",seconds=6)
 
         self.at(c,"d17:shot:9")

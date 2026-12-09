@@ -130,3 +130,32 @@ def test_negative_log_derivative_prime_factor():
     assert np.isclose(negative_derivative,np.log(p)/(p**s-1),rtol=1e-8)
     assert np.isclose(np.log(p)*q/(1-q),np.log(p)/(p**s-1))
     assert np.isclose(sum(np.log(p)*q**k for k in range(1,30)),np.log(p)/(p**s-1))
+
+
+def test_continuous_weighted_psi_viewport(monkeypatch):
+    """Same physical coordinate map at every range; real jumps only."""
+    from shared.mathematics.number_theory import prime_power_events
+    from shared.mathematics.distributions import step_vertices
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_four_layout import weighted_psi_chart,psi_curve_on_axis
+    from chapter_one_layout import heading,eq_at
+    events=prime_power_events(60)
+    arrays={"prime_power_events":events}
+    small=weighted_psi_chart(arrays,12)
+    full=weighted_psi_chart(arrays,60,trend=True)
+    for x in (0,15,30,45,60):
+        assert np.allclose(small[0].c2p(x,0),full[0].c2p(x,0))
+    check_regions({"title":heading("Weighted Prime Counts"),
+                   "formula":eq_at(r"\psi(x)/x\to1",.5,.18,.82,.11),"chart":full})
+    for limit in (12,12.5,23,37.75,60):
+        v=step_vertices([(q,np.log(p)) for q,p,k in events],start=0,end=limit)
+        curve=psi_curve_on_axis(arrays,full[0],limit)
+        assert np.allclose(curve.get_start(),full[0].c2p(0,0))
+        assert np.allclose(curve.get_end(),full[0].c2p(60,v[-1,1]*60/limit))
+        # Every segment is horizontal or vertical, not an interpolated
+        # diagonal created by matching unrelated graph path topology.
+        d=np.diff(curve.get_anchors(),axis=0)
+        assert np.all((np.abs(d[:,0])<1e-8)|(np.abs(d[:,1])<1e-8))

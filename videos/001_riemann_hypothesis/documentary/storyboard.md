@@ -426,16 +426,16 @@ Preserve the Euler-product context and isolate one generic factor F_p(s).
 Transform the reciprocal into the negative logarithm, preserving the F_p identity; introduce the negative derivative with its sign visible.
 
 **3. Cue: “Watch the inner derivative.”**
-State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit multiplication dot. Transform the logged factor into the negative logarithmic derivative and substitute the inner derivative, preserving the equality and common factors. Do not derive the elementary exponential derivative.
+State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit multiplication dot. Keep the negative logarithmic derivative on the left, transform its right side into a fraction, then substitute the differentiated numerator while preserving the denominator. No exponential derivative derivation.
 
 **4. Cue: “Multiply the top and bottom by p to the s.”**
-Show numerator and denominator as separate groups, insert matching p^s factors, visibly simplify inverse-power products, and settle the general fraction.
+Insert p^s into numerator and denominator, visibly strike the inverse-power products before transforming them into one, retain the negative derivative operator and settle the general fraction.
 
 **5. Cue: “Now set p equal to two.”**
 Substitute p=2, preserve the coefficient, and transform to the geometric fraction.
 
 **6. Cue: “Expand the geometric series.”**
-Build the three terms sequentially, then visibly copy the common log 2 coefficient into each fraction.
+Transform the ratio into the geometric-series identity; move the original log 2 coefficient into the expansion and copy it into the three separate fractions.
 
 **7. Cue: “Three follows the same pattern.”**
 Keep the row for 2 and introduce a row for 3 by copying and substituting the pattern.
