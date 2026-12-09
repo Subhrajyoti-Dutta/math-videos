@@ -1,7 +1,7 @@
 """Narration-aligned Chapter 4: from prime powers to the hidden rhythm."""
 import numpy as np
 from manim import (VGroup,Line,Dot,FadeIn,FadeOut,Transform,Create,UpdateFromAlphaFunc,linear,
-                   TransformFromCopy,TransformMatchingTex,ReplacementTransform,LaggedStart,DOWN,RIGHT)
+                   TransformFromCopy,TransformMatchingTex,ReplacementTransform,AnimationGroup,LaggedStart,DOWN,RIGHT)
 from shared.core.anchors import install_anchor
 from shared.core.theme import load_theme
 from shared.core.layout import normalized_point,place_in_box,FRAME_WIDTH
@@ -101,6 +101,53 @@ def equation(*parts,y=.46,w=.83,h=.20):
     return place_in_box(math_label(*parts,roles={r"\ln p":GOLD,r"p^{-s}":CYAN,
                          r"p^s":CYAN,r"\ln 2":GOLD,r"\ln 3":GOLD}).scale(1.35),
                         (.5,y),(w,h))
+
+
+class MappedEquationTransform(AnimationGroup):
+    """Match TeX operands without Manim's fragile FadeTransformPieces key_map.
+
+    Manim 0.20.1 implements explicit key_map entries as FadeTransformPieces,
+    which requires equal family sizes during ghost_to. A reciprocal and a
+    logarithm generally have different nested glyph counts. Pair tokens
+    explicitly and let ordinary Transform align each pair's point data.
+    Unchanged operands keep their identity; only genuinely new/removed
+    tokens fade. Keep the pristine target as the settled equation.
+    """
+    def __init__(self,source,target,*,key_map=None):
+        self.source_equation=source
+        self.target_equation=target
+        old=list(TransformMatchingTex.get_mobject_parts(source))
+        new=list(TransformMatchingTex.get_mobject_parts(target))
+        self.target_copies=[]
+        animations=[]
+        # Explicit semantic substitutions take precedence over identical
+        # spelling. Match repeated tokens in their actual reading order.
+        for source_key,target_key in (key_map or {}).items():
+            left=next((x for x in old if x.tex_string==source_key),None)
+            right=next((x for x in new if x.tex_string==target_key),None)
+            if left is None or right is None:
+                raise ValueError(f"Unknown explicit TeX mapping: {source_key!r} -> {target_key!r}")
+            old.remove(left);new.remove(right)
+            animations.append(Transform(left,right))
+        for left in old[:]:
+            right=next((x for x in new if x.tex_string==left.tex_string),None)
+            if right is not None:
+                old.remove(left);new.remove(right)
+                animations.append(Transform(left,right))
+        animations.extend(FadeOut(x) for x in old)
+        for right in new:
+            copied=right.copy()
+            self.target_copies.append(copied)
+            animations.append(FadeIn(copied))
+        super().__init__(*animations,lag_ratio=0)
+
+    def clean_up_from_scene(self,scene):
+        # Follow TransformMatchingTex's cleanup contract: restore the source
+        # before discarding it, then install the untouched target exactly.
+        for anim in self.animations:
+            anim.interpolate(0)
+        scene.remove(self.mobject,self.source_equation,*self.target_copies)
+        scene.add(self.target_equation)
 
 
 def fraction_parts(top,bottom,*,x=.5,y=.52,w=.68,h=.24):
@@ -294,8 +341,8 @@ class LogDerivative(RhythmBeat):
         self.at(c,"d17:shot:2")
         log_context=equation(r"\ln",r"\zeta(s)","=",r"\sum_p",r"\ln F_p(s)",y=.19,h=.11)
         logged=equation(r"\ln",r"F_p(s)","=","-",r"\ln",r"(1-p^{-s})",y=.46)
-        self.sequence(c,[(TransformMatchingTex(main,logged,key_map={r"(1-p^{-s})^{-1}":r"(1-p^{-s})"}),),
-                         (TransformMatchingTex(context,log_context,key_map={r"\prod_p":r"\sum_p",r"(1-p^{-s})^{-1}":r"\ln F_p(s)"}),)],
+        self.sequence(c,[(MappedEquationTransform(main,logged,key_map={r"(1-p^{-s})^{-1}":r"(1-p^{-s})"}),),
+                         (MappedEquationTransform(context,log_context,key_map={r"\prod_p":r"\sum_p",r"(1-p^{-s})^{-1}":r"\ln F_p(s)"}),)],
                       window="take_log",seconds=6)
         main=logged;context=log_context
 

@@ -159,3 +159,38 @@ def test_continuous_weighted_psi_viewport(monkeypatch):
         # diagonal created by matching unrelated graph path topology.
         d=np.diff(curve.get_anchors(),axis=0)
         assert np.all((np.abs(d[:,0])<1e-8)|(np.abs(d[:,1])<1e-8))
+
+
+def test_mapped_equation_transform_handles_unequal_glyph_families(monkeypatch):
+    """Reproduce the exact d17 take_log transitions through animation.begin.
+
+    A source-only layout test cannot detect FadeTransformPieces. Exercise
+    beginning, intermediate interpolation, finish and canonical cleanup.
+    """
+    from manim import Scene, FadeTransformPieces
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_four import equation,MappedEquationTransform
+    examples=[
+        (equation(r"F_p(s)","=",r"(1-p^{-s})^{-1}"),
+         equation(r"\ln",r"F_p(s)","=","-",r"\ln",r"(1-p^{-s})"),
+         {r"(1-p^{-s})^{-1}":r"(1-p^{-s})"}),
+        (equation(r"\zeta(s)","=",r"\prod_p",r"(1-p^{-s})^{-1}"),
+         equation(r"\ln",r"\zeta(s)","=",r"\sum_p",r"\ln F_p(s)"),
+         {r"\prod_p":r"\sum_p",r"(1-p^{-s})^{-1}":r"\ln F_p(s)"}),
+    ]
+    for source,target,key_map in examples:
+        scene=Scene()
+        scene.add(source)
+        expected=target.get_all_points().copy()
+        anim=MappedEquationTransform(source,target,key_map=key_map)
+        assert not any(isinstance(a,FadeTransformPieces) for a in anim.animations)
+        anim._setup_scene(scene)
+        anim.begin()
+        for alpha in (.25,.5,.75,1.):
+            anim.interpolate(alpha)
+        anim.finish()
+        anim.clean_up_from_scene(scene)
+        assert scene.mobjects==[target]
+        assert np.allclose(target.get_all_points(),expected)
