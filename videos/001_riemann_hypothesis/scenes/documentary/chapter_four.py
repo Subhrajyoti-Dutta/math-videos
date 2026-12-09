@@ -659,25 +659,37 @@ class ExplicitFormula(RhythmBeat):
         meaning=eq_at(r"\rho\approx 0.5+14.1347i,\qquad \zeta(\rho)=0",.5,.61,.84,.12)
         multiply=text_at("Multiply by the vanishing factor; evaluate the remainder",.5,.76,.84,.07)
         o=self.current
+        cancellation=text_at("The factor s - rho cancels its singular denominator.",.5,.76,.84,.07)
         self.sequence(c,[(FadeOut(o["plot"]),FadeOut(o["caption"]),FadeOut(o["formula"])),
                          (FadeIn(local),FadeIn(meaning),FadeIn(multiply)),
-                         (TransformMatchingTex(local,product),),
-                         (TransformMatchingTex(product,reduced),),
-                         (TransformMatchingTex(reduced,result,transform_mismatches=True),)],
+                         (MappedEquationTransform(local,product,
+                              key_map={r"-\frac m{s-\rho}":r"\left(-\frac m{s-\rho}\right)"}),),
+                         (MappedEquationTransform(product,reduced,
+                              key_map={r"\left(-\frac m{s-\rho}\right)":r"(-m)"}),
+                          ReplacementTransform(multiply,cancellation)),
+                         (MappedEquationTransform(reduced,result,
+                              key_map={r"(-m)":r"-m",r"\frac{x^s}{s}":r"\frac{x^\rho}{\rho}"}),
+                          ReplacementTransform(cancellation,multiply))],
                       window="zero_correction")
         self.commit_view(c,stage("zero_residue",title,plot=VGroup(result,meaning,multiply)))
 
         self.at(c,"d18:shot:7")
-        pole=equation(r"\lim_{s\to1}",r"(s-1)",r"\frac1{s-1}",r"\frac{x^s}{s}",y=.30)
-        power=equation(r"\frac{x^1}{1}","=","x",y=.30)
-        origin=equation(r"s=0:",r"-\ln(2\pi)",y=.57,h=.12)
-        trivial=equation(r"s=-2,-4,\ldots:",r"-\frac12\ln(1-x^{-2})",y=.75,h=.13)
+        pole=equation(r"\lim_{s\to1}",r"(s-1)",r"\frac1{s-1}",r"\frac{x^s}{s}",y=.25,h=.13)
+        power=equation(r"\frac{x^1}{1}","=","x",y=.25,h=.13)
+        zero_sum=equation(r"\text{Nontrivial zeros:}",r"-\sum_\rho\frac{x^\rho}{\rho}",y=.43,h=.13)
+        zero_sum[1].set_color(th[PURPLE])
+        origin=equation(r"s=0:",r"-\ln(2\pi)",y=.61,h=.12)
+        trivial=equation(r"s=-2,-4,\ldots:",r"-\frac12\ln(1-x^{-2})",y=.79,h=.13)
         o=self.current
-        self.sequence(c,[(FadeOut(o["plot"]),),
+        single,meaning,multiply=o["plot"]
+        self.remove(o["plot"]);self.add(single,meaning,multiply)
+        self.sequence(c,[(FadeOut(meaning),FadeOut(multiply),
+                          ReplacementTransform(single,zero_sum)),
                          (FadeIn(pole),),
-                         (TransformMatchingTex(pole,power,transform_mismatches=True),),
+                         (MappedEquationTransform(pole,power,
+                              key_map={r"\frac{x^s}{s}":r"\frac{x^1}{1}"}),),
                          (FadeIn(origin),),(FadeIn(trivial),)],window="remaining_terms")
-        self.commit_view(c,stage("remaining_terms",title,plot=VGroup(power,origin,trivial)))
+        self.commit_view(c,stage("remaining_terms",title,plot=VGroup(power,zero_sum,origin,trivial)))
 
         self.at(c,"d18:shot:8")
         full=equation(r"\psi_0(x)","=","x",r"-\sum_\rho\frac{x^\rho}{\rho}",
@@ -687,11 +699,12 @@ class ExplicitFormula(RhythmBeat):
         place_in_box(chart,(.5,.58),(.81,.48))
         note=caption("x > 1; midpoint at jumps; sum in symmetric height order, counting multiplicity.")
         o=self.current
-        old_power,old_origin,old_trivial=o["plot"]
+        old_power,old_zeros,old_origin,old_trivial=o["plot"]
         self.sequence(c,[(TransformFromCopy(old_power[-1],full[2]),
+                          TransformFromCopy(old_zeros[-1],full[3]),
                           TransformFromCopy(old_origin[-1],full[4]),
                           TransformFromCopy(old_trivial[-1],full[5])),
-                         (FadeOut(o["plot"]),FadeIn(full[0]),FadeIn(full[1]),FadeIn(full[3])),
+                         (FadeOut(o["plot"]),FadeIn(full[0]),FadeIn(full[1])),
                          (FadeIn(chart[0]),FadeIn(chart[1]),FadeIn(note)),
                          (Create(chart[2],rate_func=linear),Create(chart[3],rate_func=linear))],
                       window="complete_formula")
