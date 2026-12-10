@@ -206,3 +206,38 @@ def test_explicit_formula_counting_bridge_examples():
     x=6.5
     m=2
     assert np.isclose(-m*np.exp(rho*np.log(x))/rho,-m*x**rho/rho)
+
+
+def test_perron_boundary_residue_and_trivial_sum():
+    """Independent numerical checks of the new worked examples."""
+    import math
+    import mpmath as mp
+    for c in (.25,1.,2.):
+        T=100000.
+        assert math.isclose(math.atan(T/c)/math.pi,.5,abs_tol=1e-5)
+    # A double pole's leading coefficient need not be its residue.
+    assert 3+5*0==3
+    assert (3+5*.01-3)/.01==pytest.approx(5.)
+    with mp.workdps(40):
+        assert mp.almosteq(mp.zeta(0),-mp.mpf(1)/2)
+        assert mp.almosteq(mp.diff(mp.zeta,0),-mp.log(2*mp.pi)/2)
+        assert mp.almosteq(-mp.diff(mp.zeta,0)/mp.zeta(0),-mp.log(2*mp.pi))
+        for x in (2.,3.,6.5,60.):
+            expected=-math.log1p(-x**(-2))/2
+            assert sum(x**(-2*k)/(2*k) for k in range(1,100))==pytest.approx(expected)
+        for d in (mp.mpf(".1"),mp.mpf(".01"),mp.mpf(".001")):
+            s=1+d
+            f=lambda z: 1/(z-1)
+            assert mp.almosteq(-mp.diff(f,s)/f(s),1/d)
+            assert 1/d <= mp.zeta(s) <= 1/d+1
+
+
+def test_d18_motion_windows_cover_all_spoken_shots():
+    from pipeline.preflight_documentary_chapter import selected_motion_windows
+    root=project_dir("001")
+    beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][2]
+    required=selected_motion_windows(4)["d18"]
+    assert len(beat["shots"])==len(required)==20
+    assert {"kernel_half","substitute_kernel","residue_definition","higher_poles",
+            "residue_theorem","contour_limit","pole_order_one","pole_at_one",
+            "origin_residue","trivial_residues"}<=required

@@ -461,31 +461,64 @@ Introduce the local factor with the previously defined rho, then differentiate a
 **Entry:** `log_derivative_and_zeros` | **Exit:** `explicit_formula_pair`
 
 **1. Cue: “Return to our staircase.”**
-Draw the actual weighted staircase, mark x=6.5 and its height; show the selected sum and log 60.
+Draw the exact weighted staircase and mark x=6.5; identify Lambda and the selected weighted sum.
 
-**2. Cue: “There is one small convention.”**
-Keep the same axes and curve; move the input marker from 6.5 to 5 and highlight the exact midpoint. Show psi_0 and its value.
+**2. Cue: “How could we make a switch?”**
+Show ratio test and the K cases, select weights on the integer row, and form the weighted sum using K(x/n).
 
-**3. Cue: “Here is the challenge.”**
-Build the series identity and multiply both sides by x^s/s; transform the powers into (x/n)^s.
+**3. Cue: “Here is the surprising tool.”**
+Retain K as the left operand, introduce the finite-height integral with symmetric limit and mark the vertical path on the complex plane.
 
-**4. Cue: “A remarkable counting rule”**
-Show the integral kernel and its three possible outputs, then animate selection of integer weights at x=6.5 and recover log 60.
+**4. Cue: “Why exactly one half?”**
+Perform finite symmetric integral algebra, display actual odd imaginary integrand for c=1 and equal opposite areas, then integrate the real part via arctangent to obtain 1/2.
 
-**5. Cue: “Now comes the extraordinary part.”**
-Show the integrand and a schematic complex input plane. Move the vertical line across the pole at one, actual nontrivial zero points, the origin and a trivial zero.
+**5. Cue: “That explains our midpoint.”**
+Restore the same exact staircase and move the marker from 6.5 to the midpoint at 5. Show the half-weight and psi_0 identity.
 
-**6. Cue: “Consider the zero labeled rho.”**
-Multiply the local singular factor by x^s/s, cancel s-rho, substitute s=rho and show the resulting contribution with the actual numerical rho.
+**6. Cue: “Now substitute the switch.”**
+Build the identity from the switch sum; insert finite integral, split the ratio, move sum inside and substitute the already derived logarithmic derivative. Show c>1 and symmetric limit.
 
-**7. Cue: “The point one contributes too.”**
-Transform the local pole at 1 into x^1/1=x; identify the origin and trivial-zero terms separately.
+**7. Cue: “One integral, two answers.”**
+Keep the integral and actual weighted staircase together; isolate and name F(s); show the question of an alternative evaluation, without revealing the final formula.
 
-**8. Cue: “Put the contributions together.”**
-Assemble the explicit formula by moving the known terms into their slots; keep the exact staircase and y=x beneath it.
+**8. Cue: “Start with a much simpler function.”**
+Use f(s)=5/(s-2)+3; animate multiplying and cancellation, limit 5, then general Laurent coefficient and simple-pole residue formula.
 
-**9. Cue: “Look at the first conjugate pair.”**
-Isolate the first conjugate pair from the zero sum and settle the canonical pair handoff.
+**9. Cue: “What if the pole has higher order?”**
+Contrast leading Laurent coefficient and residue, transform multiplied expression to its derivative, display general higher-order formula briefly.
+
+**10. Cue: “Why is that coefficient special?”**
+Animate circle parameterization and the normalized integral, contrast other powers, then use an actual complex-plane rectangle and the two numerical poles to display the finite sum.
+
+**11. Cue: “But our original path is not closed.”**
+Draw the original upward path, then three directed sides closing it; show actual singularity positions with a finite set and the four-side integral equation.
+
+**12. Cue: “Why expand towards the left?”**
+Expand the finite rectangle to include additional actual poles; show |x^s|=x^sigma and a true exponential decay graph, fade the auxiliary sides only after stating the required estimates, retain the original vertical side and enclosed residue sum.
+
+**13. Cue: “First take a nontrivial zero.”**
+Show the full local integrand including its regular term; perform multiplication, explicit cancellation and vanishing regular term, substitute rho, then generalize to a zero sum with multiplicity.
+
+**14. Cue: “Why is one a pole at all?”**
+Draw actual decreasing t^-s and its rectangles for real s=1.5; show the integral comparison, integral calculation, squeeze and local zeta expansion.
+
+**15. Cue: “But zeta is infinite, not zero.”**
+Compare f and f' at s=1.1,1.01,1.001, cancel the common denominator visibly, compare pole and zero signs, extract residue at one and reveal y=x.
+
+**16. Cue: “The origin has a different reason.”**
+Isolate 1/s, apply residue rule at 0, substitute the two known zeta values and simplify the constant.
+
+**17. Cue: “Finally remember the trivial zeros.”**
+Copy the generic zero residue to -2,-4,-6, expand the sum, factor 1/2, match the logarithm series and substitute x^-2.
+
+**18. Cue: “Collect what we have found.”**
+Place the four derived contributions in separate readable rows, using consistent semantic colors and preserving the most recent derived term.
+
+**19. Cue: “Put the contributions together.”**
+Assemble the four terms by semantic object transfers, label the equality as two evaluations of the same integral, draw exact psi and y=x without suggesting a finite sum is exact.
+
+**20. Cue: “Look at the first conjugate pair.”**
+Isolate the first conjugate pair from the zero sum and settle the canonical D19 handoff.
 
 ### d19 — What a zero sounds like in a picture
 

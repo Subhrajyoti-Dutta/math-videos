@@ -270,3 +270,15 @@ sources:
     purpose: "Legacy alias for B4; preserve existing references."
     alias_of: B4
     audit_status: verified
+  - id: B14
+    url: "https://dlmf.nist.gov/25.6"
+    purpose: "NIST DLMF §25.6. Special values and derivatives of zeta at zero."
+    audit_status: verified
+    audit_note: "Reopened 2026-12-10; values at zero used for the origin residue."
+    narration_reference: true
+  - id: B15
+    url: "https://complexanalysis.org/web/sec_residue-thm.html"
+    purpose: "Complex Analysis, The Residue Theorem: residue extraction and contour evaluation."
+    audit_status: verified
+    audit_note: "Reopened 2026-12-10; standard residue theorem and worked pole examples."
+    narration_reference: true

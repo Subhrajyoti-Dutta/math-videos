@@ -630,3 +630,11 @@ References are identified by stable IDs for use in the narration, storyboard and
 - The shortened proof size counts are clarified using the original verification records, distinguishing total lines from nonblank, noncomment code lines.
 - Bibliographic entries for historical claims must be checked at script approval where primary papers were not reviewed. Unconfirmed proof claims are labelled accordingly.
 - This standalone Markdown file does not itself update GitHub, the storyboard, or `sources.yaml`.
+
+
+## Chapter 4 mathematical bridge addendum (2026-12-10)
+
+The later mathematical clarification does not change the report's dated proof-claim cutoff. For the full derivation, B1 supplies the simple pole and Laurent expansion; B3 the trivial/nontrivial zero locations; B6 the Dirichlet series, Perron integration and explicit formula; B14 the special values at zero; B15 the residue theorem and Laurent coefficient. The finite symmetric Perron kernel at y=1 is arctan(T/c)/pi, tending to 1/2. For x>1, the trivial zeros contribute sum_{k>=1} x^{-2k}/(2k) = -log(1-x^-2)/2. The contour shift is explained as a mechanism, with the necessary estimates explicitly not proved in the film. The independent numerical checks live in tests/test_documentary_chapter_four.py.
+
+- **B14** [NIST DLMF §25.6](https://dlmf.nist.gov/25.6).
+- **B15** [Complex Analysis: The Residue Theorem](https://complexanalysis.org/web/sec_residue-thm.html).

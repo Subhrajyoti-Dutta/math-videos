@@ -75,7 +75,7 @@ def selected_motion_windows(chapter):
                         "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
                                "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
                                "recover_weights","define_rho","local_factor","zero_bridge"},
-                        "d18":{"theorem","midpoint","baseline","counting_gate","contour_bridge","zero_correction","remaining_terms","complete_formula","explicit_formula_pair"},
+                        "d18":{"theorem","counting_gate","kernel","kernel_half","midpoint","substitute_kernel","two_evaluations","residue_definition","higher_poles","residue_theorem","contour_bridge","contour_limit","zero_correction","pole_order_one","pole_at_one","origin_residue","trivial_residues","collect_residues","complete_formula","explicit_formula_pair"},
                         "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
                         "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
                         "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
