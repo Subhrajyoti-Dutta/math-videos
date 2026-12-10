@@ -1,7 +1,7 @@
 """Narration-aligned Chapter 4: from prime powers to the hidden rhythm."""
 import numpy as np
 from manim import (VGroup,Line,Dot,FadeIn,FadeOut,Transform,Create,UpdateFromAlphaFunc,linear,
-                   TransformFromCopy,TransformMatchingTex,ReplacementTransform,AnimationGroup,LaggedStart,DOWN,RIGHT)
+                   TransformFromCopy,TransformMatchingTex,ReplacementTransform,AnimationGroup,LaggedStart,UP,DOWN,RIGHT)
 from shared.core.anchors import install_anchor
 from shared.core.theme import load_theme
 from shared.core.layout import normalized_point,place_in_box,FRAME_WIDTH
@@ -1006,7 +1006,7 @@ class ExplicitFormula(RhythmBeat):
         target=stage("collect_residues",title,plot=VGroup(power,zero_sum,origin,trivial))
         self.remove(self.current["plot"])
         self.add(old_context,old_series,old_result)
-        self.sequence(c,[(FadeOut(old_context),FadeOut(old_series),
+        self.sequence(c,[(FadeOut(old_context),FadeOut(old_series),FadeOut(self.current["caption"]),
                           MappedEquationTransform(old_result,trivial)),
                          (FadeIn(power),),(FadeIn(zero_sum),),(FadeIn(origin),)],window="collect_residues")
         self.commit_view(c,target)
