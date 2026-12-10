@@ -653,19 +653,19 @@ class ExplicitFormula(RhythmBeat):
 
         self.at(c,"d18:shot:4")
         from manim import Polygon
-        # For c=1 the plotted odd part is exactly t/(1+t^2).
+        # For c=1 plot the actual coefficient of i, namely -t/(1+t^2).
         ax=plot_axes(x_range=[-4,4,2],y_range=[-.65,.65,.5],x_length=5.1,y_length=2.2)
         t=np.linspace(-4,4,401)
-        curve=graph(ax,t,t/(1+t*t),th[CYAN],2.7)
+        curve=graph(ax,t,-t/(1+t*t),th[CYAN],2.7)
         lobes=VGroup()
         for sign in (-1,1):
             u=np.linspace(0,sign*4,161)
-            vertices=[ax.c2p(0,0),*[ax.c2p(v,v/(1+v*v)) for v in u],ax.c2p(sign*4,0)]
+            vertices=[ax.c2p(0,0),*[ax.c2p(v,-v/(1+v*v)) for v in u],ax.c2p(sign*4,0)]
             lobes.add(Polygon(*vertices,stroke_width=0,fill_color=th[CYAN] if sign>0 else th[PURPLE],
                               fill_opacity=.22))
         odd=VGroup(ax,lobes,curve)
         place_in_box(odd,(.5,.69),(.50,.28))
-        odd_label=eq_at(r"\frac{t}{1+t^2}:\ \text{odd}",.5,.87,.62,.07)
+        odd_label=eq_at(r"-\frac{t}{1+t^2}:\ \text{odd}\quad(c=1)",.5,.87,.62,.07)
         context=eq_at(r"y=1,\quad s=c+it,\quad ds=i\,dt",.5,.20,.84,.10)
         steps=[
             eq(r"K_T(1)","=",r"\frac1{2\pi i}",r"\int_{c-iT}^{c+iT}\frac1s\,ds",y=.40),
@@ -982,7 +982,7 @@ class ExplicitFormula(RhythmBeat):
         chain("origin_residue",steps,context=(context,values))
 
         self.at(c,"d18:shot:17")
-        context=eq_at(r"\rho=-2k,\quad -\frac{x^\rho}{\rho}=\frac{x^{-2k}}{2k}",.5,.21,.84,.12)
+        context=eq_at(r"a=-2k,\quad -\frac{x^a}{a}=\frac{x^{-2k}}{2k}",.5,.21,.84,.12)
         steps=[
             eq(r"\sum_{k\ge1}\frac{x^{-2k}}{2k}","=",
                r"\frac{x^{-2}}2", "+",r"\frac{x^{-4}}4","+",r"\frac{x^{-6}}6","+",r"\cdots",y=.45),
@@ -1034,10 +1034,25 @@ class ExplicitFormula(RhythmBeat):
         self.at(c,"d18:shot:20")
         target=explicit_formula_pair(a)
         o=self.current;t=target.objects
-        self.sequence(c,[(FadeOut(o["plot"]),FadeOut(o["caption"])),
-                         (TransformMatchingTex(o["formula"],t["plot"][1]),),
-                         (FadeOut(o["title"]),FadeIn(t["title"]),Create(t["plot"][0]),FadeIn(t["caption"]))],
-                      window="explicit_formula_pair",seconds=7)
+        # Select the zero sum only. Do not morph the main trend or the
+        # unrelated constant/trivial-zero contributions into wave terms.
+        previous=o["formula"]
+        zero_term=previous[3]
+        other_terms=VGroup(*[previous[i] for i in (0,1,2,4,5)])
+        self.remove(previous)
+        self.add(zero_term,other_terms)
+        selected=eq_at(r"-\sum_\rho\frac{x^\rho}{\rho}",.5,.36,.65,.16)
+        expanded=eq_at(r"-\frac{x^\rho}{\rho}-\frac{x^{\bar\rho}}{\bar\rho}"
+                       r"+\text{other zero terms}",.5,.36,.82,.16)
+        pair=eq_at(r"-\frac{x^\rho}{\rho}-\frac{x^{\bar\rho}}{\bar\rho}",.72,.56,.40,.22)
+        selected.set_color(th[PURPLE])
+        self.sequence(c,[(FadeOut(o["plot"]),FadeOut(o["caption"]),FadeOut(other_terms)),
+                         (ReplacementTransform(zero_term,selected),),
+                         (TransformMatchingTex(selected,expanded),),
+                         (TransformMatchingTex(expanded,pair),Create(t["plot"][0])),
+                         (TransformMatchingTex(pair,t["plot"][1]),FadeOut(o["title"]),
+                          FadeIn(t["title"]),FadeIn(t["caption"]))],
+                      window="explicit_formula_pair")
         self.commit_view(c,target)
         self.at(c,"d18:extra:pair")
         self.finish(c,target)
