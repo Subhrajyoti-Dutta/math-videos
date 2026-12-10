@@ -652,11 +652,18 @@ class ExplicitFormula(RhythmBeat):
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:4")
+        from manim import Polygon
         # For c=1 the plotted odd part is exactly t/(1+t^2).
         ax=plot_axes(x_range=[-4,4,2],y_range=[-.65,.65,.5],x_length=5.1,y_length=2.2)
         t=np.linspace(-4,4,401)
         curve=graph(ax,t,t/(1+t*t),th[CYAN],2.7)
-        odd=VGroup(ax,curve)
+        lobes=VGroup()
+        for sign in (-1,1):
+            u=np.linspace(0,sign*4,161)
+            vertices=[ax.c2p(0,0),*[ax.c2p(v,v/(1+v*v)) for v in u],ax.c2p(sign*4,0)]
+            lobes.add(Polygon(*vertices,stroke_width=0,fill_color=th[CYAN] if sign>0 else th[PURPLE],
+                              fill_opacity=.22))
+        odd=VGroup(ax,lobes,curve)
         place_in_box(odd,(.5,.69),(.50,.28))
         odd_label=eq_at(r"\frac{t}{1+t^2}:\ \text{odd}",.5,.87,.62,.07)
         context=eq_at(r"y=1,\quad s=c+it,\quad ds=i\,dt",.5,.20,.84,.10)
@@ -674,7 +681,7 @@ class ExplicitFormula(RhythmBeat):
                          (FadeIn(target.objects["title"]),FadeIn(context),FadeIn(steps[0])),
                          (MappedEquationTransform(steps[0],steps[1]),),
                          (MappedEquationTransform(steps[1],steps[2]),),
-                         (Create(ax),Create(curve),FadeIn(odd_label)),
+                         (Create(ax),FadeIn(lobes),Create(curve),FadeIn(odd_label)),
                          (MappedEquationTransform(steps[2],steps[3]),),
                          (MappedEquationTransform(steps[3],steps[4]),),
                          (MappedEquationTransform(steps[4],steps[5]),),
@@ -755,11 +762,12 @@ class ExplicitFormula(RhythmBeat):
               note="The residue is always the coefficient of (s - a) to the power -1.")
 
         self.at(c,"d18:shot:10")
-        # A true circle with a moving point, not an arbitrary pole diagram.
+        # A true circle with a moving point, followed by two actual poles.
         from manim import Circle,Arrow
         p=Plane((.27,.40),(-1.5,1.5),(-1.5,1.5),width=3.8,height=2.8,
                 xticks=(),yticks=(),compressed=False)
         centre=p.dot(0,th[PURPLE])
+        centre_label=math_label("a").scale(.65).next_to(centre,DOWN,buff=.10)
         circle=Circle(radius=p.units[0],color=th[CYAN],stroke_width=2.4).move_to(p.project(0))
         point=p.dot(1,th[CYAN])
         path_label=eq_at(r"s-a=re^{it}",.73,.27,.39,.11)
@@ -768,19 +776,41 @@ class ExplicitFormula(RhythmBeat):
         higher=eq_at(r"\oint (s-a)^k ds=0\quad(k\ne-1,\ k\in\mathbb Z)",.5,.58,.84,.10)
         theorem=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds="
                       r"\sum_{a\ \mathrm{inside}\ C}\operatorname{Res}_{s=a}F(s)",
-                      .5,.74,.85,.14)
-        numeric=eq_at(r"\frac3{s-2}+\frac5{s-4}\ \Longrightarrow\ 3+5=8",.5,.89,.84,.08)
-        circle_group=VGroup(p.axes,centre,circle,point)
-        target=stage("residue_theorem",title,plot=VGroup(circle_group,path_label,
-                     contour_calc,higher,theorem,numeric))
+                      .5,.76,.85,.14)
+        top_theorem=theorem.copy()
+        place_in_box(top_theorem,(.5,.20),(.85,.13))
+        circle_group=VGroup(p.axes,centre,centre_label,circle,point)
+        demo=Plane((.5,.62),(0,5),(-1.5,1.5),width=8.5,height=2.5,
+                   xticks=(1,2,3,4,5),yticks=(),compressed=True)
+        poles=VGroup(demo.dot(2,th[PURPLE],radius=.08),demo.dot(4,th[PURPLE],radius=.08))
+        pole_labels=VGroup(math_label(r"\operatorname{Res}=3").scale(.56).next_to(poles[0],UP,buff=.10),
+                           math_label(r"\operatorname{Res}=5").scale(.56).next_to(poles[1],UP,buff=.10))
+        def box_around(right):
+            corners=[1.35-.98j,right-.98j,right+.98j,1.35+.98j,1.35-.98j]
+            return VGroup(*[Arrow(demo.project(u),demo.project(v),buff=0,
+                                  color=th[CYAN],stroke_width=2.3,tip_length=.14)
+                            for u,v in zip(corners,corners[1:])])
+        boundary=box_around(2.65)
+        expanded=box_around(4.65)
+        function=eq_at(r"F(s)=\frac3{s-2}+\frac5{s-4}",.5,.37,.84,.11)
+        first=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds=3",.5,.88,.84,.09)
+        both=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds=3+5=8",.5,.88,.84,.09)
+        target=stage("residue_theorem",title,plot=VGroup(top_theorem,function,
+                     demo.axes,poles,pole_labels,boundary,both))
         def turn(mob,alpha):
             mob.move_to(p.project(np.exp(2j*np.pi*alpha)))
         self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),Create(p.axes),FadeIn(centre),Create(circle),FadeIn(point)),
+                         (FadeIn(target.objects["title"]),Create(p.axes),FadeIn(centre),FadeIn(centre_label),
+                          Create(circle),FadeIn(point)),
                          (FadeIn(path_label),UpdateFromAlphaFunc(point,turn,rate_func=linear)),
                          (FadeIn(contour_calc),FadeIn(higher)),
                          (FadeIn(theorem),),
-                         (FadeIn(numeric),)],window="residue_theorem")
+                         (FadeOut(circle_group),FadeOut(path_label),FadeOut(contour_calc),FadeOut(higher),
+                          Transform(theorem,top_theorem)),
+                         (FadeIn(function),Create(demo.axes),FadeIn(poles),FadeIn(pole_labels)),
+                         (Create(boundary),FadeIn(first)),
+                         (Transform(boundary,expanded),TransformMatchingTex(first,both))],
+                      window="residue_theorem")
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:11")
@@ -823,11 +853,28 @@ class ExplicitFormula(RhythmBeat):
         summed=eq_at(r"\psi_0(x)=\sum_a\operatorname{Res}_{s=a}F(s)",.5,.19,.84,.12)
         note="Suitable contour limits; technical bounds omitted; symmetric height ordering."
         newcaption=caption(note)
+        ax=plot_axes(x_range=[-6,2,2],y_range=[0,4,1],x_length=5.0,y_length=2.7,numbers=True)
+        sig=np.linspace(-6,2,401)
+        curve=graph(ax,sig,2.**sig,th[CYAN],2.7)
+        graph_label=eq_at(r"x=2:\quad 2^\sigma",.28,.32,.36,.08)
+        decay_plot=VGroup(ax,curve)
+        place_in_box(decay_plot,(.28,.57),(.39,.36))
+        left=eq_at(r"y>1:\ y^\sigma\to0\ (\sigma\to-\infty)",.73,.46,.39,.12)
+        right=eq_at(r"0<y<1:\ y^\sigma\to0\ (\sigma\to+\infty)",.73,.64,.39,.12)
+        # Keep the contour objects independent while retiring/reinstalling
+        # the auxiliary edges. Never morph a complex plane into a real graph.
+        self.remove(o["plot"])
+        self.add(p.axes,dots,edges,labels)
         self.sequence(c,[(TransformMatchingTex(o["formula"],magnitude),
                           ReplacementTransform(o["caption"],newcaption)),
-                         (Transform(edges,expanded),FadeIn(decay)),
+                         (Transform(edges,expanded),),
+                         (FadeOut(VGroup(p.axes,dots,edges,labels)),),
+                         (Create(ax),Create(curve),FadeIn(graph_label)),
+                         (FadeIn(left),FadeIn(right),FadeIn(decay)),
+                         (FadeOut(decay_plot),FadeOut(graph_label),FadeOut(left),FadeOut(right),FadeOut(decay)),
+                         (FadeIn(p.axes),FadeIn(dots),FadeIn(labels),FadeIn(edges)),
                          (FadeOut(edges[1]),FadeOut(edges[2]),FadeOut(edges[3])),
-                         (TransformMatchingTex(magnitude,summed),FadeOut(decay))],window="contour_limit")
+                         (TransformMatchingTex(magnitude,summed),)],window="contour_limit")
         self.commit_view(c,stage("contour_limit",title,
                          plot=VGroup(p.axes,dots,edges[0],labels),formula=summed,note=note))
 
@@ -897,6 +944,13 @@ class ExplicitFormula(RhythmBeat):
         signs=eq_at(r"\text{Zeta pole: }+\frac1{s-1}\qquad"
                     r"\text{Zeta zero: }-\frac{m}{s-\rho}",.5,.60,.84,.12)
         signs.set_color(th[PURPLE])
+        table=VGroup()
+        for x,label_tex in zip((.20,.40,.60,.80),(r"s-1",r"|f|",r"|f'|",r"|f'/f|")):
+            table.add(eq_at(label_tex,x,.54,.17,.07))
+        for i,k in enumerate((1,2,3)):
+            y=.63+.08*i
+            for x,value in zip((.20,.40,.60,.80),(f"10^{{-{k}}}",f"10^{k}",f"10^{2*k}",f"10^{k}")):
+                table.add(eq_at(value,x,y,.17,.06))
         ax=plot_axes(x_range=[0,10,5],y_range=[0,10,5],x_length=4.4,y_length=1.6)
         trend=graph(ax,[0,10],[0,10],th[CYAN],2.5)
         trend_group=VGroup(ax,trend)
@@ -906,7 +960,8 @@ class ExplicitFormula(RhythmBeat):
                          (FadeIn(target.objects["title"]),FadeIn(context),FadeIn(steps[0])),
                          (MappedEquationTransform(steps[0],steps[1]),),
                          (MappedEquationTransform(steps[1],steps[2]),),
-                         (MappedEquationTransform(steps[2],steps[3]),FadeIn(signs)),
+                         (FadeIn(table),),
+                         (FadeOut(table),MappedEquationTransform(steps[2],steps[3]),FadeIn(signs)),
                          (MappedEquationTransform(steps[3],steps[4]),),
                          (MappedEquationTransform(steps[4],steps[5],
                             key_map={r"\frac{x^s}{s}":r"\frac{x^1}{1}"}),),
@@ -949,9 +1004,11 @@ class ExplicitFormula(RhythmBeat):
         trivial=eq(r"s=-2,-4,\ldots:",r"-\frac12\ln(1-x^{-2})",y=.79,h=.13)
         old_context,old_series,old_result=self.current["plot"]
         target=stage("collect_residues",title,plot=VGroup(power,zero_sum,origin,trivial))
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(power)),
-                         (FadeIn(zero_sum),),(FadeIn(origin),),(FadeIn(trivial),)],window="collect_residues")
+        self.remove(self.current["plot"])
+        self.add(old_context,old_series,old_result)
+        self.sequence(c,[(FadeOut(old_context),FadeOut(old_series),
+                          MappedEquationTransform(old_result,trivial)),
+                         (FadeIn(power),),(FadeIn(zero_sum),),(FadeIn(origin),)],window="collect_residues")
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:19")
