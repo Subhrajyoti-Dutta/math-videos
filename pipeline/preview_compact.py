@@ -10,6 +10,7 @@ import json
 import os
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.render_retention import family_lock,prune_versions
 from pipeline.preview_paths import prototype_previews
 import subprocess
 import sys
@@ -166,96 +167,99 @@ def main():
         raise ValueError("Prototype must be a contiguous opening sequence")
     parent=prototype_previews(root,"compact")
     parent.mkdir(parents=True,exist_ok=True)
-    out=new_version(parent)
-    plan_path=out/"compact_plan.json"
-    write_json(plan_path,{"board":board,"transitions":trans,"alignment":alignment})
-    schedule={s.scene_id:s for s in schedules[profile.fps]}
-    print(f"Rendering {len(selected)} connected scenes with up to {min(workers,len(selected))} workers | {profile.tag}",flush=True)
-    print(f"Review folder: {out}",flush=True)
-    approved_prefix=min(spec.get("approved_opening_scenes",0),len(selected))
-    new_seconds=sum(schedule[s].frames for s in selected[approved_prefix:])/profile.fps
-    print(f"Additional material after approved opening: {new_seconds:.3f}s",flush=True)
-    for sid in selected:
-        print(f"  {sid}: {schedule[sid].frames} frames ({schedule[sid].frames/profile.fps:.2f}s)",flush=True)
-    cancel_event=threading.Event()
-    results=execute_jobs(selected,workers,lambda sid:render_one(root,spec["scenes"][sid],sid,profile,out/sid,plan_path,schedule[sid],threads,cancel_event),
-                         cancel_event=cancel_event,fail_fast=True)
-    write_json(out/"render_results.json",results)
-    if not all(r["ok"] for r in results):
-        raise ValueError(f"Prototype render failed: {out/'render_results.json'}")
-    clips=[Path(r["video"]) for r in results]
-    print("Checking anchor states and decoded boundary pixels...",flush=True)
-    metrics={}
-    for i,(a,b) in enumerate(zip(selected,selected[1:])):
-        pair_dir=out/f"boundary_{a}_{b}"
-        pair_dir.mkdir()
-        metrics[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair_dir)
-    total=sum(schedule[s].frames for s in selected)
-    print("Joining verified clips...",flush=True)
-    silent=concat_clips(clips,out,profile,total)
-    voices=[];groups=[];cursor=0
-    for s in board["scenes"][:len(selected)]:
-        voice,gs=excerpt(bundle/"narration_full.wav",s,word_groups=data["groups"])
-        voices.append(voice)
-        for g in gs:
-            groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
-        cursor+=len(voice)
-    voice=np.concatenate(voices)
-    if len(voice)*profile.fps!=total*SAMPLE_RATE:
-        raise ValueError("PCM and video grids disagree")
-    lib=json.loads(LIBRARY.read_text())
-    track_ids=spec.get("music_tracks",[spec["music_track"]])
-    tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in track_ids]
-    CACHE.mkdir(parents=True,exist_ok=True)
-    print("Mixing continuous music and exact narration samples...",flush=True)
-    with output_lock(CACHE):
-        music,placements=build_bed(tracks,len(voice),spec.get("music_crossfade_seconds",4.0))
-    # Keep the approved s01–s02 reference level rather than allowing later
-    # tracks or scenes to change the opening normalization. Fades and global
-    # peak headroom may differ from the earlier isolated audition.
-    reference_scenes=min(len(selected),spec.get("approved_audio_reference_scenes",len(selected)))
-    reference_samples=sum(schedule[s].frames for s in selected[:reference_scenes])*SAMPLE_RATE//profile.fps
-    mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=reference_samples)
-    rights=placements[0] if len(placements)==1 else placements
-    write_pcm(out/"Narration.wav",voice)
-    write_pcm(out/"Narration_and_Music.wav",mixed)
-    mux(silent,out/"Narration.wav",out/"Narration_Only.mp4")
-    mux(silent,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
-    print("Extracting representative review frames...",flush=True)
-    # Extract representative actual decoded frames, saved for human review.
-    for i,fraction in enumerate((.025,.10,.18,.30,.48,.60,.78,.92)):
-        frame=min(total-1,int(total*fraction))
-        subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",str(silent),
-            "-frames:v","1",str(out/f"frame_{i+1:02d}.png")],check=True)
-    # Capture actual settled layouts (not only arbitrary time fractions).
-    for result in results:
-        sid=result["scene"]
-        for check in result["layout"]["checks"]:
-            frame=min(schedule[sid].frames-1,check["frame"])
-            path=out/f"{sid}_layout_{check['name']}.png"
-            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",result["video"],
-                "-frames:v","1",str(path)],check=True)
-            if not path.is_file():
-                raise ValueError(f"Missing layout checkpoint {path}")
-    print("Extracting motion review contact sheets...",flush=True)
-    motion_reviews=[]
-    for result in results:
-        sid=result["scene"]
-        for window in result["layout"]["motion_checks"]:
-            motion_reviews.append(dict(scene_id=sid,**contact_sheet(result["video"],out,sid,window,profile,schedule[sid].frames)))
-    report={"additional_seconds":new_seconds,"motion_reviews":motion_reviews,"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
-        "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
-        "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
-        "music_placements":placements,"music_status":spec["music_status"],
-        "credits":f"{', '.join(p['title'] for p in placements)} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpts, crossfades and volume adjustments.",
-        "files":{name:sha(out/name) for name in ("Animation_Only.mp4","Narration_Only.mp4","Narration_and_Music.mp4","Narration.wav","Narration_and_Music.wav")},
-        "limitations":"Structural, numerical, frame and boundary checks only. Contact sheets sample actual motion; full-speed playback is mandatory to approve smoothness. Information coverage, dated source review and full production approval outstanding."}
-    write_json(out/"report.json",report)
-    write_json(parent/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
-    print(f"Connected prototype PASS: {total} frames, {len(voice)} samples, {total/profile.fps:.3f}s")
-    print(f"Review with music: {out/'Narration_and_Music.mp4'}")
-    print(f"Review report: {out/'report.json'}")
-    print(report["limitations"])
+    with family_lock(parent):
+        out=new_version(parent)
+        plan_path=out/"compact_plan.json"
+        write_json(plan_path,{"board":board,"transitions":trans,"alignment":alignment})
+        schedule={s.scene_id:s for s in schedules[profile.fps]}
+        print(f"Rendering {len(selected)} connected scenes with up to {min(workers,len(selected))} workers | {profile.tag}",flush=True)
+        print(f"Review folder: {out}",flush=True)
+        approved_prefix=min(spec.get("approved_opening_scenes",0),len(selected))
+        new_seconds=sum(schedule[s].frames for s in selected[approved_prefix:])/profile.fps
+        print(f"Additional material after approved opening: {new_seconds:.3f}s",flush=True)
+        for sid in selected:
+            print(f"  {sid}: {schedule[sid].frames} frames ({schedule[sid].frames/profile.fps:.2f}s)",flush=True)
+        cancel_event=threading.Event()
+        results=execute_jobs(selected,workers,lambda sid:render_one(root,spec["scenes"][sid],sid,profile,out/sid,plan_path,schedule[sid],threads,cancel_event),
+                             cancel_event=cancel_event,fail_fast=True)
+        write_json(out/"render_results.json",results)
+        if not all(r["ok"] for r in results):
+            raise ValueError(f"Prototype render failed: {out/'render_results.json'}")
+        clips=[Path(r["video"]) for r in results]
+        print("Checking anchor states and decoded boundary pixels...",flush=True)
+        metrics={}
+        for i,(a,b) in enumerate(zip(selected,selected[1:])):
+            pair_dir=out/f"boundary_{a}_{b}"
+            pair_dir.mkdir()
+            metrics[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair_dir)
+        total=sum(schedule[s].frames for s in selected)
+        print("Joining verified clips...",flush=True)
+        silent=concat_clips(clips,out,profile,total)
+        voices=[];groups=[];cursor=0
+        for s in board["scenes"][:len(selected)]:
+            voice,gs=excerpt(bundle/"narration_full.wav",s,word_groups=data["groups"])
+            voices.append(voice)
+            for g in gs:
+                groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
+            cursor+=len(voice)
+        voice=np.concatenate(voices)
+        if len(voice)*profile.fps!=total*SAMPLE_RATE:
+            raise ValueError("PCM and video grids disagree")
+        lib=json.loads(LIBRARY.read_text())
+        track_ids=spec.get("music_tracks",[spec["music_track"]])
+        tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in track_ids]
+        CACHE.mkdir(parents=True,exist_ok=True)
+        print("Mixing continuous music and exact narration samples...",flush=True)
+        with output_lock(CACHE):
+            music,placements=build_bed(tracks,len(voice),spec.get("music_crossfade_seconds",4.0))
+        # Keep the approved s01–s02 reference level rather than allowing later
+        # tracks or scenes to change the opening normalization. Fades and global
+        # peak headroom may differ from the earlier isolated audition.
+        reference_scenes=min(len(selected),spec.get("approved_audio_reference_scenes",len(selected)))
+        reference_samples=sum(schedule[s].frames for s in selected[:reference_scenes])*SAMPLE_RATE//profile.fps
+        mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=reference_samples)
+        rights=placements[0] if len(placements)==1 else placements
+        write_pcm(out/"Narration.wav",voice)
+        write_pcm(out/"Narration_and_Music.wav",mixed)
+        mux(silent,out/"Narration.wav",out/"Narration_Only.mp4")
+        mux(silent,out/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
+        print("Extracting representative review frames...",flush=True)
+        # Extract representative actual decoded frames, saved for human review.
+        for i,fraction in enumerate((.025,.10,.18,.30,.48,.60,.78,.92)):
+            frame=min(total-1,int(total*fraction))
+            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",str(silent),
+                "-frames:v","1",str(out/f"frame_{i+1:02d}.png")],check=True)
+        # Capture actual settled layouts (not only arbitrary time fractions).
+        for result in results:
+            sid=result["scene"]
+            for check in result["layout"]["checks"]:
+                frame=min(schedule[sid].frames-1,check["frame"])
+                path=out/f"{sid}_layout_{check['name']}.png"
+                subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}","-i",result["video"],
+                    "-frames:v","1",str(path)],check=True)
+                if not path.is_file():
+                    raise ValueError(f"Missing layout checkpoint {path}")
+        print("Extracting motion review contact sheets...",flush=True)
+        motion_reviews=[]
+        for result in results:
+            sid=result["scene"]
+            for window in result["layout"]["motion_checks"]:
+                motion_reviews.append(dict(scene_id=sid,**contact_sheet(result["video"],out,sid,window,profile,schedule[sid].frames)))
+        report={"additional_seconds":new_seconds,"motion_reviews":motion_reviews,"typography":font,"status":"rendered_candidate","edition":"compact","identity":data["identity"],"alignment_sha256":sha(plan_path),
+            "math_data_key":math_manifest["key"],"profile":profile.tag,"scenes":results,"frame_count":total,"audio_samples":len(voice),
+            "duration_seconds":total/profile.fps,"boundary_metrics":metrics,"music":rights,"mix":mix,
+            "music_placements":placements,"music_status":spec["music_status"],
+            "credits":f"{', '.join(p['title'] for p in placements)} by {lib['artist']}, {lib['artist_source']}, {lib['license']} ({lib['license_url']}); edited excerpts, crossfades and volume adjustments.",
+            "files":{name:sha(out/name) for name in ("Animation_Only.mp4","Narration_Only.mp4","Narration_and_Music.mp4","Narration.wav","Narration_and_Music.wav")},
+            "limitations":"Structural, numerical, frame and boundary checks only. Contact sheets sample actual motion; full-speed playback is mandatory to approve smoothness. Information coverage, dated source review and full production approval outstanding."}
+        write_json(out/"report.json",report)
+        write_json(parent/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
+        prune_versions(parent,"compact")
+        print(f"Connected prototype PASS: {total} frames, {len(voice)} samples, {total/profile.fps:.3f}s")
+        print(f"Review with music: {out/'Narration_and_Music.mp4'}")
+        print(f"Review report: {out/'report.json'}")
+        print(report["limitations"])
+
 
 
 if __name__=="__main__":

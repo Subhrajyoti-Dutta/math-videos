@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.render_retention import family_lock,prune_versions
 import json
 import subprocess
 import time
@@ -98,30 +99,34 @@ def render_batch(video_id, *, requested=None, preview=False, resolution=None, fp
     chosen = select_scenes(read_yaml(root / "video.yaml"), requested)
     parent = root / "qa" / "generated"
     parent.mkdir(parents=True, exist_ok=True)
-    out = new_version(parent,prefix="batch-",legacy_prefix="batch-")
-    print(f"{len(chosen)} scenes | up to {min(workers, len(chosen))} parallel Manim processes | {profile.tag}", flush=True)
+    with family_lock(parent,"batch-"):
+        out = new_version(parent,prefix="batch-",legacy_prefix="batch-")
+        print(f"{len(chosen)} scenes | up to {min(workers, len(chosen))} parallel Manim processes | {profile.tag}", flush=True)
 
-    cancel_event=threading.Event()
+        cancel_event=threading.Event()
 
-    def job(sid):
-        started = time.monotonic()
-        log = out / (sid + ".log")
-        try:
-            video = render(video_id, sid, preview, profile=profile, threads=threads, log_path=log, cancel_event=cancel_event)
-            probe_profile(video, profile)
-        except Exception as exc:
-            raise RuntimeError(f"{exc}; log: {log}") from exc
-        return {"video": str(video), "log": str(log),
-                "elapsed_seconds": round(time.monotonic()-started, 3)}
+        def job(sid):
+            started = time.monotonic()
+            log = out / (sid + ".log")
+            try:
+                video = render(video_id, sid, preview, profile=profile, threads=threads, log_path=log, cancel_event=cancel_event)
+                probe_profile(video, profile)
+            except Exception as exc:
+                raise RuntimeError(f"{exc}; log: {log}") from exc
+            return {"video": str(video), "log": str(log),
+                    "elapsed_seconds": round(time.monotonic()-started, 3)}
 
-    results = execute_jobs(chosen, workers, job,cancel_event=cancel_event)
-    report = {"video_id": video_id, "profile": profile.tag, "preview": preview,
-              "workers": workers, "threads_per_worker": threads,
-              "checked_at": datetime.now(timezone.utc).isoformat(),
-              "results": results, "passed": all(r["ok"] for r in results)}
-    write_json(out / "report.json", report)
-    print(f"Batch report: {out / 'report.json'}")
-    return report
+        results = execute_jobs(chosen, workers, job,cancel_event=cancel_event)
+        report = {"video_id": video_id, "profile": profile.tag, "preview": preview,
+                  "workers": workers, "threads_per_worker": threads,
+                  "checked_at": datetime.now(timezone.utc).isoformat(),
+                  "results": results, "passed": all(r["ok"] for r in results)}
+        write_json(out / "report.json", report)
+        if report["passed"]:
+            prune_versions(parent,"batch",prefix="batch-")
+        print(f"Batch report: {out / 'report.json'}")
+        return report
+
 
 
 def main():

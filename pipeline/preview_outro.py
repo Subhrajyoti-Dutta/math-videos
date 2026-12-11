@@ -11,6 +11,7 @@ import json
 import os
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.render_retention import family_lock,prune_versions
 import subprocess
 import sys
 import wave
@@ -93,7 +94,7 @@ async def generate(root,profile):
     CACHE.mkdir(parents=True,exist_ok=True)
     with output_lock(CACHE):
         music_path,rights=acquire(track)
-    with output_lock(PARENT):
+    with family_lock(PARENT), output_lock(PARENT):
         key,path,_,saved,hit=await cached_segment(text,voice_settings,PARENT/".cache",version("edge-tts"),synthesize)
         voice,group,lead,tail=padded_voice(path,saved["words"],cfg)
         out=new_version(PARENT)
@@ -128,6 +129,7 @@ async def generate(root,profile):
             "limitations":"Preview only. Studio overlay placement unverified. First video may require subscribe-only end screen until other videos exist; fixed narration/CTA requires review. Topic-specific bridge still requires rendered paired clips. Music excerpt not approved."}
         write_json(out/"report.json",report)
         write_json(PARENT/"latest.json",{"folder":out.name,"report_sha256":sha(out/"report.json")})
+        prune_versions(PARENT,"outro")
     print(f"Outro preview: {out/'Narration_and_Music.mp4'}")
     print(f"Voice-only comparison: {out/'Narration_Only.mp4'}")
     print(f"Studio test clip (unlisted upload only): {out/'Studio_Calibration.mp4'}")

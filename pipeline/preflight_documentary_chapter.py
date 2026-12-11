@@ -8,6 +8,7 @@ import json
 import math
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.render_retention import family_lock,prune_versions
 import threading
 import subprocess
 
@@ -121,55 +122,58 @@ def run(root,workers=None,resolution=270,*,chapter=1):
     profile=load_profile(True,resolution,30)
     parent=root/"qa/generated"
     parent.mkdir(parents=True,exist_ok=True)
-    out=new_version(parent,prefix=preflight_prefix(chapter),legacy_prefix=preflight_prefix(chapter))
-    plan_path=out/"synthetic_plan.json"
-    plans={};holds={}
-    for name,spec in SCENES.items():
-        plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec,chapter=chapter),chapter=chapter),30,
-                                             specification=spec,extra_cues=CHAPTER_CUES)
-    source_plans=plans
-    SCENES,plans=render_schedules(chapter,SCENES,source_plans)
-    write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
-                          "source_schedules":{k:encode_schedule(v) for k,v in source_plans.items()},
-                          "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
-    cancel=threading.Event()
-    def job(name):
-        filename=scene_file(chapter,name)
-        source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
-        return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
-                          plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
-    print(f"Offline visual preflight: {out}",flush=True)
-    print(f"{len(SCENES)} preflight jobs | up to {min(workers,len(SCENES))} parallel Manim processes | {threads} numerical thread(s) per worker",flush=True)
-    priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
-    completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
-    by_name={r["scene"]:r for r in completed}
-    results=[by_name[name] for name in SCENES]
-    write_json(out/"render_results.json",results)
-    if not all(r["ok"] for r in results):
-        raise ValueError("Synthetic visual preflight failed; inspect render logs")
-    clips=[Path(r["video"]) for r in results]
-    boundaries={}
-    for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
-        pair=out/f"boundary_{a}_{b}";pair.mkdir()
-        boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
-    motion=[]
-    review_windows=selected_motion_windows(chapter)
-    validate_selected_motion_windows(results,review_windows)
-    for r in results:
-        name=r["scene"]
-        for check in r["layout"]["checks"]:
-            frame=min(plans[name].frames-1,check["frame"])
-            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/30:.9f}",
-                            "-i",r["video"],"-frames:v","1",str(out/name/f"layout_{check['name']}.png")],check=True)
-        for window in r["layout"]["motion_checks"]:
-            if window["name"] in review_windows[name]:
-                motion.append(dict(scene=name,**contact_sheet(r["video"],out/name,name,window,profile,plans[name].frames)))
-    if len(motion)!=sum(map(len,review_windows.values())):
-        raise ValueError("Incomplete selected motion review contact sheets")
-    write_json(out/"report.json",{"status":"synthetic_preflight_pass","boundaries":boundaries,"motion_reviews":motion,
-               "results":results,"limitations":"Synthetic timing only, no narration or score, no actual playback approval."})
-    print(f"Offline Chapter {chapter} preflight PASS: {len(SCENES)} actual visual renders, {len(boundaries)} decoded boundaries; {out}")
-    return out
+    with family_lock(parent,preflight_prefix(chapter)):
+        out=new_version(parent,prefix=preflight_prefix(chapter),legacy_prefix=preflight_prefix(chapter))
+        plan_path=out/"synthetic_plan.json"
+        plans={};holds={}
+        for name,spec in SCENES.items():
+            plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec,chapter=chapter),chapter=chapter),30,
+                                                 specification=spec,extra_cues=CHAPTER_CUES)
+        source_plans=plans
+        SCENES,plans=render_schedules(chapter,SCENES,source_plans)
+        write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
+                              "source_schedules":{k:encode_schedule(v) for k,v in source_plans.items()},
+                              "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
+        cancel=threading.Event()
+        def job(name):
+            filename=scene_file(chapter,name)
+            source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
+            return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
+                              plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
+        print(f"Offline visual preflight: {out}",flush=True)
+        print(f"{len(SCENES)} preflight jobs | up to {min(workers,len(SCENES))} parallel Manim processes | {threads} numerical thread(s) per worker",flush=True)
+        priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
+        completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
+        by_name={r["scene"]:r for r in completed}
+        results=[by_name[name] for name in SCENES]
+        write_json(out/"render_results.json",results)
+        if not all(r["ok"] for r in results):
+            raise ValueError("Synthetic visual preflight failed; inspect render logs")
+        clips=[Path(r["video"]) for r in results]
+        boundaries={}
+        for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
+            pair=out/f"boundary_{a}_{b}";pair.mkdir()
+            boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],out/a,out/b,profile,pair,require_raw=True)
+        motion=[]
+        review_windows=selected_motion_windows(chapter)
+        validate_selected_motion_windows(results,review_windows)
+        for r in results:
+            name=r["scene"]
+            for check in r["layout"]["checks"]:
+                frame=min(plans[name].frames-1,check["frame"])
+                subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/30:.9f}",
+                                "-i",r["video"],"-frames:v","1",str(out/name/f"layout_{check['name']}.png")],check=True)
+            for window in r["layout"]["motion_checks"]:
+                if window["name"] in review_windows[name]:
+                    motion.append(dict(scene=name,**contact_sheet(r["video"],out/name,name,window,profile,plans[name].frames)))
+        if len(motion)!=sum(map(len,review_windows.values())):
+            raise ValueError("Incomplete selected motion review contact sheets")
+        write_json(out/"report.json",{"status":"synthetic_preflight_pass","boundaries":boundaries,"motion_reviews":motion,
+                   "results":results,"limitations":"Synthetic timing only, no narration or score, no actual playback approval."})
+        prune_versions(parent,"preflight",prefix=preflight_prefix(chapter))
+        print(f"Offline Chapter {chapter} preflight PASS: {len(SCENES)} actual visual renders, {len(boundaries)} decoded boundaries; {out}")
+        return out
+
 
 
 def inspect_existing(root,folder,resolution=270,*,chapter=1):
@@ -179,43 +183,45 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
     folder=Path(folder).resolve()
     if folder.parent!=parent or not is_version_name(folder.name,preflight_prefix(chapter),preflight_prefix(chapter)):
         raise ValueError("Select an existing Chapter 1 offline preflight directory")
-    profile=load_profile(True,resolution,30)
-    from pipeline.documentary_timing import decode_schedule
-    plan=json.loads((folder/"synthetic_plan.json").read_text())
-    if chapter==4 and "d18" not in plan["schedules"]:
-        source={k:decode_schedule(v) for k,v in plan["source_schedules"].items()}
-        SCENES,_=render_schedules(chapter,SCENES,source)
-    stored=json.loads((folder/"render_results.json").read_text())
-    if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
-        raise ValueError("All independent chapter renders must have passed")
-    out=new_version(folder,prefix="boundary-diagnostics-",legacy_prefix="boundary-diagnostics-")
-    records={}
-    for a,b in zip(SCENES,list(SCENES)[1:]):
-        name=f"{a}_{b}"
-        pair=out/f"boundary_{name}"
-        pair.mkdir()
-        record={"passed":False}
-        try:
-            left=locate_video(folder/a,SCENES[a]["class"])
-            right=locate_video(folder/b,SCENES[b]["class"])
-            record["metrics"]=boundary(left,right,folder/a,folder/b,profile,pair,
-                                       require_raw=(folder/a/"raw_exit_1.png").exists() or (folder/b/"raw_entry_1.png").exists())
-            record["passed"]=True
-        except ValueError as exc:
-            record["error"]=str(exc)
-            path=pair/"boundary_metrics.json"
-            if path.exists():
-                record["metrics"]=json.loads(path.read_text())
-        records[name]=record
-        print(f"{a} -> {b}: {'PASS' if record['passed'] else 'FAIL'}")
-        for key,m in record.get("metrics",{}).items():
-            print(f"  {key}: mean={m['mean_absolute']:.6f}; fraction={m['fraction_pixels_gt_12']:.6f}")
-        if not record["passed"]:
-            print(f"  {record['error']}")
-    write_json(out/"report.json",{"source_folder":str(folder),"profile":profile.tag,"boundaries":records})
-    print(f"Boundary diagnostics: {out}")
-    print("Existing clips only; no rendering, narration synthesis, or relaxed thresholds.")
-    return all(r["passed"] for r in records.values())
+    with family_lock(parent,preflight_prefix(chapter)):
+        profile=load_profile(True,resolution,30)
+        from pipeline.documentary_timing import decode_schedule
+        plan=json.loads((folder/"synthetic_plan.json").read_text())
+        if chapter==4 and "d18" not in plan["schedules"]:
+            source={k:decode_schedule(v) for k,v in plan["source_schedules"].items()}
+            SCENES,_=render_schedules(chapter,SCENES,source)
+        stored=json.loads((folder/"render_results.json").read_text())
+        if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
+            raise ValueError("All independent chapter renders must have passed")
+        out=new_version(folder,prefix="boundary-diagnostics-",legacy_prefix="boundary-diagnostics-")
+        records={}
+        for a,b in zip(SCENES,list(SCENES)[1:]):
+            name=f"{a}_{b}"
+            pair=out/f"boundary_{name}"
+            pair.mkdir()
+            record={"passed":False}
+            try:
+                left=locate_video(folder/a,SCENES[a]["class"])
+                right=locate_video(folder/b,SCENES[b]["class"])
+                record["metrics"]=boundary(left,right,folder/a,folder/b,profile,pair,
+                                           require_raw=(folder/a/"raw_exit_1.png").exists() or (folder/b/"raw_entry_1.png").exists())
+                record["passed"]=True
+            except ValueError as exc:
+                record["error"]=str(exc)
+                path=pair/"boundary_metrics.json"
+                if path.exists():
+                    record["metrics"]=json.loads(path.read_text())
+            records[name]=record
+            print(f"{a} -> {b}: {'PASS' if record['passed'] else 'FAIL'}")
+            for key,m in record.get("metrics",{}).items():
+                print(f"  {key}: mean={m['mean_absolute']:.6f}; fraction={m['fraction_pixels_gt_12']:.6f}")
+            if not record["passed"]:
+                print(f"  {record['error']}")
+        write_json(out/"report.json",{"source_folder":str(folder),"profile":profile.tag,"boundaries":records})
+        print(f"Boundary diagnostics: {out}")
+        print("Existing clips only; no rendering, narration synthesis, or relaxed thresholds.")
+        return all(r["passed"] for r in records.values())
+
 
 
 def main():

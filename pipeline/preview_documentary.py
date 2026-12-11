@@ -7,6 +7,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
+from pipeline.render_retention import family_lock,prune_versions
 from pipeline.preview_paths import prototype_previews
 import subprocess
 import threading
@@ -105,67 +106,70 @@ def main():
     _,math_manifest,_=prepare(root)
     parent=prototype_previews(root,"documentary")
     parent.mkdir(parents=True,exist_ok=True)
-    out=new_version(parent)
-    plans={};holds={}
-    for name in args.samples:
-        plans[name],holds[name]=schedule_for(name,beats,samples[PROTOTYPES[name]["sample"]],profile.fps)
-        print(f"{name}: {plans[name].frames/profile.fps:.3f}s, {len(plans[name].events)} measured events",flush=True)
-    plan_path=out/"documentary_plan.json"
-    write_json(plan_path,{"edition":"documentary","identity":identity,
-                          "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
-    cancel=threading.Event()
-    def job(name):
-        source={"file":"scenes/documentary/prototypes.py","class":PROTOTYPES[name]["class"]}
-        return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
-                          plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
-    print(f"Review folder: {out}",flush=True)
-    results=execute_jobs(args.samples,workers,job,cancel_event=cancel,fail_fast=True)
-    write_json(out/"render_results.json",results)
-    if not all(r["ok"] for r in results):
-        raise ValueError(f"Documentary prototype render failed; see {out/'render_results.json'}")
-    lib=json.loads(LIBRARY.read_text())
-    tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in ("cylinder_01","cylinder_02","cylinder_05")]
-    playlist=["#EXTM3U"]
-    reviews=[]
-    for r in results:
-        name=r["scene"]
-        folder=out/name
-        sample=samples[PROTOTYPES[name]["sample"]]
-        schedule=plans[name]
-        voice=padded_voice(bundle/sample["planned_file"],folder/"Narration.wav",schedule)
-        clip=Path(r["video"])
-        mux(clip,folder/"Narration.wav",folder/"Narration_Only.mp4")
-        video=folder/"Narration_Only.mp4"
-        music_info=None
-        if not args.voice_only:
-            CACHE.mkdir(parents=True,exist_ok=True)
-            with output_lock(CACHE):
-                music,placements=build_bed(tracks,len(voice),4.0)
-            mixed,mix=mix_music(voice,music,sample["planned"]["groups"],load_music_settings())
-            write_pcm(folder/"Narration_and_Music.wav",mixed)
-            mux(clip,folder/"Narration_and_Music.wav",folder/"Narration_and_Music.mp4")
-            video=folder/"Narration_and_Music.mp4"
-            music_info={"placements":placements,"mix":mix,"license":lib["license"],
-                        "license_url":lib["license_url"],"artist":lib["artist"],
-                        "changes":"Excerpt, fades, volume adjustments, crossfades if used"}
-        for check in r["layout"]["checks"]:
-            frame=min(schedule.frames-1,check["frame"])
-            subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}",
-                            "-i",str(clip),"-frames:v","1",str(folder/f"layout_{check['name']}.png")],check=True)
-        motion=[contact_sheet(clip,folder,name,w,profile,schedule.frames) for w in r["layout"]["motion_checks"]]
-        playlist.append(str(video.relative_to(out)))
-        reviews.append({"sample":name,"seconds":schedule.frames/profile.fps,"frames":schedule.frames,
-                        "source_audio_samples":sample["planned"]["frames"],"output_audio_samples":len(voice),
-                        "video":str(video.relative_to(out)),"video_sha256":file_hash(video),
-                        "music":music_info,"motion_reviews":motion,"holds":holds[name]})
-        print(f"{name} audiovisual candidate: {video}",flush=True)
-    (out/"review.m3u").write_text("\n".join(playlist)+"\n",encoding="utf-8")
-    write_json(out/"report.json",{"edition":"documentary","status":"prototype_review","identity":identity,
-               "math_key":math_manifest["key"],"profile":profile.tag,"reviews":reviews,
-               "limitations":"Independent excerpts, not a continuous film. Word timings are estimates; actual layout and motion review required. New score placement and full script remain unapproved. No TTS generated."})
-    write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
-    print(f"Documentary prototype playlist: {out/'review.m3u'}")
-    print("Review full-speed playback and decoded frames. No full narration or production render generated.")
+    with family_lock(parent):
+        out=new_version(parent)
+        plans={};holds={}
+        for name in args.samples:
+            plans[name],holds[name]=schedule_for(name,beats,samples[PROTOTYPES[name]["sample"]],profile.fps)
+            print(f"{name}: {plans[name].frames/profile.fps:.3f}s, {len(plans[name].events)} measured events",flush=True)
+        plan_path=out/"documentary_plan.json"
+        write_json(plan_path,{"edition":"documentary","identity":identity,
+                              "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
+        cancel=threading.Event()
+        def job(name):
+            source={"file":"scenes/documentary/prototypes.py","class":PROTOTYPES[name]["class"]}
+            return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
+                              plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
+        print(f"Review folder: {out}",flush=True)
+        results=execute_jobs(args.samples,workers,job,cancel_event=cancel,fail_fast=True)
+        write_json(out/"render_results.json",results)
+        if not all(r["ok"] for r in results):
+            raise ValueError(f"Documentary prototype render failed; see {out/'render_results.json'}")
+        lib=json.loads(LIBRARY.read_text())
+        tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in ("cylinder_01","cylinder_02","cylinder_05")]
+        playlist=["#EXTM3U"]
+        reviews=[]
+        for r in results:
+            name=r["scene"]
+            folder=out/name
+            sample=samples[PROTOTYPES[name]["sample"]]
+            schedule=plans[name]
+            voice=padded_voice(bundle/sample["planned_file"],folder/"Narration.wav",schedule)
+            clip=Path(r["video"])
+            mux(clip,folder/"Narration.wav",folder/"Narration_Only.mp4")
+            video=folder/"Narration_Only.mp4"
+            music_info=None
+            if not args.voice_only:
+                CACHE.mkdir(parents=True,exist_ok=True)
+                with output_lock(CACHE):
+                    music,placements=build_bed(tracks,len(voice),4.0)
+                mixed,mix=mix_music(voice,music,sample["planned"]["groups"],load_music_settings())
+                write_pcm(folder/"Narration_and_Music.wav",mixed)
+                mux(clip,folder/"Narration_and_Music.wav",folder/"Narration_and_Music.mp4")
+                video=folder/"Narration_and_Music.mp4"
+                music_info={"placements":placements,"mix":mix,"license":lib["license"],
+                            "license_url":lib["license_url"],"artist":lib["artist"],
+                            "changes":"Excerpt, fades, volume adjustments, crossfades if used"}
+            for check in r["layout"]["checks"]:
+                frame=min(schedule.frames-1,check["frame"])
+                subprocess.run(["ffmpeg","-nostdin","-v","error","-ss",f"{frame/profile.fps:.9f}",
+                                "-i",str(clip),"-frames:v","1",str(folder/f"layout_{check['name']}.png")],check=True)
+            motion=[contact_sheet(clip,folder,name,w,profile,schedule.frames) for w in r["layout"]["motion_checks"]]
+            playlist.append(str(video.relative_to(out)))
+            reviews.append({"sample":name,"seconds":schedule.frames/profile.fps,"frames":schedule.frames,
+                            "source_audio_samples":sample["planned"]["frames"],"output_audio_samples":len(voice),
+                            "video":str(video.relative_to(out)),"video_sha256":file_hash(video),
+                            "music":music_info,"motion_reviews":motion,"holds":holds[name]})
+            print(f"{name} audiovisual candidate: {video}",flush=True)
+        (out/"review.m3u").write_text("\n".join(playlist)+"\n",encoding="utf-8")
+        write_json(out/"report.json",{"edition":"documentary","status":"prototype_review","identity":identity,
+                   "math_key":math_manifest["key"],"profile":profile.tag,"reviews":reviews,
+                   "limitations":"Independent excerpts, not a continuous film. Word timings are estimates; actual layout and motion review required. New score placement and full script remain unapproved. No TTS generated."})
+        write_json(parent/"latest.json",{"folder":out.name,"report_sha256":file_hash(out/"report.json")})
+        prune_versions(parent,"documentary")
+        print(f"Documentary prototype playlist: {out/'review.m3u'}")
+        print("Review full-speed playback and decoded frames. No full narration or production render generated.")
+
 
 
 if __name__=="__main__":
