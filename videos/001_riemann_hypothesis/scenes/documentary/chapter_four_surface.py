@@ -42,12 +42,14 @@ class PoleSurface(VGroup):
         # scale, reserve room for screen-facing tick and pole labels.
         lo,hi=SIGMA_RANGE
         bottom,top=T_RANGE
-        corners=world(*np.meshgrid([lo,hi],[bottom,top],[0,HEIGHT_CAP]))
-        projected=np.concatenate([project(corners.reshape(-1,3),a)
+        frame=world(*np.asarray([[lo,bottom,0],[lo,bottom,HEIGHT_CAP],
+                                 [lo,top,0],[hi,bottom,0],[hi,top,0]]).T)
+        vertices=np.concatenate((self.mesh.reshape(-1,3),frame))
+        projected=np.concatenate([project(vertices,a)
                                   for a in np.linspace(-34,-14,21)])
         low=projected.min(axis=0);high=projected.max(axis=0)
-        self.scale_factor=min(10.9/(high[0]-low[0]),4.1/(high[1]-low[1]))
-        self.offset=np.asarray(normalized_point(.5,.57))-(low+high)*.5*self.scale_factor
+        self.scale_factor=min(10.9/(high[0]-low[0]),4.25/(high[1]-low[1]))
+        self.offset=np.asarray(normalized_point(.5,.555))-(low+high)*.5*self.scale_factor
 
         def path(points,color,width,opacity=1,fill=0):
             obj=VMobject(stroke_color=color,stroke_width=width,stroke_opacity=opacity,
@@ -93,7 +95,7 @@ class PoleSurface(VGroup):
             segment((lo-.13,bottom,z),(lo+.13,bottom,z),th["axes"],1.3)
             label(str(z),(lo,bottom,z),(-.25,0,0))
         label(r"\sigma=\Re(s)",(hi,bottom,0),(.38,-.16,0),"text",.24)
-        label(r"t=\Im(s)",(lo,top,0),(-.35,.17,0),"text",.24)
+        label(r"t=\Im(s)",(lo,top,0),(-.70,.22,0),"text",.24)
         label(r"|\zeta'/\zeta|",(lo,bottom,HEIGHT_CAP),(-.12,.28,0),"text",.24)
 
         # Mark the clipped tops, not a finite value at a singularity.
