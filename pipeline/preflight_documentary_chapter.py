@@ -14,6 +14,7 @@ import subprocess
 from pipeline.project import project_dir, edition_dir
 from pipeline.documentary_chapter import SCENES,CHAPTER_CUES,CHAPTER_CONCEPT_ENDINGS
 from pipeline.documentary_chapter_two import chapter_config,scene_file
+from pipeline.documentary_chapter_four import render_schedules,D18_PARTS,D18_WINDOWS
 from pipeline.audition_documentary import groups_for
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
@@ -75,7 +76,8 @@ def selected_motion_windows(chapter):
                         "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
                                "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
                                "recover_weights","define_rho","local_factor","zero_bridge"},
-                        "d18":{"theorem","counting_gate","kernel","kernel_half","midpoint","substitute_kernel","two_evaluations","residue_definition","higher_poles","residue_theorem","contour_bridge","contour_limit","zero_correction","pole_order_one","pole_at_one","origin_residue","trivial_residues","collect_residues","complete_formula","explicit_formula_pair"},
+                        **{sid:set(D18_WINDOWS[first-1:last])
+                           for sid,first,last,_ in D18_PARTS},
                         "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
                         "d20":{"add_one","add_twenty","zoom_thirteen","add_fifty","compare_midpoint","return_to_opening"},
                         "d21":{"hypothetical_zeros","growth_comparison","equivalence"}}
@@ -122,7 +124,10 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     for name,spec in SCENES.items():
         plans[name],holds[name]=schedule_for(name,beats,revise_sample(name,synthetic_samples(beats,spec,chapter=chapter),chapter=chapter),30,
                                              specification=spec,extra_cues=CHAPTER_CUES)
+    source_plans=plans
+    SCENES,plans=render_schedules(chapter,SCENES,source_plans)
     write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","status":"SYNTHETIC_OFFLINE_QA_ONLY","visual_revision":REVISION,
+                          "source_schedules":{k:encode_schedule(v) for k,v in source_plans.items()},
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
@@ -131,7 +136,10 @@ def run(root,workers=2,resolution=270,*,chapter=1):
         return render_one(root,source,name,profile,out/name,plan_path,plans[name],1,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
     print(f"Offline visual preflight: {out}",flush=True)
-    results=execute_jobs(list(SCENES),workers,job,cancel_event=cancel,fail_fast=True)
+    priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
+    completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
+    by_name={r["scene"]:r for r in completed}
+    results=[by_name[name] for name in SCENES]
     write_json(out/"render_results.json",results)
     if not all(r["ok"] for r in results):
         raise ValueError("Synthetic visual preflight failed; inspect render logs")
@@ -168,6 +176,11 @@ def inspect_existing(root,folder,resolution=270,*,chapter=1):
     if folder.parent!=parent or not is_version_name(folder.name,preflight_prefix(chapter),preflight_prefix(chapter)):
         raise ValueError("Select an existing Chapter 1 offline preflight directory")
     profile=load_profile(True,resolution,30)
+    from pipeline.documentary_timing import decode_schedule
+    plan=json.loads((folder/"synthetic_plan.json").read_text())
+    if chapter==4 and "d18" not in plan["schedules"]:
+        source={k:decode_schedule(v) for k,v in plan["source_schedules"].items()}
+        SCENES,_=render_schedules(chapter,SCENES,source)
     stored=json.loads((folder/"render_results.json").read_text())
     if not all(r["ok"] for r in stored) or {r["scene"] for r in stored}!=set(SCENES):
         raise ValueError("All independent chapter renders must have passed")

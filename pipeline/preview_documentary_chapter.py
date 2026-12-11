@@ -13,6 +13,7 @@ import numpy as np
 
 from pipeline.project import ROOT,project_dir,read_yaml
 from pipeline.documentary_chapter_two import chapter_config,scene_file
+from pipeline.documentary_chapter_four import render_schedules
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.generate_documentary_chapter import generate,latest,validate_bundle
@@ -60,7 +61,10 @@ def main():
     parent.mkdir(parents=True,exist_ok=True)
     out=new_version(parent)
     create_folders(out)
-    scene_dirs={name:scene_folder(out,name,spec['class']) for name,spec in SCENES.items()}
+    source_specs=SCENES
+    source_dirs={name:scene_folder(out,name,spec["class"]) for name,spec in source_specs.items()}
+    for folder in source_dirs.values():
+        folder.mkdir(parents=True,exist_ok=True)
     timed_files={name:timed_narration(out,name,spec['class']) for name,spec in SCENES.items()}
     audio_dir=audio_folder(out)
     reports=report_folder(out)
@@ -71,8 +75,12 @@ def main():
         plans[name],holds[name]=schedule_for(name,beats,revised[name],profile.fps,
                                             specification=spec,extra_cues=CHAPTER_CUES)
         print(f"{name}: {plans[name].frames/profile.fps:.3f}s | {len(plans[name].events)} measured events",flush=True)
+    source_plans=plans
+    SCENES,plans=render_schedules(chapter,source_specs,source_plans)
+    scene_dirs={name:scene_folder(out,name,spec["class"]) for name,spec in SCENES.items()}
     plan_path=reports/"Timing_Plan.json"
     write_json(plan_path,{"edition":"documentary","chapter":f"ch{chapter:02d}","visual_revision":REVISION,"identity":audio["audition_identity"],
+                          "source_schedules":{k:encode_schedule(v) for k,v in source_plans.items()},
                           "schedules":{k:encode_schedule(v) for k,v in plans.items()},"holds":holds})
     cancel=threading.Event()
     def job(name):
@@ -81,7 +89,10 @@ def main():
         return render_one(root,source,name,profile,scene_dirs[name],plan_path,plans[name],threads,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
     print(f"Chapter review folder: {out}",flush=True)
-    results=execute_jobs(list(SCENES),workers,job,cancel_event=cancel,fail_fast=True)
+    priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
+    completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
+    by_name={r["scene"]:r for r in completed}
+    results=[by_name[name] for name in SCENES]
     write_json(reports/"Render_Results.json",results)
     if not all(r["ok"] for r in results):
         raise ValueError(f"Chapter render failed; see {reports/'Render_Results.json'}; reuse audio on retry")
@@ -93,9 +104,9 @@ def main():
     total=sum(p.frames for p in plans.values())
     silent=concat_clips(clips,out,profile,total,listing=reports/"Clip_Sequence.txt")
     voices=[];groups=[];cursor=0
-    for name,spec in SCENES.items():
+    for name,spec in source_specs.items():
         sample=revised[name]
-        voice=padded_voice(timed_files[name],scene_dirs[name]/"Narration.wav",plans[name])
+        voice=padded_voice(timed_files[name],source_dirs[name]/"Narration.wav",source_plans[name])
         voices.append(voice)
         for g in sample["planned"]["groups"]:
             groups.append({"words":[dict(w,start=w["start"]+cursor/SAMPLE_RATE) for w in g["words"]]})
@@ -104,7 +115,7 @@ def main():
     if len(voice)*profile.fps!=total*SAMPLE_RATE:
         raise ValueError("Chapter PCM/frame mismatch")
     # Copy original padded PCM chunks, not a rescaled float conversion.
-    if assemble([(scene_dirs[name]/"Narration.wav",0) for name in SCENES],audio_dir/"Narration.wav")!=len(voice):
+    if assemble([(source_dirs[name]/"Narration.wav",0) for name in source_specs],audio_dir/"Narration.wav")!=len(voice):
         raise ValueError("Raw voice assembly mismatch")
     mux(silent,audio_dir/"Narration.wav",out/"Narration_Only.mp4")
     music_info=None

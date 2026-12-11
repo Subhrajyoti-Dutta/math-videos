@@ -103,7 +103,7 @@ def test_revised_motion_windows_match_choreography():
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
              for scene,names in registered.items()]
     validate_selected_motion_windows(results,required)
-    assert "circle" not in required["d18"]
+    assert "circle" not in set().union(*(required[s] for s in required if s.startswith("d18")))
     results[1]["layout"]["motion_checks"]=[w for w in results[1]["layout"]["motion_checks"] if w["name"]!="one_factor"]
     with pytest.raises(ValueError,match="missing d17:one_factor"):
         validate_selected_motion_windows(results,required)
@@ -236,8 +236,40 @@ def test_d18_motion_windows_cover_all_spoken_shots():
     from pipeline.preflight_documentary_chapter import selected_motion_windows
     root=project_dir("001")
     beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][2]
-    required=selected_motion_windows(4)["d18"]
+    required=set().union(*(v for k,v in selected_motion_windows(4).items() if k.startswith("d18")))
     assert len(beat["shots"])==len(required)==20
     assert {"kernel_half","substitute_kernel","residue_definition","higher_poles",
             "residue_theorem","contour_limit","pole_order_one","pole_at_one",
             "origin_residue","trivial_residues"}<=required
+
+
+def test_render_only_d18_partition_preserves_all_frames_and_cues():
+    from pipeline.documentary_chapter_four import render_schedules,D18_PARTS,D18_WINDOWS
+    from pipeline.preflight_documentary_chapter import selected_motion_windows
+    root=project_dir("001")
+    chapter=json.loads((root/"documentary/chapters/ch04.json").read_text())
+    beats={b["id"]:b for b in chapter["beats"]}
+    specs,cues,_,_=chapter_config(4)
+    for fps in (30,60):
+        source={}
+        for name,spec in specs.items():
+            source[name],_=schedule_for(name,beats,
+                revise_sample(name,synthetic_samples(beats,spec,chapter=4),chapter=4),
+                fps,specification=spec,extra_cues=cues)
+        rendered,plans=render_schedules(4,specs,source)
+        assert list(rendered)==["d16","d17","d18a","d18b","d18c","d18d","d18e","d18f","d19","d20","d21"]
+        assert sum(p.frames for p in plans.values())==sum(p.frames for p in source.values())
+        offset=0
+        actual=[]
+        for i,(sid,first,last,_) in enumerate(D18_PARTS):
+            plan=plans[sid]
+            if i:
+                assert plan.event(f"d18:shot:{first}").frame==3
+            assert set(selected_motion_windows(4)[sid])==set(D18_WINDOWS[first-1:last])
+            for event in plan.events:
+                actual.append((event.id,offset+event.frame))
+            offset+=plan.frames
+        assert offset==source["d18"].frames
+        assert actual==[(e.id,e.frame) for e in source["d18"].events]
+        assert max(plans[sid].frames for sid,_,_,_ in D18_PARTS)<source["d18"].frames/3
+        assert all(plans[name] is source[name] for name in ("d16","d17","d19","d20","d21"))
