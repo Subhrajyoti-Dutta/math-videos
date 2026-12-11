@@ -416,7 +416,7 @@ def test_simple_poles_only_and_surface_follows_definition():
     assert "fails to be analytic" not in narration
     d18=beats["d18"]
     assert d18["shots"][7]["cue"].startswith("Now look at the magnitude")
-    assert d18["shots"][8]["cue"]=="Start with a much simpler function."
+    assert d18["shots"][8]["cue"].startswith("Cauchy's residue theorem")
     assert d18["narration"].index("A pole is a point")<d18["narration"].index(d18["shots"][7]["cue"])
     assert "surface_orbit" not in CHAPTER_CUES["d17"]
     assert "pole_surface" in D18_WINDOWS and "higher_poles" not in D18_WINDOWS
