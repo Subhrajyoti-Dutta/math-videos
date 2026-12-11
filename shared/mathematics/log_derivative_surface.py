@@ -5,14 +5,16 @@ from mpmath import mp
 
 HEIGHT_CAP=12.
 SIGMA_RANGE=(-7.,2.)
-T_RANGE=(-17.,17.)
+T_RANGE=(-24.,24.)
 
 
 def pole_locations(rho):
     rho=complex(rho)
     if not (SIGMA_RANGE[0]<rho.real<SIGMA_RANGE[1] and 0<rho.imag<T_RANGE[1]):
         raise ValueError("Expected first positive zeta zero inside the viewport")
-    return (-6+0j,-4+0j,-2+0j,1+0j,rho,rho.conjugate())
+    from shared.mathematics.complex_analysis import zeta_zero
+    rho2=complex(zeta_zero(2))
+    return (-6+0j,-4+0j,-2+0j,1+0j,rho,rho.conjugate(),rho2,rho2.conjugate())
 
 
 def log_derivative_modulus(s):
@@ -35,7 +37,7 @@ def sample_surface(rho):
     xs=np.unique(np.r_[np.linspace(*SIGMA_RANGE,37),0.,
                        [p.real+d for p in poles for d in (-.24,-.09,0.,.09,.24)]])
     positive=np.unique(np.r_[np.linspace(0,T_RANGE[1],35),.09,.24,
-                             [rho.imag+d for d in (-.36,-.16,-.06,0.,.06,.16,.36)]])
+                             [p.imag+d for p in poles if p.imag>0 for d in (-.36,-.16,-.06,0.,.06,.16,.36)]])
     ts=np.r_[-positive[:0:-1],positive]
     raw=np.empty((len(positive),len(xs)))
     for j,t in enumerate(positive):

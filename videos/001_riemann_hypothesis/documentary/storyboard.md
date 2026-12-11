@@ -447,10 +447,10 @@ Animate sum over p and the left-hand negative derivative of log zeta into the lo
 Keep the logarithmic-derivative identity above the integer ruler. Reveal each denominator and transfer its numerator to the matching weight bar at the exact spoken cue for n=2 through 9, including zero at 6. The bars encode Lambda(n), not the full fractions.
 
 **10. Cue: “But there is another side to this function.”**
-Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
+Recall the first positive nontrivial zero and its conjugate using identical dot radii and simultaneous equal-size reveals. Label rho with its numerical coordinates and show zeta(rho)=0.
 
-**11. Cue: “Zoom in near that zero.”**
-Assume a simple zero. Show zeta(s)=(s-rho)g(s), with the short note For some function g. Directly reveal the negative logarithmic derivative -1/(s-rho)-g'(s)/g(s), without intermediate differentiation. Retain the local equations through the handoff; save the rotating surface for the explicit introduction of poles.
+**11. Cue: “So this one function connects”**
+Keep the zero plane and reveal the logarithmic-derivative identity above it. Save the local factorization for the residue calculation where it is needed.
 
 ### d18 — A formula that turns zeros into corrections
 
@@ -473,34 +473,34 @@ Transform the switch sum into the sum of integrals, retaining Lambda(n) and repl
 Transform the substituted expression into a single integral containing the series of Lambda(n)/n^s followed by an explicit multiplication dot and x^s/s.
 
 **6. Cue: “Look at the series that remains.”**
-Reveal the previously derived logarithmic-derivative identity beneath the integral, then transform the series into the parenthesized negative logarithmic derivative multiplied explicitly by x^s/s on its right. Retain the symmetric-limit note.
+Reveal the previously derived logarithmic-derivative identity, then substitute the negative logarithmic derivative without redundant parentheses; retain the explicit multiplication dot and the corrected c>1 caption.
 
 **7. Cue: “One integral, two answers.”**
 Keep the integral and actual weighted staircase together; isolate and name F(s), with the negative logarithmic derivative first and explicit multiplication by x^s/s. Define a pole intuitively as magnitude growing without bound; no analytic-function terminology.
 
 **8. Cue: “Now look at the magnitude of the logarithmic derivative over the complex plane.”**
-Immediately after defining a pole, reveal the actual numerical 3D modulus surface of zeta'/zeta. Rotate gently, mark the trivial zeros, s=1 and the first conjugate pair, and highlight Re(s)=1/2 on the base and surface. The origin is finite for this ratio; distinguish the extra 1/s factor in F. Clip heights at 12 and disclose unequal input scales.
+Rotate an opaque, grid-free shaded surface of the actual modulus of zeta'(s)/zeta(s), with s in C. Mark three trivial zeros, s=1 and two verified conjugate pairs. Highlight the critical line. Height is capped at 12; the axes have different scales.
 
 **9. Cue: “Cauchy's residue theorem gives us exactly what we need.”**
-Introduce the normalized closed-contour residue theorem directly. Explain that only enclosed poles contribute, then reveal the simple-pole limit rule underneath the theorem. No circular-integral derivation, parameterization or other powers.
+State the theorem directly with a closed loop, without narrating orientation or pole-avoidance conditions. Reveal the simple-pole limit rule underneath.
 
 **10. Cue: “Take a concrete example.”**
-Keep the theorem visible. Use one function f(s)=5/(s-2)+3/(s-4) throughout: multiply by s-2, cancel and take the limit to get 5; repeat at 4 to get 3. Replace the arithmetic rows with the two labeled poles and a directed rectangle. Enclose 2 first (normalized integral 5), then both (5+3=8). Settle the shared boundary before returning to Perron's contour.
+Circle the actual numerators 5 and 3. Keep the theorem visible; show both limits and their arithmetic. Replace the calculation rows with the two poles and a loop; enclose one, then both. Keep the normalized integral correct on screen, but do not repeat the normalization aloud.
 
 **11. Cue: “But our original path is not closed.”**
-Draw the original upward path, then three directed sides closing it; show actual singularity positions with a finite set and the four-side integral equation.
+Draw the original upward vertical path, then close it with a simple rectangle. Shade the enclosed area and highlight the actual enclosed poles. Show the residue theorem, not a sum of four side integrals.
 
 **12. Cue: “Why expand towards the left?”**
-Expand the finite rectangle to include additional actual poles; show |x^s|=x^sigma and a true exponential decay graph. Fade the auxiliary sides only after stating the required estimates, retaining the original vertical side and enclosed residue sum. No second explanation of the Perron switch.
+Expand the shaded rectangle leftwards and towards both imaginary infinities while holding the right-hand line fixed. Show infinity arrows and the final residue sum. No side-integral decomposition, exponential-decay graph or technical estimates in narration.
 
 **13. Cue: “First take a nontrivial zero.”**
-Recall the simple-zero local integrand; perform multiplication, explicit cancellation and vanishing regular term, substitute rho, then display the zero sum. No higher multiplicity derivation.
+Introduce the local factorization and negative logarithmic derivative here, immediately before using them. Show multiplication, cancellation, substitution and the zero sum.
 
-**14. Cue: “Why is one a pole at all?”**
-Draw actual decreasing t^-s and its rectangles for real s=1.5; show the integral comparison, integral calculation, squeeze and local zeta expansion.
+**14. Cue: “Now consider the point one.”**
+State the known leading behaviour of zeta near one directly. No integral comparison, squeeze argument or proof of the pole order.
 
 **15. Cue: “But zeta is infinite, not zero.”**
-Compare f and f' at s=1.1,1.01,1.001, cancel the common denominator visibly, compare pole and zero signs, extract residue at one and reveal y=x.
+Use the leading model, differentiate, cancel the common denominator and apply the residue rule. Reveal y=x. Omit the numerical divergence table and repeated discussion of pole order.
 
 **16. Cue: “The origin has a different reason.”**
 Isolate 1/s, apply residue rule at 0, substitute the two known zeta values and simplify the constant.

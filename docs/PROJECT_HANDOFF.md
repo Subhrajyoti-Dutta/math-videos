@@ -367,3 +367,8 @@ Owner requested removal of the higher-order pole lesson and multiplicity derivat
 ### Chapter 4: residue theorem before worked arithmetic (2026-12-11)
 
 Owner requested removal of the small-circle integral derivation, parameterization and other-power cancellation. State Cauchy's normalized residue theorem directly, then the simple-pole limit. Use a single worked example f(s)=5/(s-2)+3/(s-4), retaining the original residue 5 and explicitly calculating the second residue 3. Keep the theorem visible while showing the limits, then demonstrate the same function with one enclosed pole (5) and both (8). No disconnected second example. Preserve D18's twenty cue slots, six render partitions and worker settings; regenerate only changed narration. Full render QA pending.
+
+
+### Chapter 4: simplify for a pop-science audience (2026-12-11)
+
+Equal conjugate dot sizes. Defer local factorization to the nontrivial-zero residue calculation. Correct plain-text comparison glyphs globally. Remove redundant brackets in Perron's substitution. Opaque numerical surface with two verified conjugate pairs and s notation. Circle the actual example numerators 5 and 3 (owner said 5 and 6, but screenshot and existing arithmetic use 3). Keep the exact normalized theorem on screen while speaking naturally. Shade and expand the rectangle left/up/down; no four-side formula or decay detour. State the known leading behavior near 1 without a proof of pole order. Preserve existing beat and render partition counts. Technical conditions remain mathematical context, not narration. Render QA pending.

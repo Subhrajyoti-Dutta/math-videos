@@ -79,3 +79,10 @@ def test_approximate_number_label_compiles_with_computer_modern():
     from shared.components.visuals import label
     obj=label("x ≈ 100,000.5",size="caption")
     assert obj.width>0 and obj.height>0
+
+
+def test_plain_text_inequalities_use_math_glyphs():
+    from shared.components.typography import escape_text
+    from shared.components.visuals import label
+    assert escape_text("c > 1; x < 2; x ≠ 0")==r"c \(>\) 1; x \(<\) 2; x \(\ne\) 0"
+    assert label("c > 1; x < 2; x ≠ 0",size="caption").width>0

@@ -159,18 +159,24 @@ def product_rows(arrays):
 
 
 def log_derivative_and_zeros(arrays):
+    th=load_theme()
+    rho=complex(arrays["zeros"][0])
+    plane=Plane((.73,.57),(-.25,1.25),(-22,22),width=4.0,height=3.55,
+                xticks=(.5,1),yticks=(-20,20),compressed=True)
     return stage("log_derivative_and_zeros","The Arithmetic Hidden in Zeta",
-                 factor=eq_at(r"\zeta(s)=(s-\rho)g(s)",.5,.32,.83,.15),
-                 regular=text_at("For some function g.",.5,.44,.72,.055,role="muted"),
-                 formula=eq_at(r"-\frac{\zeta'(s)}{\zeta(s)}=-\frac1{s-\rho}-\frac{g'(s)}{g(s)}",
-                               .5,.64,.83,.18))
+                 tex=r"-\frac{\zeta'(s)}{\zeta(s)}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}",
+                 plot=VGroup(plane.axes,plane.dot(rho,th[PURPLE],radius=.085),
+                             plane.dot(rho.conjugate(),th[PURPLE],radius=.085),
+                             eq_at(r"\rho\approx0.5+14.1347i",.26,.44,.38,.13),
+                             eq_at(r"\zeta(\rho)=0",.26,.64,.34,.13)),
+                 note="Complex input plane; different axis scales.")
 
 
 def pole_surface_view(arrays):
     from chapter_four_surface import PoleSurface
     rho=complex(arrays["zeros"][0])
     return stage("pole_surface","Poles of the Logarithmic Derivative",
-                 tex=r"\left|\frac{\zeta'(\sigma+it)}{\zeta(\sigma+it)}\right|",
+                 tex=r"\left|\frac{\zeta'(s)}{\zeta(s)}\right|,\qquad s\in\mathbb C",
                  plot=PoleSurface(rho),
                  note="Height capped at 12; real and imaginary axes use different scales.")
 

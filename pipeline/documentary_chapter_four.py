@@ -42,14 +42,17 @@ CHAPTER_CUES={
         "coefficient_7": "At seven, it is log seven.",
         "coefficient_8": "At eight, it is log two.",
         "coefficient_9": "At nine, it is log three.",
-        "local_derivative": "The negative logarithmic derivative is minus one over s minus rho"
+        
     },
     "d18": {
         "surface_orbit": "As we turn the surface, look at the peaks.",
         "residue_rule": "For a simple pole at a,",
         "residue_two": "To find the residue at two,",
         "residue_four": "Now do the same at four.",
-        "enclose_one": "Draw a counterclockwise contour around two,",
+        "enclose_one": "Draw a loop around two,",
+        "local_derivative": "Its negative logarithmic derivative is minus one over s minus rho",
+        "zero_integrand": "Multiply by x to the s over s to get F.",
+        "zero_cancel": "Multiply F by s minus rho.",
         "enclose_both": "Expand it to include four as well.",
         "pair": "But what does one of those corrections actually look like?"
     },

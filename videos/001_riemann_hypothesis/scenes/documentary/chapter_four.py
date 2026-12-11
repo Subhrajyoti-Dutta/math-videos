@@ -526,7 +526,7 @@ class LogDerivative(RhythmBeat):
         plane=Plane((.73,.57),(-.25,1.25),(-22,22),width=4.0,height=3.55,
                     xticks=(.5,1),yticks=(-20,20),compressed=True)
         dot=plane.dot(rho,th[PURPLE],radius=.085)
-        reflected=plane.dot(rho.conjugate(),th[PURPLE])
+        reflected=plane.dot(rho.conjugate(),th[PURPLE],radius=.085)
         name=eq_at(r"\rho\approx0.5+14.1347i",.26,.44,.38,.13)
         definition=eq_at(r"\zeta(\rho)=0",.26,.64,.34,.13)
         zero_view=stage("define_rho","The Arithmetic Hidden in Zeta",
@@ -535,7 +535,7 @@ class LogDerivative(RhythmBeat):
                         note="Complex input plane; different axis scales.").objects
         self.sequence(c,[(FadeOut(top),FadeOut(barsplot),FadeOut(VGroup(*terms)),FadeOut(domain)),
                          (Create(plane.axes),FadeIn(zero_view["formula"]),FadeIn(zero_view["caption"])),
-                         (FadeIn(dot,scale=1.5),FadeIn(reflected)),
+                         (FadeIn(dot),FadeIn(reflected)),
                          (FadeIn(name),FadeIn(definition))],window="define_rho")
         self.check_layout(c,"define_rho",title=title,formula=zero_view["formula"],
                           plot=zero_view["plot"],caption=zero_view["caption"])
@@ -543,12 +543,8 @@ class LogDerivative(RhythmBeat):
         self.at(c,"d17:shot:11")
         target=log_derivative_and_zeros(a)
         t=target.objects
-        local_start=c.cursor
-        self.sequence(c,[(FadeOut(zero_view["plot"]),FadeOut(zero_view["formula"]),FadeOut(zero_view["caption"])),
-                         (FadeIn(t["factor"]),FadeIn(t["regular"]))],window=None,seconds=2.5)
-        self.at(c,"d17:extra:local_derivative")
-        self.motion(c,FadeIn(t["formula"]),seconds=1.5)
-        self.review_motion(c,"local_factor",local_start)
+        self.sequence(c,[(TransformMatchingTex(zero_view["formula"],t["formula"]),)],
+                      window="zero_bridge",seconds=2.0)
         self.commit_view(c,target)
         self.finish(c,target)
 
@@ -662,7 +658,7 @@ class ExplicitFormula(RhythmBeat):
         if c is not None:
             self.at(c,"d18:shot:7")
         integ=eq_at(r"\psi_0(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(s)\,ds",.5,.20,.84,.12)
-        definition=eq_at(r"F(s)=\left(-\frac{\zeta'(s)}{\zeta(s)}\right)\cdot\frac{x^s}{s}",.5,.37,.77,.13)
+        definition=eq_at(r"F(s)=-\frac{\zeta'(s)}{\zeta(s)}\cdot\frac{x^s}{s}",.5,.37,.77,.13)
         chart=weighted_psi_chart(a,limit=60)
         place_in_box(chart,(.5,.68),(.62,.35))
         return self.view(c,"two_evaluations",definition,chart,formula=integ,
@@ -695,7 +691,14 @@ class ExplicitFormula(RhythmBeat):
         th=self.theme
         from manim import Arrow
         theorem=self.residue_theorem_formula()
-        function=eq_at(r"f(s)=\frac5{s-2}+\frac3{s-4}",.5,.37,.84,.11)
+        # Isolate the two complete fractions so their numerator glyphs
+        # can be circled without changing the displayed function.
+        from manim import Circle
+        function=place_in_box(math_label(r"f(s)=",r"\frac5{s-2}","+",r"\frac3{s-4}"),
+                              (.5,.37),(.84,.11))
+        rings=VGroup(*[Circle(radius=max(function[i][0].width,function[i][0].height)*.72,
+                              color=th[GOLD],stroke_width=2.2).move_to(function[i][0])
+                       for i in (1,3)])
         demo=Plane((.5,.62),(0,5),(-1.5,1.5),width=8.5,height=2.5,
                    xticks=(1,2,3,4,5),yticks=(),compressed=True)
         poles=VGroup(demo.dot(2,th[PURPLE],radius=.08),demo.dot(4,th[PURPLE],radius=.08))
@@ -722,7 +725,8 @@ class ExplicitFormula(RhythmBeat):
         old=self.current["plot"]
         self.remove(old)
         self.add(*old)
-        self.sequence(c,[(FadeOut(old[1]),FadeOut(old[2]),FadeIn(function))],
+        self.sequence(c,[(FadeOut(old[1]),FadeOut(old[2]),FadeIn(function)),
+                         (Create(rings),)],
                       window=None,seconds=1.5)
         self.at(c,"d18:extra:residue_two")
         r2a=eq_at(r"\operatorname{Res}_{s=2}f(s)=\lim_{s\to2}(s-2)f(s)",
@@ -731,7 +735,7 @@ class ExplicitFormula(RhythmBeat):
                   .5,.64,.84,.12)
         r2c=eq_at(r"=5",.5,.77,.45,.09)
         r2c.set_color(th[GOLD])
-        self.sequence(c,[(FadeIn(r2a),),(FadeIn(r2b),),(FadeIn(r2c),)],window=None)
+        self.sequence(c,[(FadeOut(rings),FadeIn(r2a)),(FadeIn(r2b),),(FadeIn(r2c),)],window=None)
         self.at(c,"d18:extra:residue_four")
         r4a=eq_at(r"\operatorname{Res}_{s=4}f(s)=\lim_{s\to4}(s-4)f(s)",
                   .5,.51,.84,.10)
@@ -768,7 +772,26 @@ class ExplicitFormula(RhythmBeat):
         ]
         summed=eq_at(r"-\sum_\rho\frac{x^\rho}{\rho}",.5,.73,.84,.14)
         summed.set_color(th[PURPLE])
-        return self.chain(c,"zero_correction",steps,context=(local,),end=(summed,))
+        target=stage("zero_correction",self.TITLE,plot=VGroup(local,steps[-1],summed))
+        if c is None:
+            return target
+        start=c.cursor
+        factor=eq_at(r"\zeta(s)=(s-\rho)g(s),\qquad g(\rho)\ne0",.5,.36,.84,.13)
+        derivative=eq_at(r"-\frac{\zeta'(s)}{\zeta(s)}=-\frac1{s-\rho}-\frac{g'(s)}{g(s)}",
+                         .5,.60,.84,.15)
+        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
+                         (FadeIn(target.objects["title"]),FadeIn(factor))],window=None,seconds=2.5)
+        self.at(c,"d18:extra:local_derivative")
+        self.sequence(c,[(FadeIn(derivative),)],window=None,seconds=1.8)
+        self.at(c,"d18:extra:zero_integrand")
+        self.sequence(c,[(FadeOut(factor),FadeOut(derivative),FadeIn(local)),
+                         (FadeIn(steps[0]),)],window=None,seconds=2.5)
+        self.at(c,"d18:extra:zero_cancel")
+        self.sequence(c,[(MappedEquationTransform(a,b),) for a,b in zip(steps,steps[1:])]+
+                         [(FadeIn(summed),)],window=None)
+        self.review_motion(c,"zero_correction",start)
+        self.commit_view(c,target)
+        return target
 
     def _boundary_16(self,c=None):
         a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
@@ -863,12 +886,12 @@ class ExplicitFormula(RhythmBeat):
                     .5,.70,.76,.14)
         known.set_color(th[GOLD])
         final=self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
-               r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)",r"\cdot",r"\frac{x^s}{s}",r"\,ds",y=.43)
+               r"-\frac{\zeta'(s)}{\zeta(s)}",r"\cdot",r"\frac{x^s}{s}",r"\,ds",y=.43)
         target=stage("substitute_kernel",title,plot=VGroup(final,known),
                      note="c > 1; symmetric height limit (Perron's formula).")
         self.sequence(c,[(FadeIn(known),),
                          (MappedEquationTransform(self.current["plot"][0],final,
-                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)"}),)],
+                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"-\frac{\zeta'(s)}{\zeta(s)}"}),)],
                       window="substitute_kernel",seconds=5.0)
         self.commit_view(c,target)
         self._boundary_7(c)
@@ -895,144 +918,83 @@ class ExplicitFormula(RhythmBeat):
         self._boundary_10(c)
 
     def _part_d(self,c):
-        a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
-        from manim import Arrow
+        a=self.arrays;th=self.theme;title=self.TITLE
+        from manim import Arrow,Polygon
         self.at(c,"d18:shot:11")
-        p=Plane((.5,.55),(-6,3),(-30,30),width=10,height=3.75,
-                xticks=(-6,-4,-2,1,2),yticks=(-20,-10,10,20),compressed=True)
-        dots=VGroup(p.dot(1,th[GOLD],radius=.085),p.dot(0,th["muted"],radius=.085),
-                    p.dot(-2,th[PURPLE]),p.dot(-4,th[PURPLE]))
-        for z in np.asarray(a["zeros"])[:3]:
-            dots.add(p.dot(z,th[PURPLE]),p.dot(z.conjugate(),th[PURPLE]))
+        p=Plane((.5,.55),(-8,3),(-36,36),width=10,height=3.75,
+                xticks=(-8,-6,-4,-2,1,2),yticks=(-30,-20,-10,10,20,30),compressed=True)
+        locations=[1+0j,0j,-2+0j,-4+0j,-6+0j]
+        for z in np.asarray(a["zeros"])[:4]:
+            locations.extend((complex(z),complex(z).conjugate()))
+        dots=VGroup(*[p.dot(z,th[GOLD] if z==1 else th["muted"] if z==0 else th[PURPLE],
+                            radius=.075) for z in locations])
         def rectangle(left,height):
-            coords=[2-height*1j,2+height*1j,left+height*1j,left-height*1j,2-height*1j]
-            return VGroup(*[Arrow(p.project(u),p.project(v),buff=0,
-                                  color=th[CYAN] if i==0 else th["muted"],
-                                  stroke_width=2.4,tip_length=.15)
-                            for i,(u,v) in enumerate(zip(coords,coords[1:]))])
-        edges=rectangle(-2.5,18)
-        labels=VGroup(math_label(r"\rho").scale(.60).next_to(dots[4],RIGHT,buff=.10),
-                      math_label(r"\bar\rho").scale(.60).next_to(dots[5],RIGHT,buff=.10))
-        identity=eq_at(r"\frac1{2\pi i}\left(\int_{\rm right}+\int_{\rm top}"
-                       r"+\int_{\rm left}+\int_{\rm bottom}\right)F(s)\,ds"
-                       r"=\sum_{a\in\mathrm{int}(C)}\operatorname{Res}_{s=a}F(s)",
+            coords=[2-height*1j,2+height*1j,left+height*1j,left-height*1j]
+            pts=[p.project(z) for z in coords]
+            shade=Polygon(*pts,stroke_width=0,fill_color=th[CYAN],fill_opacity=.14)
+            extra=VGroup(*[Line(pts[i],pts[(i+1)%4],color=th["muted"],stroke_width=2)
+                           for i in (1,2,3)])
+            return shade,extra
+        shade,extra=rectangle(-2.5,18)
+        right=Arrow(p.project(2-34j),p.project(2+34j),buff=0,
+                    color=th[CYAN],stroke_width=2.8,tip_length=.16)
+        identity=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds="
+                       r"\sum_{a\ \mathrm{inside}\ C}\operatorname{Res}_{s=a}F(s)",
                        .5,.19,.88,.13)
-        note="Finite counterclockwise rectangle; actual zero locations; axes have different scales."
-        target=stage("contour_bridge",title,plot=VGroup(p.axes,dots,edges,labels),
-                     formula=identity,note=note)
+        target=stage("contour_bridge",title,plot=VGroup(shade,p.axes,extra,right,dots),
+                     formula=identity)
         self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),Create(p.axes),FadeIn(dots),FadeIn(labels)),
-                         (Create(edges[0]),),
-                         (Create(edges[1]),),(Create(edges[2]),),(Create(edges[3]),),
-                         (FadeIn(identity),FadeIn(target.objects["caption"]))],window="contour_bridge")
+                         (FadeIn(target.objects["title"]),Create(p.axes),FadeIn(dots),Create(right)),
+                         (Create(extra),FadeIn(shade)),
+                         (FadeIn(identity),)],window="contour_bridge")
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:12")
         o=self.current
-        expanded=rectangle(-5.3,28)
-        magnitude=eq_at(r"x^s=x^\sigma e^{it\ln x},\quad |x^s|=x^\sigma",
-                        .5,.19,.84,.12)
-        decay=eq_at(r"x>1:\quad x^\sigma\longrightarrow0\quad(\sigma\to-\infty)",
-                    .5,.85,.86,.09)
-        summed=eq_at(r"\psi_0(x)=\sum_a\operatorname{Res}_{s=a}F(s)",.5,.19,.84,.12)
-        note="Suitable contour limits; technical bounds omitted; symmetric height ordering."
-        newcaption=caption(note)
-        ax=plot_axes(x_range=[-6,2,2],y_range=[0,4,1],x_length=5.0,y_length=2.7,numbers=True)
-        sig=np.linspace(-6,2,401)
-        curve=graph(ax,sig,2.**sig,th[CYAN],2.7)
-        graph_label=eq_at(r"x=2:\quad 2^\sigma",.5,.32,.36,.08)
-        decay_plot=VGroup(ax,curve)
-        place_in_box(decay_plot,(.5,.57),(.55,.36))
-        # Keep the contour objects independent while retiring/reinstalling
-        # the auxiliary edges. Never morph a complex plane into a real graph.
         self.remove(o["plot"])
-        self.add(p.axes,dots,edges,labels)
-        self.sequence(c,[(TransformMatchingTex(o["formula"],magnitude),
-                          ReplacementTransform(o["caption"],newcaption)),
-                         (Transform(edges,expanded),),
-                         (FadeOut(VGroup(p.axes,dots,edges,labels)),),
-                         (Create(ax),Create(curve),FadeIn(graph_label)),
-                         (FadeIn(decay),),
-                         (FadeOut(decay_plot),FadeOut(graph_label),FadeOut(decay)),
-                         (FadeIn(p.axes),FadeIn(dots),FadeIn(labels),FadeIn(edges)),
-                         (FadeOut(edges[1]),FadeOut(edges[2]),FadeOut(edges[3])),
-                         (TransformMatchingTex(magnitude,summed),)],window="contour_limit")
+        self.add(shade,p.axes,extra,right,dots)
+        wider,edges=rectangle(-7.5,34)
+        # Keep the original line fixed; the other three edges move away.
+        arrows=VGroup(
+            Arrow(p.project(-6+0j),p.project(-7.8+0j),buff=0,color=th[CYAN],tip_length=.14),
+            Arrow(p.project(-3+25j),p.project(-3+35j),buff=0,color=th[CYAN],tip_length=.14),
+            Arrow(p.project(-3-25j),p.project(-3-35j),buff=0,color=th[CYAN],tip_length=.14))
+        infinity=eq_at(r"\sigma\to-\infty,\qquad t\to\pm\infty",.5,.86,.84,.09)
+        summed=eq_at(r"\psi_0(x)=\sum_a\operatorname{Res}_{s=a}F(s)",.5,.19,.84,.12)
+        self.sequence(c,[(Transform(shade,wider),Transform(extra,edges)),
+                         (FadeIn(arrows),FadeIn(infinity)),
+                         (FadeOut(extra),FadeOut(arrows),TransformMatchingTex(o["formula"],summed))],
+                      window="contour_limit")
         self.commit_view(c,stage("contour_limit",title,
-                         plot=VGroup(p.axes,dots,edges[0],labels),formula=summed,note=note))
+                         plot=VGroup(shade,p.axes,right,dots),formula=summed,limit=infinity))
 
         self._boundary_13(c)
 
     def _part_e(self,c):
         a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
         self.at(c,"d18:shot:14")
-        # Actual rectangles and real t^-s samples for a fixed s=1.5.
-        from manim import Rectangle
-        ax=plot_axes(x_range=[1,7,1],y_range=[0,1.1,.5],x_length=6.8,y_length=2.5,numbers=True)
-        t=np.linspace(1,7,361)
-        curve=graph(ax,t,t**(-1.5),th[CYAN],2.7)
-        rects=VGroup()
-        for n in range(1,7):
-            lo=ax.c2p(n,0);hi=ax.c2p(n+1,n**(-1.5))
-            rects.add(Rectangle(width=hi[0]-lo[0],height=hi[1]-lo[1],
-                       stroke_color=th[GOLD],stroke_width=1.4,fill_color=th[GOLD],
-                       fill_opacity=.16).move_to((lo+hi)/2))
-        graph_group=VGroup(ax,rects,curve)
-        place_in_box(graph_group,(.5,.43),(.65,.39))
-        first=eq_at(r"\zeta(s)=\sum_{n\ge1}n^{-s},\quad s>1\ \text{real}",.5,.18,.84,.10)
-        compare=self.eq(r"\int_1^\infty t^{-s}dt",r"\le\zeta(s)\le",
-                   r"1+\int_1^\infty t^{-s}dt",y=.68,h=.11)
-        integral=self.eq(r"\int_1^\infty t^{-s}dt","=",r"\frac1{s-1}",y=.68,h=.11)
-        inequality=self.eq(r"\frac1{s-1}",r"\le\zeta(s)\le",r"1+\frac1{s-1}",y=.68,h=.11)
-        squeeze=self.eq(r"1\le",r"(s-1)\zeta(s)",r"\le1+(s-1)",y=.68,h=.11)
-        limit=eq_at(r"\lim_{s\to1^+}(s-1)\zeta(s)=1",.5,.82,.84,.10)
-        local=eq_at(r"\zeta(s)=\frac1{s-1}+\text{regular terms}",.5,.82,.84,.10)
-        target=stage("pole_order_one",title,plot=VGroup(first,graph_group,squeeze,local),
-                     note="Real-axis comparison plus meromorphic continuation; curve shown for s=1.5.")
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(first),Create(ax),Create(curve)),
-                         (LaggedStart(*[FadeIn(r) for r in rects],lag_ratio=.15),FadeIn(compare)),
-                         (MappedEquationTransform(compare,integral),),
-                         (MappedEquationTransform(integral,inequality),),
-                         (MappedEquationTransform(inequality,squeeze),FadeIn(limit)),
-                         (TransformMatchingTex(limit,local),FadeIn(target.objects["caption"]))],
-                      window="pole_order_one")
-        self.commit_view(c,target)
+        local=eq_at(r"\zeta(s)\sim\frac1{s-1}\quad(s\to1)",.5,.48,.84,.18)
+        self.view(c,"pole_order_one",local)
 
         self.at(c,"d18:shot:15")
-        # Isolate the source of the sign, then apply the same residue rule.
+        # The leading model explains the sign without a second proof.
         context=eq_at(r"f(s)=\frac1{s-1},\qquad f'(s)=-\frac1{(s-1)^2}",.5,.21,.84,.12)
         steps=[
-            self.eq(r"\frac{f'(s)}{f(s)}","=",r"\frac{-(s-1)^{-2}}{(s-1)^{-1}}",y=.40),
-            self.eq(r"\frac{f'(s)}{f(s)}","=",r"-(s-1)^{-2}",r"\cdot(s-1)",y=.40),
-            self.eq(r"\frac{f'(s)}{f(s)}","=",r"-\frac1{s-1}",y=.40),
-            self.eq(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"\frac1{s-1}",r"+\text{regular terms}",y=.40),
-            self.eq(r"\operatorname{Res}_{s=1}F(s)","=",r"\lim_{s\to1}",r"\frac{s-1}{s-1}",r"\frac{x^s}{s}",y=.40),
-            self.eq(r"\operatorname{Res}_{s=1}F(s)","=",r"\frac{x^1}{1}","=","x",y=.40)
+            self.eq(r"-\frac{f'(s)}{f(s)}","=",r"\frac{(s-1)^{-2}}{(s-1)^{-1}}",y=.42),
+            self.eq(r"-\frac{f'(s)}{f(s)}","=",r"\frac1{s-1}",y=.42),
+            self.eq(r"\operatorname{Res}_{s=1}F(s)","=",r"\lim_{s\to1}",r"\frac{s-1}{s-1}",r"\frac{x^s}{s}",y=.42),
+            self.eq(r"\operatorname{Res}_{s=1}F(s)","=",r"\frac{x^1}{1}","=","x",y=.42)
         ]
-        signs=eq_at(r"\text{Zeta pole: }+\frac1{s-1}\qquad"
-                    r"\text{Simple zero: }-\frac1{s-\rho}",.5,.60,.84,.12)
-        signs.set_color(th[PURPLE])
-        table=VGroup()
-        for x,label_tex in zip((.20,.40,.60,.80),(r"s-1",r"|f|",r"|f'|",r"|f'/f|")):
-            table.add(eq_at(label_tex,x,.54,.17,.07))
-        for i,k in enumerate((1,2,3)):
-            y=.63+.08*i
-            for x,value in zip((.20,.40,.60,.80),(f"10^{{-{k}}}",f"10^{k}",f"10^{2*k}",f"10^{k}")):
-                table.add(eq_at(value,x,y,.17,.06))
         ax=plot_axes(x_range=[0,10,5],y_range=[0,10,5],x_length=4.4,y_length=1.6)
         trend=graph(ax,[0,10],[0,10],th[CYAN],2.5)
         trend_group=VGroup(ax,trend)
-        place_in_box(trend_group,(.5,.80),(.44,.19))
-        target=stage("pole_at_one",title,plot=VGroup(context,steps[-1],signs,trend_group))
+        place_in_box(trend_group,(.5,.73),(.44,.25))
+        target=stage("pole_at_one",title,plot=VGroup(context,steps[-1],trend_group))
         self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
                          (FadeIn(target.objects["title"]),FadeIn(context),FadeIn(steps[0])),
                          (MappedEquationTransform(steps[0],steps[1]),),
                          (MappedEquationTransform(steps[1],steps[2]),),
-                         (FadeIn(table),),
-                         (FadeOut(table),MappedEquationTransform(steps[2],steps[3]),FadeIn(signs)),
-                         (MappedEquationTransform(steps[3],steps[4]),),
-                         (MappedEquationTransform(steps[4],steps[5],
-                            key_map={r"\frac{x^s}{s}":r"\frac{x^1}{1}"}),),
+                         (MappedEquationTransform(steps[2],steps[3]),),
                          (Create(ax),Create(trend))],window="pole_at_one")
         self.commit_view(c,target)
 

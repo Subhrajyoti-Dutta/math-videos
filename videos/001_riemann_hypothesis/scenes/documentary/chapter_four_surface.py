@@ -16,7 +16,7 @@ from shared.mathematics.log_derivative_surface import (
 
 def world(sigma,t,height):
     return np.stack(((np.asarray(sigma)+2.5)*.95,
-                     np.asarray(t)*.155,np.asarray(height)*.245),axis=-1)
+                     np.asarray(t)*.115,np.asarray(height)*.245),axis=-1)
 
 
 def project(points,angle):
@@ -68,25 +68,22 @@ class PoleSurface(VGroup):
             self.labels.append((obj,world(*xyz),np.asarray(offset)))
             self.add(obj)
 
-        # Floor grid and three scaled axes. Axis labels remain upright.
-        for x in (-6,-4,-2,0,1):
-            segment((x,bottom,0),(x,top,0),th["axes"],.65,.45)
-        for t in (-15,0,15):
-            segment((lo,t,0),(hi,t,0),th["axes"],.65,.45)
+        # Three scaled axes, without a floor grid.
         for a,b in (((lo,bottom,0),(hi,bottom,0)),
                     ((lo,bottom,0),(lo,top,0)),
                     ((lo,bottom,0),(lo,bottom,HEIGHT_CAP))):
             segment(a,b,th["axes"],1.8)
-        # Translucent surface strips (far to near), then fine orthogonal
-        # mesh lines. Every point is sampled from the actual modulus.
-        color=th["analytic_trend_real"]
-        for j in range(len(ts)-2,-1,-1):
+        # Opaque, softly shaded surface strips. No wireframe overlay.
+        # Depth-sort strips for each camera pose; use actual sampled heights.
+        from manim import interpolate_color, ManimColor
+        color=ManimColor(th["analytic_trend_real"])
+        dark=ManimColor(th["panel"])
+        self.strips=[]
+        for j in range(len(ts)-1):
             strip=np.concatenate((self.mesh[j],self.mesh[j+1,::-1],self.mesh[j,:1]))
-            path(strip,color,.35,.30,.22)
-        for row in self.mesh:
-            path(row,color,.85,.66)
-        for col in self.mesh.transpose(1,0,2):
-            path(col,color,.75,.50)
+            tone=.58+.24*(.5+.5*np.cos(j*.17))
+            obj=path(strip,interpolate_color(dark,color,tone),0,0,1)
+            self.strips.append((obj,strip))
         # The critical line is a fixed real coordinate, not a new pole.
         # Draw its floor projection and the corresponding actual surface trace.
         critical=th["zeros_imaginary"]
@@ -98,7 +95,7 @@ class PoleSurface(VGroup):
         label(r"\Re(s)=\frac12",(.5,bottom,0),(0,-.48,0),"zeros_imaginary",.27)
         for x in (-6,-4,-2,0,1):
             label(str(x),(x,bottom,0),(0,-.17,0))
-        for t in (-15,0,15):
+        for t in (-20,0,20):
             label(str(t),(lo,t,0),(-.28,0,0))
         for z in (6,12):
             segment((lo-.13,bottom,z),(lo+.13,bottom,z),th["axes"],1.3)
@@ -107,7 +104,7 @@ class PoleSurface(VGroup):
         label(r"t=\Im(s)",(lo,top,0),(-.75,.15,0),"text",.24)
 
         # Mark the clipped tops, not a finite value at a singularity.
-        for p,tex in zip(pole_locations(rho),("-6","-4","-2","1",r"\rho",r"\bar\rho")):
+        for p,tex in zip(pole_locations(rho),("-6","-4","-2","1",r"\rho_1",r"\bar\rho_1",r"\rho_2",r"\bar\rho_2")):
             role="prime_arithmetic" if p==1 else "zeros_imaginary"
             xyz=world(p.real,p.imag,HEIGHT_CAP)
             dot=Dot(radius=.052,color=th[role])
@@ -121,8 +118,20 @@ class PoleSurface(VGroup):
             return project(points,angle)*self.scale_factor+self.offset
         for obj,points in self.paths:
             obj.set_points_as_corners(p(points))
+        # Painter order: farthest strip first, labels and markers above.
+        a=np.deg2rad(angle);e=np.deg2rad(31)
+        def depth(item):
+            x,y,z=item[1].mean(axis=0)
+            return np.cos(e)*(np.sin(a)*x+np.cos(a)*y)-np.sin(e)*z
+        for i,(obj,_) in enumerate(sorted(self.strips,key=depth,reverse=True)):
+            obj.set_z_index(i+1)
+        for obj,_ in self.paths:
+            if obj is self.critical_floor or obj is self.critical_trace:
+                obj.set_z_index(len(self.strips)+1)
         for obj,xyz in self.markers:
+            obj.set_z_index(len(self.strips)+2)
             obj.move_to(p(xyz))
         for obj,xyz,offset in self.labels:
+            obj.set_z_index(len(self.strips)+3)
             obj.move_to(p(xyz)+offset)
         return self

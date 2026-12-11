@@ -99,7 +99,7 @@ def test_revised_motion_windows_match_choreography():
                 "d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
                 "d17":{"one_factor","take_log","chain_rule","substitute_two",
                        "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
-                       "recover_weights","define_rho","local_factor"}}
+                       "recover_weights","define_rho","zero_bridge"}}
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
              for scene,names in registered.items()]
     validate_selected_motion_windows(results,required)
@@ -368,7 +368,7 @@ def test_log_derivative_surface_uses_actual_values_and_correct_poles():
     )
     rho=.5+14.134725141734693j
     poles=pole_locations(rho)
-    assert 0 not in poles and -1 not in poles and -3 not in poles
+    assert len(poles)==8 and 0 not in poles and -1 not in poles and -3 not in poles
     assert np.isclose(log_derivative_modulus(0),np.log(2*np.pi),rtol=1e-12)
     assert log_derivative_modulus(-1)<HEIGHT_CAP
     for p in poles:
@@ -441,9 +441,24 @@ def test_residue_theorem_precedes_connected_worked_example():
     assert positions==sorted(positions)
     scene=(root/"scenes/documentary/chapter_four.py").read_text()
     assert "contour_calc" not in scene and "circle_group" not in scene
-    assert r"f(s)=\frac5{s-2}+\frac3{s-4}" in scene
+    assert r'"\frac5{s-2}","+",r"\frac3{s-4}"' in scene
     assert r"\oint_C f(s)\,ds=5+3=8" in scene
     for epsilon in (.01,.001,.0001):
         f=lambda s:5/(s-2)+3/(s-4)
         assert (2+epsilon-2)*f(2+epsilon)==pytest.approx(5,abs=2*epsilon)
         assert (4+epsilon-4)*f(4+epsilon)==pytest.approx(3,abs=3*epsilon)
+
+
+
+def test_pop_science_sequence_keeps_arithmetic_and_removes_detours():
+    root=project_dir("001")
+    beats={b["id"]:b for b in json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"]}
+    assert "s minus rho times" not in beats["d17"]["narration"]
+    assert "s minus rho times" in beats["d18"]["narration"]
+    assert "counterclockwise" not in beats["d18"]["narration"]
+    assert "divided by two pi i" not in beats["d18"]["narration"]
+    assert "divergent harmonic series" not in beats["d18"]["narration"]
+    scene=(root/"scenes/documentary/chapter_four.py").read_text()
+    assert r"\int_{\rm right}" not in scene
+    assert "reflected=plane.dot(rho.conjugate(),th[PURPLE],radius=.085)" in scene
+    assert "FadeIn(dot,scale=1.5)" not in scene
