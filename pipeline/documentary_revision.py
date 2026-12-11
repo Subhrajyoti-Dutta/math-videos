@@ -8,7 +8,7 @@ import wave
 from pathlib import Path
 from shared.narration.cache import SAMPLE_RATE,frame_count
 
-REVISION=7
+REVISION=8
 MAX_OBSERVATION_SECONDS=2.5
 MAX_PAUSE_SECONDS=3.0
 # An explicit, animated demonstration, not an ordinary editorial pause.

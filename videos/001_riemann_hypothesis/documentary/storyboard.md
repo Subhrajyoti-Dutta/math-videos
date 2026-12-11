@@ -400,19 +400,19 @@ Keep middle line and selected genuine conjugate pair. Bring back opening wave th
 Trace the ordinary prime-count staircase from left to right with exact jumps at primes.
 
 **2. Cue: “Now change the size of each jump.”**
-Retire the ordinary chart, keep the heading; grow the four prime bars from a fixed integer ruler.
+Retire the ordinary chart and keep the heading; grow the bars at 2, 3, then 5 and 7 on their own spoken cues, using one fixed ruler.
 
 **3. Cue: “Here is the unexpected part.”**
-Copy actual bar and label objects from 2 to 4 and 8, and from 3 to 9 on the unchanged ruler.
+Copy the actual bar and label from 2 to 4, then 2 to 8, then 3 to 9, each on its matching spoken cue.
 
 **4. Cue: “What about six?”**
-Mark 6 as zero and name the weight rule only after the copies are complete.
+Mark 6 as zero when six is discussed; reveal the Lambda rule only when the narrator names it.
 
 **5. Cue: “Now watch the running total.”**
-Keep the weight bars stationary. Draw a separate exact staircase with horizontal runs and ordinary vertical increments, a moving cursor and a numerical running total; never move a bar into the staircase.
+Draw the separate running-total staircase with horizontal runs and ordinary vertical increments, never moving a weight bar into the staircase. Use individual spoken cues at 2 through 9 and update the cursor and total at each integer.
 
 **6. Cue: “Why introduce Chebyshev's function at all?”**
-Promote the existing chart to the centre, continuously expand the numerical domain from 12 to 60 on stable axes, then reveal new scale labels and the y=x reference. Retain the actual weighted count and the canonical Euler-product handoff.
+Promote the existing chart to the centre, expand the numerical domain from 12 to 60 on the spoken expansion cue, then reveal new scale labels and the y=x reference on the spoken trend cue. Retain the canonical Euler-product handoff.
 
 ### d17 — How the weights emerge
 
@@ -432,10 +432,10 @@ State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit 
 Substitute p=2 directly into the derivative fraction, retaining its bar and matching the numerator and denominator operands. Identify the geometric ratio q=2^{-s} without any intermediate simplification.
 
 **5. Cue: “Expand the geometric series.”**
-Transform the ratio into the geometric-series identity; move the original log 2 coefficient into the expansion and copy it into the three separate fractions.
+Transform the ratio into the geometric-series identity; reveal the powers when the narrator names them, then move and copy the original log 2 coefficient into the three fractions on the coefficient cue.
 
 **6. Cue: “Three follows the same pattern.”**
-Keep the row for 2 and introduce a row for 3 by copying and substituting the pattern.
+Keep the row for 2, then introduce the row for 3 by copying and substituting the pattern on the spoken denominator cue.
 
 **7. Cue: “Return to a general prime.”**
 Generalize the two concrete rows to the p-series, keeping the coefficient and power positions aligned.
@@ -444,7 +444,7 @@ Generalize the two concrete rows to the p-series, keeping the coefficient and po
 Animate sum over p and the left-hand negative derivative of log zeta into the logarithmic derivative; retain the general fraction and show the domain.
 
 **9. Cue: “Read the coefficients.”**
-Retain the sum identity, arrange explicit terms by n, and link their coefficients to the matching gold bars before showing the compact Lambda series.
+Keep the logarithmic-derivative identity above the integer ruler. Reveal each denominator and transfer its numerator to the matching weight bar at the exact spoken cue for n=2 through 9, including zero at 6. The bars encode Lambda(n), not the full fractions.
 
 **10. Cue: “But there is another side to this function.”**
 Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
@@ -461,19 +461,19 @@ Introduce the local factor with the previously defined rho, then differentiate a
 Draw the exact weighted staircase and mark x=6.5; identify Lambda and the selected weighted sum.
 
 **2. Cue: “How could we make a switch?”**
-Show ratio test and the K cases, select weights on the integer row, and form the weighted sum using K(x/n).
+Show the ratio test and K cases; select weights on the integer row and name the resulting psi_0 sum. State the half-weight convention without proof or a separate midpoint example.
 
-**3. Cue: “Here is the surprising tool.”**
-Retain K as the left operand, introduce the finite-height integral with symmetric limit and mark the vertical path on the complex plane.
+**3. Cue: “Perron's formula gives us this switch as a complex integral.”**
+State the integral identity directly above the existing switch sum, with c>1 and symmetric height limit. No contour diagram or boundary-value calculation.
 
-**4. Cue: “Why exactly one half?”**
-Perform finite symmetric integral algebra, display actual odd imaginary integrand for c=1 and equal opposite areas, then integrate the real part via arctangent to obtain 1/2.
+**4. Cue: “Now substitute this integral for K of x over n.”**
+Transform the switch sum into the sum of integrals, retaining Lambda(n) and replacing K(x/n) by its integral. Settle the shared D18a/D18b boundary here.
 
-**5. Cue: “That explains our midpoint.”**
-Restore the same exact staircase and move the marker from 6.5 to the midpoint at 5. Show the half-weight and psi_0 identity.
+**5. Cue: “Split the ratio raised to s into x to the s divided by n to the s.”**
+Transform the substituted expression into a single integral containing x^s/s and the series of Lambda(n)/n^s.
 
-**6. Cue: “Now substitute the switch.”**
-Build the identity from the switch sum; insert finite integral, split the ratio, move sum inside and substitute the already derived logarithmic derivative. Show c>1 and symmetric limit.
+**6. Cue: “Look at the series that remains.”**
+Reveal the previously derived logarithmic-derivative identity beneath the integral, then transform the series into minus zeta prime over zeta. Retain the symmetric-limit note.
 
 **7. Cue: “One integral, two answers.”**
 Keep the integral and actual weighted staircase together; isolate and name F(s); show the question of an alternative evaluation, without revealing the final formula.
@@ -491,7 +491,7 @@ Animate circle parameterization and the normalized integral, contrast other powe
 Draw the original upward path, then three directed sides closing it; show actual singularity positions with a finite set and the four-side integral equation.
 
 **12. Cue: “Why expand towards the left?”**
-Expand the finite rectangle to include additional actual poles; show |x^s|=x^sigma and a true exponential decay graph, fade the auxiliary sides only after stating the required estimates, retain the original vertical side and enclosed residue sum.
+Expand the finite rectangle to include additional actual poles; show |x^s|=x^sigma and a true exponential decay graph. Fade the auxiliary sides only after stating the required estimates, retaining the original vertical side and enclosed residue sum. No second explanation of the Perron switch.
 
 **13. Cue: “First take a nontrivial zero.”**
 Show the full local integrand including its regular term; perform multiplication, explicit cancellation and vanishing regular term, substitute rho, then generalize to a zero sum with multiplicity.

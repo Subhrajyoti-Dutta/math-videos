@@ -10,9 +10,38 @@ SCENES={
 CHAPTER_CONCEPT_ENDINGS={}
 CHAPTER_CUES={
     "d16": {
+        "bar_two": "The bar at two has height log two.",
+        "bar_three": "At three, draw a slightly taller bar",
+        "bar_five_seven": "At five and seven, draw their own logarithmic weights.",
+        "copy_four": "Copy the bar at two to four.",
+        "copy_eight": "Copy it again to eight.",
+        "copy_nine": "Now copy the bar at three to nine.",
+        "lambda_rule": "We give this weight function the name capital lambda",
+        "step_2": "At two, the line rises by log two.",
+        "step_3": "At three, it rises again, by log three.",
+        "step_4": "At four, add another log two.",
+        "step_5": "At five, add log five.",
+        "step_6": "At six, there is nothing to add",
+        "step_7": "At seven, add log seven.",
+        "step_8": "At eight, add log two again.",
+        "step_9": "At nine, add log three again.",
+        "step_rest": "Continue through the remaining integers.",
+        "expand_range": "As we expand the range",
+        "trend_line": "From farther away, its staircase follows",
         "product": "They were already inside Euler's product."
     },
     "d17": {
+        "geometric_powers": "The powers give one over two to the s",
+        "copy_log_two": "The log two outside the brackets is copied into every term.",
+        "three_denominators": "The denominators are three, nine, twenty-seven",
+        "coefficient_2": "At two, the coefficient is log two.",
+        "coefficient_3": "At three, it is log three.",
+        "coefficient_4": "At four, it is log two again.",
+        "coefficient_5": "At five, it is log five.",
+        "coefficient_6": "At six, the coefficient is zero.",
+        "coefficient_7": "At seven, it is log seven.",
+        "coefficient_8": "At eight, it is log two.",
+        "coefficient_9": "At nine, it is log three.",
         "bridge": "Can we use those singularities to recover the staircase?"
     },
     "d18": {
@@ -37,7 +66,7 @@ D18_PARTS=(
     ("d18f",17,20,"ExplicitFormulaAssembly"),
 )
 D18_WINDOWS=(
-    "theorem","counting_gate","kernel","kernel_half","midpoint","substitute_kernel",
+    "theorem","counting_gate","kernel","kernel_substitution","split_kernel","substitute_kernel",
     "two_evaluations","residue_definition","higher_poles","residue_theorem",
     "contour_bridge","contour_limit","zero_correction","pole_order_one",
     "pole_at_one","origin_residue","trivial_residues","collect_residues",

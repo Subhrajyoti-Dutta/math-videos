@@ -58,6 +58,19 @@ class RhythmBeat(ConnectedBeat):
             animations=phase() if callable(phase) else phase
             end=start+round((stop-start)*i/len(phases))
             c.play_until(end,*animations)
+        if window:
+            self.review_motion(c,window,start)
+
+    def spoken_sequence(self,c,groups,*,window):
+        """Start each semantic animation at its measured spoken cue.
+
+        A group is (cue ID, phases, maximum seconds). Each phase is bounded
+        by the next cue; record the entire multi-cue sequence once for QA.
+        """
+        start=c.cursor
+        for key,phases,seconds in groups:
+            self.at(c,key)
+            self.sequence(c,phases,window=None,seconds=seconds)
         self.review_motion(c,window,start)
 
     def commit_view(self,c,anchor):
@@ -227,26 +240,32 @@ class WeightedPrimeCount(RhythmBeat):
         barsplot=weight_bars(a)
         axis,bars,labs=barsplot
         indices=VGroup(*[labs[2*i] for i in range(8)])
-        prime_indices=(0,1,3,5)  # integer slots 2,3,5,7
         old=self.current
-        self.sequence(c,[(FadeOut(old["formula"]),FadeOut(old["plot"])),
-                         (FadeIn(axis),FadeIn(indices)),
-                         (LaggedStart(*[Create(bars[i]) for i in prime_indices],lag_ratio=.32),
-                          LaggedStart(*[FadeIn(labs[2*i+1]) for i in prime_indices],lag_ratio=.32))],
-                      window="prime_bars",seconds=9)
+        def reveal(i):
+            return (Create(bars[i]),FadeIn(labs[2*i+1]))
+        self.spoken_sequence(c,[
+            ("d16:shot:2",[(FadeOut(old["formula"]),FadeOut(old["plot"])),
+                           (FadeIn(axis),FadeIn(indices))],2.5),
+            ("d16:extra:bar_two",[reveal(0)],1.2),
+            ("d16:extra:bar_three",[reveal(1)],1.2),
+            ("d16:extra:bar_five_seven",[reveal(3),reveal(5)],2.0),
+        ],window="prime_bars")
 
         self.at(c,"d16:shot:3")
         # Copy the actual bar (and its weight), rather than fabricating a morph.
-        phases=[]
-        for src,dst in ((0,2),(0,6),(1,7)):
-            phases.append((TransformFromCopy(bars[src],bars[dst]),
-                           TransformFromCopy(labs[2*src+1],labs[2*dst+1])))
-        self.sequence(c,phases,window="echoes",seconds=9)
+        groups=[]
+        for key,src,dst in (("copy_four",0,2),("copy_eight",0,6),("copy_nine",1,7)):
+            groups.append((f"d16:extra:{key}",[
+                (TransformFromCopy(bars[src],bars[dst]),
+                 TransformFromCopy(labs[2*src+1],labs[2*dst+1]))],1.6))
+        self.spoken_sequence(c,groups,window="echoes")
 
         self.at(c,"d16:shot:4")
         rule=eq_at(r"\Lambda(p^k)=\ln p,\qquad \Lambda(6)=0",.5,.18,.82,.11)
-        self.sequence(c,[(FadeIn(bars[4]),FadeIn(labs[9])),(FadeIn(rule),)],
-                      window="weights",seconds=5)
+        self.spoken_sequence(c,[
+            ("d16:shot:4",[(FadeIn(bars[4]),FadeIn(labs[9]))],1.4),
+            ("d16:extra:lambda_rule",[(FadeIn(rule),)],1.6),
+        ],window="weights")
         self.commit_view(c,stage("weights",title,plot=barsplot,tex=r"\Lambda(p^k)=\ln p,\qquad \Lambda(6)=0"))
 
         self.at(c,"d16:shot:5")
@@ -269,24 +288,31 @@ class WeightedPrimeCount(RhythmBeat):
                 (FadeIn(ax),FadeIn(labs),FadeIn(left_title),FadeIn(right_title),
                  FadeIn(cursor),FadeIn(formula),FadeIn(counters[0]))]
         segments=VGroup()
+        integer_phases={}
         for n in range(1,13):
+            phases_n=[]
             previous=float(values[n-1]);total=float(values[n])
             horizontal=Line(point(n-1,previous),point(n,previous),color=gold,stroke_width=3)
             segments.add(horizontal)
-            phases.append(lambda line=horizontal,n=n,previous=previous:
+            phases_n.append(lambda line=horizontal,n=n,previous=previous:
                           (Create(line,rate_func=linear),
                            cursor.animate(rate_func=linear).move_to(point(n,previous)),
                            FadeOut(counters[n-1])))
             if total>previous+1e-10:
                 jump=Line(point(n,previous),point(n,total),color=gold,stroke_width=3)
                 segments.add(jump)
-                phases.append(lambda n=n,jump=jump,total=total:
+                phases_n.append(lambda n=n,jump=jump,total=total:
                               (Create(jump,rate_func=linear),
                                cursor.animate(rate_func=linear).move_to(point(n,total)),
                                FadeIn(counters[n])))
             else:
-                phases.append((FadeIn(counters[n]),))
-        self.sequence(c,phases,window="accumulate")
+                phases_n.append((FadeIn(counters[n]),))
+            integer_phases[n]=phases_n
+        groups=[("d16:shot:5",phases+integer_phases[1],3.5)]
+        groups.extend((f"d16:extra:step_{n}",integer_phases[n],2.0) for n in range(2,10))
+        groups.append(("d16:extra:step_rest",
+                       [phase for n in range(10,13) for phase in integer_phases[n]],3.5))
+        self.spoken_sequence(c,groups,window="accumulate")
         # Replace the individually drawn segments by the identical numerical
         # path, then keep that path live throughout the viewport expansion.
         self.remove(*segments);self.add(exact)
@@ -311,15 +337,15 @@ class WeightedPrimeCount(RhythmBeat):
         final_labels=trend.objects["plot"][1]
         trend_line=trend.objects["plot"][3]
         final_formula=trend.objects["formula"]
-        self.sequence(c,[(FadeOut(left),FadeOut(left_title),FadeOut(right_title),
-                          FadeOut(cursor),FadeOut(counters[-1]),
-                          Transform(formula,psi_name)),
-                         (chart.animate.scale(scale,about_point=ax.c2p(0,0)).shift(full_small[0].c2p(0,0)-ax.c2p(0,0)),),
-                         (FadeOut(labs),),
-                         (UpdateFromAlphaFunc(exact,expand_domain,rate_func=linear),),
-                         (FadeIn(final_labels),Create(trend_line,rate_func=linear),
-                          Transform(formula,final_formula))],
-                      window="trend")
+        self.spoken_sequence(c,[
+            ("d16:shot:6",[(FadeOut(left),FadeOut(left_title),FadeOut(right_title),
+                            FadeOut(cursor),FadeOut(counters[-1]),Transform(formula,psi_name)),
+                           (chart.animate.scale(scale,about_point=ax.c2p(0,0)).shift(full_small[0].c2p(0,0)-ax.c2p(0,0)),)],3.5),
+            ("d16:extra:expand_range",[(FadeOut(labs),),
+                                      (UpdateFromAlphaFunc(exact,expand_domain,rate_func=linear),)],3.0),
+            ("d16:extra:trend_line",[(FadeIn(final_labels),Create(trend_line,rate_func=linear),
+                                      Transform(formula,final_formula))],2.0),
+        ],window="trend")
         self.commit_view(c,trend)
 
         self.at(c,"d16:extra:product")
@@ -426,11 +452,13 @@ class LogDerivative(RhythmBeat):
             return (ReplacementTransform(coefficient,factored[0]),
                     ReplacementTransform(rest,VGroup(*factored[1:])),
                     FadeOut(lhs2),FadeOut(geometric))
-        self.sequence(c,[(TransformMatchingTex(ratio,geometric),),
-                         expand_geometric,
-                         (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
-                         *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],
-                      window="geometric_echoes")
+        self.spoken_sequence(c,[
+            ("d17:shot:5",[(TransformMatchingTex(ratio,geometric),)],1.4),
+            ("d17:extra:geometric_powers",[expand_geometric],2.4),
+            ("d17:extra:copy_log_two",[
+                (FadeIn(VGroup(*other_parts,*[f[1] for f in fs2],*[f[2] for f in fs2])),),
+                *[(TransformFromCopy(factored[0],f[0]),) for f in fs2]],3.2),
+        ],window="geometric_echoes")
         self.remove(*factored.get_family());self.add(factored)
         self.check_layout(c,"expanded_two",title=title,context=context,factored=factored,row=row2,caption=domain)
 
@@ -439,10 +467,10 @@ class LogDerivative(RhythmBeat):
         self.remove(*row2.get_family());self.add(row2)
         row2_target=row2.copy().move_to(normalized_point(.5,.39))
         row3,fs3=series_row(3,y=.64)
-        self.sequence(c,[(FadeOut(factored),),
-                         (Transform(row2,row2_target),),
-                         (TransformFromCopy(row2,row3),)],
-                      window="repeat_three",seconds=7)
+        self.spoken_sequence(c,[
+            ("d17:shot:6",[(FadeOut(factored),),(Transform(row2,row2_target),)],1.8),
+            ("d17:extra:three_denominators",[(TransformFromCopy(row2,row3),)],2.2),
+        ],window="repeat_three")
 
         self.at(c,"d17:shot:7")
         generic=equation(r"\frac{\ln p}{p^s}","+",r"\frac{\ln p}{p^{2s}}","+",
@@ -481,12 +509,15 @@ class LogDerivative(RhythmBeat):
             numerator=rf"\ln {powers[n]}" if n in powers else "0"
             terms.append(fraction_parts((numerator,),(rf"{n}^s",),x=x,y=.38,w=.085,h=.15))
         indices=VGroup(*[labs[2*i] for i in range(8)])
-        phases=[(FadeOut(context),FadeOut(identity)),(FadeIn(top),FadeIn(axis),FadeIn(indices)),
-                (LaggedStart(*[FadeIn(term) for term in terms],lag_ratio=.12),)]
+        groups=[("d17:shot:9",[(FadeOut(context),FadeOut(identity)),
+                               (FadeIn(top),FadeIn(axis),FadeIn(indices))],2.5)]
         for i,term in enumerate(terms):
-            phases.append((TransformFromCopy(term[0],labs[2*i+1]),
-                           Create(bars[i]) if i!=4 else FadeIn(bars[i])))
-        self.sequence(c,phases,window="recover_weights")
+            groups.append((f"d17:extra:coefficient_{i+2}",[
+                (FadeIn(term),),
+                (TransformFromCopy(term[0],labs[2*i+1]),
+                 Create(bars[i]) if i!=4 else FadeIn(bars[i])),
+            ],1.8))
+        self.spoken_sequence(c,groups,window="recover_weights")
         self.check_layout(c,"ordered_prime_weights",title=title,formula=top,
                           terms=VGroup(*terms),diagram=barsplot,caption=domain)
 
@@ -614,46 +645,29 @@ class ExplicitFormula(RhythmBeat):
         return chart,counting_marker(self.arrays,chart,x,midpoint=midpoint)
 
 
+    def kernel_statement(self):
+        return self.eq(r"K(y)","=",r"\frac1{2\pi i}",
+                       r"\int_{c-i\infty}^{c+i\infty}\frac{y^s}{s}\,ds",y=.28,h=.14)
+
+    def switch_sum(self):
+        return self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",r"K(x/n)",y=.55)
+
+    def inserted_kernel(self):
+        return self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",
+                       r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{(x/n)^s}{s}\,ds",
+                       y=.55,h=.17)
+
     def _boundary_4(self,c=None):
-        a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
-        if c is not None:
-            self.at(c,"d18:shot:4")
-        from manim import Polygon
-        # For c=1 plot the actual coefficient of i, namely -t/(1+t^2).
-        ax=plot_axes(x_range=[-4,4,2],y_range=[-.65,.65,.5],x_length=5.1,y_length=2.2)
-        t=np.linspace(-4,4,401)
-        curve=graph(ax,t,-t/(1+t*t),th[CYAN],2.7)
-        lobes=VGroup()
-        for sign in (-1,1):
-            u=np.linspace(0,sign*4,161)
-            vertices=[ax.c2p(0,0),*[ax.c2p(v,-v/(1+v*v)) for v in u],ax.c2p(sign*4,0)]
-            lobes.add(Polygon(*vertices,stroke_width=0,fill_color=th[CYAN] if sign>0 else th[PURPLE],
-                              fill_opacity=.22))
-        odd=VGroup(ax,lobes,curve)
-        place_in_box(odd,(.5,.69),(.50,.28))
-        odd_label=eq_at(r"-\frac{t}{1+t^2}:\ \text{odd}\quad(c=1)",.5,.87,.62,.07)
-        context=eq_at(r"y=1,\quad s=c+it,\quad ds=i\,dt",.5,.20,.84,.10)
-        steps=[
-            self.eq(r"K_T(1)","=",r"\frac1{2\pi i}",r"\int_{c-iT}^{c+iT}\frac1s\,ds",y=.40),
-            self.eq(r"K_T(1)","=",r"\frac1{2\pi}",r"\int_{-T}^{T}\frac1{c+it}\,dt",y=.40),
-            self.eq(r"K_T(1)","=",r"\frac1{2\pi}",r"\int_{-T}^{T}\frac{c-it}{c^2+t^2}\,dt",y=.40),
-            self.eq(r"K_T(1)","=",r"\frac1{2\pi}",r"\int_{-T}^{T}\frac{c}{c^2+t^2}\,dt",y=.40),
-            self.eq(r"K_T(1)","=",r"\frac1{2\pi}",r"\left[\arctan(t/c)\right]_{-T}^{T}",y=.40),
-            self.eq(r"K_T(1)","=",r"\frac{\arctan(T/c)}{\pi}",y=.40),
-            self.eq(r"\lim_{T\to\infty}K_T(1)","=",r"\frac{\pi/2}{\pi}","=",r"\frac12",y=.40),
-        ]
-        target=stage("kernel_half",title,plot=VGroup(context,steps[-1],odd,odd_label))
+        """Shared boundary is the actual substitution, not a half-value proof."""
+        inserted=self.inserted_kernel()
+        target=stage("kernel_substitution",self.TITLE,formula=self.kernel_statement(),
+                     plot=VGroup(inserted),note="c > 1; symmetric height limit (Perron's formula).")
         if c is None:
             return target
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(context),FadeIn(steps[0])),
-                         (MappedEquationTransform(steps[0],steps[1]),),
-                         (MappedEquationTransform(steps[1],steps[2]),),
-                         (Create(ax),FadeIn(lobes),Create(curve),FadeIn(odd_label)),
-                         (MappedEquationTransform(steps[2],steps[3]),),
-                         (MappedEquationTransform(steps[3],steps[4]),),
-                         (MappedEquationTransform(steps[4],steps[5]),),
-                         (MappedEquationTransform(steps[5],steps[6]),)],window="kernel_half")
+        self.at(c,"d18:shot:4")
+        self.sequence(c,[(MappedEquationTransform(self.current["plot"][0],inserted,
+                          key_map={r"K(x/n)":r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{(x/n)^s}{s}\,ds"}),)],
+                      window="kernel_substitution",seconds=2.8)
         self.commit_view(c,target)
         return target
 
@@ -792,7 +806,7 @@ class ExplicitFormula(RhythmBeat):
             weight=eq_at(rf"\ln {q}" if q else "0",x,.80,.082,.07)
             weight.set_color(th[role]);num.set_color(th[role])
             row.add(num);(selected if n<6.5 else rejected).add(weight)
-        total=eq_at(r"\sum_{n\ge1}\Lambda(n)K(x/n)=\ln60\quad(x=6.5)",.5,.89,.83,.08)
+        total=eq_at(r"\psi_0(6.5)=\sum_{n\ge1}\Lambda(n)K(6.5/n)=\ln60",.5,.89,.83,.08)
         cutoff=Line(normalized_point(.6035,.665),normalized_point(.6035,.845),
                     color=th[CYAN],stroke_width=2)
         target=stage("counting_gate",title,plot=VGroup(cases,ratios,comparison,comparison2,
@@ -807,62 +821,47 @@ class ExplicitFormula(RhythmBeat):
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:3")
-        kernel=self.eq(r"K(y)","=",r"\lim_{T\to\infty}\frac1{2\pi i}",
-                  r"\int_{c-iT}^{c+iT}\frac{y^s}{s}\,ds",y=.23,h=.14)
-        p=Plane((.5,.60),(-2,3),(-3,3),width=7.6,height=3.15,
-                xticks=(-1,1,2),yticks=(-2,2),compressed=True)
-        path=Line(p.project(1-2.6j),p.project(1+2.6j),color=th[CYAN],stroke_width=3)
-        ends=VGroup(eq_at(r"c+iT",.65,.38,.16,.07),eq_at(r"c-iT",.65,.81,.16,.07))
-        direction=eq_at(r"c>0,\quad s=c+it",.23,.51,.28,.10)
-        target=stage("kernel",title,plot=VGroup(p.axes,path,ends,direction),formula=kernel)
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(kernel),Create(p.axes)),
-                         (Create(path,rate_func=linear),FadeIn(ends)),
-                         (FadeIn(direction),)],window="kernel")
+        kernel=self.kernel_statement()
+        switch=self.switch_sum()
+        target=stage("kernel",title,formula=kernel,plot=VGroup(switch),
+                     note="c > 1; symmetric height limit (Perron's formula).")
+        old=self.current
+        # The integral is a stated identity, not a new complex-plane lesson.
+        # Retain the heading and carry the switch sum into the substitution.
+        self.sequence(c,[(FadeOut(old["plot"]),),
+                         (FadeIn(kernel),FadeIn(switch),FadeIn(target.objects["caption"]))],
+                      window="kernel",seconds=3.0)
         self.commit_view(c,target)
-
         self._boundary_4(c)
 
     def _part_b(self,c):
-        a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
+        th=self.theme;title=self.TITLE
         self.at(c,"d18:shot:5")
-        chart,mark=self.small_chart(6.5)
-        midpoint=counting_marker(a,chart,5,midpoint=True)
-        mid_formula=eq_at(r"\psi_0(x)=\tfrac12\bigl(\psi(x^-)+\psi(x^+)\bigr)",.5,.18,.84,.11)
-        mid_example=eq_at(r"\psi_0(5)=\ln12+\tfrac12\ln5",.5,.86,.84,.08)
-        target=stage("midpoint",title,plot=VGroup(chart,mark),
-                     formula=mid_formula,example=mid_example)
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(mid_formula),FadeIn(chart),FadeIn(mark)),
-                         (Transform(mark,midpoint),FadeIn(mid_example))],window="midpoint")
+        combined=self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
+               r"\frac{x^s}{s}",r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}",r"\,ds",y=.43)
+        split=self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",
+               r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{x^s}{s n^s}\,ds",y=.55,h=.17)
+        old=self.current
+        target=stage("split_kernel",title,plot=VGroup(combined),
+                     note="c > 1; symmetric height limit (Perron's formula).")
+        self.sequence(c,[(MappedEquationTransform(old["plot"][0],split),),
+                         (FadeOut(old["formula"]),MappedEquationTransform(split,combined))],
+                      window="split_kernel",seconds=6.0)
         self.commit_view(c,target)
 
         self.at(c,"d18:shot:6")
-        steps=[
-            self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",r"K(x/n)",y=.43),
-            self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",
-               r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{(x/n)^s}{s}\,ds",y=.43),
-            self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
-               r"\frac{x^s}{s}",r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}",r"\,ds",y=.43),
-            self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
-               r"\frac{x^s}{s}",r"-\frac{\zeta'(s)}{\zeta(s)}",r"\,ds",y=.43)
-        ]
         known=eq_at(r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}=-\frac{\zeta'(s)}{\zeta(s)}",
                     .5,.70,.76,.14)
         known.set_color(th[GOLD])
-        # Do not expose the replacement until the ratio has split.
-        target=stage("substitute_kernel",title,plot=VGroup(steps[-1],known),
+        final=self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
+               r"\frac{x^s}{s}",r"-\frac{\zeta'(s)}{\zeta(s)}",r"\,ds",y=.43)
+        target=stage("substitute_kernel",title,plot=VGroup(final,known),
                      note="c > 1; symmetric height limit (Perron's formula).")
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),FadeIn(steps[0])),
-                         (MappedEquationTransform(steps[0],steps[1]),),
-                         (MappedEquationTransform(steps[1],steps[2]),),
-                         (FadeIn(known),),
-                         (MappedEquationTransform(steps[2],steps[3],
-                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"-\frac{\zeta'(s)}{\zeta(s)}"}),
-                          FadeIn(target.objects["caption"]))],window="substitute_kernel")
+        self.sequence(c,[(FadeIn(known),),
+                         (MappedEquationTransform(self.current["plot"][0],final,
+                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"-\frac{\zeta'(s)}{\zeta(s)}"}),)],
+                      window="substitute_kernel",seconds=5.0)
         self.commit_view(c,target)
-
         self._boundary_7(c)
 
     def _part_c(self,c):
@@ -942,11 +941,9 @@ class ExplicitFormula(RhythmBeat):
         ax=plot_axes(x_range=[-6,2,2],y_range=[0,4,1],x_length=5.0,y_length=2.7,numbers=True)
         sig=np.linspace(-6,2,401)
         curve=graph(ax,sig,2.**sig,th[CYAN],2.7)
-        graph_label=eq_at(r"x=2:\quad 2^\sigma",.28,.32,.36,.08)
+        graph_label=eq_at(r"x=2:\quad 2^\sigma",.5,.32,.36,.08)
         decay_plot=VGroup(ax,curve)
-        place_in_box(decay_plot,(.28,.57),(.39,.36))
-        left=eq_at(r"y>1:\ y^\sigma\to0\ (\sigma\to-\infty)",.73,.46,.39,.12)
-        right=eq_at(r"0<y<1:\ y^\sigma\to0\ (\sigma\to+\infty)",.73,.64,.39,.12)
+        place_in_box(decay_plot,(.5,.57),(.55,.36))
         # Keep the contour objects independent while retiring/reinstalling
         # the auxiliary edges. Never morph a complex plane into a real graph.
         self.remove(o["plot"])
@@ -956,8 +953,8 @@ class ExplicitFormula(RhythmBeat):
                          (Transform(edges,expanded),),
                          (FadeOut(VGroup(p.axes,dots,edges,labels)),),
                          (Create(ax),Create(curve),FadeIn(graph_label)),
-                         (FadeIn(left),FadeIn(right),FadeIn(decay)),
-                         (FadeOut(decay_plot),FadeOut(graph_label),FadeOut(left),FadeOut(right),FadeOut(decay)),
+                         (FadeIn(decay),),
+                         (FadeOut(decay_plot),FadeOut(graph_label),FadeOut(decay)),
                          (FadeIn(p.axes),FadeIn(dots),FadeIn(labels),FadeIn(edges)),
                          (FadeOut(edges[1]),FadeOut(edges[2]),FadeOut(edges[3])),
                          (TransformMatchingTex(magnitude,summed),)],window="contour_limit")

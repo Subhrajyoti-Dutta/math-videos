@@ -238,7 +238,7 @@ def test_d18_motion_windows_cover_all_spoken_shots():
     beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][2]
     required=set().union(*(v for k,v in selected_motion_windows(4).items() if k.startswith("d18")))
     assert len(beat["shots"])==len(required)==20
-    assert {"kernel_half","substitute_kernel","residue_definition","higher_poles",
+    assert {"kernel_substitution","split_kernel","substitute_kernel","residue_definition","higher_poles",
             "residue_theorem","contour_limit","pole_order_one","pole_at_one",
             "origin_residue","trivial_residues"}<=required
 
@@ -315,3 +315,45 @@ def test_d17_derivative_stops_at_geometric_fraction():
     assert r"\frac{\ln p}{p^s-1}" not in scene
     assert r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}" in scene
     assert "lhs_multiplied" not in scene and "lhs_reduced" not in scene
+
+
+def test_perron_shortcut_and_spoken_weight_cues():
+    from pipeline.documentary_chapter_four import CHAPTER_CUES,D18_WINDOWS
+    root=project_dir("001")
+    beats={b["id"]:b for b in json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"]}
+    b=beats["d18"]
+    assert [s["cue"] for s in b["shots"][2:6]]==[
+        "Perron's formula gives us this switch as a complex integral.",
+        "Now substitute this integral for K of x over n.",
+        "Split the ratio raised to s into x to the s divided by n to the s.",
+        "Look at the series that remains.",
+    ]
+    assert "Why exactly one half?" not in b["narration"]
+    assert "inverse tangent" not in b["narration"]
+    assert "kernel_half" not in D18_WINDOWS and "midpoint" not in D18_WINDOWS
+    for name,prefix in (("d16","step_"),("d17","coefficient_")):
+        positions=[beats[name]["narration"].index(CHAPTER_CUES[name][f"{prefix}{n}"]) for n in range(2,10)]
+        assert positions==sorted(positions) and len(set(positions))==8
+    scene=(root/"scenes/documentary/chapter_four.py").read_text()
+    assert "kernel_half" not in scene and "mid_example" not in scene
+    assert "def spoken_sequence" in scene
+
+
+def test_spoken_sequence_starts_each_group_at_measured_cue(monkeypatch):
+    from types import SimpleNamespace
+    root=project_dir("001")
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_four import RhythmBeat
+    calls=[]
+    clock=SimpleNamespace(cursor=10)
+    class Harness:
+        def at(self,c,key):
+            c.cursor={"a":10,"b":42,"c":97}[key]
+        def sequence(self,c,phases,*,window,seconds):
+            calls.append((c.cursor,phases,window,seconds))
+            c.cursor+=2
+        def review_motion(self,c,window,start):
+            calls.append((window,start,c.cursor))
+    RhythmBeat.spoken_sequence(Harness(),clock,
+        [("a",[1],1.),("b",[2],1.5),("c",[3],2.)],window="weights")
+    assert calls==[(10,[1],None,1.),(42,[2],None,1.5),(97,[3],None,2.),("weights",10,99)]
