@@ -77,8 +77,10 @@ def test_render_command_uses_configured_resolution(monkeypatch, tmp_path):
     def fake_run(cmd, **kwargs):
         captured.extend(cmd)
         out = profile.media_dir(root, "s00", False)
+        assert kwargs["log_path"] == out / "render.log"
+        assert kwargs["label"] == "s00"
         (out / "SmokeTest.mp4").touch()
-    monkeypatch.setattr(module.subprocess, "run", fake_run)
+    monkeypatch.setattr(module, "run_logged", fake_run)
     monkeypatch.setattr(module, "normalize_video", lambda *args: False)
     assert module.render("001", "s00").is_file()
     assert captured[captured.index("-r")+1] == "3840,2160"
