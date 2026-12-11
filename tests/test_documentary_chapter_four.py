@@ -392,6 +392,13 @@ def test_pole_surface_orbit_stays_in_safe_viewport(monkeypatch):
     a={"zeros":np.array([.5+14.134725141734693j])}
     anchor=pole_surface_view(a)
     digest=state_digest(anchor)
+    surface=anchor.objects["plot"]
+    from chapter_four_surface import world
+    for obj,points in surface.paths:
+        if obj is surface.critical_floor or obj is surface.critical_trace:
+            assert np.allclose(points[:,0],world(.5,0,0)[0])
+    assert surface.critical_floor in surface.submobjects
+    assert surface.critical_trace in surface.submobjects
     for angle in (-34,-29,-24,-19,-14):
         anchor.objects["plot"].pose(angle)
         check_regions(anchor.objects)
@@ -414,5 +421,5 @@ def test_simple_poles_only_and_surface_follows_definition():
     assert "surface_orbit" not in CHAPTER_CUES["d17"]
     assert "pole_surface" in D18_WINDOWS and "higher_poles" not in D18_WINDOWS
     scene=(root/"scenes/documentary/chapter_four.py").read_text()
-    assert r'\left(-\frac{\zeta'(s)}{\zeta(s)}\right)' in scene
+    assert r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)" in scene
     assert "higher_poles" not in scene
