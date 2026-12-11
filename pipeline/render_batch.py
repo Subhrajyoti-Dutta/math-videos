@@ -12,7 +12,7 @@ import threading
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render import render, positive_int
 from pipeline.normalize_render import validate_timing
-from pipeline.render_progress import say
+from pipeline.render_progress import say,scene_progress
 from pipeline.render_profiles import add_profile_arguments, load_profile
 from shared.narration.cache import write_json
 
@@ -64,8 +64,11 @@ def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False)
     results = {}
     if fail_fast and cancel_event is None:
         raise ValueError("Fail-fast requires a shared cancellation event")
+    def monitored_job(sid):
+        with scene_progress(sid):
+            return job(sid)
     with ThreadPoolExecutor(max_workers=min(workers, len(scene_ids))) as pool:
-        pending = {pool.submit(job, sid): sid for sid in scene_ids}
+        pending = {pool.submit(monitored_job, sid): sid for sid in scene_ids}
         try:
             for future in as_completed(pending):
                 sid = pending[future]
@@ -73,7 +76,6 @@ def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False)
                     results[sid] = {"scene": sid, "ok": True, **future.result()}
                 except Exception as exc:
                     results[sid] = {"scene": sid, "ok": False, "error": str(exc)}
-                say(f"{sid}: {'PASS' if results[sid]['ok'] else 'FAIL'}")
                 if not results[sid]["ok"]:
                     say(results[sid]["error"])
                     if fail_fast and not cancel_event.is_set():

@@ -24,6 +24,7 @@ ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 OUTPUT_LOCK = threading.RLock()
 ACTIVE_POSITIONS = set()
 BAR_WIDTH = 32
+SCENE_SCOPE = threading.local()
 
 
 def interactive(stream=None):
@@ -61,6 +62,15 @@ def fixed_detail(status,animation=None,pid=None,idle=0):
 @contextmanager
 def worker_bar(label,total):
     """Reuse a free fixed row for each active worker; no child writes to the TTY."""
+    if getattr(SCENE_SCOPE,"active",False):
+        bar=SCENE_SCOPE.bar
+        if bar is not None and total:
+            with OUTPUT_LOCK:
+                bar.total=total
+                bar.bar_format=fixed_bar_format(total)
+                bar.refresh()
+        yield bar
+        return
     if not interactive():
         yield None
         return
@@ -83,6 +93,47 @@ def worker_bar(label,total):
                 bar.close()
             finally:
                 ACTIVE_POSITIONS.remove(position)
+
+
+@contextmanager
+def scene_progress(label):
+    """Keep a worker row through validation, then print one persistent final bar."""
+    if getattr(SCENE_SCOPE,"active",False):
+        yield
+        return
+    final=None
+    try:
+        with worker_bar(str(label),None) as bar:
+            SCENE_SCOPE.active=True
+            SCENE_SCOPE.bar=bar
+            try:
+                yield
+            except BaseException:
+                if bar is not None:
+                    with OUTPUT_LOCK:
+                        bar.set_postfix_str(fixed_detail("FAILED"),refresh=False)
+                        final=str(bar)
+                else:
+                    final=f"{label}: FAILED"
+                raise
+            else:
+                if bar is not None:
+                    with OUTPUT_LOCK:
+                        if not bar.total:
+                            # Untimed render: one completed job, not fake frame counts.
+                            bar.total=1
+                            bar.bar_format=fixed_bar_format(1)
+                        bar.n=bar.total
+                        bar.set_postfix_str(fixed_detail("PASSED"),refresh=False)
+                        final=str(bar)
+                else:
+                    final=f"{label}: PASSED"
+            finally:
+                SCENE_SCOPE.active=False
+                SCENE_SCOPE.bar=None
+    finally:
+        if final is not None:
+            say(final)
 
 
 def cpu_ticks(pid):
@@ -236,7 +287,8 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
         process=subprocess.Popen(cmd,cwd=cwd,env=dict(env,PYTHONUNBUFFERED="1"),
                                  stdout=subprocess.PIPE,stderr=subprocess.STDOUT,
                                  start_new_session=True)
-        say(f"{label}: started | PID {process.pid} | log {log_path}")
+        if bar is None:
+            say(f"{label}: started | PID {process.pid} | log {log_path}")
         activity=Activity(process.pid,started)
         heartbeat=interval if bar is not None else max(interval,3)
         try:
@@ -271,4 +323,7 @@ def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,
         if result:
             say(f"{label}: renderer exited with code {result}; last diagnostic lines:\n"+"\n".join(f"  [{label}] {line}" for line in tail))
             raise subprocess.CalledProcessError(result,cmd)
-        say(f"{label}: render process finished in {elapsed_text(time.monotonic()-started)}; validating encoded output")
+        if bar is not None:
+            update_bar(bar,progress,"validating",label,process.pid,started,time.monotonic())
+        elif not getattr(SCENE_SCOPE,"active",False):
+            say(f"{label}: render process finished in {elapsed_text(time.monotonic()-started)}; validating encoded output")

@@ -18,14 +18,16 @@ def fingerprint(value) -> str:
 
 
 def write_json(path: Path, value) -> None:
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
-        tmp = Path(file.name)
-        json.dump(value, file, ensure_ascii=False, indent=2)
-        file.write("\n")
+    tmp = None
     try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as file:
+            tmp = Path(file.name)
+            json.dump(value, file, ensure_ascii=False, indent=2)
+            file.write("\n")
         os.replace(tmp, path)
     finally:
-        tmp.unlink(missing_ok=True)
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def decode_mp3(source: Path, destination: Path) -> None:

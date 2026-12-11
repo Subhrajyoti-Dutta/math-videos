@@ -130,3 +130,40 @@ def test_narrow_terminal_clips_tail_without_resizing_bar():
         assert len(row)<=80
         bars=[i for i,c in enumerate(row) if c=="|"]
         assert bars[1]-bars[0]-1==BAR_WIDTH
+
+
+def test_batch_terminal_final_bar_only_after_validation(monkeypatch,capsys):
+    from pipeline import render_progress as rp
+    monkeypatch.setattr(rp,"interactive",lambda:True)
+    instances=[]
+    class FakeBar:
+        def __init__(self,**kw):
+            self.total=kw["total"]
+            self.n=0
+            self.postfix=""
+            self.closed=False
+            instances.append(self)
+        def refresh(self):
+            pass
+        def set_postfix_str(self,value,refresh=True):
+            self.postfix=value
+        def close(self):
+            self.closed=True
+        def __str__(self):
+            return f"{self.n}/{self.total} {self.postfix}"
+    monkeypatch.setattr(rp,"tqdm",FakeBar)
+    def job(sid):
+        with rp.worker_bar(sid,10) as bar:
+            bar.n=9
+        assert not bar.closed
+        if sid=="bad":
+            raise ValueError("validation failed")
+        return {"video":"ok.mp4"}
+    results=execute_jobs(["good","bad"],1,job)
+    assert [r["ok"] for r in results]==[True,False]
+    output=capsys.readouterr().out
+    assert "10/10 PASSED" in output
+    assert "9/10 FAILED" in output
+    assert "bad: PASS" not in output
+    assert all(b.closed for b in instances)
+    assert not rp.ACTIVE_POSITIONS

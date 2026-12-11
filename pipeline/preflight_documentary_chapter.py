@@ -20,6 +20,7 @@ from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.preview_compact import render_one,boundary
 from pipeline.render_batch import execute_jobs,render_worker_settings
+from pipeline.render_storage import require_space
 from pipeline.render_profiles import load_profile,locate_video
 from pipeline.math_data import prepare
 from pipeline.motion_review import contact_sheet
@@ -109,6 +110,7 @@ def validate_selected_motion_windows(results,required):
 
 
 def run(root,workers=None,resolution=270,*,chapter=1):
+    require_space(root/"qa/generated",stage="offline preflight")
     workers,threads=render_worker_settings(workers)
     check_scene_syntax(root)
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)

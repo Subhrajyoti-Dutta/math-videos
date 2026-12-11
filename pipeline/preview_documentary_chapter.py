@@ -6,7 +6,7 @@ from pathlib import Path
 from pipeline.output_versions import new_version, is_version_name
 from pipeline.preview_paths import chapter_previews
 from pipeline.chapter_output_layout import (create_folders,scene_folder,timed_narration,
-    audio_folder,report_folder,boundary_folder)
+    audio_folder,report_folder,boundary_folder,chapter_report)
 import threading
 import subprocess
 import numpy as np
@@ -23,6 +23,7 @@ from pipeline.preview_compact import render_one,boundary,concat_clips,mux
 from pipeline.render_profiles import load_profile,add_profile_arguments
 from pipeline.render_batch import execute_jobs,render_worker_settings
 from pipeline.render import output_lock
+from pipeline.render_storage import require_space,assembly_extra
 from pipeline.math_data import prepare
 from pipeline.motion_review import contact_sheet
 from pipeline.audition_music import LIBRARY,CACHE,write_pcm
@@ -30,6 +31,39 @@ from pipeline.compact_music_bed import build_bed
 from shared.narration.cache import SAMPLE_RATE,write_json,assemble
 from shared.narration.pacing import mix_music
 from shared.narration.music import load_music_settings
+
+
+def recover_latest(root,chapter,version):
+    """Publish an existing completed candidate after a failed locator write."""
+    if not is_version_name(version,legacy_prefix=""):
+        raise ValueError("Select an explicit numbered version, e.g. V7")
+    parent=chapter_previews(root,chapter)
+    out=parent/version
+    if out.is_symlink() or not out.is_dir():
+        raise ValueError("Missing or unsafe preview version")
+    path=chapter_report(out)
+    if not path.is_file() or not path.resolve().is_relative_to(out.resolve()):
+        raise ValueError("No completed chapter report; cannot recover without further rendering")
+    report=json.loads(path.read_text())
+    if (report["edition"]!="documentary" or report["chapter"]!=f"ch{chapter:02d}"
+            or report["status"]!="rendered_candidate" or not report["scenes"]
+            or not all(r["ok"] for r in report["scenes"])):
+        raise ValueError("Not a completed, validated chapter candidate")
+    review=out/report["review_video"]
+    if (review.parent!=out or review.is_symlink() or not review.is_file()
+            or file_hash(review)!=report["review_sha256"]):
+        raise ValueError("Review video missing or checksum mismatch")
+    # Do not silently roll latest back to an older version.
+    pointer=parent/"latest.json"
+    if pointer.exists():
+        previous=json.loads(pointer.read_text()).get("folder","")
+        if is_version_name(previous,legacy_prefix="") and int(previous[1:])>int(version[1:]):
+            raise ValueError("A newer preview is already published")
+    with output_lock(parent):
+        write_json(pointer,{"folder":out.name,"report_file":str(path.relative_to(out)),
+                            "report_sha256":file_hash(path)})
+    print(f"Recovered Chapter {chapter} {version}: {review}")
+    return review
 
 
 def main():
@@ -40,10 +74,17 @@ def main():
     parser.add_argument("--audio-only",action="store_true",help="Prepare and validate Chapter 1 narration only")
     parser.add_argument("--reuse-audio",action="store_true",help="Use existing validated Chapter 1 audio without synthesis")
     parser.add_argument("--voice-only",action="store_true",help="Skip music placement")
+    parser.add_argument("--recover-latest",metavar="VERSION",help="Validate an existing completed preview and restore latest.json without rendering")
     add_profile_arguments(parser)
     args=parser.parse_args()
     root=project_dir(args.video_id)
     chapter=args.chapter
+    if args.recover_latest:
+        recover_latest(root,chapter,args.recover_latest)
+        return
+    require_space(root/"audio",stage="chapter narration")
+    if not args.audio_only:
+        require_space(chapter_previews(root,chapter),stage="chapter preview")
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
     bundle=latest(root,chapter=chapter) if args.reuse_audio else asyncio.run(generate(root,chapter=chapter))
     audio,beats=validate_bundle(root,bundle,chapter=chapter)
@@ -96,11 +137,13 @@ def main():
     if not all(r["ok"] for r in results):
         raise ValueError(f"Chapter render failed; see {reports/'Render_Results.json'}; reuse audio on retry")
     clips=[Path(r["video"]) for r in results]
+    total=sum(p.frames for p in plans.values())
+    require_space(out,extra=assembly_extra(clips,total*SAMPLE_RATE//profile.fps,music=not args.voice_only),
+                  stage="connected preview assembly")
     boundaries={}
     for i,(a,b) in enumerate(zip(SCENES,list(SCENES)[1:])):
         pair=boundary_folder(out,a,b);pair.mkdir()
         boundaries[f"{a}_{b}"]=boundary(clips[i],clips[i+1],scene_dirs[a],scene_dirs[b],profile,pair,require_raw=True)
-    total=sum(p.frames for p in plans.values())
     silent=concat_clips(clips,out,profile,total,listing=reports/"Clip_Sequence.txt")
     voices=[];groups=[];cursor=0
     for name,spec in source_specs.items():
@@ -144,8 +187,15 @@ def main():
             "limitations":f"Chapter {chapter} only. Source speech PCM unchanged; extra chapter-card and observation silence inserted; new score placement and later scenes require full-speed review. Provider timestamps are estimates. No publication or full documentary approval."}
     report_path=reports/"Chapter_Report.json"
     write_json(report_path,report)
-    write_json(parent/"latest.json",{"folder":out.name,"report_file":str(report_path.relative_to(out)),
-                                      "report_sha256":file_hash(report_path)})
+    try:
+        write_json(parent/"latest.json",{"folder":out.name,"report_file":str(report_path.relative_to(out)),
+                                          "report_sha256":file_hash(report_path)})
+    except OSError as exc:
+        if exc.errno==28:
+            raise OSError(28,f"Completed video and report retained at {out}. Free disk space, then run "
+                             f"python -m pipeline.preview_documentary_chapter {args.video_id} "
+                             f"--chapter {chapter} --recover-latest {out.name}") from exc
+        raise
     print(f"Chapter {chapter} PASS: {total} frames, {len(voice)} PCM samples, {total/profile.fps:.3f}s; additional {added:.3f}s")
     print(f"Watch: {review}")
     print(f"Report: {report_path}")

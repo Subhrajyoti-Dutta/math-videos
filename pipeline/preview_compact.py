@@ -21,6 +21,7 @@ from pipeline.render_profiles import load_profile,add_profile_arguments,locate_v
 from pipeline.render import output_lock,positive_int
 from pipeline.render_batch import execute_jobs
 from pipeline.render_progress import run_logged
+from pipeline.render_storage import require_space,discard_uncached_partials
 from pipeline.motion_review import contact_sheet
 from shared.core.theme import load_theme,typography_identity
 from pipeline.normalize_render import normalize_video,probe,inspect
@@ -41,6 +42,7 @@ def sha(path):
 
 
 def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,cancel_event,*,plan_env="MATH_VIDEO_COMPACT_PLAN"):
+    require_space(folder,stage=f"{scene_id} render")
     folder.mkdir(parents=True,exist_ok=True)
     file=(root/source["file"]).resolve()
     if not file.is_relative_to(root.resolve()) or not file.is_file():
@@ -70,6 +72,7 @@ def render_one(root,source,scene_id,profile,folder,plan_path,schedule,threads,ca
                 raise ValueError("Missing or inconsistent typography/layout audit")
             if len(info["packets"])!=schedule.frames:
                 raise ValueError("Encoded frame count mismatch")
+            discard_uncached_partials(clip,source["class"])
         except Exception as exc:
             raise RuntimeError(f"{exc}; see {log}") from exc
     return {"video":str(clip),"frames":schedule.frames,"log":str(log),"layout":layout}
