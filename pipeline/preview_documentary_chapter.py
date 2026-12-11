@@ -110,19 +110,8 @@ def main():
     music_info=None
     review=out/"Narration_Only.mp4"
     if not args.voice_only:
-        lib=json.loads(LIBRARY.read_text())
-        order=("cylinder_01","cylinder_02","cylinder_05","cylinder_09","cylinder_03") if chapter==1 else ("cylinder_05","cylinder_09","cylinder_03","cylinder_01","cylinder_02")
-        tracks=[next(t for t in lib["tracks"] if t["id"]==tid) for tid in order]
-        CACHE.mkdir(parents=True,exist_ok=True)
-        with output_lock(CACHE):
-            music,placements=build_bed(tracks,len(voice),4.0)
-        mixed,mix=mix_music(voice,music,groups,load_music_settings(),reference_samples=len(voices[0]))
-        write_pcm(audio_dir/"Narration_and_Music.wav",mixed)
-        mux(silent,audio_dir/"Narration_and_Music.wav",out/"Narration_and_Music.mp4")
-        review=out/"Narration_and_Music.mp4"
-        music_info={"placements":placements,"mix":mix,"artist":lib["artist"],
-                    "artist_source":lib["artist_source"],"license":lib["license"],
-                    "license_url":lib["license_url"],"changes":"Edited excerpts, fades, crossfades and gain"}
+        from pipeline.documentary_music import mix_chapter_score
+        review,music_info=mix_chapter_score(chapter,voice,groups,len(voices[0]),silent,audio_dir,out)
     motion=[]
     for r in results:
         name=r["scene"]
