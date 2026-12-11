@@ -68,21 +68,12 @@ def test_activity_distinguishes_progress_and_cpu(monkeypatch):
 def test_fixed_worker_rows_are_reused(monkeypatch):
     from pipeline import render_progress as rp
     monkeypatch.setattr(rp,"interactive",lambda:True)
-    instances=[]
-    class FakeBar:
-        def __init__(self,**kw):
-            self.position=kw["position"]
-            self.closed=False
-            instances.append(self)
-        def close(self):
-            self.closed=True
-    monkeypatch.setattr(rp,"tqdm",FakeBar)
     with rp.worker_bar("s01",10) as a:
         with rp.worker_bar("s02",20) as b:
             assert (a.position,b.position)==(0,1)
         with rp.worker_bar("s03",30) as c:
             assert c.position==1
-    assert all(x.closed for x in instances)
+    assert all(x.closed for x in (a,b,c))
     assert not rp.ACTIVE_POSITIONS
 
 
@@ -136,22 +127,13 @@ def test_batch_terminal_final_bar_only_after_validation(monkeypatch,capsys):
     from pipeline import render_progress as rp
     monkeypatch.setattr(rp,"interactive",lambda:True)
     instances=[]
-    class FakeBar:
-        def __init__(self,**kw):
-            self.total=kw["total"]
-            self.n=0
-            self.postfix=""
-            self.closed=False
-            instances.append(self)
-        def refresh(self):
-            pass
-        def set_postfix_str(self,value,refresh=True):
-            self.postfix=value
-        def close(self):
-            self.closed=True
-        def __str__(self):
-            return f"{self.n}/{self.total} {self.postfix}"
-    monkeypatch.setattr(rp,"tqdm",FakeBar)
+    original=rp.RenderBar
+    def make_bar(*args):
+        bar=original(*args)
+        instances.append(bar)
+        return bar
+    monkeypatch.setattr(rp,"RenderBar",make_bar)
+    monkeypatch.setattr(rp,"terminal_size",lambda _:os.terminal_size((180,24)))
     def job(sid):
         with rp.worker_bar(sid,10) as bar:
             bar.n=9
@@ -162,8 +144,123 @@ def test_batch_terminal_final_bar_only_after_validation(monkeypatch,capsys):
     results=execute_jobs(["good","bad"],1,job)
     assert [r["ok"] for r in results]==[True,False]
     output=capsys.readouterr().out
-    assert "10/10 PASSED" in output
-    assert "9/10 FAILED" in output
+    assert "PASSED" in output
+    assert "FAILED" in output
+    assert instances[0].n==10 and instances[1].n==9
     assert "bad: PASS" not in output
     assert all(b.closed for b in instances)
     assert not rp.ACTIVE_POSITIONS
+
+
+class Screen:
+    """Small terminal emulator for the exact CSI subset used by TerminalRows.
+
+    Models delayed wrap, scrolling, CR, LF, erase-line and cursor-up. A raw
+    string assertion alone would miss the original split-label/blank-row bug.
+    """
+    def __init__(self,columns=160,lines=24):
+        self.columns=columns
+        self.lines=lines
+        self.cells=[[" "]*columns for _ in range(lines)]
+        self.row=self.col=0
+        self.pending_wrap=False
+        self.wraps=0
+
+    def fileno(self):
+        raise OSError("simulated terminal")
+
+    def flush(self):
+        pass
+
+    def newline(self):
+        self.row+=1
+        if self.row==self.lines:
+            self.cells.pop(0)
+            self.cells.append([" "]*self.columns)
+            self.row-=1
+
+    def write(self,data):
+        import re
+        for token in re.findall(r"\x1b\[\d+[AK]|[^\x1b]",data):
+            if token=="\r":
+                self.col=0
+                self.pending_wrap=False
+            elif token=="\n":
+                self.newline()
+                self.pending_wrap=False
+            elif token=="\x1b[2K":
+                self.cells[self.row]=[" "]*self.columns
+                self.pending_wrap=False
+            elif token.endswith("A") and token.startswith("\x1b["):
+                self.row=max(0,self.row-int(token[2:-1]))
+                self.pending_wrap=False
+            else:
+                if self.pending_wrap:
+                    self.wraps+=1
+                    self.col=0
+                    self.newline()
+                    self.pending_wrap=False
+                self.cells[self.row][self.col]=token
+                if self.col==self.columns-1:
+                    self.pending_wrap=True
+                else:
+                    self.col+=1
+
+    def content(self):
+        return ["".join(row).rstrip() for row in self.cells]
+
+
+@pytest.mark.parametrize("columns",[60,80,120,160,200])
+def test_live_terminal_rows_never_wrap_or_leave_gaps(monkeypatch,columns):
+    from pipeline import render_progress as rp
+    screen=Screen(columns,24)
+    monkeypatch.setattr(rp,"terminal_size",lambda _:os.terminal_size((columns,24)))
+    display=rp.TerminalRows(screen)
+    labels=["d16","d17","d18a","d18b","d18c","d18d","d18e","d18f","d19","d20","d21"]
+    def add(position,label):
+        bar=rp.RenderBar(display,position,label,6420)
+        display.bars[position]=bar
+        bar.refresh()
+        return bar
+    active={i:add(i,label) for i,label in enumerate(labels[:8])}
+    completed=[]
+    # Finish out of order, reuse slots, and interleave long status updates.
+    for index,position in enumerate([3,0,6,1,7,2,4,5,0,3,6]):
+        for bar in active.values():
+            bar.n=3210
+            bar.set_postfix_str(rp.fixed_detail("NO PROGRESS 123s; no CPU tick increase",(999,1000),955841,123))
+        bar=active.pop(position)
+        bar.n=bar.total
+        bar.set_postfix_str(rp.fixed_detail("PASSED"),refresh=False)
+        bar.final=True
+        bar.close()
+        completed.append(bar.desc)
+        if index<3:
+            active[position]=add(position,labels[8+index])
+        expected=completed+[active[i].desc for i in sorted(active)]
+        rows=screen.content()
+        assert [row.split()[0] for row in rows[:len(expected)]]==expected
+        assert all(not row for row in rows[len(expected):])
+        assert screen.wraps==0
+        assert screen.row==len(expected)-(1 if active else 0)
+    screen.write("Next stage\r\n")
+    rows=screen.content()
+    assert rows[11]=="Next stage"
+    assert all(row for row in rows[:12])
+    assert not display.bars and display.drawn==0
+
+
+def test_diagnostics_and_short_terminal_share_cursor(monkeypatch):
+    from pipeline import render_progress as rp
+    screen=Screen(80,5)
+    monkeypatch.setattr(rp,"terminal_size",lambda _:os.terminal_size((80,5)))
+    display=rp.TerminalRows(screen)
+    for i in range(8):
+        display.bars[i]=rp.RenderBar(display,i,f"d{i}",100)
+    display.draw()
+    assert screen.content()[2]=="... 6 more active render jobs"
+    display.draw(["Diagnostic message"])
+    assert screen.content()[0]=="Diagnostic message"
+    assert screen.content()[1].startswith("d0")
+    assert screen.content()[3]=="... 6 more active render jobs"
+    assert screen.wraps==0

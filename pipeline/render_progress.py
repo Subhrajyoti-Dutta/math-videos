@@ -10,6 +10,7 @@ import os
 import re
 import selectors
 import signal
+import shutil
 import subprocess
 import sys
 from contextlib import contextmanager
@@ -23,6 +24,7 @@ TQDM = re.compile(r"(\d+)\s*/\s*(\d+)\s*\[")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 OUTPUT_LOCK = threading.RLock()
 ACTIVE_POSITIONS = set()
+DISPLAY = None
 BAR_WIDTH = 32
 SCENE_SCOPE = threading.local()
 
@@ -33,13 +35,20 @@ def interactive(stream=None):
 
 
 def say(message):
-    # tqdm.write clears/redraws active bars using the same output stream.
+    # All interactive output shares one cursor owner. No tqdm.write or
+    # per-worker cursor movement is allowed while the live block exists.
     with OUTPUT_LOCK:
-        if ACTIVE_POSITIONS:
-            tqdm.write(str(message),file=sys.stdout)
-            sys.stdout.flush()
+        if DISPLAY is not None:
+            DISPLAY.draw(str(message).splitlines())
         else:
             print(message,flush=True)
+
+
+def terminal_size(stream):
+    try:
+        return os.get_terminal_size(stream.fileno())
+    except (OSError,ValueError,AttributeError):
+        return shutil.get_terminal_size(fallback=(120,24))
 
 
 def fixed_bar_format(total):
@@ -59,9 +68,96 @@ def fixed_detail(status,animation=None,pid=None,idle=0):
             f"log idle {idle_text:>8}")
 
 
+class TerminalRows:
+    """One cursor owner for the entire live block, including completed rows.
+
+    The cursor rests on the last live row (not on a trailing blank line).
+    Before any redraw, erase exactly the old block from bottom to top.
+    Completed rows are emitted above the remaining live rows in one write.
+    Reserve the last terminal column to avoid delayed auto-wrap.
+    """
+    def __init__(self,stream):
+        self.stream=stream
+        self.bars={}
+        self.drawn=0
+
+    def width(self):
+        return max(1,terminal_size(self.stream).columns-1)
+
+    def draw(self,messages=()):
+        width=self.width()
+        # Leave space for the prompt and surrounding output on short terminals.
+        capacity=max(1,terminal_size(self.stream).lines-2)
+        ordered=[self.bars[i] for i in sorted(self.bars)]
+        if len(ordered)>capacity:
+            rows=[bar.format(width) for bar in ordered[:capacity-1]]
+            rows.append(f"... {len(ordered)-len(rows)} more active render jobs"[:width])
+        else:
+            rows=[bar.format(width) for bar in ordered]
+        parts=[]
+        if self.drawn:
+            parts.append("\r\x1b[2K")
+            for _ in range(self.drawn-1):
+                parts.append("\x1b[1A\r\x1b[2K")
+        # Diagnostics are intentionally not clipped; they may wrap normally
+        # before the new live block starts. Render rows never wrap.
+        parts.extend(message+"\r\n" for message in messages)
+        parts.append("\r\n".join(rows))
+        self.stream.write("".join(parts))
+        self.stream.flush()
+        self.drawn=len(rows)
+
+
+class RenderBar:
+    """tqdm formatting without tqdm's independent cursor/close lifecycle."""
+    def __init__(self,display,position,label,total):
+        self.display=display
+        self.position=position
+        self.desc=label
+        self.total=total
+        self.n=0
+        self.started=time.monotonic()
+        self.bar_format=fixed_bar_format(total)
+        self.postfix=fixed_detail("starting; CPU unknown")
+        self.final=False
+        self.closed=False
+
+    def format(self,width):
+        row=tqdm.format_meter(self.n,self.total,time.monotonic()-self.started,
+                              prefix=self.desc,ncols=width,
+                              bar_format=self.bar_format,postfix=self.postfix)
+        # format_meter may omit ncols trimming in special/unknown-total cases.
+        # Our labels/statuses and the default block glyphs are single-cell.
+        return row[:width]
+
+    def __str__(self):
+        return self.format(self.display.width())
+
+    def refresh(self):
+        with OUTPUT_LOCK:
+            if not self.closed:
+                self.display.draw()
+
+    def set_postfix_str(self,value,refresh=True):
+        with OUTPUT_LOCK:
+            self.postfix=value
+            if refresh:
+                self.refresh()
+
+    def close(self):
+        with OUTPUT_LOCK:
+            if self.closed:
+                return
+            final=str(self) if self.final else None
+            self.closed=True
+            del self.display.bars[self.position]
+            self.display.draw([final] if final is not None else [])
+
+
 @contextmanager
 def worker_bar(label,total):
-    """Reuse a free fixed row for each active worker; no child writes to the TTY."""
+    """Reuse a free worker slot; all rows are drawn by a single owner."""
+    global DISPLAY
     if getattr(SCENE_SCOPE,"active",False):
         bar=SCENE_SCOPE.bar
         if bar is not None and total:
@@ -75,15 +171,19 @@ def worker_bar(label,total):
         yield None
         return
     with OUTPUT_LOCK:
+        if DISPLAY is None:
+            DISPLAY=TerminalRows(sys.stdout)
         position=next(i for i in range(len(ACTIVE_POSITIONS)+1) if i not in ACTIVE_POSITIONS)
         ACTIVE_POSITIONS.add(position)
+        bar=RenderBar(DISPLAY,position,label,total)
+        DISPLAY.bars[position]=bar
         try:
-            bar=tqdm(total=total,desc=label,position=position,file=sys.stdout,
-                     leave=False,dynamic_ncols=True,mininterval=.1,unit="frame",
-                     bar_format=fixed_bar_format(total),
-                     postfix=fixed_detail("starting; CPU unknown"))
+            bar.refresh()
         except BaseException:
+            del DISPLAY.bars[position]
             ACTIVE_POSITIONS.remove(position)
+            if not ACTIVE_POSITIONS:
+                DISPLAY=None
             raise
     try:
         yield bar
@@ -93,47 +193,44 @@ def worker_bar(label,total):
                 bar.close()
             finally:
                 ACTIVE_POSITIONS.remove(position)
+                if not ACTIVE_POSITIONS:
+                    DISPLAY=None
 
 
 @contextmanager
 def scene_progress(label):
-    """Keep a worker row through validation, then print one persistent final bar."""
+    """Keep the live row through validation; commit its final state atomically."""
     if getattr(SCENE_SCOPE,"active",False):
         yield
         return
-    final=None
-    try:
-        with worker_bar(str(label),None) as bar:
-            SCENE_SCOPE.active=True
-            SCENE_SCOPE.bar=bar
-            try:
-                yield
-            except BaseException:
-                if bar is not None:
-                    with OUTPUT_LOCK:
-                        bar.set_postfix_str(fixed_detail("FAILED"),refresh=False)
-                        final=str(bar)
-                else:
-                    final=f"{label}: FAILED"
-                raise
+    with worker_bar(str(label),None) as bar:
+        SCENE_SCOPE.active=True
+        SCENE_SCOPE.bar=bar
+        try:
+            yield
+        except BaseException:
+            if bar is not None:
+                with OUTPUT_LOCK:
+                    bar.set_postfix_str(fixed_detail("FAILED"),refresh=False)
+                    bar.final=True
             else:
-                if bar is not None:
-                    with OUTPUT_LOCK:
-                        if not bar.total:
-                            # Untimed render: one completed job, not fake frame counts.
-                            bar.total=1
-                            bar.bar_format=fixed_bar_format(1)
-                        bar.n=bar.total
-                        bar.set_postfix_str(fixed_detail("PASSED"),refresh=False)
-                        final=str(bar)
-                else:
-                    final=f"{label}: PASSED"
-            finally:
-                SCENE_SCOPE.active=False
-                SCENE_SCOPE.bar=None
-    finally:
-        if final is not None:
-            say(final)
+                say(f"{label}: FAILED")
+            raise
+        else:
+            if bar is not None:
+                with OUTPUT_LOCK:
+                    if not bar.total:
+                        # Untimed render: one completed job, not fake frame counts.
+                        bar.total=1
+                        bar.bar_format=fixed_bar_format(1)
+                    bar.n=bar.total
+                    bar.set_postfix_str(fixed_detail("PASSED"),refresh=False)
+                    bar.final=True
+            else:
+                say(f"{label}: PASSED")
+        finally:
+            SCENE_SCOPE.active=False
+            SCENE_SCOPE.bar=None
 
 
 def cpu_ticks(pid):
@@ -254,7 +351,7 @@ def stop_group(process):
 def run_logged(cmd,*,cwd,env,log_path,label,total_frames=None,cancel_event=None,interval=1):
     """Tee stdout/stderr (including carriage-return tqdm updates) to a local log.
 
-    Use one in-place tqdm row per active renderer in interactive terminals;
+    Use one shared live display with tqdm-formatted rows in interactive terminals;
     fall back to labelled lines for redirected output. On failure show error tail.
     """
     if interval<=0:
