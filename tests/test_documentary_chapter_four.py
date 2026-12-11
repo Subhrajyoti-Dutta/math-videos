@@ -423,3 +423,27 @@ def test_simple_poles_only_and_surface_follows_definition():
     scene=(root/"scenes/documentary/chapter_four.py").read_text()
     assert r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)" in scene
     assert "higher_poles" not in scene
+
+
+
+def test_residue_theorem_precedes_connected_worked_example():
+    from pipeline.documentary_chapter_four import CHAPTER_CUES,D18_WINDOWS
+    root=project_dir("001")
+    beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][2]
+    narration=beat["narration"]
+    assert beat["shots"][8]["cue"].startswith("Cauchy's residue theorem")
+    assert beat["shots"][9]["cue"]=="Take a concrete example."
+    assert "Draw a small counterclockwise circle" not in narration
+    assert "Every other integer power integrates" not in narration
+    assert D18_WINDOWS[8:10]==("residue_theorem","residue_definition")
+    keys=("residue_rule","residue_two","residue_four","enclose_one","enclose_both")
+    positions=[narration.index(CHAPTER_CUES["d18"][k]) for k in keys]
+    assert positions==sorted(positions)
+    scene=(root/"scenes/documentary/chapter_four.py").read_text()
+    assert "contour_calc" not in scene and "circle_group" not in scene
+    assert r"f(s)=\frac5{s-2}+\frac3{s-4}" in scene
+    assert r"\oint_C f(s)\,ds=5+3=8" in scene
+    for epsilon in (.01,.001,.0001):
+        f=lambda s:5/(s-2)+3/(s-4)
+        assert (2+epsilon-2)*f(2+epsilon)==pytest.approx(5,abs=2*epsilon)
+        assert (4+epsilon-4)*f(4+epsilon)==pytest.approx(3,abs=3*epsilon)

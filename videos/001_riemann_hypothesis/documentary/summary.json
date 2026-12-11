@@ -5,7 +5,7 @@
     40,
     45
   ],
-  "words": 8289,
+  "words": 8258,
   "beats": 25,
   "shot_cues": 151,
   "observation_holds": 41,
@@ -35,7 +35,7 @@
     {
       "id": "ch04",
       "title": "The hidden rhythm",
-      "words": 3480,
+      "words": 3449,
       "holds": 12,
       "beats": 6
     },

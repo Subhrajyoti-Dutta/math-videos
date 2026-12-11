@@ -668,33 +668,39 @@ class ExplicitFormula(RhythmBeat):
         return self.view(c,"two_evaluations",definition,chart,formula=integ,
              note="x is fixed; s is the complex integration variable.")
 
+    def residue_theorem_formula(self):
+        return eq_at(r"\frac1{2\pi i}\oint_C f(s)\,ds="
+                     r"\sum_{a\ \mathrm{inside}\ C}\operatorname{Res}_{s=a}f(s)",
+                     .5,.20,.85,.13)
+
+    def _introduce_residue_theorem(self,c):
+        self.at(c,"d18:shot:9")
+        start=c.cursor
+        theorem=self.residue_theorem_formula()
+        label=text_at("For a simple pole at a",.5,.45,.75,.07)
+        rule=eq_at(r"\operatorname{Res}_{s=a}f(s)=\lim_{s\to a}(s-a)f(s)",
+                   .5,.60,.84,.15)
+        rule.set_color(self.theme[GOLD])
+        target=stage("residue_theorem",self.TITLE,plot=VGroup(theorem,label,rule))
+        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
+                         (FadeIn(target.objects["title"]),FadeIn(theorem))],
+                      window=None,seconds=2.4)
+        self.at(c,"d18:extra:residue_rule")
+        self.sequence(c,[(FadeIn(label),),(FadeIn(rule),)],window=None,seconds=3)
+        self.review_motion(c,"residue_theorem",start)
+        self.commit_view(c,target)
+
     def _boundary_10(self,c=None):
-        a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
-        if c is not None:
-            self.at(c,"d18:shot:10")
-        # A true circle with a moving point, followed by two actual poles.
-        from manim import Circle,Arrow
-        p=Plane((.27,.40),(-1.5,1.5),(-1.5,1.5),width=3.8,height=2.8,
-                xticks=(),yticks=(),compressed=False)
-        centre=p.dot(0,th[PURPLE])
-        centre_label=math_label("a").scale(.65).next_to(centre,DOWN,buff=.10)
-        circle=Circle(radius=p.units[0],color=th[CYAN],stroke_width=2.4).move_to(p.project(0))
-        point=p.dot(1,th[CYAN])
-        path_label=eq_at(r"s-a=re^{it}",.73,.27,.39,.11)
-        contour_calc=eq_at(r"\oint\frac{ds}{s-a}=\int_0^{2\pi}i\,dt=2\pi i",
-                           .73,.43,.39,.15)
-        higher=eq_at(r"\oint (s-a)^k ds=0\quad(k\ne-1,\ k\in\mathbb Z)",.5,.58,.84,.10)
-        theorem=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds="
-                      r"\sum_{a\ \mathrm{inside}\ C}\operatorname{Res}_{s=a}F(s)",
-                      .5,.76,.85,.14)
-        top_theorem=theorem.copy()
-        place_in_box(top_theorem,(.5,.20),(.85,.13))
-        circle_group=VGroup(p.axes,centre,centre_label,circle,point)
+        """One function connects the simple-pole arithmetic to the theorem."""
+        th=self.theme
+        from manim import Arrow
+        theorem=self.residue_theorem_formula()
+        function=eq_at(r"f(s)=\frac5{s-2}+\frac3{s-4}",.5,.37,.84,.11)
         demo=Plane((.5,.62),(0,5),(-1.5,1.5),width=8.5,height=2.5,
                    xticks=(1,2,3,4,5),yticks=(),compressed=True)
         poles=VGroup(demo.dot(2,th[PURPLE],radius=.08),demo.dot(4,th[PURPLE],radius=.08))
-        pole_labels=VGroup(math_label(r"\operatorname{Res}=3").scale(.56).next_to(poles[0],UP,buff=.10),
-                           math_label(r"\operatorname{Res}=5").scale(.56).next_to(poles[1],UP,buff=.10))
+        pole_labels=VGroup(math_label(r"\operatorname{Res}=5").scale(.56).next_to(poles[0],UP,buff=.10),
+                           math_label(r"\operatorname{Res}=3").scale(.56).next_to(poles[1],UP,buff=.10))
         def box_around(right):
             corners=[1.35-.98j,right-.98j,right+.98j,1.35+.98j,1.35-.98j]
             return VGroup(*[Arrow(demo.project(u),demo.project(v),buff=0,
@@ -702,27 +708,47 @@ class ExplicitFormula(RhythmBeat):
                             for u,v in zip(corners,corners[1:])])
         boundary=box_around(2.65)
         expanded=box_around(4.65)
-        function=eq_at(r"F(s)=\frac3{s-2}+\frac5{s-4}",.5,.37,.84,.11)
-        first=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds=3",.5,.88,.84,.09)
-        both=eq_at(r"\frac1{2\pi i}\oint_C F(s)\,ds=3+5=8",.5,.88,.84,.09)
-        target=stage("residue_theorem",title,plot=VGroup(top_theorem,function,
+        first=eq_at(r"\frac1{2\pi i}\oint_C f(s)\,ds=5",.5,.88,.84,.09)
+        both=eq_at(r"\frac1{2\pi i}\oint_C f(s)\,ds=5+3=8",.5,.88,.84,.09)
+        target=stage("residue_definition",self.TITLE,plot=VGroup(theorem,function,
                      demo.axes,poles,pole_labels,expanded.copy(),both))
-        def turn(mob,alpha):
-            mob.move_to(p.project(np.exp(2j*np.pi*alpha)))
         if c is None:
             return target
-        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
-                         (FadeIn(target.objects["title"]),Create(p.axes),FadeIn(centre),FadeIn(centre_label),
-                          Create(circle),FadeIn(point)),
-                         (FadeIn(path_label),UpdateFromAlphaFunc(point,turn,rate_func=linear)),
-                         (FadeIn(contour_calc),FadeIn(higher)),
-                         (FadeIn(theorem),),
-                         (FadeOut(circle_group),FadeOut(path_label),FadeOut(contour_calc),FadeOut(higher),
-                          Transform(theorem,top_theorem)),
-                         (FadeIn(function),Create(demo.axes),FadeIn(poles),FadeIn(pole_labels)),
-                         (Create(boundary),FadeIn(first)),
-                         (Transform(boundary,expanded),TransformMatchingTex(first,both))],
-                      window="residue_theorem")
+
+        self.at(c,"d18:shot:10")
+        start=c.cursor
+        # Preserve the theorem at its exact position while replacing the
+        # generic rule with a concrete function and its two residue limits.
+        old=self.current["plot"]
+        self.remove(old)
+        self.add(*old)
+        self.sequence(c,[(FadeOut(old[1]),FadeOut(old[2]),FadeIn(function))],
+                      window=None,seconds=1.5)
+        self.at(c,"d18:extra:residue_two")
+        r2a=eq_at(r"\operatorname{Res}_{s=2}f(s)=\lim_{s\to2}(s-2)f(s)",
+                  .5,.51,.84,.10)
+        r2b=eq_at(r"=\lim_{s\to2}\left[5+\frac{3(s-2)}{s-4}\right]",
+                  .5,.64,.84,.12)
+        r2c=eq_at(r"=5",.5,.77,.45,.09)
+        r2c.set_color(th[GOLD])
+        self.sequence(c,[(FadeIn(r2a),),(FadeIn(r2b),),(FadeIn(r2c),)],window=None)
+        self.at(c,"d18:extra:residue_four")
+        r4a=eq_at(r"\operatorname{Res}_{s=4}f(s)=\lim_{s\to4}(s-4)f(s)",
+                  .5,.51,.84,.10)
+        r4b=eq_at(r"=\lim_{s\to4}\left[\frac{5(s-4)}{s-2}+3\right]",
+                  .5,.64,.84,.12)
+        r4c=eq_at(r"=3",.5,.77,.45,.09)
+        r4c.set_color(th[GOLD])
+        self.sequence(c,[(FadeOut(r2a),FadeOut(r2b),FadeOut(r2c),FadeIn(r4a)),
+                         (FadeIn(r4b),),(FadeIn(r4c),)],window=None)
+        self.at(c,"d18:extra:enclose_one")
+        self.sequence(c,[(FadeOut(r4a),FadeOut(r4b),FadeOut(r4c)),
+                         (Create(demo.axes),FadeIn(poles),FadeIn(pole_labels)),
+                         (Create(boundary),),(FadeIn(first),)],window=None)
+        self.at(c,"d18:extra:enclose_both")
+        self.sequence(c,[(Transform(boundary,expanded),),
+                         (TransformMatchingTex(first,both),)],window=None)
+        self.review_motion(c,"residue_definition",start)
         self.commit_view(c,target)
         return target
 
@@ -865,19 +891,7 @@ class ExplicitFormula(RhythmBeat):
         self.review_motion(c,"pole_surface",start)
         self.commit_view(c,target)
 
-        self.at(c,"d18:shot:9")
-        steps=[
-            self.eq(r"f(s)","=",r"\frac5{s-2}","+","3",y=.40),
-            self.eq(r"(s-2)f(s)","=",r"(s-2)",r"\frac5{s-2}","+",r"3(s-2)",y=.40),
-            self.eq(r"(s-2)f(s)","=","5","+",r"3(s-2)",y=.40),
-            self.eq(r"\lim_{s\to2}(s-2)f(s)","=","5",y=.40),
-        ]
-        general=eq_at(r"f(s)=\frac{A}{s-a}+\text{regular terms}",.5,.64,.82,.11)
-        rule=eq_at(r"\operatorname{Res}_{s=a}f(s)=\lim_{s\to a}(s-a)f(s)=A",.5,.81,.84,.11)
-        rule.set_color(th[GOLD])
-        self.chain(c,"residue_definition",steps,end=(general,rule),
-              maps={0:{r"f(s)":r"(s-2)f(s)","3":r"3(s-2)"},1:{r"\frac5{s-2}":"5"}})
-
+        self._introduce_residue_theorem(c)
         self._boundary_10(c)
 
     def _part_d(self,c):

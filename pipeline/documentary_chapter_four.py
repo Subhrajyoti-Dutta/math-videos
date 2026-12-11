@@ -46,6 +46,11 @@ CHAPTER_CUES={
     },
     "d18": {
         "surface_orbit": "As we turn the surface, look at the peaks.",
+        "residue_rule": "For a simple pole at a,",
+        "residue_two": "To find the residue at two,",
+        "residue_four": "Now do the same at four.",
+        "enclose_one": "Draw a counterclockwise contour around two,",
+        "enclose_both": "Expand it to include four as well.",
         "pair": "But what does one of those corrections actually look like?"
     },
     "d19": {},
@@ -68,7 +73,7 @@ D18_PARTS=(
 )
 D18_WINDOWS=(
     "theorem","counting_gate","kernel","kernel_substitution","split_kernel","substitute_kernel",
-    "two_evaluations","pole_surface","residue_definition","residue_theorem",
+    "two_evaluations","pole_surface","residue_theorem","residue_definition",
     "contour_bridge","contour_limit","zero_correction","pole_order_one",
     "pole_at_one","origin_residue","trivial_residues","collect_residues",
     "complete_formula","explicit_formula_pair",

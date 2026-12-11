@@ -481,11 +481,11 @@ Keep the integral and actual weighted staircase together; isolate and name F(s),
 **8. Cue: “Now look at the magnitude of the logarithmic derivative over the complex plane.”**
 Immediately after defining a pole, reveal the actual numerical 3D modulus surface of zeta'/zeta. Rotate gently, mark the trivial zeros, s=1 and the first conjugate pair, and highlight Re(s)=1/2 on the base and surface. The origin is finite for this ratio; distinguish the extra 1/s factor in F. Clip heights at 12 and disclose unequal input scales.
 
-**9. Cue: “Start with a much simpler function.”**
-Use f(s)=5/(s-2)+3; animate multiplying and cancellation, limit 5, then the simple-pole residue formula. No higher-order pole example or derivative rule.
+**9. Cue: “Cauchy's residue theorem gives us exactly what we need.”**
+Introduce the normalized closed-contour residue theorem directly. Explain that only enclosed poles contribute, then reveal the simple-pole limit rule underneath the theorem. No circular-integral derivation, parameterization or other powers.
 
-**10. Cue: “Why is that coefficient special?”**
-Animate circle parameterization and the normalized integral, contrast other powers, then use an actual complex-plane rectangle and the two numerical poles to display the finite sum.
+**10. Cue: “Take a concrete example.”**
+Keep the theorem visible. Use one function f(s)=5/(s-2)+3/(s-4) throughout: multiply by s-2, cancel and take the limit to get 5; repeat at 4 to get 3. Replace the arithmetic rows with the two labeled poles and a directed rectangle. Enclose 2 first (normalized integral 5), then both (5+3=8). Settle the shared boundary before returning to Perron's contour.
 
 **11. Cue: “But our original path is not closed.”**
 Draw the original upward path, then three directed sides closing it; show actual singularity positions with a finite set and the four-side integral equation.
