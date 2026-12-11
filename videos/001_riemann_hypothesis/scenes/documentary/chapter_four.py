@@ -13,7 +13,7 @@ from chapter_three_layout import critical_line_and_pair,Plane,zero_overview
 from chapter_four_layout import (
     GOLD,CYAN,PURPLE,EXPLICIT,PAIR,DERIVATIVE,PRODUCT,stage,fit_plot,
     counting_panels,weight_bars,staircase_plot,weighted_count_and_product,
-    product_rows,log_derivative_and_zeros,contour_plot,explicit_formula_pair,
+    product_rows,log_derivative_and_zeros,pole_surface_view,contour_plot,explicit_formula_pair,
     wave_plot,actual_zero_waves,reconstruction_stage,reconstructed_staircase,
     growth_plot,bounded_fluctuation,weighted_psi_chart,psi_axis_labels,psi_curve_on_axis,
 )
@@ -541,38 +541,16 @@ class LogDerivative(RhythmBeat):
                           plot=zero_view["plot"],caption=zero_view["caption"])
 
         self.at(c,"d17:shot:11")
-        local=equation(r"\zeta(s)","=",r"(s-\rho)",r"g(s)",y=.32)
-        regular=text_at("For some function g.",.5,.44,.72,.055,role="muted")
-        simplified=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"-\frac1{s-\rho}",
-                            r"-\frac{g'(s)}{g(s)}",y=.64)
-        local_start=c.cursor
-        self.sequence(c,[(FadeOut(zero_view["plot"]),FadeOut(zero_view["formula"]),FadeOut(zero_view["caption"])),
-                         (FadeIn(local),FadeIn(regular))],window=None,seconds=2.5)
-        self.at(c,"d17:extra:local_derivative")
-        self.motion(c,FadeIn(simplified),seconds=1.5)
-        self.review_motion(c,"local_factor",local_start)
-        self.check_layout(c,"local_zero",title=title,factor=local,equation=simplified,note=regular)
-
-        self.at(c,"d17:extra:bridge")
-        bridge_start=c.cursor
         target=log_derivative_and_zeros(a)
         t=target.objects
-        self.sequence(c,[(FadeOut(title),FadeOut(local),FadeOut(regular),FadeOut(simplified)),
-                         (FadeIn(t["title"]),FadeIn(t["formula"]),FadeIn(t["caption"]),FadeIn(t["plot"]))],
-                      window=None,seconds=2.4)
-        self.at(c,"d17:extra:surface_orbit")
-        surface=t["plot"]
-        def orbit(a0,a1):
-            return UpdateFromAlphaFunc(surface,lambda mob,u:mob.pose(a0+(a1-a0)*(.5-.5*np.cos(np.pi*u))),
-                                       rate_func=linear)
-        # Reproject the same numerical 3D geometry, not a 2D image rotation.
-        # Return to the exact canonical pose for the independently rendered D18a.
-        self.sequence(c,[(orbit(-24,-34),),(orbit(-34,-14),),(orbit(-14,-24),)],
-                      window=None)
-        self.review_motion(c,"zero_bridge",bridge_start)
+        local_start=c.cursor
+        self.sequence(c,[(FadeOut(zero_view["plot"]),FadeOut(zero_view["formula"]),FadeOut(zero_view["caption"])),
+                         (FadeIn(t["factor"]),FadeIn(t["regular"]))],window=None,seconds=2.5)
+        self.at(c,"d17:extra:local_derivative")
+        self.motion(c,FadeIn(t["formula"]),seconds=1.5)
+        self.review_motion(c,"local_factor",local_start)
         self.commit_view(c,target)
         self.finish(c,target)
-
 
 
 def counting_marker(arrays,chart,x,*,midpoint=False):
@@ -684,7 +662,7 @@ class ExplicitFormula(RhythmBeat):
         if c is not None:
             self.at(c,"d18:shot:7")
         integ=eq_at(r"\psi_0(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(s)\,ds",.5,.20,.84,.12)
-        definition=eq_at(r"F(s)=-\frac{\zeta'(s)}{\zeta(s)}\frac{x^s}{s}",.5,.37,.77,.13)
+        definition=eq_at(r"F(s)=\left(-\frac{\zeta'(s)}{\zeta(s)}\right)\cdot\frac{x^s}{s}",.5,.37,.77,.13)
         chart=weighted_psi_chart(a,limit=60)
         place_in_box(chart,(.5,.68),(.62,.35))
         return self.view(c,"two_evaluations",definition,chart,formula=integ,
@@ -749,35 +727,32 @@ class ExplicitFormula(RhythmBeat):
         return target
 
     def _boundary_13(self,c=None):
-        a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
+        th=self.theme
         if c is not None:
             self.at(c,"d18:shot:13")
-        local=eq_at(r"F(s)=\left[-\frac m{s-\rho}-\frac{g'(s)}{g(s)}\right]\frac{x^s}{s}",
+        local=eq_at(r"F(s)=\left[-\frac1{s-\rho}-\frac{g'(s)}{g(s)}\right]\cdot\frac{x^s}{s}",
                     .5,.22,.84,.13)
         steps=[
             self.eq(r"\operatorname{Res}_{s=\rho}F(s)","=",r"\lim_{s\to\rho}",r"(s-\rho)F(s)",y=.46),
             self.eq(r"\lim_{s\to\rho}",r"(s-\rho)",
-               r"\left[-\frac m{s-\rho}-\frac{g'(s)}{g(s)}\right]",r"\frac{x^s}{s}",y=.46),
-            self.eq(r"\lim_{s\to\rho}",r"\left[-m-(s-\rho)\frac{g'(s)}{g(s)}\right]",r"\frac{x^s}{s}",y=.46),
-            self.eq(r"\lim_{s\to\rho}",r"(-m)",r"\frac{x^s}{s}",y=.46),
-            self.eq(r"-m",r"\frac{x^\rho}{\rho}",y=.46)
+               r"\left[-\frac1{s-\rho}-\frac{g'(s)}{g(s)}\right]",r"\cdot",r"\frac{x^s}{s}",y=.46),
+            self.eq(r"\lim_{s\to\rho}",r"\left[-1-(s-\rho)\frac{g'(s)}{g(s)}\right]",r"\cdot",r"\frac{x^s}{s}",y=.46),
+            self.eq(r"\lim_{s\to\rho}",r"(-1)",r"\cdot",r"\frac{x^s}{s}",y=.46),
+            self.eq(r"-\frac{x^\rho}{\rho}",y=.46)
         ]
-        summed=eq_at(r"\sum_{\rho\ {\rm distinct}}-m_\rho\frac{x^\rho}{\rho}"
-                     r"=-\sum_\rho\frac{x^\rho}{\rho}",.5,.73,.84,.14)
+        summed=eq_at(r"-\sum_\rho\frac{x^\rho}{\rho}",.5,.73,.84,.14)
         summed.set_color(th[PURPLE])
-        return self.chain(c,"zero_correction",steps,context=(local,),end=(summed,),
-              note="The second sum counts zeros with multiplicity.",
-              maps={3:{r"(-m)":r"-m",r"\frac{x^s}{s}":r"\frac{x^\rho}{\rho}"}})
+        return self.chain(c,"zero_correction",steps,context=(local,),end=(summed,))
 
     def _boundary_16(self,c=None):
         a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
         if c is not None:
             self.at(c,"d18:shot:16")
-        context=eq_at(r"F(s)=-\frac{\zeta'(s)}{\zeta(s)}x^s\cdot\frac1s",.5,.21,.84,.12)
+        context=eq_at(r"F(s)=\left(-\frac{\zeta'(s)}{\zeta(s)}\right)\cdot x^s\cdot\frac1s",.5,.21,.84,.12)
         steps=[
             self.eq(r"\operatorname{Res}_{s=0}F(s)","=",r"\lim_{s\to0}sF(s)",y=.46),
             self.eq(r"\operatorname{Res}_{s=0}F(s)","=",r"\lim_{s\to0}",
-               r"-\frac{\zeta'(s)}{\zeta(s)}",r"x^s",y=.46),
+               r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)",r"\cdot",r"x^s",y=.46),
             self.eq(r"\operatorname{Res}_{s=0}F(s)","=",r"-\frac{\zeta'(0)}{\zeta(0)}",y=.46),
             self.eq(r"\operatorname{Res}_{s=0}F(s)","=",r"-\frac{-\frac12\ln(2\pi)}{-\frac12}",y=.46),
             self.eq(r"\operatorname{Res}_{s=0}F(s)","=",r"-\ln(2\pi)",y=.46)
@@ -846,7 +821,7 @@ class ExplicitFormula(RhythmBeat):
         th=self.theme;title=self.TITLE
         self.at(c,"d18:shot:5")
         combined=self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
-               r"\frac{x^s}{s}",r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}",r"\,ds",y=.43)
+               r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}",r"\cdot",r"\frac{x^s}{s}",r"\,ds",y=.43)
         split=self.eq(r"\psi_0(x)","=",r"\sum_{n\ge1}",r"\Lambda(n)",
                r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\frac{x^s}{s n^s}\,ds",y=.55,h=.17)
         old=self.current
@@ -862,12 +837,12 @@ class ExplicitFormula(RhythmBeat):
                     .5,.70,.76,.14)
         known.set_color(th[GOLD])
         final=self.eq(r"\psi_0(x)","=",r"\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}",
-               r"\frac{x^s}{s}",r"-\frac{\zeta'(s)}{\zeta(s)}",r"\,ds",y=.43)
+               r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)",r"\cdot",r"\frac{x^s}{s}",r"\,ds",y=.43)
         target=stage("substitute_kernel",title,plot=VGroup(final,known),
                      note="c > 1; symmetric height limit (Perron's formula).")
         self.sequence(c,[(FadeIn(known),),
                          (MappedEquationTransform(self.current["plot"][0],final,
-                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"-\frac{\zeta'(s)}{\zeta(s)}"}),)],
+                            key_map={r"\sum_{n\ge1}\frac{\Lambda(n)}{n^s}":r"\left(-\frac{\zeta'(s)}{\zeta(s)}\right)"}),)],
                       window="substitute_kernel",seconds=5.0)
         self.commit_view(c,target)
         self._boundary_7(c)
@@ -875,31 +850,33 @@ class ExplicitFormula(RhythmBeat):
     def _part_c(self,c):
         a=self.arrays;th=self.theme;rho=complex(a["zeros"][0]);title=self.TITLE
         self.at(c,"d18:shot:8")
+        start=c.cursor
+        target=pole_surface_view(a)
+        t=target.objects
+        self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
+                         (FadeIn(t["title"]),FadeIn(t["formula"]),FadeIn(t["caption"]),FadeIn(t["plot"]))],
+                      window=None,seconds=2.4)
+        self.at(c,"d18:extra:surface_orbit")
+        surface=t["plot"]
+        def orbit(a0,a1):
+            return UpdateFromAlphaFunc(surface,lambda mob,u:mob.pose(a0+(a1-a0)*(.5-.5*np.cos(np.pi*u))),
+                                       rate_func=linear)
+        self.sequence(c,[(orbit(-24,-34),),(orbit(-34,-14),),(orbit(-14,-24),)],window=None)
+        self.review_motion(c,"pole_surface",start)
+        self.commit_view(c,target)
+
+        self.at(c,"d18:shot:9")
         steps=[
             self.eq(r"f(s)","=",r"\frac5{s-2}","+","3",y=.40),
             self.eq(r"(s-2)f(s)","=",r"(s-2)",r"\frac5{s-2}","+",r"3(s-2)",y=.40),
             self.eq(r"(s-2)f(s)","=","5","+",r"3(s-2)",y=.40),
             self.eq(r"\lim_{s\to2}(s-2)f(s)","=","5",y=.40),
         ]
-        general=eq_at(r"f(s)=\frac{A}{s-a}+\text{analytic terms}",.5,.64,.82,.11)
+        general=eq_at(r"f(s)=\frac{A}{s-a}+\text{regular terms}",.5,.64,.82,.11)
         rule=eq_at(r"\operatorname{Res}_{s=a}f(s)=\lim_{s\to a}(s-a)f(s)=A",.5,.81,.84,.11)
         rule.set_color(th[GOLD])
         self.chain(c,"residue_definition",steps,end=(general,rule),
               maps={0:{r"f(s)":r"(s-2)f(s)","3":r"3(s-2)"},1:{r"\frac5{s-2}":"5"}})
-
-        self.at(c,"d18:shot:9")
-        example=eq_at(r"f(s)=\frac3{(s-a)^2}+\frac5{s-a}",.5,.22,.80,.13)
-        steps=[
-            self.eq(r"(s-a)^2f(s)","=","3","+",r"5(s-a)",y=.43),
-            self.eq(r"\lim_{s\to a}(s-a)^2f(s)","=","3",y=.43),
-            self.eq(r"\frac{d}{ds}\left[(s-a)^2f(s)\right]","=","5",y=.43),
-            self.eq(r"\operatorname{Res}_{s=a}f(s)","=","5",y=.43)
-        ]
-        general=eq_at(r"\operatorname{Res}_{s=a}f(s)=\frac1{(m-1)!}"
-                      r"\lim_{s\to a}\frac{d^{m-1}}{ds^{m-1}}\left[(s-a)^mf(s)\right]",
-                      .5,.74,.84,.16)
-        self.chain(c,"higher_poles",steps,context=(example,),end=(general,),
-              note="The residue is always the coefficient of (s - a) to the power -1.")
 
         self._boundary_10(c)
 
@@ -994,7 +971,7 @@ class ExplicitFormula(RhythmBeat):
         inequality=self.eq(r"\frac1{s-1}",r"\le\zeta(s)\le",r"1+\frac1{s-1}",y=.68,h=.11)
         squeeze=self.eq(r"1\le",r"(s-1)\zeta(s)",r"\le1+(s-1)",y=.68,h=.11)
         limit=eq_at(r"\lim_{s\to1^+}(s-1)\zeta(s)=1",.5,.82,.84,.10)
-        local=eq_at(r"\zeta(s)=\frac1{s-1}+\text{analytic terms}",.5,.82,.84,.10)
+        local=eq_at(r"\zeta(s)=\frac1{s-1}+\text{regular terms}",.5,.82,.84,.10)
         target=stage("pole_order_one",title,plot=VGroup(first,graph_group,squeeze,local),
                      note="Real-axis comparison plus meromorphic continuation; curve shown for s=1.5.")
         self.sequence(c,[(FadeOut(VGroup(*self.current.values())),),
@@ -1019,7 +996,7 @@ class ExplicitFormula(RhythmBeat):
             self.eq(r"\operatorname{Res}_{s=1}F(s)","=",r"\frac{x^1}{1}","=","x",y=.40)
         ]
         signs=eq_at(r"\text{Zeta pole: }+\frac1{s-1}\qquad"
-                    r"\text{Zeta zero: }-\frac{m}{s-\rho}",.5,.60,.84,.12)
+                    r"\text{Simple zero: }-\frac1{s-\rho}",.5,.60,.84,.12)
         signs.set_color(th[PURPLE])
         table=VGroup()
         for x,label_tex in zip((.20,.40,.60,.80),(r"s-1",r"|f|",r"|f'|",r"|f'/f|")):
@@ -1085,7 +1062,7 @@ class ExplicitFormula(RhythmBeat):
         full[0].set_color(th[GOLD]);full[2].set_color(th[CYAN]);full[3].set_color(th[PURPLE])
         chart=weighted_psi_chart(a,limit=60,trend=True)
         place_in_box(chart,(.5,.58),(.81,.48))
-        note=caption("x > 1; midpoint at jumps; sum in symmetric height order, counting multiplicity.")
+        note=caption("x > 1; midpoint at jumps; symmetric height order. Zeros counted with multiplicity.")
         o=self.current
         old_power,old_zeros,old_origin,old_trivial=o["plot"]
         self.sequence(c,[(TransformFromCopy(old_power[-1],full[2]),
@@ -1097,7 +1074,7 @@ class ExplicitFormula(RhythmBeat):
                          (Create(chart[2],rate_func=linear),Create(chart[3],rate_func=linear))],
                       window="complete_formula")
         self.commit_view(c,stage("complete_formula",title,plot=chart,formula=full,
-                         note="x > 1; midpoint at jumps; sum in symmetric height order, counting multiplicity."))
+                         note="x > 1; midpoint at jumps; symmetric height order. Zeros counted with multiplicity."))
 
         self.at(c,"d18:shot:20")
         target=explicit_formula_pair(a)

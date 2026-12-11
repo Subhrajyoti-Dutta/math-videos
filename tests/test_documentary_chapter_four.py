@@ -99,7 +99,7 @@ def test_revised_motion_windows_match_choreography():
                 "d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
                 "d17":{"one_factor","take_log","chain_rule","substitute_two",
                        "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
-                       "recover_weights","define_rho","local_factor","zero_bridge"}}
+                       "recover_weights","define_rho","local_factor"}}
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
              for scene,names in registered.items()]
     validate_selected_motion_windows(results,required)
@@ -238,7 +238,7 @@ def test_d18_motion_windows_cover_all_spoken_shots():
     beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][2]
     required=set().union(*(v for k,v in selected_motion_windows(4).items() if k.startswith("d18")))
     assert len(beat["shots"])==len(required)==20
-    assert {"kernel_substitution","split_kernel","substitute_kernel","residue_definition","higher_poles",
+    assert {"kernel_substitution","split_kernel","substitute_kernel","residue_definition","pole_surface",
             "residue_theorem","contour_limit","pole_order_one","pole_at_one",
             "origin_residue","trivial_residues"}<=required
 
@@ -388,12 +388,31 @@ def test_pole_surface_orbit_stays_in_safe_viewport(monkeypatch):
     root=project_dir("001")
     monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
     monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
-    from chapter_four_layout import log_derivative_and_zeros
+    from chapter_four_layout import pole_surface_view
     a={"zeros":np.array([.5+14.134725141734693j])}
-    anchor=log_derivative_and_zeros(a)
+    anchor=pole_surface_view(a)
     digest=state_digest(anchor)
     for angle in (-34,-29,-24,-19,-14):
         anchor.objects["plot"].pose(angle)
         check_regions(anchor.objects)
     anchor.objects["plot"].pose(-24)
     assert state_digest(anchor)==digest
+
+
+
+def test_simple_poles_only_and_surface_follows_definition():
+    from pipeline.documentary_chapter_four import CHAPTER_CUES,D18_WINDOWS
+    root=project_dir("001")
+    beats={b["id"]:b for b in json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"]}
+    narration=" ".join(b["narration"] for b in beats.values())
+    assert "multiplicity" not in narration and "higher order" not in narration
+    assert "fails to be analytic" not in narration
+    d18=beats["d18"]
+    assert d18["shots"][7]["cue"].startswith("Now look at the magnitude")
+    assert d18["shots"][8]["cue"]=="Start with a much simpler function."
+    assert d18["narration"].index("A pole is a point")<d18["narration"].index(d18["shots"][7]["cue"])
+    assert "surface_orbit" not in CHAPTER_CUES["d17"]
+    assert "pole_surface" in D18_WINDOWS and "higher_poles" not in D18_WINDOWS
+    scene=(root/"scenes/documentary/chapter_four.py").read_text()
+    assert r'\left(-\frac{\zeta'(s)}{\zeta(s)}\right)' in scene
+    assert "higher_poles" not in scene

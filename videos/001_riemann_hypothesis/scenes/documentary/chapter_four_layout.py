@@ -159,12 +159,20 @@ def product_rows(arrays):
 
 
 def log_derivative_and_zeros(arrays):
+    return stage("log_derivative_and_zeros","The Arithmetic Hidden in Zeta",
+                 factor=eq_at(r"\zeta(s)=(s-\rho)g(s)",.5,.32,.83,.15),
+                 regular=text_at("For some function g.",.5,.44,.72,.055,role="muted"),
+                 formula=eq_at(r"-\frac{\zeta'(s)}{\zeta(s)}=-\frac1{s-\rho}-\frac{g'(s)}{g(s)}",
+                               .5,.64,.83,.18))
+
+
+def pole_surface_view(arrays):
     from chapter_four_surface import PoleSurface
     rho=complex(arrays["zeros"][0])
-    return stage("log_derivative_and_zeros","The Logarithmic Derivative",
+    return stage("pole_surface","Poles of the Logarithmic Derivative",
                  tex=r"\left|\frac{\zeta'(\sigma+it)}{\zeta(\sigma+it)}\right|",
                  plot=PoleSurface(rho),
-                 note="Numerical surface; height clipped at 12; real and imaginary axes use different scales.")
+                 note="Height capped at 12; real and imaginary axes use different scales.")
 
 
 def contour_plot(arrays,shifted=False,highlight=False):

@@ -450,7 +450,7 @@ Keep the logarithmic-derivative identity above the integer ruler. Reveal each de
 Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
 
 **11. Cue: “Zoom in near that zero.”**
-Assume a simple zero. Show zeta(s)=(s-rho)g(s), with the short note For some function g. Directly reveal the negative logarithmic derivative -1/(s-rho)-g'(s)/g(s), without intermediate differentiation. At the spoken magnitude cue replace the disconnected two-panel diagram with a numerical 3D modulus surface. Rotate the projected mesh gently during the peak explanation; label the trivial zeros, s=1 and the first conjugate pair. The origin is finite; clip heights at 12 and disclose unequal input scales.
+Assume a simple zero. Show zeta(s)=(s-rho)g(s), with the short note For some function g. Directly reveal the negative logarithmic derivative -1/(s-rho)-g'(s)/g(s), without intermediate differentiation. Retain the local equations through the handoff; save the rotating surface for the explicit introduction of poles.
 
 ### d18 — A formula that turns zeros into corrections
 
@@ -470,19 +470,19 @@ State the integral identity directly above the existing switch sum, with c>1 and
 Transform the switch sum into the sum of integrals, retaining Lambda(n) and replacing K(x/n) by its integral. Settle the shared D18a/D18b boundary here.
 
 **5. Cue: “Split the ratio raised to s into x to the s divided by n to the s.”**
-Transform the substituted expression into a single integral containing x^s/s and the series of Lambda(n)/n^s.
+Transform the substituted expression into a single integral containing the series of Lambda(n)/n^s followed by an explicit multiplication dot and x^s/s.
 
 **6. Cue: “Look at the series that remains.”**
-Reveal the previously derived logarithmic-derivative identity beneath the integral, then transform the series into minus zeta prime over zeta. Retain the symmetric-limit note.
+Reveal the previously derived logarithmic-derivative identity beneath the integral, then transform the series into the parenthesized negative logarithmic derivative multiplied explicitly by x^s/s on its right. Retain the symmetric-limit note.
 
 **7. Cue: “One integral, two answers.”**
-Keep the integral and actual weighted staircase together; isolate and name F(s); show the question of an alternative evaluation, without revealing the final formula.
+Keep the integral and actual weighted staircase together; isolate and name F(s), with the negative logarithmic derivative first and explicit multiplication by x^s/s. Define a pole intuitively as magnitude growing without bound; no analytic-function terminology.
 
-**8. Cue: “Start with a much simpler function.”**
-Use f(s)=5/(s-2)+3; animate multiplying and cancellation, limit 5, then general Laurent coefficient and simple-pole residue formula.
+**8. Cue: “Now look at the magnitude of the logarithmic derivative over the complex plane.”**
+Immediately after defining a pole, reveal the actual numerical 3D modulus surface of zeta'/zeta. Rotate gently, mark the trivial zeros, s=1 and the first conjugate pair, and highlight Re(s)=1/2 on the base and surface. The origin is finite for this ratio; distinguish the extra 1/s factor in F. Clip heights at 12 and disclose unequal input scales.
 
-**9. Cue: “What if the pole has higher order?”**
-Contrast leading Laurent coefficient and residue, transform multiplied expression to its derivative, display general higher-order formula briefly.
+**9. Cue: “Start with a much simpler function.”**
+Use f(s)=5/(s-2)+3; animate multiplying and cancellation, limit 5, then the simple-pole residue formula. No higher-order pole example or derivative rule.
 
 **10. Cue: “Why is that coefficient special?”**
 Animate circle parameterization and the normalized integral, contrast other powers, then use an actual complex-plane rectangle and the two numerical poles to display the finite sum.
@@ -494,7 +494,7 @@ Draw the original upward path, then three directed sides closing it; show actual
 Expand the finite rectangle to include additional actual poles; show |x^s|=x^sigma and a true exponential decay graph. Fade the auxiliary sides only after stating the required estimates, retaining the original vertical side and enclosed residue sum. No second explanation of the Perron switch.
 
 **13. Cue: “First take a nontrivial zero.”**
-Show the full local integrand including its regular term; perform multiplication, explicit cancellation and vanishing regular term, substitute rho, then generalize to a zero sum with multiplicity.
+Recall the simple-zero local integrand; perform multiplication, explicit cancellation and vanishing regular term, substitute rho, then display the zero sum. No higher multiplicity derivation.
 
 **14. Cue: “Why is one a pole at all?”**
 Draw actual decreasing t^-s and its rectangles for real s=1.5; show the integral comparison, integral calculation, squeeze and local zeta expansion.

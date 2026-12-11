@@ -48,8 +48,8 @@ class PoleSurface(VGroup):
         projected=np.concatenate([project(vertices,a)
                                   for a in np.linspace(-34,-14,21)])
         low=projected.min(axis=0);high=projected.max(axis=0)
-        self.scale_factor=min(10.9/(high[0]-low[0]),4.25/(high[1]-low[1]))
-        self.offset=np.asarray(normalized_point(.5,.555))-(low+high)*.5*self.scale_factor
+        self.scale_factor=min(10.9/(high[0]-low[0]),3.95/(high[1]-low[1]))
+        self.offset=np.asarray(normalized_point(.5,.56))-(low+high)*.5*self.scale_factor
 
         def path(points,color,width,opacity=1,fill=0):
             obj=VMobject(stroke_color=color,stroke_width=width,stroke_opacity=opacity,
@@ -87,6 +87,15 @@ class PoleSurface(VGroup):
             path(row,color,.85,.66)
         for col in self.mesh.transpose(1,0,2):
             path(col,color,.75,.50)
+        # The critical line is a fixed real coordinate, not a new pole.
+        # Draw its floor projection and the corresponding actual surface trace.
+        critical=th["zeros_imaginary"]
+        self.critical_floor=segment((.5,bottom,0),(.5,top,0),critical,2.4,.95)
+        col=int(np.argmin(abs(xs-.5)))
+        if not np.isclose(xs[col],.5):
+            raise ValueError("Critical line missing from sampled grid")
+        self.critical_trace=path(self.mesh[:,col],critical,2.1,.95)
+        label(r"\Re(s)=\frac12",(.5,bottom,0),(0,-.48,0),"zeros_imaginary",.27)
         for x in (-6,-4,-2,0,1):
             label(str(x),(x,bottom,0),(0,-.17,0))
         for t in (-15,0,15):
@@ -95,8 +104,7 @@ class PoleSurface(VGroup):
             segment((lo-.13,bottom,z),(lo+.13,bottom,z),th["axes"],1.3)
             label(str(z),(lo,bottom,z),(-.25,0,0))
         label(r"\sigma=\Re(s)",(hi,bottom,0),(.38,-.16,0),"text",.24)
-        label(r"t=\Im(s)",(lo,top,0),(-.70,.22,0),"text",.24)
-        label(r"|\zeta'/\zeta|",(lo,bottom,HEIGHT_CAP),(-.12,.28,0),"text",.24)
+        label(r"t=\Im(s)",(lo,top,0),(-.75,.15,0),"text",.24)
 
         # Mark the clipped tops, not a finite value at a singularity.
         for p,tex in zip(pole_locations(rho),("-6","-4","-2","1",r"\rho",r"\bar\rho")):

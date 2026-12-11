@@ -42,11 +42,10 @@ CHAPTER_CUES={
         "coefficient_7": "At seven, it is log seven.",
         "coefficient_8": "At eight, it is log two.",
         "coefficient_9": "At nine, it is log three.",
-        "local_derivative": "The negative logarithmic derivative is minus one over s minus rho",
-        "bridge": "Now look at the magnitude of this ratio over the complex plane.",
-        "surface_orbit": "As we turn the surface, look at the peaks."
+        "local_derivative": "The negative logarithmic derivative is minus one over s minus rho"
     },
     "d18": {
+        "surface_orbit": "As we turn the surface, look at the peaks.",
         "pair": "But what does one of those corrections actually look like?"
     },
     "d19": {},
@@ -69,7 +68,7 @@ D18_PARTS=(
 )
 D18_WINDOWS=(
     "theorem","counting_gate","kernel","kernel_substitution","split_kernel","substitute_kernel",
-    "two_evaluations","residue_definition","higher_poles","residue_theorem",
+    "two_evaluations","pole_surface","residue_definition","residue_theorem",
     "contour_bridge","contour_limit","zero_correction","pole_order_one",
     "pole_at_one","origin_residue","trivial_residues","collect_residues",
     "complete_formula","explicit_formula_pair",

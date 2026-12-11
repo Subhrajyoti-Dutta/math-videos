@@ -77,7 +77,7 @@ def selected_motion_windows(chapter):
         review_windows={"d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
                         "d17":{"one_factor","take_log","chain_rule","substitute_two",
                                "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
-                               "recover_weights","define_rho","local_factor","zero_bridge"},
+                               "recover_weights","define_rho","local_factor"},
                         **{sid:set(D18_WINDOWS[first-1:last])
                            for sid,first,last,_ in D18_PARTS},
                         "d19":{"rotate_contributions","cancel_imaginary","logarithmic_waves","ordinary_x"},
