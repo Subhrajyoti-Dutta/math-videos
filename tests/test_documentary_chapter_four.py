@@ -228,8 +228,8 @@ def test_perron_boundary_residue_and_trivial_sum():
         for d in (mp.mpf(".1"),mp.mpf(".01"),mp.mpf(".001")):
             s=1+d
             f=lambda z: 1/(z-1)
-            assert mp.almosteq(-mp.diff(f,s)/f(s),1/d)
-            assert 1/d <= mp.zeta(s) <= 1/d+1
+            assert mp.almosteq(-mp.diff(f,s)/f(s),1/(s-1),rel_eps=mp.mpf('1e-35'))
+            assert 1/(s-1) <= mp.zeta(s) <= 1/(s-1)+1
 
 
 def test_d18_motion_windows_cover_all_spoken_shots():
@@ -273,3 +273,28 @@ def test_render_only_d18_partition_preserves_all_frames_and_cues():
         assert actual==[(e.id,e.frame) for e in source["d18"].events]
         assert max(plans[sid].frames for sid,_,_,_ in D18_PARTS)<source["d18"].frames/3
         assert all(plans[name] is source[name] for name in ("d16","d17","d19","d20","d21"))
+
+
+def test_derivative_fraction_row_has_typographic_spacing(monkeypatch):
+    from manim import VGroup
+    from shared.core.layout import FRAME_WIDTH,normalized_point
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_four import derivative_fraction_row
+    examples=[
+        ("p",(r"(1-p^{-s})'",),("1","-",r"p^{-s}")),
+        ("p",(r"p^{-s}",r"\cdot",r"\ln p"),("1","-",r"p^{-s}")),
+        ("p",(r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),(r"p^s","-",r"p^{-s}",r"p^s")),
+        ("p",(r"\ln p",),(r"p^s","-","1")),
+        ("2",(r"\ln 2",),("2^s","-","1")),
+        ("2",(r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}")),
+    ]
+    for prime,top,bottom in examples:
+        lhs,frac=derivative_fraction_row(prime,top,bottom)
+        gap=(frac.get_left()[0]-lhs.get_right()[0])/FRAME_WIDTH
+        assert .008 <= gap <= .02
+        assert np.isclose(lhs[-1].get_center()[1],frac[1].get_center()[1])
+        assert np.allclose(VGroup(lhs,frac).get_center(),normalized_point(.5,.48))
+        check_regions({"operator":lhs,"fraction":frac})

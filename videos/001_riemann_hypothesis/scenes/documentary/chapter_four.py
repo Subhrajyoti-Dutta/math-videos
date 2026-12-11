@@ -166,6 +166,23 @@ LEFT_POINT=np.array([-1.,0.,0.])
 RIGHT_POINT=np.array([1.,0.,0.])
 
 
+def derivative_fraction_row(prime,top,bottom,*,y=.48):
+    """Treat the operator and fraction as one centred, baseline-aligned row.
+
+    Independent numerator/denominator objects are retained for algebraic
+    cancellation. Position the fraction by its actual width, not by an
+    absolute right-hand column that leaves empty space as terms contract.
+    """
+    lhs=math_label(r"-\frac{d}{ds}",r"\ln",rf"F_{prime}(s)","=").scale(1.35)
+    frac=fraction_parts(top,bottom,w=.60,h=.22)
+    frac.next_to(lhs,RIGHT,buff=.23)
+    # Align the fraction rule with the middle of the equals sign.
+    frac.shift(UP*(lhs[-1].get_center()[1]-frac[1].get_center()[1]))
+    row=VGroup(lhs,frac)
+    place_in_box(row,(.5,y),(.84,.24))
+    return lhs,frac
+
+
 def fraction_change(old,new):
     """Match the actual factors, keep the fraction bar, replace only operands."""
     return (TransformMatchingTex(old[0],new[0]),
@@ -353,12 +370,9 @@ class LogDerivative(RhythmBeat):
                        y=.72,h=.13)
         applied=equation(r"-\frac{d}{ds}",r"\ln",r"F_p(s)","=",
                          r"\frac{d}{ds}",r"\ln",r"(1-p^{-s})",y=.46)
-        lhs=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln",r"F_p(s)","=").scale(1.35),
-                         (.265,.48),(.34,.18))
-        initial=fraction_parts((r"(1-p^{-s})'",),("1","-",r"p^{-s}"),
-                               x=.66,y=.48,w=.44)
-        frac=fraction_parts((r"p^{-s}",r"\cdot",r"\ln p"),
-                            ("1","-",r"p^{-s}"),x=.66,y=.48,w=.44)
+        lhs,initial=derivative_fraction_row("p",(r"(1-p^{-s})'",),("1","-",r"p^{-s}"))
+        lhs_substituted,frac=derivative_fraction_row("p",(r"p^{-s}",r"\cdot",r"\ln p"),
+                                                   ("1","-",r"p^{-s}"))
 
         def split_derivative():
             # Re-parent existing visible tokens without changing their
@@ -371,7 +385,7 @@ class LogDerivative(RhythmBeat):
         def substitute_inner():
             # Keep the bar and denominator; replace only the differentiated
             # numerator. The direct derivative result stays on screen.
-            return (ReplacementTransform(initial[0],frac[0]),
+            return (Transform(lhs,lhs_substituted),ReplacementTransform(initial[0],frac[0]),
                     Transform(initial[1],frac[1]),
                     TransformMatchingTex(initial[2],frac[2]))
 
@@ -389,31 +403,34 @@ class LogDerivative(RhythmBeat):
                           fraction=frac,caption=domain)
 
         self.at(c,"d17:shot:4")
-        multiplied=fraction_parts((r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),
-                                  (r"p^s","-",r"p^{-s}",r"p^s"),x=.66,y=.48,w=.44)
-        reduced=fraction_parts((r"\ln p",), (r"p^s","-","1"),x=.66,y=.48,w=.44)
+        lhs_multiplied,multiplied=derivative_fraction_row("p",
+            (r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),(r"p^s","-",r"p^{-s}",r"p^s"))
+        lhs_reduced,reduced=derivative_fraction_row("p",(r"\ln p",),(r"p^s","-","1"))
         cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
         marks=VGroup()
         for pair in (VGroup(*multiplied[0][:2]),VGroup(*multiplied[2][2:4])):
             marks.add(Line(pair.get_left()+DOWN*.13,pair.get_right()-DOWN*.13,
                            color=th["hypothetical_warning"],stroke_width=3))
         def reduce_factors():
-            return (*fraction_change(fraction_adopt(frac,multiplied),reduced),FadeOut(marks))
-        self.sequence(c,[(lambda: fraction_change(frac,multiplied)),
+            return (Transform(lhs,lhs_reduced),*fraction_change(fraction_adopt(frac,multiplied),reduced),FadeOut(marks))
+        self.sequence(c,[(lambda: (Transform(lhs,lhs_multiplied),*fraction_change(frac,multiplied))),
                          (FadeIn(cancellation),Create(marks)),
                          reduce_factors],
                       window="cancel_powers")
         frac=fraction_adopt(frac,reduced)
+        self.check_layout(c,"reduced_fraction",title=title,context=context,operator=lhs,
+                          fraction=frac,note=cancellation,caption=domain)
 
         self.at(c,"d17:shot:5")
-        two=fraction_parts((r"\ln 2",),("2^s","-","1"),x=.66,y=.48,w=.44)
-        geo=fraction_parts((r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"),x=.66,y=.48,w=.44)
-        lhs2=place_in_box(math_label(r"-\frac{d}{ds}",r"\ln",r"F_2(s)","=").scale(1.35),(.265,.48),(.34,.18))
+        lhs2,two=derivative_fraction_row("2",(r"\ln 2",),("2^s","-","1"))
+        lhs_geo,geo=derivative_fraction_row("2",(r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"))
         ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
         self.sequence(c,[(FadeOut(cancellation),TransformMatchingTex(lhs,lhs2),*fraction_change(frac,two)),
-                         lambda: fraction_change(fraction_adopt(frac,two),geo),
+                         lambda: (Transform(lhs2,lhs_geo),*fraction_change(fraction_adopt(frac,two),geo)),
                          (FadeIn(ratio),)],window="substitute_two")
         frac=fraction_adopt(frac,geo)
+        self.check_layout(c,"specialized_fraction",title=title,context=context,operator=lhs2,
+                          fraction=frac,note=ratio,caption=domain)
 
         self.at(c,"d17:shot:6")
         factored=equation(r"\ln 2","(",r"\frac1{2^s}","+",r"\frac1{4^s}","+",r"\frac1{8^s}","+",r"\cdots",")",
