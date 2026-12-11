@@ -311,7 +311,9 @@ def test_d17_derivative_stops_at_geometric_fraction():
     assert "Multiply the top and bottom" not in beat["narration"]
     assert "cancel_powers" not in selected_motion_windows(4)["d17"]
     scene=(root/"scenes/documentary/chapter_four.py").read_text().split("class LogDerivative",1)[1].split("def counting_marker",1)[0]
-    assert [int(n) for n in re.findall(r'd17:shot:(\d+)',scene)]==list(range(1,12))
+    # Sub-shot animation groups may reference the same cue; only count the
+    # actual shot-entry calls, which must remain ordered and unique.
+    assert [int(n) for n in re.findall(r'self\.at\(c,"d17:shot:(\d+)"\)',scene)]==list(range(1,12))
     assert r"\frac{\ln p}{p^s-1}" not in scene
     assert r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}" in scene
     assert "lhs_multiplied" not in scene and "lhs_reduced" not in scene

@@ -165,6 +165,7 @@ def main():
     if not args.voice_only:
         from pipeline.documentary_music import mix_chapter_score
         review,music_info=mix_chapter_score(chapter,voice,groups,len(voices[0]),silent,audio_dir,out)
+    require_space(out,stage="decoded-frame QA and final report")
     motion=[]
     for r in results:
         name=r["scene"]
