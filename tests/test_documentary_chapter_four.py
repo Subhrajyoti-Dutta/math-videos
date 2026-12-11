@@ -359,3 +359,41 @@ def test_spoken_sequence_starts_each_group_at_measured_cue(monkeypatch):
     RhythmBeat.spoken_sequence(Harness(),clock,
         [("a",[1],1.),("b",[2],1.5),("c",[3],2.)],window="weights")
     assert calls==[(10,[1],None,1.),(42,[2],None,1.5),(97,[3],None,2.),("weights",10,99)]
+
+
+
+def test_log_derivative_surface_uses_actual_values_and_correct_poles():
+    from shared.mathematics.log_derivative_surface import (
+        HEIGHT_CAP,log_derivative_modulus,pole_locations,sample_surface,
+    )
+    rho=.5+14.134725141734693j
+    poles=pole_locations(rho)
+    assert 0 not in poles and -1 not in poles and -3 not in poles
+    assert np.isclose(log_derivative_modulus(0),np.log(2*np.pi),rtol=1e-12)
+    assert log_derivative_modulus(-1)<HEIGHT_CAP
+    for p in poles:
+        assert log_derivative_modulus(p+.001)>900
+    xs,ts,h=sample_surface(rho)
+    assert np.isfinite(h).all() and np.max(h)==HEIGHT_CAP
+    assert np.array_equal(h,h[::-1])
+    for p in poles:
+        i=np.argmin(abs(xs-p.real));j=np.argmin(abs(ts-p.imag))
+        assert xs[i]==p.real and ts[j]==p.imag and h[j,i]==HEIGHT_CAP
+    assert np.isclose(h[np.where(ts==0)[0][0],np.where(xs==0)[0][0]],np.log(2*np.pi))
+
+
+def test_pole_surface_orbit_stays_in_safe_viewport(monkeypatch):
+    from shared.core.anchors import state_digest
+    from shared.core.layout_audit import check_regions
+    root=project_dir("001")
+    monkeypatch.setenv("MATH_VIDEO_THEME",str(root/"theme.yaml"))
+    monkeypatch.syspath_prepend(str(root/"scenes/documentary"))
+    from chapter_four_layout import log_derivative_and_zeros
+    a={"zeros":np.array([.5+14.134725141734693j])}
+    anchor=log_derivative_and_zeros(a)
+    digest=state_digest(anchor)
+    for angle in (-34,-29,-24,-19,-14):
+        anchor.objects["plot"].pose(angle)
+        check_regions(anchor.objects)
+    anchor.objects["plot"].pose(-24)
+    assert state_digest(anchor)==digest

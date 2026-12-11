@@ -42,7 +42,9 @@ CHAPTER_CUES={
         "coefficient_7": "At seven, it is log seven.",
         "coefficient_8": "At eight, it is log two.",
         "coefficient_9": "At nine, it is log three.",
-        "bridge": "Can we use those singularities to recover the staircase?"
+        "local_derivative": "The negative logarithmic derivative is minus one over s minus rho",
+        "bridge": "Now look at the magnitude of this ratio over the complex plane.",
+        "surface_orbit": "As we turn the surface, look at the peaks."
     },
     "d18": {
         "pair": "But what does one of those corrections actually look like?"

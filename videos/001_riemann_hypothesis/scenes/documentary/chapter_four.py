@@ -541,27 +541,35 @@ class LogDerivative(RhythmBeat):
                           plot=zero_view["plot"],caption=zero_view["caption"])
 
         self.at(c,"d17:shot:11")
-        local=equation(r"\zeta(s)","=",r"(s-\rho)^m",r"g(s)",y=.36)
-        derivative=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",
-                            r"-\frac{m(s-\rho)^{m-1}}{(s-\rho)^m}",
-                            r"-\frac{g'(s)}{g(s)}",y=.58)
-        simplified=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"-\frac m{s-\rho}",
-                            r"-\frac{g'(s)}{g(s)}",y=.58)
-        regular=text_at("g is analytic and nonzero near the zero.",.5,.78,.85,.07,role="muted")
+        local=equation(r"\zeta(s)","=",r"(s-\rho)",r"g(s)",y=.32)
+        regular=text_at("For some function g.",.5,.44,.72,.055,role="muted")
+        simplified=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"-\frac1{s-\rho}",
+                            r"-\frac{g'(s)}{g(s)}",y=.64)
+        local_start=c.cursor
         self.sequence(c,[(FadeOut(zero_view["plot"]),FadeOut(zero_view["formula"]),FadeOut(zero_view["caption"])),
-                         (FadeIn(local),FadeIn(regular)),
-                         (FadeIn(derivative),),
-                         (TransformMatchingTex(derivative,simplified),)],
-                      window="local_factor")
+                         (FadeIn(local),FadeIn(regular))],window=None,seconds=2.5)
+        self.at(c,"d17:extra:local_derivative")
+        self.motion(c,FadeIn(simplified),seconds=1.5)
+        self.review_motion(c,"local_factor",local_start)
         self.check_layout(c,"local_zero",title=title,factor=local,equation=simplified,note=regular)
 
         self.at(c,"d17:extra:bridge")
+        bridge_start=c.cursor
         target=log_derivative_and_zeros(a)
         t=target.objects
         self.sequence(c,[(FadeOut(title),FadeOut(local),FadeOut(regular),FadeOut(simplified)),
-                         (FadeIn(t["title"]),FadeIn(t["formula"]),FadeIn(t["caption"]),
-                          FadeIn(t["plot"][0]),Create(t["plot"][1][0]),FadeIn(t["plot"][1][1]))],
-                      window="zero_bridge")
+                         (FadeIn(t["title"]),FadeIn(t["formula"]),FadeIn(t["caption"]),FadeIn(t["plot"]))],
+                      window=None,seconds=2.4)
+        self.at(c,"d17:extra:surface_orbit")
+        surface=t["plot"]
+        def orbit(a0,a1):
+            return UpdateFromAlphaFunc(surface,lambda mob,u:mob.pose(a0+(a1-a0)*(.5-.5*np.cos(np.pi*u))),
+                                       rate_func=linear)
+        # Reproject the same numerical 3D geometry, not a 2D image rotation.
+        # Return to the exact canonical pose for the independently rendered D18a.
+        self.sequence(c,[(orbit(-24,-34),),(orbit(-34,-14),),(orbit(-14,-24),)],
+                      window=None)
+        self.review_motion(c,"zero_bridge",bridge_start)
         self.commit_view(c,target)
         self.finish(c,target)
 

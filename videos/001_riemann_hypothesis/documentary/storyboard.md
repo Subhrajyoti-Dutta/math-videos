@@ -450,7 +450,7 @@ Keep the logarithmic-derivative identity above the integer ruler. Reveal each de
 Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
 
 **11. Cue: “Zoom in near that zero.”**
-Introduce the local factor with the previously defined rho, then differentiate and cancel the matching powers. The analytic nonzero factor contributes the separate regular term.
+Assume a simple zero. Show zeta(s)=(s-rho)g(s), with the short note For some function g. Directly reveal the negative logarithmic derivative -1/(s-rho)-g'(s)/g(s), without intermediate differentiation. At the spoken magnitude cue replace the disconnected two-panel diagram with a numerical 3D modulus surface. Rotate the projected mesh gently during the peak explanation; label the trivial zeros, s=1 and the first conjugate pair. The origin is finite; clip heights at 12 and disclose unequal input scales.
 
 ### d18 — A formula that turns zeros into corrections
 

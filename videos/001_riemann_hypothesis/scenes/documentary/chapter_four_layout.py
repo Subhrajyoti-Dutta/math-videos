@@ -159,15 +159,12 @@ def product_rows(arrays):
 
 
 def log_derivative_and_zeros(arrays):
-    th=load_theme();p=Plane((.73,.59),(-.25,1.25),(-27,27),width=4.0,height=3.55,
-                            xticks=(0,.5,1),yticks=(-20,20),compressed=True)
+    from chapter_four_surface import PoleSurface
     rho=complex(arrays["zeros"][0])
-    dots=VGroup(p.dot(rho,th[PURPLE]),p.dot(rho.conjugate(),th[PURPLE]))
-    right=VGroup(p.axes,dots)
-    left=eq_at(r"-\frac{m}{s-\rho}",.26,.55,.33,.15)
     return stage("log_derivative_and_zeros","The Logarithmic Derivative",
-                 tex=r"-\frac{\zeta'(s)}{\zeta(s)}",plot=VGroup(left,right),
-                 note="Local singular term for a zero of multiplicity m; input axes use different scales.")
+                 tex=r"\left|\frac{\zeta'(\sigma+it)}{\zeta(\sigma+it)}\right|",
+                 plot=PoleSurface(rho),
+                 note="Numerical surface; height clipped at 12; real and imaginary axes use different scales.")
 
 
 def contour_plot(arrays,shifted=False,highlight=False):
