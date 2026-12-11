@@ -436,7 +436,7 @@ def test_residue_theorem_precedes_connected_worked_example():
     assert "Draw a small counterclockwise circle" not in narration
     assert "Every other integer power integrates" not in narration
     assert D18_WINDOWS[8:10]==("residue_theorem","residue_definition")
-    keys=("residue_rule","residue_two","residue_four","enclose_one","enclose_both")
+    keys=("residue_rule","target_numerators","residue_two","residue_four","enclose_one","enclose_both")
     positions=[narration.index(CHAPTER_CUES["d18"][k]) for k in keys]
     assert positions==sorted(positions)
     scene=(root/"scenes/documentary/chapter_four.py").read_text()

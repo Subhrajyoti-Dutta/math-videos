@@ -42,11 +42,11 @@ CHAPTER_CUES={
         "coefficient_7": "At seven, it is log seven.",
         "coefficient_8": "At eight, it is log two.",
         "coefficient_9": "At nine, it is log three.",
-        
     },
     "d18": {
         "surface_orbit": "As we turn the surface, look at the peaks.",
         "residue_rule": "For a simple pole at a,",
+        "target_numerators": "Our target numbers are five and three.",
         "residue_two": "To find the residue at two,",
         "residue_four": "Now do the same at four.",
         "enclose_one": "Draw a loop around two,",

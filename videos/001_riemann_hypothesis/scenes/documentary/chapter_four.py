@@ -696,9 +696,12 @@ class ExplicitFormula(RhythmBeat):
         from manim import Circle
         function=place_in_box(math_label(r"f(s)=",r"\frac5{s-2}","+",r"\frac3{s-4}"),
                               (.5,.37),(.84,.11))
-        rings=VGroup(*[Circle(radius=max(function[i][0].width,function[i][0].height)*.72,
-                              color=th[GOLD],stroke_width=2.2).move_to(function[i][0])
-                       for i in (1,3)])
+        # Select the topmost glyph of each fraction (the numerator),
+        # independently of the SVG path ordering.
+        numerators=[max(function[i],key=lambda glyph:glyph.get_center()[1]) for i in (1,3)]
+        rings=VGroup(*[Circle(radius=max(glyph.width,glyph.height)*.72,
+                              color=th[GOLD],stroke_width=2.2).move_to(glyph)
+                       for glyph in numerators])
         demo=Plane((.5,.62),(0,5),(-1.5,1.5),width=8.5,height=2.5,
                    xticks=(1,2,3,4,5),yticks=(),compressed=True)
         poles=VGroup(demo.dot(2,th[PURPLE],radius=.08),demo.dot(4,th[PURPLE],radius=.08))
@@ -725,9 +728,10 @@ class ExplicitFormula(RhythmBeat):
         old=self.current["plot"]
         self.remove(old)
         self.add(*old)
-        self.sequence(c,[(FadeOut(old[1]),FadeOut(old[2]),FadeIn(function)),
-                         (Create(rings),)],
+        self.sequence(c,[(FadeOut(old[1]),FadeOut(old[2]),FadeIn(function))],
                       window=None,seconds=1.5)
+        self.at(c,"d18:extra:target_numerators")
+        self.motion(c,Create(rings),seconds=1.0)
         self.at(c,"d18:extra:residue_two")
         r2a=eq_at(r"\operatorname{Res}_{s=2}f(s)=\lim_{s\to2}(s-2)f(s)",
                   .5,.51,.84,.10)
