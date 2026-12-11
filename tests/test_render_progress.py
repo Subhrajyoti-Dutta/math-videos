@@ -92,3 +92,41 @@ def test_noninteractive_has_no_escape_sequences(tmp_path,capsys):
     captured=capsys.readouterr().out
     assert "\x1b" not in captured
     assert "render process finished" in captured
+
+
+def test_fixed_bar_and_metadata_columns_across_status_changes():
+    from tqdm import tqdm
+    from pipeline.render_progress import BAR_WIDTH,fixed_bar_format,fixed_detail
+    cases=[
+        ("d16",3044,3857,48,"completed; CPU active",None,955834,0),
+        ("d18a",1717,4938,49,"play; CPU active",(158,205),955837,0),
+        ("d18b",99,10000,3601,"NO PROGRESS 123s; no CPU tick increase",(9,1000),955839,123),
+        ("opening",0,None,1,"starting; CPU unknown",None,None,0),
+    ]
+    rows=[]
+    for label,n,total,elapsed,status,anim,pid,idle in cases:
+        row=tqdm.format_meter(n,total,elapsed,prefix=label,ncols=200,
+                              bar_format=fixed_bar_format(total),
+                              postfix=fixed_detail(status,anim,pid,idle))
+        rows.append(row)
+        bars=[i for i,c in enumerate(row) if c=="|"]
+        assert bars[1]-bars[0]-1==BAR_WIDTH
+        assert len(row)<=200
+    columns=lambda row: ([i for i,c in enumerate(row) if c=="|"],
+                         row.index("anim "),row.index("PID "),row.index("log idle "))
+    assert all(columns(row)==columns(rows[0]) for row in rows)
+    assert "NO PROGRESS 123s" in rows[2]
+    assert "no CPU tick increase" in rows[2]
+    assert "?%" in rows[3]
+
+
+def test_narrow_terminal_clips_tail_without_resizing_bar():
+    from tqdm import tqdm
+    from pipeline.render_progress import BAR_WIDTH,fixed_bar_format,fixed_detail
+    for status in ("play; CPU active","NO PROGRESS 30s; no CPU tick increase"):
+        row=tqdm.format_meter(50,100,3,prefix="d18a",ncols=80,
+                              bar_format=fixed_bar_format(100),
+                              postfix=fixed_detail(status,(1,99),123,30))
+        assert len(row)<=80
+        bars=[i for i,c in enumerate(row) if c=="|"]
+        assert bars[1]-bars[0]-1==BAR_WIDTH

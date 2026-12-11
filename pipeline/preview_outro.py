@@ -19,6 +19,7 @@ import numpy as np
 from pipeline.project import ROOT,project_dir,read_yaml
 from pipeline.render_profiles import load_profile,add_profile_arguments,locate_video
 from pipeline.render import output_lock
+from pipeline.render_progress import run_logged
 from pipeline.normalize_render import normalize_video,probe,inspect
 from pipeline.generate_paced_narration import latest,inputs
 from pipeline.audition_music import LIBRARY,CACHE,acquire,decode_track,write_pcm
@@ -56,9 +57,9 @@ def render_visual(folder,profile,cfg):
     env["MATH_VIDEO_THEME"]=str(FOLDER/"outro_theme.yaml")
     env["MATH_VIDEO_RENDER_DIR"]=str(folder)
     source=FOLDER/"outro_scene.py"
-    subprocess.run([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),
+    run_logged([sys.executable,"-m","manim","--config_file",str(ROOT/"manim.cfg"),
         *profile.manim_args(),"--disable_caching","--media_dir",str(folder),str(source),"UniversalOutro"],
-        cwd=ROOT,env=env,check=True)
+        cwd=ROOT,env=env,log_path=folder/"render.log",label="outro")
     clip=locate_video(folder,"UniversalOutro")
     normalize_video(clip,profile)
     data=probe(clip)

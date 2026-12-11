@@ -23,6 +23,7 @@ TQDM = re.compile(r"(\d+)\s*/\s*(\d+)\s*\[")
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 OUTPUT_LOCK = threading.RLock()
 ACTIVE_POSITIONS = set()
+BAR_WIDTH = 32
 
 
 def interactive(stream=None):
@@ -40,6 +41,23 @@ def say(message):
             print(message,flush=True)
 
 
+def fixed_bar_format(total):
+    """Explicit bar cell count; terminal width may clip the tail, never resize the bar."""
+    percent="{percentage:3.0f}%" if total else "  ?%"
+    return ("{desc:<8.8}: "+percent+"|{bar:"+str(BAR_WIDTH)+"}| "
+            "{n_fmt:>7}/{total_fmt:<7} [{elapsed:>8}]{postfix}")
+
+
+def fixed_detail(status,animation=None,pid=None,idle=0):
+    """Reserve every metadata column, including absent animation/idle counters."""
+    state,_,cpu=status.partition("; ")
+    a,b=animation if animation is not None else ("-","-")
+    idle_text=f"{idle}s" if idle>=10 else "-"
+    return (f"{state:<20.20} | {cpu or '-':<20.20} | "
+            f"anim {a:>6}/{b:<6} | PID {pid if pid is not None else '-':>8} | "
+            f"log idle {idle_text:>8}")
+
+
 @contextmanager
 def worker_bar(label,total):
     """Reuse a free fixed row for each active worker; no child writes to the TTY."""
@@ -52,8 +70,8 @@ def worker_bar(label,total):
         try:
             bar=tqdm(total=total,desc=label,position=position,file=sys.stdout,
                      leave=False,dynamic_ncols=True,mininterval=.1,unit="frame",
-                     bar_format="{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}] {postfix}" if total
-                     else "{desc}: [{elapsed}] {postfix}")
+                     bar_format=fixed_bar_format(total),
+                     postfix=fixed_detail("starting; CPU unknown"))
         except BaseException:
             ACTIVE_POSITIONS.remove(position)
             raise
@@ -107,19 +125,12 @@ def update_bar(bar,progress,status,label,pid,started,now):
         return
     with OUTPUT_LOCK:
         if progress.total is not None:
-            if bar.total is None:
-                bar.bar_format="{desc}: {percentage:3.0f}%|{bar}| {n_fmt}/{total_fmt} [{elapsed}] {postfix}"
+            if not bar.total:
+                bar.bar_format=fixed_bar_format(progress.total)
             bar.total=progress.total
             bar.n=progress.done
-        detail=status
-        if progress.animation:
-            a,b=progress.animation
-            detail+=f" | anim {a}/{b}"
-        detail+=f" | PID {pid}"
         idle=int(now-progress.last_output)
-        if idle>=10:
-            detail+=f" | log idle {idle}s"
-        bar.set_postfix_str(detail,refresh=False)
+        bar.set_postfix_str(fixed_detail(status,progress.animation,pid,idle),refresh=False)
         bar.refresh()
 
 

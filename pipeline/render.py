@@ -2,7 +2,6 @@ import argparse
 import fcntl
 from contextlib import contextmanager
 import os
-import subprocess
 import sys
 from pipeline.project import ROOT, project_dir, read_yaml
 from pipeline.render_profiles import add_profile_arguments, load_profile, locate_video
@@ -72,10 +71,9 @@ def render(video_id, scene_id, preview=False, resolution=None, fps=None, *,
         (out / 'timing_report.json').unlink(missing_ok=True)
         for edge in ('entry', 'exit'):
             (out / (edge + '_anchor.json')).unlink(missing_ok=True)
-        if log_path is None:
-            subprocess.run(cmd, cwd=ROOT, env=env, check=True)
-        else:
-            run_logged(cmd,cwd=ROOT,env=env,log_path=log_path,label=scene_id,cancel_event=cancel_event)
+        # Single-scene renders use the same fixed-width monitor as batches.
+        run_logged(cmd,cwd=ROOT,env=env,log_path=log_path if log_path is not None else out/"render.log",
+                   label=scene_id,cancel_event=cancel_event)
         video = locate_video(out, scene["class"])
         normalize_video(video, profile)
         if scene.get('timed'):
