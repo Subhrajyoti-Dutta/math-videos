@@ -426,33 +426,30 @@ Preserve the Euler-product context and isolate one generic factor F_p(s).
 Transform the reciprocal into the negative logarithm, preserving the F_p identity; introduce the negative derivative with its sign visible.
 
 **3. Cue: “Watch the inner derivative.”**
-State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit multiplication dot. Keep the negative logarithmic derivative on the left, transform its right side into a fraction, then substitute the differentiated numerator while preserving the denominator. No exponential derivative derivation.
+State the derivative of p^{-s} directly as -p^{-s} times ln p, with an explicit multiplication dot. Keep the negative logarithmic derivative on the left, transform its right side into a fraction, then substitute the differentiated numerator while preserving the denominator. No exponential derivative derivation. End the derivative calculation at p^{-s} times ln p over one minus p^{-s}; do not multiply by p^s.
 
-**4. Cue: “Multiply the top and bottom by p to the s.”**
-Insert p^s into numerator and denominator, visibly strike the inverse-power products before transforming them into one, retain the negative derivative operator and settle the general fraction.
+**4. Cue: “Now set p equal to two.”**
+Substitute p=2 directly into the derivative fraction, retaining its bar and matching the numerator and denominator operands. Identify the geometric ratio q=2^{-s} without any intermediate simplification.
 
-**5. Cue: “Now set p equal to two.”**
-Substitute p=2, preserve the coefficient, and transform to the geometric fraction.
-
-**6. Cue: “Expand the geometric series.”**
+**5. Cue: “Expand the geometric series.”**
 Transform the ratio into the geometric-series identity; move the original log 2 coefficient into the expansion and copy it into the three separate fractions.
 
-**7. Cue: “Three follows the same pattern.”**
+**6. Cue: “Three follows the same pattern.”**
 Keep the row for 2 and introduce a row for 3 by copying and substituting the pattern.
 
-**8. Cue: “Return to a general prime.”**
+**7. Cue: “Return to a general prime.”**
 Generalize the two concrete rows to the p-series, keeping the coefficient and power positions aligned.
 
-**9. Cue: “Now add all the prime rows.”**
+**8. Cue: “Now add all the prime rows.”**
 Animate sum over p and the left-hand negative derivative of log zeta into the logarithmic derivative; retain the general fraction and show the domain.
 
-**10. Cue: “Read the coefficients.”**
+**9. Cue: “Read the coefficients.”**
 Retain the sum identity, arrange explicit terms by n, and link their coefficients to the matching gold bars before showing the compact Lambda series.
 
-**11. Cue: “But there is another side to this function.”**
+**10. Cue: “But there is another side to this function.”**
 Recall the actual complex zero plane, mark the first positive zero and conjugate, label rho with its numerical coordinates and explicitly show zeta(rho)=0 before local factorization.
 
-**12. Cue: “Zoom in near that zero.”**
+**11. Cue: “Zoom in near that zero.”**
 Introduce the local factor with the previously defined rho, then differentiate and cancel the matching powers. The analytic nonzero factor contributes the separate regular term.
 
 ### d18 — A formula that turns zeros into corrections

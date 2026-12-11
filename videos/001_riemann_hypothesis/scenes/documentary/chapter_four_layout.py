@@ -16,7 +16,7 @@ CYAN="analytic_trend_real"
 PURPLE="zeros_imaginary"
 EXPLICIT=r"\psi_0(x)=x-\sum_\rho\frac{x^\rho}{\rho}-\ln(2\pi)-\frac12\ln(1-x^{-2})"
 PAIR=r"-\frac{x^\rho}{\rho}-\frac{x^{\bar\rho}}{\bar\rho}=-2\operatorname{Re}\frac{x^\rho}{\rho}"
-DERIVATIVE=r"-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{\ln p}{p^s-1}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}"
+DERIVATIVE=r"-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{p^{-s}\cdot\ln p}{1-p^{-s}}=\sum_{n\ge1}\frac{\Lambda(n)}{n^s}"
 PRODUCT=r"\zeta(s)=\prod_p(1-p^{-s})^{-1}"
 
 

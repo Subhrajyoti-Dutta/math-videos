@@ -73,7 +73,7 @@ def selected_motion_windows(chapter):
         # V4's worked examples replace the earlier three-stage derivations.
         # Keep the new explanatory transitions subject to decoded-frame QA.
         review_windows={"d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
-                        "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
+                        "d17":{"one_factor","take_log","chain_rule","substitute_two",
                                "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
                                "recover_weights","define_rho","local_factor","zero_bridge"},
                         **{sid:set(D18_WINDOWS[first-1:last])

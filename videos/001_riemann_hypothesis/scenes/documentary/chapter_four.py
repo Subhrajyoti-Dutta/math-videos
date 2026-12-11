@@ -99,7 +99,7 @@ def derivation(name,title,*rows,note=None):
 def equation(*parts,y=.46,w=.83,h=.20):
     """Independently matchable TeX tokens with consistent shared typography."""
     return place_in_box(math_label(*parts,roles={r"\ln p":GOLD,r"p^{-s}":CYAN,
-                         r"p^s":CYAN,r"\ln 2":GOLD,r"\ln 3":GOLD}).scale(1.35),
+                         r"p^s":CYAN,r"2^{-s}":CYAN,r"\ln 2":GOLD,r"\ln 3":GOLD}).scale(1.35),
                         (.5,y),(w,h))
 
 
@@ -152,7 +152,7 @@ class MappedEquationTransform(AnimationGroup):
 
 def fraction_parts(top,bottom,*,x=.5,y=.52,w=.68,h=.24):
     """Numerator and denominator are separate semantic animation objects."""
-    colors={r"\ln p":GOLD,r"\ln 2":GOLD,r"\ln 3":GOLD,r"p^{-s}":CYAN,r"p^s":CYAN}
+    colors={r"\ln p":GOLD,r"\ln 2":GOLD,r"\ln 3":GOLD,r"p^{-s}":CYAN,r"2^{-s}":CYAN,r"p^s":CYAN}
     num=math_label(*top,roles=colors)
     den=math_label(*bottom,roles=colors)
     line=Line(LEFT_POINT,RIGHT_POINT,color=load_theme()["text"],stroke_width=2.2)
@@ -169,8 +169,8 @@ RIGHT_POINT=np.array([1.,0.,0.])
 def derivative_fraction_row(prime,top,bottom,*,y=.48):
     """Treat the operator and fraction as one centred, baseline-aligned row.
 
-    Independent numerator/denominator objects are retained for algebraic
-    cancellation. Position the fraction by its actual width, not by an
+    Independent numerator/denominator objects are retained for semantic
+    substitution. Position the fraction by its actual width, not by an
     absolute right-hand column that leaves empty space as terms contract.
     """
     lhs=math_label(r"-\frac{d}{ds}",r"\ln",rf"F_{prime}(s)","=").scale(1.35)
@@ -181,13 +181,6 @@ def derivative_fraction_row(prime,top,bottom,*,y=.48):
     row=VGroup(lhs,frac)
     place_in_box(row,(.5,y),(.84,.24))
     return lhs,frac
-
-
-def fraction_change(old,new):
-    """Match the actual factors, keep the fraction bar, replace only operands."""
-    return (TransformMatchingTex(old[0],new[0]),
-            Transform(old[1],new[1]),
-            TransformMatchingTex(old[2],new[2]))
 
 
 def fraction_adopt(old,new):
@@ -403,36 +396,20 @@ class LogDerivative(RhythmBeat):
                           fraction=frac,caption=domain)
 
         self.at(c,"d17:shot:4")
-        lhs_multiplied,multiplied=derivative_fraction_row("p",
-            (r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),(r"p^s","-",r"p^{-s}",r"p^s"))
-        lhs_reduced,reduced=derivative_fraction_row("p",(r"\ln p",),(r"p^s","-","1"))
-        cancellation=equation(r"p^{-s}",r"p^s","=","1",y=.73,h=.11)
-        marks=VGroup()
-        for pair in (VGroup(*multiplied[0][:2]),VGroup(*multiplied[2][2:4])):
-            marks.add(Line(pair.get_left()+DOWN*.13,pair.get_right()-DOWN*.13,
-                           color=th["hypothetical_warning"],stroke_width=3))
-        def reduce_factors():
-            return (Transform(lhs,lhs_reduced),*fraction_change(fraction_adopt(frac,multiplied),reduced),FadeOut(marks))
-        self.sequence(c,[(lambda: (Transform(lhs,lhs_multiplied),*fraction_change(frac,multiplied))),
-                         (FadeIn(cancellation),Create(marks)),
-                         reduce_factors],
-                      window="cancel_powers")
-        frac=fraction_adopt(frac,reduced)
-        self.check_layout(c,"reduced_fraction",title=title,context=context,operator=lhs,
-                          fraction=frac,note=cancellation,caption=domain)
-
-        self.at(c,"d17:shot:5")
-        lhs2,two=derivative_fraction_row("2",(r"\ln 2",),("2^s","-","1"))
-        lhs_geo,geo=derivative_fraction_row("2",(r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"))
+        # The derivative is already in geometric-series form. Substitute
+        # p=2 directly, preserving the fraction bar and each operand's role.
+        lhs2,two=derivative_fraction_row("2",(r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}"))
         ratio=equation("q","=",r"2^{-s}",y=.73,h=.11)
-        self.sequence(c,[(FadeOut(cancellation),TransformMatchingTex(lhs,lhs2),*fraction_change(frac,two)),
-                         lambda: (Transform(lhs2,lhs_geo),*fraction_change(fraction_adopt(frac,two),geo)),
+        self.sequence(c,[(MappedEquationTransform(lhs,lhs2,key_map={r"F_p(s)":r"F_2(s)"}),
+                          MappedEquationTransform(frac[0],two[0],key_map={r"p^{-s}":r"2^{-s}",r"\ln p":r"\ln 2"}),
+                          Transform(frac[1],two[1]),
+                          MappedEquationTransform(frac[2],two[2],key_map={r"p^{-s}":r"2^{-s}"})),
                          (FadeIn(ratio),)],window="substitute_two")
-        frac=fraction_adopt(frac,geo)
+        frac=fraction_adopt(frac,two)
         self.check_layout(c,"specialized_fraction",title=title,context=context,operator=lhs2,
                           fraction=frac,note=ratio,caption=domain)
 
-        self.at(c,"d17:shot:6")
+        self.at(c,"d17:shot:5")
         factored=equation(r"\ln 2","(",r"\frac1{2^s}","+",r"\frac1{4^s}","+",r"\frac1{8^s}","+",r"\cdots",")",
                           y=.39,h=.17)
         row2,fs2=series_row(2,y=.68)
@@ -457,7 +434,7 @@ class LogDerivative(RhythmBeat):
         self.remove(*factored.get_family());self.add(factored)
         self.check_layout(c,"expanded_two",title=title,context=context,factored=factored,row=row2,caption=domain)
 
-        self.at(c,"d17:shot:7")
+        self.at(c,"d17:shot:6")
         # Keep the first row; duplicate its structure for the next prime.
         self.remove(*row2.get_family());self.add(row2)
         row2_target=row2.copy().move_to(normalized_point(.5,.39))
@@ -467,10 +444,10 @@ class LogDerivative(RhythmBeat):
                          (TransformFromCopy(row2,row3),)],
                       window="repeat_three",seconds=7)
 
-        self.at(c,"d17:shot:8")
+        self.at(c,"d17:shot:7")
         generic=equation(r"\frac{\ln p}{p^s}","+",r"\frac{\ln p}{p^{2s}}","+",
                          r"\frac{\ln p}{p^{3s}}","+",r"\cdots",y=.50,h=.20)
-        general=equation(r"\sum_{k\ge1}",r"\frac{\ln p}{p^{ks}}","=",r"\frac{\ln p}{p^s-1}",y=.57)
+        general=equation(r"\sum_{k\ge1}",r"\frac{\ln p}{p^{ks}}","=",r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}",y=.57)
         def generalize_row():
             return (FadeOut(row3),
                     *[ReplacementTransform(fs2[i],generic[2*i]) for i in range(3)],
@@ -481,16 +458,16 @@ class LogDerivative(RhythmBeat):
         self.sequence(c,[generalize_row,collect_general],
                       window="all_primes",seconds=6)
 
-        self.at(c,"d17:shot:9")
+        self.at(c,"d17:shot:8")
         # Keep the general prime contribution in the sum; the left side
         # changes by the logarithmic derivative rule.
-        summed=equation(r"-\frac{d}{ds}\ln\zeta(s)","=",r"\sum_p",r"\frac{\ln p}{p^s-1}",y=.48)
-        identity=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"\sum_p",r"\frac{\ln p}{p^s-1}",y=.48)
+        summed=equation(r"-\frac{d}{ds}\ln\zeta(s)","=",r"\sum_p",r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}",y=.48)
+        identity=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",r"\sum_p",r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}",y=.48)
         self.sequence(c,[(TransformMatchingTex(general,summed),),
                          (TransformMatchingTex(summed,identity),)],
                       window="sum_log_derivative",seconds=9)
 
-        self.at(c,"d17:shot:10")
+        self.at(c,"d17:shot:9")
         # Align the denominator n^s of each actual term with its integer slot.
         # Copy its numerator down to the physical weight bar.
         barsplot=weight_bars(a)
@@ -513,7 +490,7 @@ class LogDerivative(RhythmBeat):
         self.check_layout(c,"ordered_prime_weights",title=title,formula=top,
                           terms=VGroup(*terms),diagram=barsplot,caption=domain)
 
-        self.at(c,"d17:shot:11")
+        self.at(c,"d17:shot:10")
         rho=complex(a["zeros"][0])
         plane=Plane((.73,.57),(-.25,1.25),(-22,22),width=4.0,height=3.55,
                     xticks=(.5,1),yticks=(-20,20),compressed=True)
@@ -532,7 +509,7 @@ class LogDerivative(RhythmBeat):
         self.check_layout(c,"define_rho",title=title,formula=zero_view["formula"],
                           plot=zero_view["plot"],caption=zero_view["caption"])
 
-        self.at(c,"d17:shot:12")
+        self.at(c,"d17:shot:11")
         local=equation(r"\zeta(s)","=",r"(s-\rho)^m",r"g(s)",y=.36)
         derivative=equation(r"-\frac{\zeta'(s)}{\zeta(s)}","=",
                             r"-\frac{m(s-\rho)^{m-1}}{(s-\rho)^m}",

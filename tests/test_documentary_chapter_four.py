@@ -97,7 +97,7 @@ def test_revised_motion_windows_match_choreography():
     required=selected_motion_windows(4)
     registered={**required,
                 "d16":{"ordinary_trace","prime_bars","echoes","weights","accumulate","trend","return_to_product"},
-                "d17":{"one_factor","take_log","chain_rule","cancel_powers","substitute_two",
+                "d17":{"one_factor","take_log","chain_rule","substitute_two",
                        "geometric_echoes","repeat_three","all_primes","sum_log_derivative",
                        "recover_weights","define_rho","local_factor","zero_bridge"}}
     results=[{"scene":scene,"layout":{"motion_checks":[{"name":n} for n in sorted(names)]}}
@@ -286,9 +286,6 @@ def test_derivative_fraction_row_has_typographic_spacing(monkeypatch):
     examples=[
         ("p",(r"(1-p^{-s})'",),("1","-",r"p^{-s}")),
         ("p",(r"p^{-s}",r"\cdot",r"\ln p"),("1","-",r"p^{-s}")),
-        ("p",(r"p^{-s}",r"p^s",r"\cdot",r"\ln p"),(r"p^s","-",r"p^{-s}",r"p^s")),
-        ("p",(r"\ln p",),(r"p^s","-","1")),
-        ("2",(r"\ln 2",),("2^s","-","1")),
         ("2",(r"2^{-s}",r"\cdot",r"\ln 2"),("1","-",r"2^{-s}")),
     ]
     for prime,top,bottom in examples:
@@ -298,3 +295,23 @@ def test_derivative_fraction_row_has_typographic_spacing(monkeypatch):
         assert np.isclose(lhs[-1].get_center()[1],frac[1].get_center()[1])
         assert np.allclose(VGroup(lhs,frac).get_center(),normalized_point(.5,.48))
         check_regions({"operator":lhs,"fraction":frac})
+
+
+def test_d17_derivative_stops_at_geometric_fraction():
+    """No cancelled-power detour in narration, shot schedule or displayed algebra."""
+    import re
+    from pipeline.preflight_documentary_chapter import selected_motion_windows
+    root=project_dir("001")
+    beat=json.loads((root/"documentary/chapters/ch04.json").read_text())["beats"][1]
+    assert beat["id"]=="d17"
+    assert len(beat["shots"])==11
+    assert [q["cue"] for q in beat["shots"][2:5]]==[
+        "Watch the inner derivative.","Now set p equal to two.","Expand the geometric series."]
+    assert "Reverse that simplification" not in beat["narration"]
+    assert "Multiply the top and bottom" not in beat["narration"]
+    assert "cancel_powers" not in selected_motion_windows(4)["d17"]
+    scene=(root/"scenes/documentary/chapter_four.py").read_text().split("class LogDerivative",1)[1].split("def counting_marker",1)[0]
+    assert [int(n) for n in re.findall(r'd17:shot:(\d+)',scene)]==list(range(1,12))
+    assert r"\frac{\ln p}{p^s-1}" not in scene
+    assert r"\frac{p^{-s}\cdot\ln p}{1-p^{-s}}" in scene
+    assert "lhs_multiplied" not in scene and "lhs_reduced" not in scene

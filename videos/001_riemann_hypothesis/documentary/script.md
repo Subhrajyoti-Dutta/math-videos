@@ -280,9 +280,7 @@ Taking the logarithm brings the negative exponent down. The product becomes a su
 
 Watch the inner derivative. The derivative of p to the minus s is minus p to the minus s times log p. Inside one minus that power, the negatives cancel. The negative logarithmic derivative is therefore p to the minus s times log p, divided by one minus p to the minus s.
 
-Multiply the top and bottom by p to the s. The inverse powers multiply to one. The numerator becomes log p, and the denominator becomes p to the s minus one. We have a formula for the contribution of any prime.
-
-Now set p equal to two. Reverse that simplification to get log two times a geometric fraction. Its ratio is two to the minus s. We already met geometric series in Chapter Two.
+Now set p equal to two. Notice the shape of the fraction. Apart from log two, it is a geometric fraction with ratio two to the minus s. We already met geometric series in Chapter Two.
 
 Expand the geometric series. The powers give one over two to the s, one over four to the s, one over eight to the s, and so on. The log two outside the brackets is copied into every term. Look at those denominators. They are precisely the places where we copied the bar at two.
 
