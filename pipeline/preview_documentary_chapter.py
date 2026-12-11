@@ -11,7 +11,7 @@ import threading
 import subprocess
 import numpy as np
 
-from pipeline.project import ROOT,project_dir,read_yaml
+from pipeline.project import project_dir
 from pipeline.documentary_chapter_two import chapter_config,scene_file
 from pipeline.documentary_chapter_four import render_schedules
 from pipeline.documentary_timing import schedule_for,encode_schedule
@@ -21,8 +21,8 @@ from pipeline.preview_documentary import padded_voice
 from pipeline.audition_documentary import file_hash
 from pipeline.preview_compact import render_one,boundary,concat_clips,mux
 from pipeline.render_profiles import load_profile,add_profile_arguments
-from pipeline.render_batch import execute_jobs
-from pipeline.render import output_lock,positive_int
+from pipeline.render_batch import execute_jobs,render_worker_settings
+from pipeline.render import output_lock
 from pipeline.math_data import prepare
 from pipeline.motion_review import contact_sheet
 from pipeline.audition_music import LIBRARY,CACHE,write_pcm
@@ -36,7 +36,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
     parser.add_argument("--chapter",type=int,choices=(1,2,3,4),default=1)
-    parser.add_argument("--workers",type=int)
+    parser.add_argument("--workers",type=int,help="Override concurrent Manim processes (default: config/rendering.yaml)")
     parser.add_argument("--audio-only",action="store_true",help="Prepare and validate Chapter 1 narration only")
     parser.add_argument("--reuse-audio",action="store_true",help="Use existing validated Chapter 1 audio without synthesis")
     parser.add_argument("--voice-only",action="store_true",help="Skip music placement")
@@ -53,9 +53,7 @@ def main():
     profile=load_profile(True,args.resolution,args.fps)
     if profile.renderer!="cairo" or profile.fps not in (30,60):
         raise ValueError("Documentary chapter requires Cairo at 30/60fps")
-    rendering=read_yaml(ROOT/"config/rendering.yaml")
-    workers=positive_int(args.workers if args.workers is not None else rendering["workers"],"workers")
-    threads=positive_int(rendering["threads_per_worker"],"threads_per_worker")
+    workers,threads=render_worker_settings(args.workers)
     _,math_manifest,_=prepare(root)
     parent=chapter_previews(root,chapter)
     parent.mkdir(parents=True,exist_ok=True)
@@ -89,6 +87,7 @@ def main():
         return render_one(root,source,name,profile,scene_dirs[name],plan_path,plans[name],threads,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
     print(f"Chapter review folder: {out}",flush=True)
+    print(f"{len(SCENES)} render jobs | up to {min(workers,len(SCENES))} parallel Manim processes | {threads} numerical thread(s) per worker",flush=True)
     priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
     completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
     by_name={r["scene"]:r for r in completed}

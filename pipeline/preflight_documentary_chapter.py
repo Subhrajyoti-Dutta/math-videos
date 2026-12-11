@@ -19,7 +19,7 @@ from pipeline.audition_documentary import groups_for
 from pipeline.documentary_timing import schedule_for,encode_schedule
 from pipeline.documentary_revision import revise_sample,REVISION
 from pipeline.preview_compact import render_one,boundary
-from pipeline.render_batch import execute_jobs
+from pipeline.render_batch import execute_jobs,render_worker_settings
 from pipeline.render_profiles import load_profile,locate_video
 from pipeline.math_data import prepare
 from pipeline.motion_review import contact_sheet
@@ -108,7 +108,8 @@ def validate_selected_motion_windows(results,required):
         raise ValueError("Invalid selected motion review windows: "+"; ".join(details))
 
 
-def run(root,workers=2,resolution=270,*,chapter=1):
+def run(root,workers=None,resolution=270,*,chapter=1):
+    workers,threads=render_worker_settings(workers)
     check_scene_syntax(root)
     SCENES,CHAPTER_CUES,_,_=chapter_config(chapter)
     validate(root)
@@ -133,9 +134,10 @@ def run(root,workers=2,resolution=270,*,chapter=1):
     def job(name):
         filename=scene_file(chapter,name)
         source={"file":f"scenes/documentary/{filename}","class":SCENES[name]["class"]}
-        return render_one(root,source,name,profile,out/name,plan_path,plans[name],1,cancel,
+        return render_one(root,source,name,profile,out/name,plan_path,plans[name],threads,cancel,
                           plan_env="MATH_VIDEO_DOCUMENTARY_PLAN")
     print(f"Offline visual preflight: {out}",flush=True)
+    print(f"{len(SCENES)} preflight jobs | up to {min(workers,len(SCENES))} parallel Manim processes | {threads} numerical thread(s) per worker",flush=True)
     priority=sorted(SCENES,key=lambda name:-plans[name].frames) if chapter==4 else list(SCENES)
     completed=execute_jobs(priority,workers,job,cancel_event=cancel,fail_fast=True)
     by_name={r["scene"]:r for r in completed}
@@ -218,7 +220,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("video_id")
     parser.add_argument("--chapter",type=int,choices=(1,2,3,4),default=1)
-    parser.add_argument("--workers",type=int,default=2)
+    parser.add_argument("--workers",type=int,help="Override concurrent Manim processes (default: config/rendering.yaml)")
     parser.add_argument("--resolution",type=int,default=270)
     parser.add_argument("--inspect-existing",type=Path,help="Check all four boundaries in an existing preflight run without rendering")
     args=parser.parse_args()

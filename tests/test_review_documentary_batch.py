@@ -56,3 +56,25 @@ def test_new_chapter_only(monkeypatch):
     assert len(calls)==2
     assert all(a[a.index("--chapter")+1]=="4" for a in calls)
     assert "--reuse-audio" not in calls[-1]
+
+
+@pytest.mark.parametrize("override,expected", [(None,8),(3,3)])
+def test_both_stages_share_worker_budget(monkeypatch,override,expected):
+    calls=[]
+    monkeypatch.setattr(subprocess,"run",lambda args,check:calls.append(args))
+    run("001",override,chapters=(4,))
+    assert len(calls)==2
+    assert all(a[a.index("--workers")+1]==str(expected) for a in calls)
+
+
+def test_direct_preflight_cli_leaves_worker_default_to_config(monkeypatch):
+    import sys
+    from pipeline import preflight_documentary_chapter as preflight
+    calls=[]
+    monkeypatch.setattr(preflight,"run",lambda root,workers,resolution,chapter: calls.append((workers,chapter)))
+    monkeypatch.setattr(sys,"argv",["preflight","001","--chapter","4"])
+    preflight.main()
+    assert calls==[(None,4)]
+    monkeypatch.setattr(sys,"argv",["preflight","001","--chapter","4","--workers","3"])
+    preflight.main()
+    assert calls[-1]==(3,4)

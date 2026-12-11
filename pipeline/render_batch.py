@@ -50,6 +50,14 @@ def probe_profile(video, profile):
     validate_timing(video, profile)
 
 
+def render_worker_settings(workers=None, *, settings=None):
+    """Resolve the shared process budget and per-worker numerical threads."""
+    if settings is None:
+        settings = read_yaml(ROOT / "config/rendering.yaml")
+    return (positive_int(settings["workers"] if workers is None else workers, "workers"),
+            positive_int(settings["threads_per_worker"], "threads_per_worker"))
+
+
 def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False):
     """Orchestrate independent subprocess jobs; return results in requested order."""
     positive_int(workers, "workers")
@@ -83,8 +91,7 @@ def execute_jobs(scene_ids, workers, job, *, cancel_event=None, fail_fast=False)
 def render_batch(video_id, *, requested=None, preview=False, resolution=None, fps=None, workers=None):
     root = project_dir(video_id)
     settings = read_yaml(ROOT / "config/rendering.yaml")
-    workers = positive_int(settings["workers"] if workers is None else workers, "workers")
-    threads = positive_int(settings["threads_per_worker"], "threads_per_worker")
+    workers, threads = render_worker_settings(workers, settings=settings)
     profile = load_profile(preview, resolution, fps, settings=settings)
     chosen = select_scenes(read_yaml(root / "video.yaml"), requested)
     parent = root / "qa" / "generated"
